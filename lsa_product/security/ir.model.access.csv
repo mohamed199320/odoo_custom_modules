@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+user_access_product_template,product.template,product.model_product_template,lsa_product.product_user,1,0,0,0
+manager_access_product_template,product.template,product.model_product_template,lsa_product.product_manager,1,1,1,1
+user_access_product_product,product.product,product.model_product_product,lsa_product.product_user,1,0,0,0
+manager_access_product_product,product.product,product.model_product_product,lsa_product.product_manager,1,1,1,1
+user_access_product_dci,product.dci,lsa_product.model_product_dci,lsa_product.product_user,1,0,0,0
+manager_access_product_dci,product.dci,lsa_product.model_product_dci,lsa_product.product_manager,1,1,1,1
+user_access_product_fabriquant,product.fabriquant,lsa_product.model_product_fabriquant,lsa_product.product_user,1,0,0,0
+manager_access_product_fabriquant,product.fabriquant,lsa_product.model_product_fabriquant,lsa_product.product_manager,1,1,1,1
+user_access_product_form_galenique,form.galenique,lsa_product.model_form_galenique,lsa_product.product_user,1,0,0,0
+manager_access_product_form_galenique,form.galenique,lsa_product.model_form_galenique,lsa_product.product_manager,1,1,1,1
