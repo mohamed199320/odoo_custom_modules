@@ -31,9 +31,11 @@
             <field name="arch" type="xml">
                 <field name="sale_ok" position="before">
                     <group>
-                        <field name="dci" attrs="{'invisible': [('sale_ok', '=', True)], 'required': [('sale_ok', '!=', True)]}"/>
+                        <field name="dci"
+                               attrs="{'invisible': [('sale_ok', '=', True)], 'required': [('sale_ok', '!=', True)]}"/>
                         <field name="form_galenique" attrs="{'invisible': [('sale_ok', '=', True)]}"/>
-                        <field name="fabriquant_id" attrs="{'invisible': [('sale_ok', '=', True)], 'required': [('sale_ok', '!=', True)]}"/>
+                        <field name="fabriquant_id"
+                               attrs="{'invisible': [('sale_ok', '=', True)], 'required': [('sale_ok', '!=', True)]}"/>
                     </group>
                 </field>
                 <xpath expr="//sheet" position="after">

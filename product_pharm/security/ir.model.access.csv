@@ -1,0 +1,13 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+user_access_product_template,product.template,product.model_product_template,product_pharm.product_user,1,0,0,0
+manager_access_product_template,product.template,product.model_product_template,product_pharm.product_manager,1,1,1,0
+user_access_product_product,product.product,product.model_product_product,product_pharm.product_user,1,0,0,0
+manager_access_product_product,product.product,product.model_product_product,product_pharm.product_manager,1,1,1,0
+user_access_product_dci,product.dci,product_pharm.model_product_dci,product_pharm.product_user,1,0,0,0
+manager_access_product_dci,product.dci,product_pharm.model_product_dci,product_pharm.product_manager,1,1,1,0
+user_access_product_fabriquant,product.maker,product_pharm.model_product_maker,product_pharm.product_user,1,0,0,0
+manager_access_product_fabriquant,product.maker,product_pharm.model_product_maker,product_pharm.product_manager,1,1,1,0
+user_access_product_form_galenique,pharmaceutical.form,product_pharm.model_pharmaceutical_form,product_pharm.product_user,1,0,0,0
+manager_access_product_form_galenique,pharmaceutical.form,product_pharm.model_pharmaceutical_form,product_pharm.product_manager,1,1,1,0
+user_access_product_category_type,product.category.type,product_pharm.model_product_category_type,product_pharm.product_user,1,0,0,0
+manager_access_product_category_type,product.category.type,product_pharm.model_product_category_type,product_pharm.product_manager,1,1,1,0

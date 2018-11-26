@@ -2,6 +2,8 @@
 
 from odoo import fields, models, api, _
 from odoo.exceptions import UserError, AccessDenied
+
+
 ##############################################################################
 #   This is the wizard that's check the password before modifying a product  #
 ##############################################################################
@@ -10,9 +12,19 @@ from odoo.exceptions import UserError, AccessDenied
 class ProductEditWizard(models.TransientModel):
     _name = 'product.edit.wizard'
 
-    product_id = fields.Many2one('product.template', 'Produit à modifier', readonly=True, required=True)
-    password = fields.Char('Votre Mot de passe', required=True)
-    note = fields.Text('Note', required=True)
+    product_id = fields.Many2one(
+        'product.template',
+        string='Produit à modifier',
+        readonly=True, required=True
+    )
+    password = fields.Char(
+        string='Votre Mot de passe',
+        required=True
+    )
+    note = fields.Text(
+        'Note',
+        required=True
+    )
 
     @api.multi
     def action_edit_product(self):
@@ -20,7 +32,7 @@ class ProductEditWizard(models.TransientModel):
         password = self.password
         try:
             user_id = user.id
-            user.sudo(user_id).check_credentials(password)
+            user.sudo(user_id)._check_credentials(password)
             view = self.env.ref('product.product_template_form_view')
             return {
                 'name': self.product_id.name,

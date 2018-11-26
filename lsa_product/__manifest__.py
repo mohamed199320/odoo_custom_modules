@@ -5,7 +5,7 @@
     'author': 'Osis',
     'category': 'Product',
     'depends': ['product',
-                'sale',
+                'sales_team',
                 'purchase'],
 
     'description': """
