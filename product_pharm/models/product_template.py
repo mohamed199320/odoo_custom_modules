@@ -39,7 +39,7 @@ class ProductTemplate(models.Model):
     @api.multi
     def action_edit(self):
         product = self[0]
-        view = self.env.ref('lsa_product.product_edit_wizard_form_view')
+        view = self.env.ref('product_pharm.product_edit_wizard_form_view')
         res = {
             'name': _("Modification of product"),
             'type': 'ir.actions.act_window',
