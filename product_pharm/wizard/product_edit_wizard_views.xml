@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="product_edit_wizard_form_view" model="ir.ui.view">
+            <field name="name">product.edit.wizard.form</field>
+            <field name="model">product.edit.wizard</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="product_id"/>
+                            <field name="password" password="True"/>
+                            <field name="note" placeholder="Tell us why you want to edit this product..."/>
+                        </group>
+                    </sheet>
+                    <footer>
+                        <button name="action_edit_product" string="Modifier l'article" type="object" class="oe_highlight"/>
+                        or
+                        <button string="Cancel" class="oe_link" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>
