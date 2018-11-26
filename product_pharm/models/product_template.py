@@ -32,7 +32,6 @@ class ProductTemplate(models.Model):
         'product.category.type',
         string='Type',
         related="categ_id.type_id",
-        required=True,
         track_visibility='always', track_sequence=1,
     )
 
