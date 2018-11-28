@@ -22,13 +22,6 @@
                         <field name="message_ids" widget="mail_thread"/>
                     </div>
                 </xpath>
-                <xpath expr="//header//button[1]" position="before">
-                    <button name="action_edit" class="btn-primary" groups="product_pharm.product_manager"
-                            string="Modifier" type="object" invisible="context.get('allow_edit', False)"/>
-                </xpath>
-                <xpath expr="//form" position="attributes">
-                    <attribute name="edit">false</attribute>
-                </xpath>
             </field>
         </record>
 

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <act_window id="act_stock_quant" name="Stock Valuation"
+                    res_model="stock.quant" view_mode="tree,form"/>
+        <menuitem id="menu_stock_quant" name="Stock availibility" sequence="2"
+                  parent="stock.menu_warehouse_report" action="act_stock_quant"/>
+    </data>
+</odoo>

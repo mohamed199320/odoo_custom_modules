@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="audit_wizard_form_view" model="ir.ui.view">
+            <field name="name">audit.wizard.form</field>
+            <field name="model">audit.wizard</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="product_id" attrs="{'invisible': [('product_id', '=', False)]}"/>
+                            <field name="product_tmpl_id" attrs="{'invisible': [('product_tmpl_id', '=', False)]}"/>
+                            <field name="production_lot_id" attrs="{'invisible': [('production_lot_id', '=', False)]}"/>
+                            <field name="password" password="True"/>
+                            <field name="note" placeholder="Tell us why you want to edit this record..."/>
+                        </group>
+                    </sheet>
+                    <footer>
+                        <button name="action_edit_product" string="Edit Product" type="object" class="oe_highlight"
+                                attrs="{'invisible': [('product_id', '=', False)]}"/>
+                        <button name="action_edit_product_tmpl" string="Edit Product" type="object" class="oe_highlight"
+                                attrs="{'invisible': [('product_tmpl_id', '=', False)]}"/>
+                        <button name="action_edit_lot" string="Edit Lot" type="object" class="oe_highlight"
+                                attrs="{'invisible': [('production_lot_id', '=', False)]}"/>
+                        or
+                        <button string="Cancel" class="oe_link" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

@@ -5,9 +5,12 @@
     'author': 'Osis',
     'website': "https://osis.dz",
     'category': 'Product',
-    'depends': ['product',
-                'sale',
-                'purchase'],
+    'depends': [
+        'product',
+        'sale',
+        'purchase',
+        'account',
+    ],
 
     'description': """
 
@@ -17,11 +20,10 @@
         'security/ir.model.access.csv',
         'views/product_template_views.xml',
         'views/product_product_views.xml',
-	'views/product_category_views.xml',
-        'wizard/product_edit_wizard_views.xml',
+        'views/product_category_views.xml',
         'data/product_category_type_data.xml',
     ],
-    
+
     'installable': True,
     'auto_install': False,
 }
