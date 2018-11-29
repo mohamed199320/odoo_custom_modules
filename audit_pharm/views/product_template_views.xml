@@ -1,23 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <data>
-
         <record id="product_template_form_audit_view" model="ir.ui.view">
             <field name="name">product.template.common.form.audit</field>
             <field name="model">product.template</field>
             <field name="inherit_id" ref="product.product_template_form_view"/>
             <field name="arch" type="xml">
-                <xpath expr="//header//button[1]" position="before">
-                    <button name="action_edit" class="btn-primary" groups="product_pharm.product_manager"
-                            string="Edit" type="object" invisible="context.get('allow_edit', False)"
-                            attrs="{'invisible': [('id', '=', False)]}"/>
-                </xpath>
-                <field name="name" position="after">
-                    <field name="id" invisible="1"/>
-                </field>
-                <xpath expr="//form" position="attributes">
-                    <attribute name="edit">false</attribute>
-                </xpath>
                 <button name="toggle_active" position="attributes">
                     <attribute name="groups">product_lot_pharm.quality_assurance_manager</attribute>
                 </button>

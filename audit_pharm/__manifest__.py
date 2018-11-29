@@ -14,12 +14,13 @@
 
     """,
     'data': [
+        'security/ir.model.access.csv',
+        'views/audit_log_views.xml',
         'views/product_template_views.xml',
-        'views/product_product_views.xml',
-        'views/stock_production_lot_views.xml',
+        'views/templates.xml',
         'wizard/audit_wizard_views.xml',
     ],
-    
+    'qweb': ['static/src/xml/secure_edit_buttons.xml'],
     'installable': True,
     'auto_install': False,
 }

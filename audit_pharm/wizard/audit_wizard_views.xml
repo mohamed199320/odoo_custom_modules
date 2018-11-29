@@ -11,6 +11,7 @@
                             <field name="product_id" attrs="{'invisible': [('product_id', '=', False)]}"/>
                             <field name="product_tmpl_id" attrs="{'invisible': [('product_tmpl_id', '=', False)]}"/>
                             <field name="production_lot_id" attrs="{'invisible': [('production_lot_id', '=', False)]}"/>
+                            <field name="customer_id" attrs="{'invisible': [('customer_id', '=', False)]}"/>
                             <field name="password" password="True"/>
                             <field name="note" placeholder="Tell us why you want to edit this record..."/>
                         </group>
@@ -22,6 +23,8 @@
                                 attrs="{'invisible': [('product_tmpl_id', '=', False)]}"/>
                         <button name="action_edit_lot" string="Edit Lot" type="object" class="oe_highlight"
                                 attrs="{'invisible': [('production_lot_id', '=', False)]}"/>
+                        <button name="action_edit_customer" string="Edit Customer" type="object" class="oe_highlight"
+                                attrs="{'invisible': [('customer_id', '=', False)]}"/>
                         or
                         <button string="Cancel" class="oe_link" special="cancel"/>
                     </footer>

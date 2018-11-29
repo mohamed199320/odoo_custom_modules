@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="audit_log_list_view" model="ir.ui.view">
+            <field name="name">audit.log.list</field>
+            <field name="model">audit.log</field>
+            <field name="arch" type="xml">
+                <tree create="false" edit="false">
+                    <field name="create_date" string="Date"/>
+                    <field name="user_id"/>
+                    <field name="record_model"/>
+                    <field name="record_id"/>
+                    <field name="old_values"/>
+                    <field name="new_values"/>
+                </tree>
+            </field>
+        </record>
+        <record id="audit_log_form_view" model="ir.ui.view">
+            <field name="name">audit.log.form</field>
+            <field name="model">audit.log</field>
+            <field name="arch" type="xml">
+                <form create="false" edit="false">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="create_date" string="Date"/>
+                                <field name="user_id"/>
+                            </group>
+                            <group>
+                                <field name="record_model"/>
+                                <field name="record_id"/>
+                            </group>
+                            <group>
+                                <field name="old_values"/>
+                                <field name="new_values"/>
+                            </group>
+                            <group>
+                                <field name="note"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+
+    <record id="audit_log_action" model="ir.actions.act_window">
+        <field name="name">Audit Log</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">audit.log</field>
+        <field name="target">inline</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+        <menuitem id="audit_log_menu_root" name="Audit" action="audit_log_action"/>
+    </data>
+</odoo>

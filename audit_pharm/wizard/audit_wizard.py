@@ -17,6 +17,11 @@ class AuditWizard(models.TransientModel):
         string='Product to be modified',
         readonly=True
     )
+    customer_id = fields.Many2one(
+        'res.partner',
+        string='Customer to be modified',
+        readonly=True
+    )
     production_lot_id = fields.Many2one(
         'stock.production.lot',
         string='Lot to be modified',
@@ -56,7 +61,9 @@ class AuditWizard(models.TransientModel):
             'res_id': self.product_id.id,
             'target': 'new',
             'context': {
-                'allow_edit': True
+                'allow_edit': True,
+                'create_log': True,
+                'note': self.note
             }
         }
 
@@ -73,7 +80,9 @@ class AuditWizard(models.TransientModel):
             'res_id': self.product_tmpl_id.id,
             'target': 'new',
             'context': {
-                'allow_edit': True
+                'allow_edit': True,
+                'create_log': True,
+                'note': self.note
             }
         }
 
@@ -90,6 +99,27 @@ class AuditWizard(models.TransientModel):
             'res_id': self.production_lot_id.id,
             'target': 'new',
             'context': {
-                'allow_edit': True
+                'allow_edit': True,
+                'create_log': True,
+                'note': self.note
+            }
+        }
+
+    @api.multi
+    def action_edit_customer(self):
+        self.check_login()
+        view = self.env.ref('base.view_partner_form')
+        return {
+            'name': self.customer_id.name,
+            'type': 'ir.actions.act_window',
+            'res_model': 'res.partner',
+            'views': [(view.id, 'form')],
+            'view_id': view.id,
+            'res_id': self.customer_id.id,
+            'target': 'new',
+            'context': {
+                'allow_edit': True,
+                'create_log': True,
+                'note': self.note
             }
         }
