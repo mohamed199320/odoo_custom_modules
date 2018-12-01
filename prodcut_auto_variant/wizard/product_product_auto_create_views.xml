@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="product_auto_create_wizard_form_view" model="ir.ui.view">
+            <field name="name">product.product.auto.create.form</field>
+            <field name="model">product.product.auto.create</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="product_template_id"/>
+                            </group>
+                            <group>
+                                <field name="attribute_name"/>
+                                <field name="new_price"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

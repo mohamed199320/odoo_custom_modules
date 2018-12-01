@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <act_window context="{'default_product_template_id': active_id}"
+                    id="act_open_variant_auto_create"
+                    name="Create variant"
+                    res_model="product.product.auto.create"
+                    target="new"
+                    view_mode="form"/>
+
+        <record id="product_template_form_view_inherit" model="ir.ui.view">
+            <field name="name">product.template.common.form.inherit</field>
+            <field name="model">product.template</field>
+            <field name="inherit_id" ref="product.product_template_form_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//header" position="inside">
+                    <button type="action" name="%(act_open_variant_auto_create)d"
+                            string="Create variant" groups="product_pharm.product_manager"/>
+                </xpath>
+            </field>
+
+        </record>
+    </data>
+</odoo>
