@@ -3,6 +3,7 @@
 from odoo import fields, models, api, _
 from odoo.addons import decimal_precision as dp
 
+
 class ProductProduct(models.Model):
     _inherit = 'product.product'
 

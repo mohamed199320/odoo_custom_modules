@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 12.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2018-11-26 03:07+0000\n"
-"PO-Revision-Date: 2018-11-26 03:07+0000\n"
+"POT-Creation-Date: 2018-11-27 23:32+0000\n"
+"PO-Revision-Date: 2018-11-27 23:32+0000\n"
 "Last-Translator: <>\n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -21,15 +21,9 @@ msgid "Address"
 msgstr "Adresse"
 
 #. module: product_pharm
-#: model_terms:ir.ui.view,arch_db:product_pharm.product_edit_wizard_form_view
-msgid "Cancel"
-msgstr "Annuler"
-
-#. module: product_pharm
 #: model:ir.model.fields,field_description:product_pharm.field_pharmaceutical_form__create_uid
 #: model:ir.model.fields,field_description:product_pharm.field_product_category_type__create_uid
 #: model:ir.model.fields,field_description:product_pharm.field_product_dci__create_uid
-#: model:ir.model.fields,field_description:product_pharm.field_product_edit_wizard__create_uid
 #: model:ir.model.fields,field_description:product_pharm.field_product_maker__create_uid
 msgid "Created by"
 msgstr "Créé par"
@@ -38,7 +32,6 @@ msgstr "Créé par"
 #: model:ir.model.fields,field_description:product_pharm.field_pharmaceutical_form__create_date
 #: model:ir.model.fields,field_description:product_pharm.field_product_category_type__create_date
 #: model:ir.model.fields,field_description:product_pharm.field_product_dci__create_date
-#: model:ir.model.fields,field_description:product_pharm.field_product_edit_wizard__create_date
 #: model:ir.model.fields,field_description:product_pharm.field_product_maker__create_date
 msgid "Created on"
 msgstr "Créé le"
@@ -46,7 +39,7 @@ msgstr "Créé le"
 #. module: product_pharm
 #: model:ir.model.fields,field_description:product_pharm.field_product_template__dci
 msgid "D.C.I"
-msgstr "D.C.I"
+msgstr ""
 
 #. module: product_pharm
 #: model:ir.model,name:product_pharm.model_product_dci
@@ -57,7 +50,6 @@ msgstr "D.C.I"
 #: model:ir.model.fields,field_description:product_pharm.field_pharmaceutical_form__display_name
 #: model:ir.model.fields,field_description:product_pharm.field_product_category_type__display_name
 #: model:ir.model.fields,field_description:product_pharm.field_product_dci__display_name
-#: model:ir.model.fields,field_description:product_pharm.field_product_edit_wizard__display_name
 #: model:ir.model.fields,field_description:product_pharm.field_product_maker__display_name
 msgid "Display Name"
 msgstr "Nom affiché"
@@ -66,7 +58,6 @@ msgstr "Nom affiché"
 #: model:ir.model.fields,field_description:product_pharm.field_pharmaceutical_form__id
 #: model:ir.model.fields,field_description:product_pharm.field_product_category_type__id
 #: model:ir.model.fields,field_description:product_pharm.field_product_dci__id
-#: model:ir.model.fields,field_description:product_pharm.field_product_edit_wizard__id
 #: model:ir.model.fields,field_description:product_pharm.field_product_maker__id
 msgid "ID"
 msgstr ""
@@ -75,7 +66,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:product_pharm.field_pharmaceutical_form____last_update
 #: model:ir.model.fields,field_description:product_pharm.field_product_category_type____last_update
 #: model:ir.model.fields,field_description:product_pharm.field_product_dci____last_update
-#: model:ir.model.fields,field_description:product_pharm.field_product_edit_wizard____last_update
 #: model:ir.model.fields,field_description:product_pharm.field_product_maker____last_update
 msgid "Last Modified on"
 msgstr "Dernière modification le"
@@ -84,7 +74,6 @@ msgstr "Dernière modification le"
 #: model:ir.model.fields,field_description:product_pharm.field_pharmaceutical_form__write_uid
 #: model:ir.model.fields,field_description:product_pharm.field_product_category_type__write_uid
 #: model:ir.model.fields,field_description:product_pharm.field_product_dci__write_uid
-#: model:ir.model.fields,field_description:product_pharm.field_product_edit_wizard__write_uid
 #: model:ir.model.fields,field_description:product_pharm.field_product_maker__write_uid
 msgid "Last Updated by"
 msgstr "Dernière mise à jour par"
@@ -93,7 +82,6 @@ msgstr "Dernière mise à jour par"
 #: model:ir.model.fields,field_description:product_pharm.field_pharmaceutical_form__write_date
 #: model:ir.model.fields,field_description:product_pharm.field_product_category_type__write_date
 #: model:ir.model.fields,field_description:product_pharm.field_product_dci__write_date
-#: model:ir.model.fields,field_description:product_pharm.field_product_edit_wizard__write_date
 #: model:ir.model.fields,field_description:product_pharm.field_product_maker__write_date
 msgid "Last Updated on"
 msgstr "Dernière mise à jour le"
@@ -109,22 +97,6 @@ msgid "Manager"
 msgstr "Gestionnaire"
 
 #. module: product_pharm
-#: code:addons/product_pharm/models/product_template.py:44
-#, python-format
-msgid "Modification of product"
-msgstr "Modification de l'article"
-
-#. module: product_pharm
-#: model_terms:ir.ui.view,arch_db:product_pharm.product_template_form_pharm_view
-msgid "Modifier"
-msgstr "Edit"
-
-#. module: product_pharm
-#: model_terms:ir.ui.view,arch_db:product_pharm.product_edit_wizard_form_view
-msgid "Modifier l'article"
-msgstr "Product edit"
-
-#. module: product_pharm
 #: model:ir.model.fields,field_description:product_pharm.field_pharmaceutical_form__name
 #: model:ir.model.fields,field_description:product_pharm.field_product_category_type__name
 #: model:ir.model.fields,field_description:product_pharm.field_product_dci__name
@@ -138,16 +110,12 @@ msgstr "Nom"
 #: sql_constraint:product.dci:0
 #: sql_constraint:product.maker:0
 msgid "Name must be unique !"
-msgstr "Le doit être unique !"
-#. module: product_pharm
-#: model:ir.model.fields,field_description:product_pharm.field_product_edit_wizard__note
-msgid "Note"
-msgstr "Note"
+msgstr "Le nom doit être unique !"
 
 #. module: product_pharm
 #: model:ir.model.fields,field_description:product_pharm.field_product_product__ppa
 msgid "P.P.A"
-msgstr "P.P.A"
+msgstr ""
 
 #. module: product_pharm
 #: model:ir.model.fields,field_description:product_pharm.field_product_product__pph
@@ -162,8 +130,8 @@ msgstr "Colisage"
 #. module: product_pharm
 #: model:ir.model,name:product_pharm.model_pharmaceutical_form
 #: model:ir.model.fields,field_description:product_pharm.field_product_template__pharmaceutical_form
-msgid "Forme galénique"
-msgstr ""
+msgid "Pharmaceutical form"
+msgstr Forme pharmaceutique""
 
 #. module: product_pharm
 #: model:ir.model.fields,help:product_pharm.field_product_product__pph
@@ -198,11 +166,6 @@ msgid "Product maker"
 msgstr "Fabricant de produits"
 
 #. module: product_pharm
-#: model:ir.model.fields,field_description:product_pharm.field_product_edit_wizard__product_id
-msgid "Product to be modified"
-msgstr "Produit à modifier"
-
-#. module: product_pharm
 #: model:ir.model.fields,help:product_pharm.field_product_product__ppa
 msgid "Public price applied"
 msgstr "Prix ​​public appliqué"
@@ -210,17 +173,12 @@ msgstr "Prix ​​public appliqué"
 #. module: product_pharm
 #: model:ir.model.fields,field_description:product_pharm.field_product_product__shp
 msgid "S.H.P"
-msgstr "S.H.P"
+msgstr ""
 
 #. module: product_pharm
 #: model:ir.model.fields,help:product_pharm.field_product_product__shp
 msgid "SHP"
 msgstr "S.H.P"
-
-#. module: product_pharm
-#: model_terms:ir.ui.view,arch_db:product_pharm.product_edit_wizard_form_view
-msgid "Tell us why you want to edit this product..."
-msgstr ""
 
 #. module: product_pharm
 #: model:ir.model.fields,field_description:product_pharm.field_product_category__type_id
@@ -236,20 +194,5 @@ msgstr "Utilisateur"
 #. module: product_pharm
 #: model:ir.module.category,description:product_pharm.product_group_category
 msgid "User access level for the product management system"
-msgstr "Dites-nous pourquoi vous voulez éditer ce produit"
-
-#. module: product_pharm
-#: model:ir.model.fields,field_description:product_pharm.field_product_edit_wizard__password
-msgid "Your password"
-msgstr "Votre mot de passe"
-
-#. module: product_pharm
-#: model_terms:ir.ui.view,arch_db:product_pharm.product_edit_wizard_form_view
-msgid "or"
-msgstr "ou"
-
-#. module: product_pharm
-#: model:ir.model,name:product_pharm.model_product_edit_wizard
-msgid "product.edit.wizard"
-msgstr ""
+msgstr "Niveau d'accès utilisateur pour le système de gestion d'article"
 

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record model="ir.module.category" id="quality_assurance_group_category">
+            <field name="name">Quality assurance</field>
+            <field name="description">User access level for the quality assurance management system</field>
+            <field name="sequence">4</field>
+        </record>
+
+        <record id="quality_assurance_user" model="res.groups">
+            <field name="name">User</field>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+            <field name="users" eval="[(4, ref('base.user_root'))]"/>
+            <field name="category_id" ref="product_lot_pharm.quality_assurance_group_category"/>
+        </record>
+
+        <record id="quality_assurance_manager" model="res.groups">
+            <field name="name">Manager</field>
+            <field name="implied_ids" eval="[(4, ref('product_lot_pharm.quality_assurance_user'))]"/>
+            <field name="category_id" ref="product_lot_pharm.quality_assurance_group_category"/>
+        </record>
+
+    </data>
+</odoo>
