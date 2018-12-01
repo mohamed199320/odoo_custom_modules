@@ -9,12 +9,18 @@ class ResPartner(models.Model):
     @api.model
     def get_form_data(self, partner_id=None):
         if partner_id is not None:
-            partner = self.env['res.partner'].browse(partner_id)
+            partner = self.env['res.partner'].browse(
+                partner_id
+            )
             if partner.customer:
-                view = self.env.ref('audit_pharm.audit_wizard_form_view')
+                view = self.env.ref(
+                    'audit_pharm.audit_wizard_form_view'
+                )
                 res_model = 'audit.wizard'
             else:
-                view = self.env.ref('base.view_partner_form')
+                view = self.env.ref(
+                    'base.view_partner_form'
+                )
                 res_model = 'res.partner'
             return {
                 'res_model': res_model,
@@ -26,7 +32,9 @@ class ResPartner(models.Model):
     @api.multi
     def action_edit_customer(self):
         customer = self[0]
-        view = self.env.ref('audit_pharm.audit_wizard_form_view')
+        view = self.env.ref(
+            'audit_pharm.audit_wizard_form_view'
+        )
         res = {
             'name': _("Modification of product"),
             'type': 'ir.actions.act_window',

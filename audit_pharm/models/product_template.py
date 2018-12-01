@@ -8,7 +8,9 @@ class ProductTemplate(models.Model):
 
     @api.model
     def get_form_data(self, product_id=None):
-        view = self.env.ref('audit_pharm.audit_wizard_form_view')
+        view = self.env.ref(
+            'audit_pharm.audit_wizard_form_view'
+        )
         res_model = 'audit.wizard'
         return {
             'res_model': res_model,

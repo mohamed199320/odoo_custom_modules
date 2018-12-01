@@ -51,7 +51,9 @@ class AuditWizard(models.TransientModel):
     @api.multi
     def action_edit_product(self):
         self.check_login()
-        view = self.env.ref('product.product_template_form_view')
+        view = self.env.ref(
+            'product.product_template_form_view'
+        )
         return {
             'name': self.product_id.name,
             'type': 'ir.actions.act_window',
@@ -70,7 +72,9 @@ class AuditWizard(models.TransientModel):
     @api.multi
     def action_edit_product_tmpl(self):
         self.check_login()
-        view = self.env.ref('product.product_template_form_view')
+        view = self.env.ref(
+            'product.product_template_form_view'
+        )
         return {
             'name': self.product_tmpl_id.name,
             'type': 'ir.actions.act_window',
@@ -89,7 +93,9 @@ class AuditWizard(models.TransientModel):
     @api.multi
     def action_edit_lot(self):
         self.check_login()
-        view = self.env.ref('stock.view_production_lot_form')
+        view = self.env.ref(
+            'stock.view_production_lot_form'
+        )
         return {
             'name': self.production_lot_id.name,
             'type': 'ir.actions.act_window',
@@ -108,7 +114,9 @@ class AuditWizard(models.TransientModel):
     @api.multi
     def action_edit_customer(self):
         self.check_login()
-        view = self.env.ref('base.view_partner_form')
+        view = self.env.ref(
+            'base.view_partner_form'
+        )
         return {
             'name': self.customer_id.name,
             'type': 'ir.actions.act_window',

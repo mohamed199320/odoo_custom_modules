@@ -5,7 +5,7 @@
         <record id="view_move_form_expiry_pharm" model="ir.ui.view">
             <field name="name">stock.production.lot.inherit.form.pharm</field>
             <field name="model">stock.production.lot</field>
-            <field name="inherit_id" ref="product_expiry.view_move_form_expiry" />
+            <field name="inherit_id" ref="product_expiry.view_move_form_expiry"/>
             <field name="arch" type="xml">
                 <field name="life_date" position="attributes">
                     <attribute name="required">1</attribute>
