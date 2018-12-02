@@ -44,7 +44,7 @@ class StockProductionLot(models.Model):
             for lot in self:
                 old_values = {}
                 for key in vals.keys():
-                    old_values[key] = lot.mapped(key)[0]
+                    old_values[key] = lot.mapped(key)
                 self.env['audit.log'].sudo().create({
                     'user_id': self.env.uid,
                     'record_model': 'stock.production.lot',

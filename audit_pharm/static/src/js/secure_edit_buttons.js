@@ -53,23 +53,28 @@ odoo.define('audit_pharm.secure_edit_buttons', function (require) {
                     });
             },
             renderButtons: function ($node) {
-                this._super.apply(this, arguments);
-                var secure_edit_button = this.$buttons.find('.partner_secure_edit_button');
-                var group = secure_edit_button.attr('groups');
-                if(group)
-                {
-                    this._rpc({
-                        model: 'res.users',
-                        method: 'has_group',
-                        args:  [group],
-                    }).done(function(result) {
-                        if (result == false)
-                        {
-                             secure_edit_button.hide();
-                        }
-                    });
+                try {
+                    this._super.apply(this, arguments);
+                    var secure_edit_button = this.$buttons.find('.partner_secure_edit_button');
+                    var group = secure_edit_button.attr('groups');
+                    if(group)
+                    {
+                        this._rpc({
+                            model: 'res.users',
+                            method: 'has_group',
+                            args:  [group],
+                        }).done(function(result) {
+                            if (result == false)
+                            {
+                                 secure_edit_button.hide();
+                            }
+                        });
+                    }
+                    this.$buttons.on('click', '.partner_secure_edit_button', this.open_edit_form.bind(this));
                 }
-                this.$buttons.on('click', '.partner_secure_edit_button', this.open_edit_form.bind(this));
+                catch(err) {
+                    return
+                }
             },
     });
 });

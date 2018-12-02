@@ -73,7 +73,7 @@ class AuditWizard(models.TransientModel):
     def action_edit_product_tmpl(self):
         self.check_login()
         view = self.env.ref(
-            'product.product_template_form_view'
+            'product.product_template_only_form_view'
         )
         return {
             'name': self.product_tmpl_id.name,
