@@ -6,4 +6,8 @@ from odoo import fields, models
 class ResPartner(models.Model):
     _inherit = 'res.partner'
 
-    warehouse_id = fields.Many2one('stock.warehouse', 'Warehouse', track_tracability=True)
+    warehouse_id = fields.Many2one(
+        'stock.warehouse',
+        string='Warehouse',
+        track_tracability=True
+    )

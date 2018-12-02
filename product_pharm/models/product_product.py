@@ -10,17 +10,17 @@ class ProductProduct(models.Model):
     pph = fields.Float(
         string='PPH', help="Pharmacist price",
         track_visibility='always',
-        digits_compute=dp.get_precision('Product Price')
+        digits=dp.get_precision('Product Price')
     )
     ppa = fields.Float(
         string='P.P.A', help="Public price applied",
         track_visibility='always',
-        digits_compute=dp.get_precision('Product Price')
+        digits=dp.get_precision('Product Price')
     )
     shp = fields.Float(
         string='S.H.P', help="SHP",
         track_visibility='always',
-        digits_compute=dp.get_precision('Product Price')
+        digits=dp.get_precision('Product Price')
     )
     packing = fields.Integer(
         string='Packing'
