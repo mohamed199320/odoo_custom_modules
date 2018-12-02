@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="res_partner_form_l10n_dz" model="ir.ui.view">
+            <field name="name">res.partner.form.l10n.dz</field>
+            <field name="model">res.partner</field>
+            <field name="priority">20</field>
+            <field name="inherit_id" ref="account.view_partner_property_form"/>
+            <field name="arch" type="xml">
+                <data>
+                    <xpath expr="//page[@name='accounting']/group" position="after">
+                        <group>
+                            <group>
+                                <field name="rc"/>
+                                <field name="nif"/>
+                            </group>
+                            <group>
+                                <field name="nis"/>
+                                <field name="ai"/>
+                            </group>
+                        </group>
+                    </xpath>
+                </data>
+            </field>
+        </record>
+    </data>
+</odoo>

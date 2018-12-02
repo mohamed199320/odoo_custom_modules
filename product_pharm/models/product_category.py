@@ -9,6 +9,5 @@ class ProductCategory(models.Model):
     type_id = fields.Many2one(
         'product.category.type',
         string='Type',
-        track_visibility='always',
-        required=True
+        track_visibility='always'
     )

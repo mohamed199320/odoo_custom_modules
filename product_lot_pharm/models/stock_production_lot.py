@@ -16,3 +16,4 @@ class StockProductionLot(models.Model):
                 days=self.product_id.removal_time)
             self.alert_date = self.life_date + timedelta(
                 days=self.product_id.alert_time)
+

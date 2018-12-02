@@ -8,7 +8,8 @@
             <field name="arch" type="xml">
                 <field name="property_stock_customer" position="before">
                     <field name="warehouse_id"
-                           attrs="{'invisible': [('customer', '=', False)],'required': [('customer', '=', True)]}"/>
+                           attrs="{'invisible': [('customer', '=', False)
+                           ],'required': [('customer', '!=', False)]}"/>
                 </field>
             </field>
         </record>
