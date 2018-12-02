@@ -24,7 +24,7 @@ class ProductTemplate(models.Model):
             for product in self:
                 old_values = {}
                 for key in vals.keys():
-                    old_values[key] = product.mapped(key)[0]
+                    old_values[key] = product.mapped(key)
                 self.env['audit.log'].sudo().create({
                     'user_id': self.env.uid,
                     'record_model': 'product.template',
