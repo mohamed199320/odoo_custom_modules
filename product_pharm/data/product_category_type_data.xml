@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <data>
+    <data noupdate="1">
         <record id="product_category_type_ac" model="product.category.type">
             <field name="name">AC</field>
         </record>
