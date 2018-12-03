@@ -1,18 +1,7 @@
 # -*- coding: utf-8 -*-
 
-from odoo import fields, models, api, _
-from lxml import etree
-from odoo.addons import decimal_precision as dp
+from odoo import fields, models
 
-
-class StorageRules(models.Model):
-    _name = 'storage.rules'
-    _description = 'storage rules'
-
-    name = fields.Char(
-        string='Name',
-        required=True
-    )
 
 class ProductTemplate(models.Model):
     _inherit = 'product.template'
@@ -21,8 +10,7 @@ class ProductTemplate(models.Model):
         'product.dci',
         string='D.C.I',
         track_visibility='always',
-        copy = False
-
+        copy=False
     )
     pharmaceutical_form = fields.Many2one(
         'pharmaceutical.form',
@@ -43,16 +31,11 @@ class ProductTemplate(models.Model):
         related="categ_id.type_id",
         track_visibility='always', track_sequence=1,
     )
-    storage_rule_ids = fields.Many2many(
-        'storage.rules',
+
+    storage_rule_ids = fields.One2many(
+        'storage.rules.line',
+        'product_tmpl_id',
         string='Storage rules',
         copy=False,
-	required=True,
+        required=True,
     )
-
-
-
-
-
-
-

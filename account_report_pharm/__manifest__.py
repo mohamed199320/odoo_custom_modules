@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
-    'name': 'Audit Pharm',
-    'version': '0.1',
+    'name': 'Account Report  Pharm',
+    'version': '12.0.1',
     'author': 'Osis',
     'website': "https://osis.dz",
     'category': 'Stock',

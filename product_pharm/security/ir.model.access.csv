@@ -26,3 +26,6 @@ user_base_access_procurement_type,procurement.type,product_pharm.model_procureme
 user_access_storage_rules,storage.rules,product_pharm.model_storage_rules,product_pharm.product_user,1,1,0,0
 manager_access_storage_rules,storage.rules,product_pharm.model_storage_rules,product_pharm.product_manager,1,1,1,0
 user_base_access_storage_rules,storage.rules,product_pharm.model_storage_rules,base.group_user,1,0,0,0
+user_access_storage_rules_line,storage.rules,product_pharm.model_storage_rules,product_pharm.product_user,1,1,0,0
+manager_access_storage_rules_line,storage.rules.line,product_pharm.model_storage_rules_line,product_pharm.product_manager,1,1,1,0
+user_base_access_storage_rules_line,storage.rules.line,product_pharm.model_storage_rules_line,base.group_user,1,0,0,0

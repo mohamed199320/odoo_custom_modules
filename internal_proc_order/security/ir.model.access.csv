@@ -1,0 +1,14 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+
+access_internal_order,internal order,model_internal_procurement_order,base.group_user,1,1,1,1
+access_internal_order_line,internal order line,model_internal_procurement_order_line,base.group_user,1,1,1,1
+
+access_hr_section purchase user,Hr section,model_hr_section,base.group_user,1,1,1,1
+
+access_internal_order purchase_manager,internal order responsable achat,model_internal_procurement_order,purchase.group_purchase_manager,1,1,1,1
+access_internal_order_line purchase_manager,internal order line responsable achat,model_internal_procurement_order_line,purchase.group_purchase_manager,1,1,1,1
+
+access_hr_section purchase_manager, hr section responsable achat,model_hr_section,purchase.group_purchase_manager,1,1,1,1
+
+access_internal_order internal_proc_manager,internal order responsable appro,model_internal_procurement_order,internal_proc_order.group_internal_order_manager,1,1,1,1
+access_internal_order_line internal_proc_manager,internal order line responsable appro,model_internal_procurement_order_line,internal_proc_order.group_internal_order_manager,1,1,1,1

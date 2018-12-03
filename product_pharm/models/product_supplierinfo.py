@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 
-from odoo import fields, models, api, _
+from odoo import fields, models
+
 
 class ProcurementType(models.Model):
     _name = 'procurement.type'
@@ -10,6 +11,7 @@ class ProcurementType(models.Model):
         string='Procurement type',
         required=True
     )
+
 
 class SupplierInfo(models.Model):
     _inherit = "product.supplierinfo"

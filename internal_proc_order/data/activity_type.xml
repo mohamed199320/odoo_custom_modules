@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<record id="proc_activity_type" model="mail.activity.type">
+		<field name="name">Approvisionnement</field>
+		<field name="summary">Approvisionnement</field>
+		<field name="days">1</field>
+		<field name="sequence">1</field>
+		<field name="icon">fa-tasks</field>
+		<field name="category">default</field>
+	</record>
+</odoo>

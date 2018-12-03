@@ -1,0 +1,16 @@
+<odoo>
+    <data>
+        <record id="purchase_order_line_list_inherit" model="ir.ui.view">
+            <field name="name">purchase.order.line.list.inherit</field>
+            <field name="model">purchase.order.line</field>
+            <field name="inherit_id" ref="purchase.purchase_order_line_tree"/>
+            <field name="arch" type="xml">
+                <field name="price_unit" position="after">
+                    <h4>
+                        <field name="initial_price"/>
+                    </h4>
+                </field>
+            </field>
+        </record>
+    </data>
+</odoo>
