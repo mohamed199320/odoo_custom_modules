@@ -15,6 +15,7 @@
                                attrs="{'invisible': [('sale_ok', '=', False)], 'required': [('sale_ok', '!=', False)]}"/>
                         <field name="maker_ids" widget="many2many_tags"
                                attrs="{'invisible': [('purchase_ok', '=', False)], 'required': [('purchase_ok', '!=', False)]}"/>
+                        <field name="type_id" invisible="1"/>
                     </group>
                 </field>
                 <xpath expr="//sheet" position="after">

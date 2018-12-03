@@ -7,12 +7,11 @@
             <field name="inherit_id" ref="product.product_normal_form_view"/>
             <field name="arch" type="xml">
                 <field name="lst_price" position="after">
-                    <field name="pph" attrs="{'invisible': [('purchase_ok', '=', False)]}"/>
-                    <field name="ppa" attrs="{'invisible': [('purchase_ok', '=', False)]}"/>
-                    <field name="shp" attrs="{'invisible': [('purchase_ok', '=', False)]}"/>
+                    <field name="pph" attrs="{'invisible': [('sale_ok', '=', False)]}"/>
+                    <field name="ppa" attrs="{'invisible': [('sale_ok', '=', False)]}"/>
+                    <field name="shp" attrs="{'invisible': [('sale_ok', '=', False)]}"/>
                     <field name="packing"/>
                     <field name="palletization"/>
-                    <field name="type_id"/>
                 </field>
                 <xpath expr="//sheet" position="after">
                     <div class="oe_chatter">
