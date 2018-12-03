@@ -11,8 +11,7 @@ class StockPicking(models.Model):
     def button_validate(self):
         self.ensure_one()
         if not self.location_dest_id.allow_expired_lot_transfer:
-            for line in [self.move_line_ids,
-                         self.move_line_ids_without_package]:
+            for line in self.move_line_ids + self.move_line_ids_without_package:
                 if line.lot_id.life_date and \
                         line.lot_id.life_date < fields.datetime.today():
                     raise ValidationError(
