@@ -5,6 +5,15 @@ from lxml import etree
 from odoo.addons import decimal_precision as dp
 
 
+class StorageRules(models.Model):
+    _name = 'storage.rules'
+    _description = 'storage rules'
+
+    name = fields.Char(
+        string='Name',
+        required=True
+    )
+
 class ProductTemplate(models.Model):
     _inherit = 'product.template'
 
@@ -34,4 +43,16 @@ class ProductTemplate(models.Model):
         related="categ_id.type_id",
         track_visibility='always', track_sequence=1,
     )
+    storage_rule_ids = fields.Many2many(
+        'storage.rules',
+        string='Storage rules',
+        copy=False,
+	required=True,
+    )
+
+
+
+
+
+
 

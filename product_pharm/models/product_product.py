@@ -3,6 +3,8 @@
 from odoo import fields, models, api, _
 from odoo.addons import decimal_precision as dp
 
+class ProductEditWizard(models.Model):
+    _name = 'product.edit.wizard'
 
 class ProductProduct(models.Model):
     _inherit = 'product.product'
@@ -24,6 +26,9 @@ class ProductProduct(models.Model):
     )
     packing = fields.Integer(
         string='Packing'
+    )
+    palletization = fields.Integer(
+        string='Palletization'
     )
 
     @api.model
