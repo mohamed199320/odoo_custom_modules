@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 12.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2018-12-01 17:06+0000\n"
-"PO-Revision-Date: 2018-12-01 17:06+0000\n"
+"POT-Creation-Date: 2018-12-05 16:56+0000\n"
+"PO-Revision-Date: 2018-12-05 16:56+0000\n"
 "Last-Translator: <>\n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -22,7 +22,7 @@ msgstr "Attribut"
 
 #. module: prodcut_auto_variant
 #: model:ir.actions.act_window,name:prodcut_auto_variant.act_open_variant_auto_create
-#: model_terms:ir.ui.view,arch_db:prodcut_auto_variant.product_template_form_view_inherit
+#: model_terms:ir.ui.view,arch_db:prodcut_auto_variant.product_template_only_form_view_inherit
 msgid "Create variant"
 msgstr "Créer une variante"
 
@@ -67,6 +67,21 @@ msgid "New price"
 msgstr "Nouveau prix"
 
 #. module: prodcut_auto_variant
+#: model:ir.model.fields,field_description:prodcut_auto_variant.field_product_product_auto_create__ppa
+msgid "P.P.A"
+msgstr ""
+
+#. module: prodcut_auto_variant
+#: model:ir.model.fields,field_description:prodcut_auto_variant.field_product_product_auto_create__pph
+msgid "PPH"
+msgstr "P.P.H"
+
+#. module: prodcut_auto_variant
+#: model:ir.model.fields,help:prodcut_auto_variant.field_product_product_auto_create__pph
+msgid "Pharmacist price"
+msgstr "Prix ​​du pharmacien"
+
+#. module: prodcut_auto_variant
 #: model:product.attribute,name:prodcut_auto_variant.product_attribute_price
 msgid "Price"
 msgstr "Prix"
@@ -75,6 +90,32 @@ msgstr "Prix"
 #: model:ir.model.fields,field_description:prodcut_auto_variant.field_product_product_auto_create__product_template_id
 msgid "Product"
 msgstr "Article"
+
+#. module: prodcut_auto_variant
+#: model:ir.model,name:prodcut_auto_variant.model_product_template
+msgid "Product Template"
+msgstr "Modèle d'article"
+
+#. module: prodcut_auto_variant
+#: model:ir.model.fields,help:prodcut_auto_variant.field_product_product_auto_create__ppa
+msgid "Public price applied"
+msgstr "Prix ​​public appliqué"
+
+#. module: prodcut_auto_variant
+#: model:ir.model.fields,field_description:prodcut_auto_variant.field_product_product_auto_create__shp
+msgid "S.H.P"
+msgstr ""
+
+#. module: prodcut_auto_variant
+#: model:ir.model.fields,help:prodcut_auto_variant.field_product_product_auto_create__shp
+msgid "SHP"
+msgstr "S.H.P"
+
+#. module: prodcut_auto_variant
+#: code:addons/prodcut_auto_variant/models/product_template.py:57
+#, python-format
+msgid "The number of variants to generate is too high. You should either not generate variants for each combination or generate them on demand from the sales order. To do so, open the form view of attributes and change the mode of *Create Variants*."
+msgstr "Le nombre de variantes à générer est trop élevé. Vous ne devez pas générer de variantes pour chaque combinaison ni les générer à la demande à partir de la commande client. Pour ce faire, ouvrez la vue formulaire des attributs et modifiez le mode de * Créer des variantes *."
 
 #. module: prodcut_auto_variant
 #: model:ir.model,name:prodcut_auto_variant.model_product_product_auto_create

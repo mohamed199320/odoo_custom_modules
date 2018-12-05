@@ -8,7 +8,7 @@
             <field name="inherit_id" ref="product.product_supplierinfo_form_view"/>
             <field name="arch" type="xml">
                 <field name="product_code" position="after">
-                        <field name="procurement_type_id"/>
+                    <field name="procurement_type_ids" widget="many2many_tags"/>
                 </field>
             </field>
         </record>

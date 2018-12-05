@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 
-from odoo import fields, models, api, _
+from odoo import fields, models
 
 
 class ProductCategoryType(models.Model):
@@ -10,6 +10,15 @@ class ProductCategoryType(models.Model):
     name = fields.Char(
         string='Name',
         required=True
+    )
+
+    description = fields.Char(
+        string='Description',
+    )
+
+    sequence_id = fields.Many2one(
+        'ir.sequence',
+        string="Sequence"
     )
 
     _sql_constraints = [

@@ -10,7 +10,6 @@ class ProductStorageRuleLine(models.Model):
     product_tmpl_id = fields.Many2one(
         'product.template',
         string='Product',
-        required=True
     )
     storage_rule_id = fields.Many2one(
         'storage.rules',
@@ -42,4 +41,3 @@ class ProductStorageRule(models.Model):
         ('name_uniq', 'unique(name)',
          u'Name must be unique !')
     ]
-

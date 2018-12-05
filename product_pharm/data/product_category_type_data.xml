@@ -1,20 +1,126 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <data noupdate="1">
+
+        <!--Sequences-->
+        <record id="seq_product_categ_ac" model="ir.sequence">
+            <field name="name">AC</field>
+            <field name="code">product.template.categ.ac</field>
+            <field name="padding">6</field>
+            <field name="prefix">AC</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_product_categ_nt" model="ir.sequence">
+            <field name="name">NT</field>
+            <field name="code">product.template.categ.nt</field>
+            <field name="padding">6</field>
+            <field name="prefix">NT</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_product_categ_mp" model="ir.sequence">
+            <field name="name">MP</field>
+            <field name="code">product.template.categ.mp</field>
+            <field name="padding">6</field>
+            <field name="prefix">MP</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_product_categ_pf" model="ir.sequence">
+            <field name="name">PF</field>
+            <field name="code">product.template.categ.pf</field>
+            <field name="padding">6</field>
+            <field name="prefix">PF</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_product_categ_pso" model="ir.sequence">
+            <field name="name">PSO</field>
+            <field name="code">product.template.categ.pso</field>
+            <field name="padding">6</field>
+            <field name="prefix">PSO</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_product_categ_ec" model="ir.sequence">
+            <field name="name">EC</field>
+            <field name="code">product.template.categ.ec</field>
+            <field name="padding">6</field>
+            <field name="prefix">EC</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_product_categ_al" model="ir.sequence">
+            <field name="name">AL</field>
+            <field name="code">product.template.categ.al</field>
+            <field name="padding">6</field>
+            <field name="prefix">AL</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_product_categ_et" model="ir.sequence">
+            <field name="name">ET</field>
+            <field name="code">product.template.categ.et</field>
+            <field name="padding">6</field>
+            <field name="prefix">ET</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_product_categ_vi" model="ir.sequence">
+            <field name="name">VI</field>
+            <field name="code">product.template.categ.vi</field>
+            <field name="padding">6</field>
+            <field name="prefix">VI</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <!--Category Types-->
+
         <record id="product_category_type_ac" model="product.category.type">
             <field name="name">AC</field>
+            <field name="description">Article de conditionnement</field>
+            <field name="sequence_id" ref="seq_product_categ_ac"/>
         </record>
-        <record id="product_category_type_mg" model="product.category.type">
-            <field name="name">MG</field>
+        <record id="product_category_type_nt" model="product.category.type">
+            <field name="name">NT</field>
+            <field name="description">Notice</field>
+            <field name="sequence_id" ref="seq_product_categ_nt"/>
         </record>
         <record id="product_category_type_mp" model="product.category.type">
             <field name="name">MP</field>
+            <field name="description">Matière premiere</field>
+            <field name="sequence_id" ref="seq_product_categ_mp"/>
         </record>
         <record id="product_category_type_pf" model="product.category.type">
             <field name="name">PF</field>
+            <field name="description">Produit fini</field>
+            <field name="sequence_id" ref="seq_product_categ_pf"/>
         </record>
         <record id="product_category_type_pso" model="product.category.type">
             <field name="name">PSO</field>
+            <field name="description">Produit semi-oeuvré</field>
+            <field name="sequence_id" ref="seq_product_categ_pso"/>
+        </record>
+        <record id="product_category_type_ec" model="product.category.type">
+            <field name="name">EC</field>
+            <field name="description">Caisse</field>
+            <field name="sequence_id" ref="seq_product_categ_ec"/>
+        </record>
+        <record id="product_category_type_al" model="product.category.type">
+            <field name="name">AL</field>
+            <field name="description">Aluminium</field>
+            <field name="sequence_id" ref="seq_product_categ_al"/>
+        </record>
+        <record id="product_category_type_et" model="product.category.type">
+            <field name="name">ET</field>
+            <field name="description">Etuis</field>
+            <field name="sequence_id" ref="seq_product_categ_et"/>
+        </record>
+        <record id="product_category_type_vi" model="product.category.type">
+            <field name="name">VI</field>
+            <field name="description">Vignette</field>
+            <field name="sequence_id" ref="seq_product_categ_vi"/>
         </record>
     </data>
 </odoo>

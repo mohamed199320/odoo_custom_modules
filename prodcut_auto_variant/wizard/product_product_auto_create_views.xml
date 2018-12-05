@@ -12,6 +12,9 @@
                                 <field name="product_template_id" invisible="1"/>
                                 <field name="attribute_name" invisible="1"/>
                                 <field name="new_price"/>
+                                <field name="pph"/>
+                                <field name="ppa"/>
+                                <field name="shp"/>
                             </group>
                         </group>
                     </sheet>

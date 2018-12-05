@@ -16,7 +16,7 @@ class ProcurementType(models.Model):
 class SupplierInfo(models.Model):
     _inherit = "product.supplierinfo"
 
-    procurement_type_id = fields.Many2one(
+    procurement_type_ids = fields.Many2many(
         'procurement.type',
         string='Procurement Type',
     )

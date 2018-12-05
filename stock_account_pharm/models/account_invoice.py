@@ -13,10 +13,10 @@ class AccountInvoice(models.Model):
 
     @api.multi
     def compute_picking_ids(self):
-        for invcoie in self:
-            orders = self.env['sale.order'].search([]).filtered(lambda so: invcoie in so.invoice_ids)
+        for invoice in self:
+            orders = self.env['sale.order'].search([]).filtered(lambda so: invoice in so.invoice_ids)
             if not orders:
-                orders = self.env['purchase.order'].search([]).filtered(lambda po: invcoie in po.invoice_ids)
+                orders = self.env['purchase.order'].search([]).filtered(lambda po: invoice in po.invoice_ids)
 
-            invcoie.picking_ids = orders.mapped('picking_ids').filtered(lambda pick: pick.state != 'cancel')
+            invoice.picking_ids = orders.mapped('picking_ids').filtered(lambda pick: pick.state != 'cancel')
 
