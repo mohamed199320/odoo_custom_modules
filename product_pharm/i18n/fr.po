@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 12.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2018-11-27 23:32+0000\n"
-"PO-Revision-Date: 2018-11-27 23:32+0000\n"
+"POT-Creation-Date: 2018-12-05 16:46+0000\n"
+"PO-Revision-Date: 2018-12-05 16:46+0000\n"
 "Last-Translator: <>\n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -21,18 +21,34 @@ msgid "Address"
 msgstr "Adresse"
 
 #. module: product_pharm
+#: model:ir.model.fields,field_description:product_pharm.field_product_template__is_bonus
+msgid "Bonus"
+msgstr ""
+
+#. module: product_pharm
+#: model:ir.model.fields,field_description:product_pharm.field_storage_rules_line__storage_rule_id
+msgid "Condition"
+msgstr ""
+
+#. module: product_pharm
 #: model:ir.model.fields,field_description:product_pharm.field_pharmaceutical_form__create_uid
+#: model:ir.model.fields,field_description:product_pharm.field_procurement_type__create_uid
 #: model:ir.model.fields,field_description:product_pharm.field_product_category_type__create_uid
 #: model:ir.model.fields,field_description:product_pharm.field_product_dci__create_uid
 #: model:ir.model.fields,field_description:product_pharm.field_product_maker__create_uid
+#: model:ir.model.fields,field_description:product_pharm.field_storage_rules__create_uid
+#: model:ir.model.fields,field_description:product_pharm.field_storage_rules_line__create_uid
 msgid "Created by"
 msgstr "Créé par"
 
 #. module: product_pharm
 #: model:ir.model.fields,field_description:product_pharm.field_pharmaceutical_form__create_date
+#: model:ir.model.fields,field_description:product_pharm.field_procurement_type__create_date
 #: model:ir.model.fields,field_description:product_pharm.field_product_category_type__create_date
 #: model:ir.model.fields,field_description:product_pharm.field_product_dci__create_date
 #: model:ir.model.fields,field_description:product_pharm.field_product_maker__create_date
+#: model:ir.model.fields,field_description:product_pharm.field_storage_rules__create_date
+#: model:ir.model.fields,field_description:product_pharm.field_storage_rules_line__create_date
 msgid "Created on"
 msgstr "Créé le"
 
@@ -47,42 +63,73 @@ msgid "DCI"
 msgstr "D.C.I"
 
 #. module: product_pharm
+#: model:ir.model.fields,field_description:product_pharm.field_product_category_type__description
+msgid "Description"
+msgstr ""
+
+#. module: product_pharm
 #: model:ir.model.fields,field_description:product_pharm.field_pharmaceutical_form__display_name
+#: model:ir.model.fields,field_description:product_pharm.field_procurement_type__display_name
 #: model:ir.model.fields,field_description:product_pharm.field_product_category_type__display_name
 #: model:ir.model.fields,field_description:product_pharm.field_product_dci__display_name
 #: model:ir.model.fields,field_description:product_pharm.field_product_maker__display_name
+#: model:ir.model.fields,field_description:product_pharm.field_storage_rules__display_name
+#: model:ir.model.fields,field_description:product_pharm.field_storage_rules_line__display_name
 msgid "Display Name"
 msgstr "Nom affiché"
 
 #. module: product_pharm
+#: model:ir.model.fields,field_description:product_pharm.field_product_product__display_name
+#: model:ir.model.fields,field_description:product_pharm.field_product_template__display_name
+msgid "Display name"
+msgstr ""Nom affiché"
+
+#. module: product_pharm
 #: model:ir.model.fields,field_description:product_pharm.field_pharmaceutical_form__id
+#: model:ir.model.fields,field_description:product_pharm.field_procurement_type__id
 #: model:ir.model.fields,field_description:product_pharm.field_product_category_type__id
 #: model:ir.model.fields,field_description:product_pharm.field_product_dci__id
 #: model:ir.model.fields,field_description:product_pharm.field_product_maker__id
+#: model:ir.model.fields,field_description:product_pharm.field_storage_rules__id
+#: model:ir.model.fields,field_description:product_pharm.field_storage_rules_line__id
 msgid "ID"
 msgstr ""
 
 #. module: product_pharm
+#: model:ir.model.fields,field_description:product_pharm.field_product_template__is_dangerous
+msgid "Is dangerous"
+msgstr "Dangereux"
+
+#. module: product_pharm
 #: model:ir.model.fields,field_description:product_pharm.field_pharmaceutical_form____last_update
+#: model:ir.model.fields,field_description:product_pharm.field_procurement_type____last_update
 #: model:ir.model.fields,field_description:product_pharm.field_product_category_type____last_update
 #: model:ir.model.fields,field_description:product_pharm.field_product_dci____last_update
 #: model:ir.model.fields,field_description:product_pharm.field_product_maker____last_update
+#: model:ir.model.fields,field_description:product_pharm.field_storage_rules____last_update
+#: model:ir.model.fields,field_description:product_pharm.field_storage_rules_line____last_update
 msgid "Last Modified on"
 msgstr "Dernière modification le"
 
 #. module: product_pharm
 #: model:ir.model.fields,field_description:product_pharm.field_pharmaceutical_form__write_uid
+#: model:ir.model.fields,field_description:product_pharm.field_procurement_type__write_uid
 #: model:ir.model.fields,field_description:product_pharm.field_product_category_type__write_uid
 #: model:ir.model.fields,field_description:product_pharm.field_product_dci__write_uid
 #: model:ir.model.fields,field_description:product_pharm.field_product_maker__write_uid
+#: model:ir.model.fields,field_description:product_pharm.field_storage_rules__write_uid
+#: model:ir.model.fields,field_description:product_pharm.field_storage_rules_line__write_uid
 msgid "Last Updated by"
 msgstr "Dernière mise à jour par"
 
 #. module: product_pharm
 #: model:ir.model.fields,field_description:product_pharm.field_pharmaceutical_form__write_date
+#: model:ir.model.fields,field_description:product_pharm.field_procurement_type__write_date
 #: model:ir.model.fields,field_description:product_pharm.field_product_category_type__write_date
 #: model:ir.model.fields,field_description:product_pharm.field_product_dci__write_date
 #: model:ir.model.fields,field_description:product_pharm.field_product_maker__write_date
+#: model:ir.model.fields,field_description:product_pharm.field_storage_rules__write_date
+#: model:ir.model.fields,field_description:product_pharm.field_storage_rules_line__write_date
 msgid "Last Updated on"
 msgstr "Dernière mise à jour le"
 
@@ -101,6 +148,7 @@ msgstr "Gestionnaire"
 #: model:ir.model.fields,field_description:product_pharm.field_product_category_type__name
 #: model:ir.model.fields,field_description:product_pharm.field_product_dci__name
 #: model:ir.model.fields,field_description:product_pharm.field_product_maker__name
+#: model:ir.model.fields,field_description:product_pharm.field_storage_rules__name
 msgid "Name"
 msgstr "Nom"
 
@@ -109,8 +157,14 @@ msgstr "Nom"
 #: sql_constraint:product.category.type:0
 #: sql_constraint:product.dci:0
 #: sql_constraint:product.maker:0
+#: sql_constraint:storage.rules:0
 msgid "Name must be unique !"
-msgstr "Le nom doit être unique !"
+msgstr "Le doit être unique !. module: product_phar: model:ir.model.fields,field_description:product_pharm.field_product_edit_wizard__notsgid \"Notesgstr \"Note"
+
+#. module: product_pharm
+#: model_terms:ir.ui.view,arch_db:product_pharm.product_normal_form_pharm_view
+msgid "Order points"
+msgstr "Règles de réapprovisionnement"
 
 #. module: product_pharm
 #: model:ir.model.fields,field_description:product_pharm.field_product_product__ppa
@@ -128,10 +182,15 @@ msgid "Packing"
 msgstr "Colisage"
 
 #. module: product_pharm
+#: model:ir.model.fields,field_description:product_pharm.field_product_product__palletization
+msgid "Palletization"
+msgstr "Palettisation"
+
+#. module: product_pharm
 #: model:ir.model,name:product_pharm.model_pharmaceutical_form
 #: model:ir.model.fields,field_description:product_pharm.field_product_template__pharmaceutical_form
 msgid "Pharmaceutical form"
-msgstr Forme pharmaceutique""
+msgstr "Form Galénique"
 
 #. module: product_pharm
 #: model:ir.model.fields,help:product_pharm.field_product_product__pph
@@ -139,7 +198,18 @@ msgid "Pharmacist price"
 msgstr "Prix ​​du pharmacien"
 
 #. module: product_pharm
+#: model:ir.model.fields,field_description:product_pharm.field_product_supplierinfo__procurement_type_ids
+msgid "Procurement Type"
+msgstr "Type d'approvisionnement"
+
+#. module: product_pharm
+#: model:ir.model.fields,field_description:product_pharm.field_procurement_type__name
+msgid "Procurement type"
+msgstr "Mode d'approvisionnement"
+
+#. module: product_pharm
 #: model:ir.model,name:product_pharm.model_product_product
+#: model:ir.model.fields,field_description:product_pharm.field_storage_rules_line__product_tmpl_id
 #: model:ir.module.category,name:product_pharm.product_group_category
 msgid "Product"
 msgstr "Article"
@@ -161,9 +231,25 @@ msgid "Product category type"
 msgstr "Type de catégorie de l'article"
 
 #. module: product_pharm
+#: model:ir.model.fields,field_description:product_pharm.field_product_product__product_code
+#: model:ir.model.fields,field_description:product_pharm.field_product_template__product_code
+msgid "Product code"
+msgstr "Code d'article"
+
+#. module: product_pharm
 #: model:ir.model,name:product_pharm.model_product_maker
 msgid "Product maker"
 msgstr "Fabricant de produits"
+
+#. module: product_pharm
+#: model:ir.model,name:product_pharm.model_storage_rules
+msgid "Product storage rule"
+msgstr "Condition de stockage"
+
+#. module: product_pharm
+#: model:ir.model,name:product_pharm.model_storage_rules_line
+msgid "Product storage rule line"
+msgstr "Valeur de condition de stockage"
 
 #. module: product_pharm
 #: model:ir.model.fields,help:product_pharm.field_product_product__ppa
@@ -181,6 +267,27 @@ msgid "SHP"
 msgstr "S.H.P"
 
 #. module: product_pharm
+#: model:ir.model.fields,field_description:product_pharm.field_product_category_type__sequence_id
+msgid "Sequence"
+msgstr "Séquence"
+
+#. module: product_pharm
+#: sql_constraint:storage.rules.line:0
+msgid "Storage condition value must be unique per product!"
+msgstr "La valeur de la condition de stockage doit être unique par produit!"
+
+#. module: product_pharm
+#: model:ir.model.fields,field_description:product_pharm.field_product_template__storage_rule_ids
+#: model_terms:ir.ui.view,arch_db:product_pharm.product_template_form_pharm_view
+msgid "Storage rules"
+msgstr "Règles de stockage"
+
+#. module: product_pharm
+#: model:ir.model,name:product_pharm.model_product_supplierinfo
+msgid "Supplier Pricelist"
+msgstr "Liste de prix du fournisseur"
+
+#. module: product_pharm
 #: model:ir.model.fields,field_description:product_pharm.field_product_category__type_id
 #: model:ir.model.fields,field_description:product_pharm.field_product_template__type_id
 msgid "Type"
@@ -194,5 +301,20 @@ msgstr "Utilisateur"
 #. module: product_pharm
 #: model:ir.module.category,description:product_pharm.product_group_category
 msgid "User access level for the product management system"
-msgstr "Niveau d'accès utilisateur pour le système de gestion d'article"
+msgstr "Dites-nous pourquoi vous voulez éditer ce produit"
+
+#. module: product_pharm
+#: model:ir.model.fields,field_description:product_pharm.field_storage_rules_line__value
+msgid "Value"
+msgstr "Valeur"
+
+#. module: product_pharm
+#: model:ir.model,name:product_pharm.model_procurement_type
+msgid "procurement type"
+msgstr "Mode d'approvisionnement"
+
+#. module: product_pharm
+#: model:ir.model,name:product_pharm.model_product_edit_wizard
+msgid "product.edit.wizard"
+msgstr ""
 

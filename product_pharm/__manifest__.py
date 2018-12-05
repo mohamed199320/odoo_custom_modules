@@ -9,7 +9,8 @@
         'product',
         'sale',
         'purchase',
-        'account',
+        'purchase_stock',
+        'account'
     ],
 
     'description': """
@@ -21,7 +22,10 @@
         'views/product_template_views.xml',
         'views/product_product_views.xml',
         'views/product_category_views.xml',
+        'views/product_supplierinfo_views.xml',
         'data/product_category_type_data.xml',
+        'data/product_storage_rules_data.xml',
+        'data/product_procurement_type_data.xml',
     ],
 
     'installable': True,

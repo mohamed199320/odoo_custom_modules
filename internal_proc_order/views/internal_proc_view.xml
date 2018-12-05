@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+		<record model="ir.ui.view" id="view_internal_procurement_order_form">
+			<field name="name">internal_procurement_order.form</field>
+			<field name="model">internal.procurement.order</field>
+			<field name="arch" type="xml">
+				<form string="Demande d'approvisionnement">
+					<header>
+						<button string="Confirmer" name="make_confirm" states="open" type="object" class="oe_highlight"/>
+						<button string="Traiter" name="make_treated" states="all_done" type="object" class="oe_highlight"/>
+						<button groups="purchase.group_purchase_manager" string="Validation Achat"
+								attrs="{'invisible': ['|', ('current_user_can_approve', '=', False), ('state', '!=', 'confirmed')]}"
+								name="make_done" type="object" class="oe_highlight"/>
+						<button groups="internal_proc_order.group_internal_pdg_order_manager"
+								string="Vaidation PDG" name="make_all_done" type="object"
+								attrs="{'invisible': ['|', ('is_dg', '=', False), ('state', '!=', 'done')]}"
+								class="oe_highlight"/>
+						<field name="state" widget="statusbar" />
+					</header>
+					<sheet>
+						<h1>
+							<field name="name"/>
+						</h1>
+						<group col="4">
+							<field name="date"/>
+							<field name="user_demandeur_id"/>
+							<field name="current_user_can_approve" invisible="1"/>
+							<field name="is_dg" invisible="1"/>
+							<field name="section"/>
+							<field name="utilisation"/>
+							<field name="user_id" groups="purchase.group_purchase_manager"/>
+						</group>
+						<notebook>
+							<page string="Articles">
+								<field name="order_line" nolabel="1">
+									<tree editable="bottom" string="Articles">
+										<field name="attachement"/>
+										<field name="product_id"/>
+										<field name="description"/>
+										<field name="qty_uom"/>
+										<field name="initial_price"/>
+										<field name="date_dispo"/>
+									</tree>
+								</field>
+							</page>
+							<page string="Commentaires">
+								<field name="note" nolabel="1"/>
+							</page>
+						</notebook>
+					</sheet>
+
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+				</form>
+			</field>
+		</record>
+
+		<record model='ir.ui.view' id="view_internal_procurement_order_tree">
+			<field name='name'>internal_procurement_order.tree</field>
+			<field name="model">internal.procurement.order</field>
+			<field name='arch' type='xml'>
+				<tree string='description'>
+					<field name="name"/>
+					<field name="date"/>
+					<field name="state" invisible="1"/>
+					<field name="user_demandeur_id"/>
+					<field name="section"/>
+					<field name="user_id"/>
+				</tree>
+			</field>
+		</record>
+
+        <record id="view_internal_procurement_order_search" model="ir.ui.view">
+		    <field name="name">internal.procurement.order.search</field>
+			<field name="model">internal.procurement.order</field>
+            <field name="arch" type="xml">
+                <search string="Procurement">
+					<field name="state"/>
+					<field name="user_demandeur_id"/>
+					<field name="section"/>
+					<field name="user_id"/>
+					<!--<filter string="Confirmé" domain="[('state','=','confirmed')]"/>-->
+		            <!--<filter string="Validé par Service Achat" domain="[('state','=','done')]"/>-->
+		            <!--<filter string="Validé Par PDG" domain="[('state','=','all_done')]"/>-->
+                    <!--<group expand="0" string="Group By">-->
+		            	<!--<filter string="Demandeur" domain="[]" context="{'group_by': 'user_demandeur_id'}" />-->
+		            	<!--<filter string="Section" domain="[]" context="{'group_by': 'section'}" />-->
+		            	<!--<filter string="Respnsable" domain="[]" context="{'group_by': 'user_id'}" />-->
+		            	<!--<filter string="Etat" domain="[]" context="{'group_by': 'state'}"/>-->
+                    <!--</group>-->
+                </search>
+             </field>
+         </record>
+
+		<record id="action_internal_procurement_order_view" model="ir.actions.act_window">
+			<field name="name">Demande d'approvisionnement</field>
+			<field name="res_model">internal.procurement.order</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+		</record>
+
+		<menuitem
+			id="menuitem_internal_order_proc"
+			name="Demandes d'approvisionnement"
+			sequence="-1"
+			parent="purchase.menu_procurement_management"
+			action="action_internal_procurement_order_view"
+			/>
+</odoo>

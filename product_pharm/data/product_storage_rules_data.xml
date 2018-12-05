@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="storagerules1" model="storage.rules">
+            <field name="name">Froid</field>
+        </record>
+        <record id="storagerules2" model="storage.rules">
+            <field name="name">Humidité</field>
+        </record>
+        <record id="storagerules3" model="storage.rules">
+            <field name="name">Lumière</field>
+        </record>
+    </data>
+</odoo>

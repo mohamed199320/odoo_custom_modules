@@ -1,8 +1,6 @@
 # -*- coding: utf-8 -*-
 
-from odoo import fields, models, api, _
-from lxml import etree
-from odoo.addons import decimal_precision as dp
+from odoo import fields, models, api
 
 
 class ProductTemplate(models.Model):
@@ -12,8 +10,7 @@ class ProductTemplate(models.Model):
         'product.dci',
         string='D.C.I',
         track_visibility='always',
-        copy = False
-
+        copy=False
     )
     pharmaceutical_form = fields.Many2one(
         'pharmaceutical.form',
@@ -35,3 +32,48 @@ class ProductTemplate(models.Model):
         track_visibility='always', track_sequence=1,
     )
 
+    storage_rule_ids = fields.One2many(
+        'storage.rules.line',
+        'product_tmpl_id',
+        string='Storage rules',
+        copy=False,
+        required=True,
+    )
+    is_dangerous = fields.Boolean(
+        string='Is dangerous',
+    )
+    is_bonus = fields.Boolean(
+        string='Bonus'
+    )
+    product_code = fields.Char(
+        string='Product code',
+        index=True
+    )
+
+    display_name = fields.Char(
+        "Display name",
+        compute="compute_display_name",
+        index=True
+    )
+
+    @api.depends('product_code')
+    def compute_display_name(self):
+        for product in self:
+            if product.product_code:
+                display_name = "[{0}] {1}".format(
+                    product.product_code,
+                    product.name,
+                )
+                product.display_name = display_name
+            else:
+                product.display_name = product.name
+
+    @api.model
+    def create(self, values):
+        sequence_id = self.env['product.category'].browse(values['categ_id']).mapped('type_id.sequence_id')
+        if sequence_id:
+            values['product_code'] = self.env['ir.sequence'].next_by_code(sequence_id.code)
+        record = super(ProductTemplate, self).create(
+            values
+        )
+        return record

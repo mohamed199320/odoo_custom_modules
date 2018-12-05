@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 
 from odoo import fields, models, api
+from odoo.addons import decimal_precision as dp
 
 
 class ProductProductAutoCreate(models.TransientModel):
@@ -11,7 +12,26 @@ class ProductProductAutoCreate(models.TransientModel):
         string='Product',
         required=True
     )
-    new_price = fields.Float('New price', required=True)
+    new_price = fields.Float(
+        'New price',
+        digits=dp.get_precision('Product Price'),
+        required=True
+    )
+    pph = fields.Float(
+        string='PPH', help="Pharmacist price",
+        digits=dp.get_precision('Product Price'),
+        required=True
+    )
+    ppa = fields.Float(
+        string='P.P.A', help="Public price applied",
+        digits=dp.get_precision('Product Price'),
+        required=True
+    )
+    shp = fields.Float(
+        string='S.H.P', help="SHP",
+        digits=dp.get_precision('Product Price'),
+        required=True
+    )
     attribute_name = fields.Char('Attribute')
 
     @api.onchange('product_template_id')
@@ -21,7 +41,6 @@ class ProductProductAutoCreate(models.TransientModel):
         product_attribute_values = self.env['product.template.attribute.value'] \
             .search([('product_tmpl_id', '=', self.product_template_id.id),
                      ('attribute_id', '=', price_attribute_id.id)])
-        # for value in price_attribute_id.mapped('value_ids'):
         for value in product_attribute_values:
             try:
                 value_name = int(value.name)
@@ -57,9 +76,17 @@ class ProductProductAutoCreate(models.TransientModel):
             .filtered(lambda self: self.name == vals['attribute_name']) \
             .price_extra = price_extra
 
-        product_template_id.create_variant_ids()
+        context = {
+            'from_auto_create': True,
+            'ppa': vals['ppa'],
+            'pph': vals['pph'],
+            'shp': vals['shp'],
+        }
+
+        product_template_id.with_context(context).create_variant_ids()
 
         product_template_id.mapped('product_variant_ids').write({
             'active': False
         })
+
         return super(ProductProductAutoCreate, self).create(vals)

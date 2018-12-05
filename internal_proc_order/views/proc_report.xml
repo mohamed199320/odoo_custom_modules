@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <report
+            id="purchase_tco_report"
+            string="Tableau Comparatif"
+            model="purchase.order"
+            report_type="qweb-html"
+            file="internal_proc_order.report_tco"
+            name="internal_proc_order.report_tco"
+        />
+
+        <report
+            id="purchase_appro_report"
+            string="Demande d'approisionnement"
+            model="internal.procurement.order"
+            report_type="qweb-html"
+            file="internal_proc_order.report_appro"
+            name="internal_proc_order.report_appro"
+        />
+
+    </data>
+</odoo>
