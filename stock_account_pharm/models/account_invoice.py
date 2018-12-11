@@ -60,8 +60,6 @@ class AccountInvoice(models.Model):
             self.env.ref('stock_account_pharm.extra_discount_product'),
             self.env.ref('stock_account_pharm.extra_discount_product_taxed')
         ]
-        import pdb
-        pdb.set_trace()
         for invoice in self:
             invoice.amount_brut = sum((line.price_unit * line.quantity) for line in invoice.invoice_line_ids)
 
@@ -76,18 +74,20 @@ class AccountInvoice(models.Model):
             invoice.amount_discount = sum(
                 (line.price_subtotal_brut - line.price_subtotal) for line in invoice.invoice_line_ids)
 
-            invoice.amount_untaxed = sum(invoice.mapped('invoice_line_ids.price_subtotal'))
-
             invoice.amount_tax = sum(invoice.mapped('tax_line_ids.amount'))
 
             invoice.amount_global_discount = sum(
                 abs(line.price_unit * line.quantity) for line in invoice.invoice_line_ids.filtered(
                     lambda line: line.product_id in extra_discount))
 
-            invoice.amount_without_tax = invoice.amount_without_service - invoice.amount_discount - \
-                                         (2 * invoice.amount_global_discount)
+            invoice.amount_untaxed = sum(
+                invoice.mapped('invoice_line_ids.price_subtotal')) + invoice.amount_global_discount
 
-            invoice.amount_total = invoice.amount_untaxed + invoice.amount_tax
+            invoice.amount_without_tax = invoice.amount_without_service - \
+                                         invoice.amount_discount - \
+                                         invoice.amount_global_discount
+
+            invoice.amount_total = invoice.amount_without_tax + invoice.amount_tax
 
     @api.multi
     def get_total_amount_text(self, lang='fr'):
