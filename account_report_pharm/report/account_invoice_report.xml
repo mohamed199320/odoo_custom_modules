@@ -142,15 +142,15 @@
         <xpath expr="//td[@name='account_invoice_line_name']" position="inside">
             <p style="font-size:12px;line-height: normal;">
                 <span t-field="line.product_id.dci"/>
-                <t t-foreach="line.lot_ids" t-as="lot">
+                <t t-foreach="line.move_id.move_line_ids" t-as="move_line_id">
                     <br/>
                     Lot:
-                    <span t-field="lot.name"/>,
+                    <span t-field="move_line_id.lot_id.name"/>,
                     Qty:
-                    <span t-field="lot.product_qty"/>
-                    <t t-if="lot.life_date">
+                    <span t-field="move_line_id.qty_done"/>
+                    <t t-if="move_line_id.lot_id.life_date">
                         , Expiry:
-                        <span t-esc="lot.life_date.strftime('%d/%m/%Y')"/>
+                        <span t-esc="move_line_id.lot_id.life_date.strftime('%d/%m/%Y')"/>
                     </t>
                 </t>
             </p>
@@ -194,10 +194,6 @@
 
         <xpath expr="//div[@id='total']/div/table" position="replace">
             <table class="table table-sm">
-                <t t-set="total_discount" t-value="o.get_total_discount()"/>
-                <t t-set="extra_discount" t-value="0.0"/>
-                <t t-set="tva_amount" t-value="o.amount_total - o.amount_untaxed"/>
-                <t t-set="net_untaxed" t-value="o.amount_untaxed - total_discount - extra_discount"/>
                 <tr class="border-black">
                     <td>
                         <strong>Total untaxed</strong>
@@ -212,7 +208,7 @@
                         <strong>Product discounts</strong>
                     </td>
                     <td class="text-right">
-                        <span t-esc="total_discount"
+                        <span t-esc="o.amount_discount"
                               t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
                     </td>
                 </tr>
@@ -221,7 +217,7 @@
                         <strong>Extra discount</strong>
                     </td>
                     <td class="text-right">
-                        <span t-esc="extra_discount"
+                        <span t-esc="o.amount_global_discount"
                               t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
                     </td>
                 </tr>
@@ -230,7 +226,7 @@
                         <strong>Net untaxed</strong>
                     </td>
                     <td class="text-right">
-                        <span t-esc="net_untaxed"
+                        <span t-esc="o.amount_without_tax"
                               t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
                     </td>
                 </tr>
@@ -239,7 +235,7 @@
                         <strong>TVA amount</strong>
                     </td>
                     <td class="text-right">
-                        <span t-esc="tva_amount"
+                        <span t-esc="o.amount_tax"
                               t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
                     </td>
                 </tr>
@@ -248,7 +244,7 @@
                         <strong>TTC amount</strong>
                     </td>
                     <td class="text-right">
-                        <span t-esc="tva_amount + net_untaxed"
+                        <span t-field="o.amount_total"
                               t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
                     </td>
                 </tr>

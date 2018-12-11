@@ -6,13 +6,18 @@
     'website': "https://osis.dz",
     'category': 'Accounting',
     'depends': [
+        'sale',
         'account',
         'stock',
+        'product',
+        'l10n_fr',
     ],
 
     'description': """
     """,
-    'data': [],
+    'data': [
+        'data/discount_product_data.xml',
+    ],
     'installable': True,
     'auto_install': False,
 }
