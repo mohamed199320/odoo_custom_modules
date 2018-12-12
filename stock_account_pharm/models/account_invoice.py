@@ -29,6 +29,10 @@ class AccountInvoice(models.Model):
                                store=True, readonly=True, compute='_compute_amount',
                                track_visibility='always')
 
+    amount_ht = fields.Float(string='Amount HT', digits=dp.get_precision('Account'),
+                             store=True, readonly=True, compute='_compute_amount',
+                             track_visibility='always')
+
     amount_with_service = fields.Float(string='With service', digits=dp.get_precision('Account'),
                                        store=True, readonly=True, compute='_compute_amount',
                                        track_visibility='always')
@@ -79,6 +83,8 @@ class AccountInvoice(models.Model):
             invoice.amount_global_discount = sum(
                 abs(line.price_unit * line.quantity) for line in invoice.invoice_line_ids.filtered(
                     lambda line: line.product_id in extra_discount))
+
+            invoice.amount_ht = invoice.amount_discount + invoice.amount_untaxed
 
             invoice.amount_untaxed = sum(
                 invoice.mapped('invoice_line_ids.price_subtotal')) + invoice.amount_global_discount

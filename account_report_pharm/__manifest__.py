@@ -7,6 +7,7 @@
     'category': 'Account',
     'depends': [
         'stock_account_pharm',
+        'product_lot_pharm',
         'res_partner',
     ],
 
