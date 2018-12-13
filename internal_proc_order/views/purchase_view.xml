@@ -21,6 +21,22 @@
 					<field name="devis" readonly="1"/>
 				</h4>
 			</field>
+                    <field name="name" position="after">
+                        <h4>
+                            <field name="devis" readonly="1"/>
+                        </h4>
+	            </field>
+			<xpath expr="//notebook" position="inside">
+				<page string="Evaluation" attrs="{'invisible':[('state','!=','draft')]}">
+                                    <field name="evaluation_line" attrs="{'readonly': [('state', 'in', ('done', 'cancel'))]}">
+                                      <tree string="lignes" editable="bottom">
+						<field name="evaluation_id"/>
+						<field name="note"/>
+					</tree>
+				    </field>
+				</page>
+
+			</xpath>
 			<field name="partner_ref" position="after">
 				<field name="proc_order_id" options="{'no_create':True, 'no_open':True}" widget="many2many_tags"/>
 			</field>

@@ -1,13 +1,22 @@
 # Translation of Odoo Server.
 # This file contains the translation of the following modules:
+<<<<<<< HEAD
 #	* stock_account_pharm
+=======
+#	* audit_pharm
+>>>>>>> master
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 12.0\n"
 "Report-Msgid-Bugs-To: \n"
+<<<<<<< HEAD
 "POT-Creation-Date: 2018-12-12 22:16+0000\n"
 "PO-Revision-Date: 2018-12-12 22:16+0000\n"
+=======
+"POT-Creation-Date: 2018-11-29 16:30+0000\n"
+"PO-Revision-Date: 2018-11-29 16:30+0000\n"
+>>>>>>> master
 "Last-Translator: <>\n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -15,6 +24,7 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
 
+<<<<<<< HEAD
 #. module: stock_account_pharm
 #: model:ir.model.fields,field_description:stock_account_pharm.field_account_invoice_line__price_subtotal_brut
 msgid "Amount"
@@ -139,3 +149,239 @@ msgstr "Sans service"
 msgid "kg"
 msgstr ""
 
+=======
+#. module: audit_pharm
+#: model:ir.ui.menu,name:audit_pharm.audit_log_menu_root
+msgid "Audit"
+msgstr ""
+
+#. module: audit_pharm
+#: model:ir.actions.act_window,name:audit_pharm.audit_log_action
+msgid "Audit Log"
+msgstr "Historique d'audit"
+
+#. module: audit_pharm
+#: model_terms:ir.ui.view,arch_db:audit_pharm.audit_wizard_form_view
+msgid "Cancel"
+msgstr "Annuler"
+
+#. module: audit_pharm
+#: model:ir.model,name:audit_pharm.model_res_partner
+msgid "Contact"
+msgstr ""
+
+#. module: audit_pharm
+#: model:ir.model.fields,field_description:audit_pharm.field_audit_log__create_uid
+#: model:ir.model.fields,field_description:audit_pharm.field_audit_wizard__create_uid
+msgid "Created by"
+msgstr "Créé par"
+
+#. module: audit_pharm
+#: model:ir.model.fields,field_description:audit_pharm.field_audit_log__create_date
+#: model:ir.model.fields,field_description:audit_pharm.field_audit_wizard__create_date
+msgid "Created on"
+msgstr "Créé le"
+
+#. module: audit_pharm
+#: model:ir.model.fields,field_description:audit_pharm.field_audit_wizard__customer_id
+msgid "Customer to be modified"
+msgstr "Client à modifier"
+
+#. module: audit_pharm
+#: model_terms:ir.ui.view,arch_db:audit_pharm.audit_log_form_view
+#: model_terms:ir.ui.view,arch_db:audit_pharm.audit_log_list_view
+msgid "Date"
+msgstr "Date "
+
+#. module: audit_pharm
+#: model:ir.model.fields,field_description:audit_pharm.field_audit_log__display_name
+#: model:ir.model.fields,field_description:audit_pharm.field_audit_wizard__display_name
+msgid "Display Name"
+msgstr "Nom affiché"
+
+#. module: audit_pharm
+#. openerp-web
+#: code:addons/audit_pharm/static/src/xml/secure_edit_buttons.xml:8
+#: code:addons/audit_pharm/static/src/xml/secure_edit_buttons.xml:15
+#: code:addons/audit_pharm/static/src/xml/secure_edit_buttons.xml:22
+#: code:addons/audit_pharm/static/src/xml/secure_edit_buttons.xml:29
+#: code:addons/audit_pharm/static/src/xml/secure_edit_buttons.xml:35
+#: model_terms:ir.ui.view,arch_db:audit_pharm.product_template_form_audit_view
+#: model_terms:ir.ui.view,arch_db:audit_pharm.view_production_lot_form_audit
+#, python-format
+msgid "Edit"
+msgstr "Modifier"
+
+#. module: audit_pharm
+#: model_terms:ir.ui.view,arch_db:audit_pharm.audit_wizard_form_view
+msgid "Edit Customer"
+msgstr "Modifier le client"
+
+#. module: audit_pharm
+#: model_terms:ir.ui.view,arch_db:audit_pharm.audit_wizard_form_view
+msgid "Edit Lot"
+msgstr "Modifier le lot"
+
+#. module: audit_pharm
+#: model_terms:ir.ui.view,arch_db:audit_pharm.audit_wizard_form_view
+msgid "Edit Product"
+msgstr "Modifier l'article"
+
+#. module: audit_pharm
+#: model:ir.model.fields,field_description:audit_pharm.field_audit_log__id
+#: model:ir.model.fields,field_description:audit_pharm.field_audit_wizard__id
+msgid "ID"
+msgstr ""
+
+#. module: audit_pharm
+#: model:ir.model.fields,field_description:audit_pharm.field_audit_log____last_update
+#: model:ir.model.fields,field_description:audit_pharm.field_audit_wizard____last_update
+msgid "Last Modified on"
+msgstr "Dernière modification le"
+
+#. module: audit_pharm
+#: model:ir.model.fields,field_description:audit_pharm.field_audit_log__write_uid
+#: model:ir.model.fields,field_description:audit_pharm.field_audit_wizard__write_uid
+msgid "Last Updated by"
+msgstr "Dernière mise à jour par"
+
+#. module: audit_pharm
+#: model:ir.model.fields,field_description:audit_pharm.field_audit_log__write_date
+#: model:ir.model.fields,field_description:audit_pharm.field_audit_wizard__write_date
+msgid "Last Updated on"
+msgstr "Dernière mise à jour le"
+
+#. module: audit_pharm
+#: code:addons/audit_pharm/models/stock_production_lot.py:17
+#, python-format
+msgid "Lot Editing"
+msgstr "Modification du lot"
+
+#. module: audit_pharm
+#: model:ir.model.fields,field_description:audit_pharm.field_audit_wizard__production_lot_id
+msgid "Lot to be modified"
+msgstr "Lot à modifier"
+
+#. module: audit_pharm
+#: model:ir.model,name:audit_pharm.model_stock_production_lot
+msgid "Lot/Serial"
+msgstr "Lot/N° série"
+
+#. module: audit_pharm
+#: code:addons/audit_pharm/models/res_partner.py:31
+#, python-format
+msgid "Modification of product"
+msgstr "Modification d'article"
+
+#. module: audit_pharm
+#: code:addons/audit_pharm/models/stock_production_lot.py:25
+#, python-format
+msgid "Modification of production lot"
+msgstr "Modification du lot"
+
+#. module: audit_pharm
+#: model:ir.model.fields,field_description:audit_pharm.field_audit_log__new_values
+msgid "New values"
+msgstr "Nouvelles valeurs"
+
+#. module: audit_pharm
+#: model:ir.model.fields,field_description:audit_pharm.field_audit_log__note
+#: model:ir.model.fields,field_description:audit_pharm.field_audit_wizard__note
+msgid "Note"
+msgstr ""
+
+#. module: audit_pharm
+#: model:ir.model.fields,field_description:audit_pharm.field_audit_log__old_values
+msgid "Old values"
+msgstr "Anciennces valeurs"
+
+#. module: audit_pharm
+#: code:addons/audit_pharm/wizard/audit_wizard.py:48
+#, python-format
+msgid "Oops ! Incorrect password."
+msgstr "Oops ! Mot de passe incorrect."
+
+#. module: audit_pharm
+#: code:addons/audit_pharm/models/res_partner.py:22
+#, python-format
+msgid "Partner Editing"
+msgstr "Modification du partenaire"
+
+#. module: audit_pharm
+#: model:ir.model,name:audit_pharm.model_product_product
+msgid "Product"
+msgstr "Article"
+
+#. module: audit_pharm
+#: code:addons/audit_pharm/models/product_product.py:16
+#: code:addons/audit_pharm/models/product_template.py:16
+#, python-format
+msgid "Product Editing"
+msgstr "Modification d'article"
+
+#. module: audit_pharm
+#: model:ir.model,name:audit_pharm.model_product_template
+msgid "Product Template"
+msgstr "Modèle d'article"
+
+#. module: audit_pharm
+#: model:ir.model.fields,field_description:audit_pharm.field_audit_wizard__product_id
+#: model:ir.model.fields,field_description:audit_pharm.field_audit_wizard__product_tmpl_id
+msgid "Product to be modified"
+msgstr "Article à modifier"
+
+#. module: audit_pharm
+#: model:ir.model.fields,field_description:audit_pharm.field_audit_log__record_id
+msgid "Record ID"
+msgstr "ID de l'enregistrement"
+
+#. module: audit_pharm
+#: model:ir.model.fields,field_description:audit_pharm.field_audit_log__record_model
+msgid "Record Model"
+msgstr "Modèl de l'enregistrement"
+
+#. module: audit_pharm
+#. openerp-web
+#: code:addons/audit_pharm/static/src/js/secure_edit_buttons.js:45
+#, python-format
+msgid "Security Check"
+msgstr "Contrôle de sécurité"
+
+#. module: audit_pharm
+#: model_terms:ir.ui.view,arch_db:audit_pharm.audit_wizard_form_view
+msgid "Tell us why you want to edit this record..."
+msgstr "Dites-nous pourquoi vous voulez éditer cet enregistrement ..."
+
+#. module: audit_pharm
+#: model:ir.model.fields,field_description:audit_pharm.field_audit_log__user_id
+msgid "User"
+msgstr "Utilisateur"
+
+#. module: audit_pharm
+#. openerp-web
+#: code:addons/audit_pharm/static/src/js/secure_edit_buttons.js:46
+#, python-format
+msgid "You should pass by the security check to edit this record"
+msgstr "Vous devez passer par le contrôle d'accès pour modifier cet enregistrement"
+
+#. module: audit_pharm
+#: model:ir.model.fields,field_description:audit_pharm.field_audit_wizard__password
+msgid "Your password"
+msgstr "Votre mot de passe"
+
+#. module: audit_pharm
+#: model:ir.model,name:audit_pharm.model_audit_log
+msgid "audit.log"
+msgstr ""
+
+#. module: audit_pharm
+#: model:ir.model,name:audit_pharm.model_audit_wizard
+msgid "audit.wizard"
+msgstr ""
+
+#. module: audit_pharm
+#: model_terms:ir.ui.view,arch_db:audit_pharm.audit_wizard_form_view
+msgid "or"
+msgstr "ou"
+
+>>>>>>> master

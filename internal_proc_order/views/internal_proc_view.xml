@@ -34,6 +34,7 @@
 							<page string="Articles">
 								<field name="order_line" nolabel="1">
 									<tree editable="bottom" string="Articles">
+										<field name="attachement"/>
 										<field name="product_id"/>
 										<field name="description"/>
 										<field name="qty_uom"/>
@@ -71,28 +72,6 @@
 				</tree>
 			</field>
 		</record>
-
-        <record id="view_internal_procurement_order_search" model="ir.ui.view">
-		    <field name="name">internal.procurement.order.search</field>
-			<field name="model">internal.procurement.order</field>
-            <field name="arch" type="xml">
-                <search string="Procurement">
-					<field name="state"/>
-					<field name="user_demandeur_id"/>
-					<field name="section"/>
-					<field name="user_id"/>
-					<!--<filter string="Confirmé" domain="[('state','=','confirmed')]"/>-->
-		            <!--<filter string="Validé par Service Achat" domain="[('state','=','done')]"/>-->
-		            <!--<filter string="Validé Par PDG" domain="[('state','=','all_done')]"/>-->
-                    <!--<group expand="0" string="Group By">-->
-		            	<!--<filter string="Demandeur" domain="[]" context="{'group_by': 'user_demandeur_id'}" />-->
-		            	<!--<filter string="Section" domain="[]" context="{'group_by': 'section'}" />-->
-		            	<!--<filter string="Respnsable" domain="[]" context="{'group_by': 'user_id'}" />-->
-		            	<!--<filter string="Etat" domain="[]" context="{'group_by': 'state'}"/>-->
-                    <!--</group>-->
-                </search>
-             </field>
-         </record>
 
 		<record id="action_internal_procurement_order_view" model="ir.actions.act_window">
 			<field name="name">Demande d'approvisionnement</field>

@@ -1,14 +1,19 @@
 # -*- coding: utf-8 -*-
 
+<<<<<<< HEAD
 import num2words
 
 from odoo import models, api, fields
 from odoo.addons import decimal_precision as dp
+=======
+from odoo import models, api, fields, _
+>>>>>>> master
 
 
 class AccountInvoice(models.Model):
     _inherit = 'account.invoice'
 
+<<<<<<< HEAD
     sale_ids = fields.Many2many(
         "sale.order",
         "sale_invoice_rel",
@@ -104,3 +109,19 @@ class AccountInvoice(models.Model):
     def get_picking_id(self):
         self.ensure_one()
         return self.env['stock.picking'].search([('invoice_id', '=', self.id)], limit=1)
+=======
+    picking_ids = fields.One2many('stock.picking',
+                                  'invoice_id',
+                                  string='Stock pickings',
+                                  compute='compute_picking_ids')
+
+    @api.multi
+    def compute_picking_ids(self):
+        for invoice in self:
+            orders = self.env['sale.order'].search([]).filtered(lambda so: invoice in so.invoice_ids)
+            if not orders:
+                orders = self.env['purchase.order'].search([]).filtered(lambda po: invoice in po.invoice_ids)
+
+            invoice.picking_ids = orders.mapped('picking_ids').filtered(lambda pick: pick.state != 'cancel')
+
+>>>>>>> master

@@ -1,7 +1,6 @@
 # -*- coding:utf-8 -*-
 
 from datetime import datetime
-
 from odoo import models, fields, api, exceptions
 
 
@@ -132,3 +131,4 @@ class HrSection(models.Model):
     name = fields.Char("Nom", required=True)
     code = fields.Char("Code", required=True)
     ref = fields.Char(u"Référence", required=True)
+

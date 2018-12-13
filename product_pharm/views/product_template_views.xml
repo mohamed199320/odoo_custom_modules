@@ -10,11 +10,15 @@
                 <field name="sale_ok" position="before">
                     <group>
                         <field name="dci"
+<<<<<<< HEAD
                                attrs="{'invisible': [
                                    ('sale_ok', '=', False),
                                    ('purchase_ok', '=', False)
                                ],
                                'required': [('sale_ok', '!=', False)]}"/>
+=======
+                               attrs="{'invisible': [('sale_ok', '=', False)], 'required': [('sale_ok', '!=', False)]}"/>
+>>>>>>> master
                         <field name="pharmaceutical_form"
                                attrs="{'invisible': [('sale_ok', '=', False)], 'required': [('sale_ok', '!=', False)]}"/>
                         <field name="maker_ids" widget="many2many_tags"
