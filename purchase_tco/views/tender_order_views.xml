@@ -7,7 +7,7 @@
             <field name="arch" type="xml">
                 <form string="Tender Order">
                     <header>
-                        <button string="Calculate best offer" name="calculate_best_offer" type="object"
+                        <button string="Compare offers" name="calculate_best_offer" type="object"
                                 class="oe_highlight"/>
                         <button string="Print Orders" name="print_orders" type="object" class="oe_highlight"/>
                     </header>

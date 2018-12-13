@@ -110,9 +110,11 @@ class TCOReport(models.AbstractModel):
                 best_mark = global_mark
             elif best_mark < global_mark:
                 best_mark = global_mark
-            valuations[order.partner_id.id]['global_mark'] = global_mark
+            if valuations.get(order.partner_id.id):
+                valuations[order.partner_id.id]['global_mark'] = global_mark
         for partner_id in purchase_orders.mapped('partner_id.id'):
-            valuations[partner_id]['is_best'] = valuations[partner_id]['global_mark'] == best_mark
+            if valuations.get(partner_id):
+                valuations[partner_id]['is_best'] = valuations[partner_id]['global_mark'] == best_mark
         return coefficients, valuations
 
     @api.model

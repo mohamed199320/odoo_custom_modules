@@ -4,10 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 11.0\n"
+"Project-Id-Version: Odoo Server 12.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2018-09-12 11:55+0000\n"
-"PO-Revision-Date: 2018-09-12 11:55+0000\n"
+"POT-Creation-Date: 2018-12-13 13:40+0000\n"
+"PO-Revision-Date: 2018-12-13 13:40+0000\n"
 "Last-Translator: <>\n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -16,225 +16,455 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: purchase_tco
-#: model:ir.actions.report,name:purchase_tco.purchase_tco_pdf
-msgid "Account Balance Report"
-msgstr "Rapport du balance de comptes"
+#: model:ir.model.fields,field_description:purchase_tco.field_tender_order__message_needaction
+msgid "Action Needed"
+msgstr "Nécessite une action"
 
 #. module: purchase_tco
-#: model:ir.ui.view,arch_db:purchase_tco.purchase_tco_report
-msgid "Offer Analysis"
-msgstr "Analyse offre"
+#: model:ir.model.fields,field_description:purchase_tco.field_tender_order__activity_ids
+msgid "Activities"
+msgstr "Activités"
 
 #. module: purchase_tco
-#: model:ir.ui.view,arch_db:purchase_tco.purchase_tco_report
-msgid "Best Offer"
-msgstr "Meilleure offre"
+#: model:ir.model.fields,field_description:purchase_tco.field_tender_order__activity_state
+msgid "Activity State"
+msgstr "Status de l'Activité"
 
 #. module: purchase_tco
-#: model:ir.ui.view,arch_db:purchase_tco.view_tender_order_form
-msgid "Calculate best offer"
-msgstr "Calculer Meilleure offre"
+#: model:ir.model.fields,field_description:purchase_tco.field_tender_order__message_attachment_count
+msgid "Attachment Count"
+msgstr "Nombre de pièces jointes"
 
 #. module: purchase_tco
-#: model:ir.ui.view,arch_db:purchase_tco.view_tender_order_form
+#: model_terms:ir.ui.view,arch_db:purchase_tco.purchase_tco_report
+msgid "Best Price"
+msgstr "Meilleur prix"
+
+#. module: purchase_tco
+#: model_terms:ir.ui.view,arch_db:purchase_tco.view_tender_order_form
+msgid "Compare offers"
+msgstr "Comparer les offres"
+
+#. module: purchase_tco
+#: model_terms:ir.ui.view,arch_db:purchase_tco.view_tender_order_form
 msgid "Confirm"
 msgstr "Confirmer"
 
 #. module: purchase_tco
-#: model:ir.ui.view,arch_db:purchase_tco.purchase_tco_report
-msgid "Transport Cost"
-msgstr "Coût Transport"
-
-#. module: purchase_tco
-#: model:ir.ui.view,arch_db:purchase_tco.purchase_tco_report
-msgid "Cost of transport if applicable"
-msgstr "Coût du transport si applicable"
-
-#. module: purchase_tco
-#: model:ir.model.fields,field_description:purchase_tco.field_purchase_tco_tender_order_create_uid
+#: model:ir.model.fields,field_description:purchase_tco.field_tender_order__create_uid
+#: model:ir.model.fields,field_description:purchase_tco.field_valuation_coefficient__create_uid
+#: model:ir.model.fields,field_description:purchase_tco.field_valuation_factor__create_uid
+#: model:ir.model.fields,field_description:purchase_tco.field_valuation_value__create_uid
 msgid "Created by"
 msgstr "Créé par"
 
 #. module: purchase_tco
-#: model:ir.model.fields,field_description:purchase_tco.field_purchase_tco_tender_order_create_date
+#: model:ir.model.fields,field_description:purchase_tco.field_tender_order__create_date
+#: model:ir.model.fields,field_description:purchase_tco.field_valuation_coefficient__create_date
+#: model:ir.model.fields,field_description:purchase_tco.field_valuation_factor__create_date
+#: model:ir.model.fields,field_description:purchase_tco.field_valuation_value__create_date
 msgid "Created on"
 msgstr "Créé le"
 
 #. module: purchase_tco
-#: model:ir.ui.view,arch_db:purchase_tco.purchase_tco_report
-msgid "PO N°"
-msgstr "DA N°"
-
-#. module: purchase_tco
-#: model:ir.model.fields,field_description:purchase_tco.field_purchase_tco_tender_order_date
-#: model:ir.ui.view,arch_db:purchase_tco.purchase_tco_report
+#: model:ir.model.fields,field_description:purchase_tco.field_tender_order__date
+#: model_terms:ir.ui.view,arch_db:purchase_tco.purchase_tco_report
 msgid "Date"
 msgstr "Date "
 
 #. module: purchase_tco
-#: model:ir.model.fields,field_description:purchase_tco.field_purchase_tco_tender_order_display_name
-#: model:ir.model.fields,field_description:purchase_tco.field_report_purchase_tco_purchase_tco_report_display_name
+#: model:ir.model.fields,field_description:purchase_tco.field_report_purchase_tco_purchase_tco_report__display_name
+#: model:ir.model.fields,field_description:purchase_tco.field_tender_order__display_name
+#: model:ir.model.fields,field_description:purchase_tco.field_valuation_coefficient__display_name
+#: model:ir.model.fields,field_description:purchase_tco.field_valuation_factor__display_name
+#: model:ir.model.fields,field_description:purchase_tco.field_valuation_value__display_name
 msgid "Display Name"
-msgstr "Nom à afficher"
+msgstr "Nom affiché"
 
 #. module: purchase_tco
-#: model:ir.ui.view,arch_db:purchase_tco.purchase_tco_report
-msgid "Deadline"
-msgstr "Délais"
+#: model_terms:ir.ui.view,arch_db:purchase_tco.view_tender_order_form
+msgid "Evaluation"
+msgstr "Évaluation"
 
 #. module: purchase_tco
-#: model:ir.model.fields,field_description:purchase_tco.field_purchase_tco_tender_order_id
-#: model:ir.model.fields,field_description:purchase_tco.field_report_purchase_tco_purchase_tco_report_id
+#: model:ir.model.fields,field_description:purchase_tco.field_valuation_coefficient__valuation_factor_id
+#: model:ir.model.fields,field_description:purchase_tco.field_valuation_value__valuation_factor_id
+msgid "Factor"
+msgstr "Facteur"
+
+#. module: purchase_tco
+#: code:addons/purchase_tco/models/valuation.py:38
+#: sql_constraint:valuation.factor:0
+#, python-format
+msgid "Factor name must be unique !"
+msgstr "Le nom du facteur doit être unique !"
+
+#. module: purchase_tco
+#: code:addons/purchase_tco/models/valuation.py:28
+#: sql_constraint:valuation.value:0
+#, python-format
+msgid "Factor valuation must be unique per purchase order!"
+msgstr "La valorisation des facteurs doit être unique par commande!"
+
+#. module: purchase_tco
+#: code:addons/purchase_tco/models/valuation.py:15
+#: sql_constraint:valuation.coefficient:0
+#, python-format
+msgid "Factor valuation must be unique per tender order!"
+msgstr "La valorisation des facteurs doit être unique par ordre d’achat."
+
+#. module: purchase_tco
+#: model_terms:ir.ui.view,arch_db:purchase_tco.purchase_tco_report
+msgid "Factors"
+msgstr "Facteurs"
+
+#. module: purchase_tco
+#: model:ir.model.fields,field_description:purchase_tco.field_tender_order__message_follower_ids
+msgid "Followers"
+msgstr "Abonnés"
+
+#. module: purchase_tco
+#: model:ir.model.fields,field_description:purchase_tco.field_tender_order__message_channel_ids
+msgid "Followers (Channels)"
+msgstr "Abonnés (Canaux)"
+
+#. module: purchase_tco
+#: model:ir.model.fields,field_description:purchase_tco.field_tender_order__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Abonnés (Partenaires)"
+
+#. module: purchase_tco
+#: model_terms:ir.ui.view,arch_db:purchase_tco.purchase_tco_report
+msgid "Global Mark"
+msgstr "Note globale"
+
+#. module: purchase_tco
+#: model:ir.model.fields,field_description:purchase_tco.field_report_purchase_tco_purchase_tco_report__id
+#: model:ir.model.fields,field_description:purchase_tco.field_tender_order__id
+#: model:ir.model.fields,field_description:purchase_tco.field_valuation_coefficient__id
+#: model:ir.model.fields,field_description:purchase_tco.field_valuation_factor__id
+#: model:ir.model.fields,field_description:purchase_tco.field_valuation_value__id
 msgid "ID"
-msgstr "ID"
+msgstr ""
 
 #. module: purchase_tco
-#: model:ir.ui.view,arch_db:purchase_tco.purchase_tco_report
+#: model_terms:ir.ui.view,arch_db:purchase_tco.purchase_tco_report
 msgid "ITEM"
-msgstr "ITEM"
+msgstr "ARTICLE"
 
 #. module: purchase_tco
-#: model:ir.ui.view,arch_db:purchase_tco.purchase_tco_report
-msgid "Budget Impact"
-msgstr "Impact Budget"
+#: model:ir.model.fields,help:purchase_tco.field_tender_order__message_unread
+msgid "If checked new messages require your attention."
+msgstr "Si coché, de nouveaux messages demandent votre attention."
 
 #. module: purchase_tco
-#: model:ir.ui.view,arch_db:purchase_tco.purchase_tco_report
-msgid "Days"
-msgstr "Jours"
+#: model:ir.model.fields,help:purchase_tco.field_tender_order__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Si coché, de nouveaux messages demandent votre attention."
 
 #. module: purchase_tco
-#: model:ir.ui.view,arch_db:purchase_tco.purchase_tco_report
+#: model:ir.model.fields,help:purchase_tco.field_tender_order__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Si actif, certains messages ont une erreur de livraison."
+
+#. module: purchase_tco
+#: model:ir.model.fields,field_description:purchase_tco.field_purchase_order_line__initial_price
+msgid "Initial Price"
+msgstr "Prix initial"
+
+#. module: purchase_tco
+#: model:ir.model.fields,field_description:purchase_tco.field_tender_order__message_is_follower
+msgid "Is Follower"
+msgstr "Est un abonné"
+
+#. module: purchase_tco
+#: model_terms:ir.ui.view,arch_db:purchase_tco.purchase_tco_report
 msgid "LABEL"
-msgstr "DESIGNATION"
+msgstr "ÉTIQUETTE"
 
 #. module: purchase_tco
-#: model:ir.model.fields,field_description:purchase_tco.field_purchase_tco_tender_order___last_update
-#: model:ir.model.fields,field_description:purchase_tco.field_report_purchase_tco_purchase_tco_report___last_update
+#: model:ir.model.fields,field_description:purchase_tco.field_report_purchase_tco_purchase_tco_report____last_update
+#: model:ir.model.fields,field_description:purchase_tco.field_tender_order____last_update
+#: model:ir.model.fields,field_description:purchase_tco.field_valuation_coefficient____last_update
+#: model:ir.model.fields,field_description:purchase_tco.field_valuation_factor____last_update
+#: model:ir.model.fields,field_description:purchase_tco.field_valuation_value____last_update
 msgid "Last Modified on"
 msgstr "Dernière modification le"
 
 #. module: purchase_tco
-#: model:ir.model.fields,field_description:purchase_tco.field_purchase_tco_tender_order_write_uid
+#: model:ir.model.fields,field_description:purchase_tco.field_tender_order__write_uid
+#: model:ir.model.fields,field_description:purchase_tco.field_valuation_coefficient__write_uid
+#: model:ir.model.fields,field_description:purchase_tco.field_valuation_factor__write_uid
+#: model:ir.model.fields,field_description:purchase_tco.field_valuation_value__write_uid
 msgid "Last Updated by"
 msgstr "Dernière mise à jour par"
 
 #. module: purchase_tco
-#: model:ir.model.fields,field_description:purchase_tco.field_purchase_tco_tender_order_write_date
+#: model:ir.model.fields,field_description:purchase_tco.field_tender_order__write_date
+#: model:ir.model.fields,field_description:purchase_tco.field_valuation_coefficient__write_date
+#: model:ir.model.fields,field_description:purchase_tco.field_valuation_factor__write_date
+#: model:ir.model.fields,field_description:purchase_tco.field_valuation_value__write_date
 msgid "Last Updated on"
 msgstr "Dernière mise à jour le"
 
 #. module: purchase_tco
-#: code:addons/purchase_tco/models/tender_order.py:34
+#: model:ir.model.fields,field_description:purchase_tco.field_tender_order__message_main_attachment_id
+msgid "Main Attachment"
+msgstr "Pièce jointe principale"
+
+#. module: purchase_tco
+#: model:ir.model.fields,field_description:purchase_tco.field_valuation_value__value
+msgid "Mark"
+msgstr "Note"
+
+#. module: purchase_tco
+#: model:ir.model.fields,field_description:purchase_tco.field_tender_order__message_has_error
+msgid "Message Delivery error"
+msgstr "Erreur d'envoi du message"
+
+#. module: purchase_tco
+#: model:ir.model.fields,field_description:purchase_tco.field_tender_order__message_ids
+msgid "Messages"
+msgstr "Messages"
+
+#. module: purchase_tco
+#: model:ir.model.fields,field_description:purchase_tco.field_valuation_factor__name
+msgid "Name"
+msgstr "Nom"
+
+#. module: purchase_tco
+#: model:ir.model.fields,field_description:purchase_tco.field_tender_order__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Date limite de l'Activité à Venir"
+
+#. module: purchase_tco
+#: model:ir.model.fields,field_description:purchase_tco.field_tender_order__activity_summary
+msgid "Next Activity Summary"
+msgstr "Résumé d'activité suivant"
+
+#. module: purchase_tco
+#: model:ir.model.fields,field_description:purchase_tco.field_tender_order__activity_type_id
+msgid "Next Activity Type"
+msgstr "Type d'Activités à Venir"
+
+#. module: purchase_tco
+#: code:addons/purchase_tco/models/tender_order.py:48
 #, python-format
 msgid "No price request is selected !"
 msgstr "Aucune demande de prix n'est sélectionnée !"
 
 #. module: purchase_tco
-#: model:ir.ui.view,arch_db:purchase_tco.purchase_tco_report
-msgid "CDC N°"
-msgstr "N° CDC"
+#: model:ir.model.fields,field_description:purchase_tco.field_tender_order__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Nombre d'actions"
 
 #. module: purchase_tco
-#: model:ir.ui.view,arch_db:purchase_tco.view_tender_order_form
+#: model:ir.model.fields,field_description:purchase_tco.field_tender_order__message_has_error_counter
+msgid "Number of error"
+msgstr "Nombre d'erreurs"
+
+#. module: purchase_tco
+#: model:ir.model.fields,help:purchase_tco.field_tender_order__message_needaction_counter
+msgid "Number of messages which requires an action"
+msgstr "Nombre de messages exigeant une action"
+
+#. module: purchase_tco
+#: model:ir.model.fields,help:purchase_tco.field_tender_order__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Nombre de messages avec des erreurs d'envoi"
+
+#. module: purchase_tco
+#: model:ir.model.fields,help:purchase_tco.field_tender_order__message_unread_counter
+msgid "Number of unread messages"
+msgstr "Nombre de messages non lus"
+
+#. module: purchase_tco
+#: model:ir.actions.report,name:purchase_tco.purchase_tco_pdf
+msgid "Offer comparison table"
+msgstr "Tableau de comparaison des offres"
+
+#. module: purchase_tco
+#: selection:tender.order,activity_state:0
+msgid "Overdue"
+msgstr "En retard"
+
+#. module: purchase_tco
+#: model_terms:ir.ui.view,arch_db:purchase_tco.purchase_tco_report
+msgid "PO N°"
+msgstr "BC N°"
+
+#. module: purchase_tco
+#: selection:tender.order,activity_state:0
+msgid "Planned"
+msgstr "Prévue"
+
+#. module: purchase_tco
+#: model_terms:ir.ui.view,arch_db:purchase_tco.view_tender_order_form
 msgid "Print"
 msgstr "Imprimer"
 
 #. module: purchase_tco
-#: model:ir.ui.view,arch_db:purchase_tco.view_tender_order_form
+#: model_terms:ir.ui.view,arch_db:purchase_tco.view_tender_order_form
 msgid "Print Orders"
-msgstr "Impression de commandes"
+msgstr "impression de commandes"
 
 #. module: purchase_tco
-#: model:ir.model.fields,field_description:purchase_tco.field_purchase_order_line_initial_price
-msgid "Initial Price"
-msgstr "Prix Initial"
+#: model:ir.model.fields,field_description:purchase_tco.field_purchase_order__proc_order_id
+msgid "Procurement order"
+msgstr "commande d'approvisionnement"
 
 #. module: purchase_tco
-#: model:ir.ui.view,arch_db:purchase_tco.purchase_tco_report
-msgid "Total Prix HT"
-msgstr "Prix Total HT"
-
-#. module: purchase_tco
-#: model:ir.model.fields,field_description:purchase_tco.field_purchase_tco_tender_order_procurement_ids
+#: model:ir.model.fields,field_description:purchase_tco.field_tender_order__procurement_ids
 msgid "Procurements"
-msgstr "Procurements"
+msgstr "Approvisionnements"
 
 #. module: purchase_tco
 #: model:ir.model,name:purchase_tco.model_purchase_order
 msgid "Purchase Order"
-msgstr "Demande d'Achat"
+msgstr "Commande fournisseur"
 
 #. module: purchase_tco
 #: model:ir.model,name:purchase_tco.model_purchase_order_line
 msgid "Purchase Order Line"
-msgstr "Ligne de demande d'achat"
+msgstr "Ligne de commande d'achat"
 
 #. module: purchase_tco
-#: model:ir.model.fields,field_description:purchase_tco.field_purchase_tco_tender_order_purchase_order_ids
-#: model:ir.ui.view,arch_db:purchase_tco.view_tender_order_form
+#: model:ir.model.fields,field_description:purchase_tco.field_tender_order__purchase_order_ids
+#: model_terms:ir.ui.view,arch_db:purchase_tco.view_tender_order_form
 msgid "Purchase Orders"
 msgstr "Bon de commande"
 
 #. module: purchase_tco
-#: model:ir.ui.view,arch_db:purchase_tco.purchase_tco_report
-msgid "QUANTITY"
-msgstr "QUANTITE"
+#: model:ir.model.fields,field_description:purchase_tco.field_valuation_value__purchase_order_id
+msgid "Purchase order"
+msgstr "Bon de commande"
 
 #. module: purchase_tco
-#: model:ir.model.fields,field_description:purchase_tco.field_purchase_tco_tender_order_name
+#: model_terms:ir.ui.view,arch_db:purchase_tco.purchase_tco_report
+msgid "QUANTITY"
+msgstr "QUANTITÉ"
+
+#. module: purchase_tco
+#: model:ir.model.fields,field_description:purchase_tco.field_tender_order__name
 msgid "Reference"
 msgstr "Référence"
 
 #. module: purchase_tco
-#: model:ir.ui.view,arch_db:purchase_tco.purchase_tco_report
-msgid "Structure"
-msgstr "Structure"
+#: model:ir.model.fields,field_description:purchase_tco.field_tender_order__activity_user_id
+msgid "Responsible User"
+msgstr "Responsable"
 
 #. module: purchase_tco
-#: model:ir.ui.view,arch_db:purchase_tco.purchase_tco_report
+#: model:ir.model.fields,help:purchase_tco.field_tender_order__activity_state
+msgid "Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr "Statut basé sur les activités\n"
+"En retard : la date d'échéance est déjà dépassée\n"
+"Aujourd'hui : la date d'activité est aujourd'hui\n"
+"Planifiée : activités futures"
+
+#. module: purchase_tco
+#: model_terms:ir.ui.view,arch_db:purchase_tco.purchase_tco_report
+msgid "Suppliers"
+msgstr "Fournisseurs"
+
+#. module: purchase_tco
+#: model_terms:ir.ui.view,arch_db:purchase_tco.purchase_tco_report
 msgid "TOTAL"
 msgstr "TOTAL"
 
 #. module: purchase_tco
-#: model:ir.ui.view,arch_db:purchase_tco.purchase_tco_report
-msgid "TTC Rendu"
-msgstr "TTC Rendu"
-
-#. module: purchase_tco
-#: model:ir.ui.view,arch_db:purchase_tco.purchase_tco_report
-msgid "TVA 19%"
-msgstr "TVA 19%"
-
-#. module: purchase_tco
 #: model:ir.actions.act_window,name:purchase_tco.action_tender_order_view
 #: model:ir.ui.menu,name:purchase_tco.menu_tender_order
-#: model:ir.ui.view,arch_db:purchase_tco.view_tender_order_form
+#: model_terms:ir.ui.view,arch_db:purchase_tco.view_tender_order_form
 msgid "Tender Order"
 msgstr "Appel d'offre"
 
 #. module: purchase_tco
-#: model:ir.ui.view,arch_db:purchase_tco.purchase_tco_report
-msgid "Total TTC"
-msgstr "Total TTC"
+#: model:ir.model.fields,field_description:purchase_tco.field_valuation_coefficient__tender_order_id
+msgid "Tender order"
+msgstr "Appel d'offre"
 
 #. module: purchase_tco
-#: model:ir.ui.view,arch_db:purchase_tco.purchase_tco_report
+#: selection:tender.order,activity_state:0
+msgid "Today"
+msgstr "Aujourd'hui"
+
+#. module: purchase_tco
+#: model_terms:ir.ui.view,arch_db:purchase_tco.purchase_tco_report
 msgid "UP"
 msgstr "PU"
 
 #. module: purchase_tco
-#: model:ir.ui.view,arch_db:purchase_tco.view_tender_order_tree
-msgid "description"
-msgstr "description"
+#: model:ir.model.fields,field_description:purchase_tco.field_tender_order__message_unread
+msgid "Unread Messages"
+msgstr "Messages non lus"
 
 #. module: purchase_tco
-#: model:ir.model,name:purchase_tco.model_purchase_tco_tender_order
-msgid "purchase_tco.tender.order"
-msgstr "purchase_tco.tender.order"
+#: model:ir.model.fields,field_description:purchase_tco.field_tender_order__message_unread_counter
+msgid "Unread Messages Counter"
+msgstr "Compteur de messages non lus"
+
+#. module: purchase_tco
+#: model:ir.model.fields,field_description:purchase_tco.field_purchase_order__valuation_value_ids
+#: model_terms:ir.ui.view,arch_db:purchase_tco.purchase_order_form_inherit
+msgid "Valuation"
+msgstr "Évaluation"
+
+#. module: purchase_tco
+#: model:ir.model.fields,field_description:purchase_tco.field_tender_order__valuation_coefficient_ids
+msgid "Valuations"
+msgstr "Évaluations"
+
+#. module: purchase_tco
+#: model:ir.model.fields,field_description:purchase_tco.field_tender_order__website_message_ids
+msgid "Website Messages"
+msgstr "Messages du site web"
+
+#. module: purchase_tco
+#: model:ir.model.fields,help:purchase_tco.field_tender_order__website_message_ids
+msgid "Website communication history"
+msgstr "Historique de communication du site web"
+
+#. module: purchase_tco
+#: model:ir.model.fields,field_description:purchase_tco.field_valuation_coefficient__coefficient
+msgid "coefficient"
+msgstr "coefficient"
+
+#. module: purchase_tco
+#: model_terms:ir.ui.view,arch_db:purchase_tco.view_tender_order_tree
+msgid "description"
+msgstr ""
+
+#. module: purchase_tco
+#: model_terms:ir.ui.view,arch_db:purchase_tco.purchase_order_form_inherit
+msgid "lignes"
+msgstr ""
 
 #. module: purchase_tco
 #: model:ir.model,name:purchase_tco.model_report_purchase_tco_purchase_tco_report
 msgid "report.purchase_tco.purchase_tco_report"
-msgstr "report.purchase_tco.purchase_tco_report"
+msgstr ""
+
+#. module: purchase_tco
+#: model:ir.model,name:purchase_tco.model_tender_order
+msgid "tender.order"
+msgstr ""
+
+#. module: purchase_tco
+#: model:ir.model,name:purchase_tco.model_valuation_coefficient
+msgid "valuation.coefficient"
+msgstr ""
+
+#. module: purchase_tco
+#: model:ir.model,name:purchase_tco.model_valuation_factor
+msgid "valuation.factor"
+msgstr ""
+
+#. module: purchase_tco
+#: model:ir.model,name:purchase_tco.model_valuation_value
+msgid "valuation.value"
+msgstr ""
 

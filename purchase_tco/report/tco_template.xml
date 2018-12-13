@@ -178,7 +178,7 @@
                             </table>
                         </div>
                         <div>
-                            <table class="valuation">
+                            <table class="valuation" t-if="valuations">
                                 <thead>
                                     <tr>
                                         <th class="teal" colspan="1" rowspan="2">Suppliers</th>
@@ -194,15 +194,17 @@
                                 </thead>
                                 <tbody>
                                     <t t-foreach="suppliers" t-as="supplier">
-                                        <tr t-attf-class="#{'colorized' if valuations[supplier.id]['is_best'] else ''}">
-                                            <td>
-                                                <span t-esc="supplier.name"/>
-                                            </td>
-                                            <t t-foreach="factors" t-as="factor">
-                                                <td t-esc="'%.2f'%valuations[supplier.id][factor.valuation_factor_id.id]"/>
-                                            </t>
-                                            <td t-esc="valuations[supplier.id]['global_mark']"/>
-                                        </tr>
+                                        <t t-if="valuations.get(supplier.id)">
+                                            <tr t-attf-class="#{'colorized' if valuations[supplier.id]['is_best'] else ''}">
+                                                <td>
+                                                    <span t-esc="supplier.name"/>
+                                                </td>
+                                                <t t-foreach="factors" t-as="factor">
+                                                    <td t-esc="'%.2f'%valuations[supplier.id][factor.valuation_factor_id.id]"/>
+                                                </t>
+                                                <td t-esc="'%.2f'%valuations[supplier.id]['global_mark']"/>
+                                            </tr>
+                                        </t>
                                     </t>
                                 </tbody>
                             </table>
