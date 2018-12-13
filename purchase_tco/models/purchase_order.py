@@ -10,7 +10,7 @@ class PurchaseOrder(models.Model):
         return self.env.ref('purchase.report_purchase_quotation').report_action(docids=[self.id])
 
     proc_order_id = fields.Many2many("internal.procurement.order",
-                                     string="Demande d'approvisionnement",
+                                     string="Procurement order",
                                      domain=[('state', '=', 'all_done')],
                                      default=lambda self: self._context.get('proc_order_id')[0][2] if self._context.get(
                                          'proc_order_id') else False)

@@ -1,15 +1,13 @@
 # -*- coding: utf-8 -*-
 {
-    'name': "Purchase Tco",
+    'name': "Purchase offer comparison table",
 
     'summary': """
-        This module allows print of TCO
         """,
-
     'author': "Osis",
     'website': "http://www.osis.dz",
     'category': 'Purchase',
-    'version': '0.1',
+    'version': '12.0.1',
 
     'depends': ['internal_proc_order'],
     'data': [

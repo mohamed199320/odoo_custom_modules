@@ -8,14 +8,14 @@
 					<header>
 						<button string="Confirmer" name="make_confirm" states="open" type="object" class="oe_highlight"/>
 						<button string="Traiter" name="make_treated" states="all_done" type="object" class="oe_highlight"/>
-						<button groups="purchase.group_purchase_manager" string="Validation Achat"
+						<button groups="purchase.group_purchase_manager" string="Validation"
 								attrs="{'invisible': ['|', ('current_user_can_approve', '=', False), ('state', '!=', 'confirmed')]}"
 								name="make_done" type="object" class="oe_highlight"/>
 						<button groups="internal_proc_order.group_internal_pdg_order_manager"
-								string="Vaidation PDG" name="make_all_done" type="object"
+								string="Vaidation Finale" name="make_all_done" type="object"
 								attrs="{'invisible': ['|', ('is_dg', '=', False), ('state', '!=', 'done')]}"
 								class="oe_highlight"/>
-						<field name="state" widget="statusbar" />
+						<field name="state" widget="statusbar" statusbar_visible="open,confirmed,all_done,treated"/>
 					</header>
 					<sheet>
 						<h1>

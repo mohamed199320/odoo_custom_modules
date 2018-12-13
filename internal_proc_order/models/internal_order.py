@@ -52,8 +52,8 @@ class InternalProcurementOrder(models.Model):
     order_line = fields.One2many("internal.procurement.order.line", "order_id", "Lines")
     section = fields.Many2one("hr.department", "Section", required=True)
     state = fields.Selection(
-        [('open', 'Ouverte'), ('confirmed', 'Confirmée'), ('done', 'Approuvée par le Service Achat'),
-         ('all_done', 'Approuvée par le Directeur Générale'), ('treated', u'Traitées')], string='Etat', default="open",
+        [('open', 'Ouverte'), ('confirmed', 'Confirmée'), ('done', 'Approuvée'),
+         ('all_done', 'Approuvée'), ('treated', u'Traitées')], string='Etat', default="open",
         required=True, readonly=True, index=True, track_visibility='onchange', copy=False)
     note = fields.Text('Notes')
     utilisation = fields.Text("Utilisation")
@@ -72,7 +72,7 @@ class InternalProcurementOrder(models.Model):
 
     @api.multi
     def make_confirm(self):
-        if self.env.user.id == self.user_demandeur_id:
+        if self.env.user != self.user_demandeur_id:
             raise exceptions.Warning("Seul le demandeur peut valider la demande")
         self.state = "confirmed"
         return True
