@@ -1,0 +1,25 @@
+# -*- coding: utf-8 -*-
+
+from odoo import models, fields, api, _
+
+
+class StockQuant(models.Model):
+    _inherit = "stock.quant"
+
+    expiry_state = fields.Selection(
+        selection=[('expired', 'Expired'),
+                   ('alert', 'In alert'),
+                   ('normal', 'Normal'),
+                   ('to_remove', 'To remove'),
+                   ('best_before', 'After the best before')],
+        string="Expiry State",
+        compute="get_lot_state",
+        store=True,
+    )
+
+    @api.multi
+    @api.depends('lot_id.life_date')
+    def get_lot_state(self):
+        for quant in self:
+            quant.expiry_state = self.env['stock.production.lot']._get_status(
+                quant.mapped('lot_id'))

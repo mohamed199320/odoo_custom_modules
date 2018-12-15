@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_product_quality_manager,product_quality_ls.product_quality_ls,model_alerted_user,stock.group_stock_manager,1,1,1,0
