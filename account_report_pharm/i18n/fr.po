@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 12.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2018-12-10 22:15+0000\n"
-"PO-Revision-Date: 2018-12-10 22:15+0000\n"
+"POT-Creation-Date: 2018-12-12 22:19+0000\n"
+"PO-Revision-Date: 2018-12-12 22:19+0000\n"
 "Last-Translator: <>\n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -31,7 +31,7 @@ msgstr ", Expiration:"
 msgid "<b>HEREBY ORDERS THIS INVOICE AT:</b>\n"
 "                <br/>"
 msgstr "<b>ARRETE LA PRESENETE FACTURE A LA SOMME DE :</b>\n"
-"                <br/>
+"                <br/"
 
 #. module: account_report_pharm
 #: model_terms:ir.ui.view,arch_db:account_report_pharm.report_invoice_document_inherit
@@ -41,7 +41,7 @@ msgstr ""
 
 #. module: account_report_pharm
 #: model_terms:ir.ui.view,arch_db:account_report_pharm.report_invoice_document_inherit
-msgid "<span groups=\"account.group_show_line_subtotals_tax_excluded\">Amount</span>\n"
+msgid "<span groups=\"account.group_show_line_subtotals_tax_excluded\">Amount Brut</span>\n"
 "                <span groups=\"account.group_show_line_subtotals_tax_included\">Total Price</span>"
 msgstr ""
 

@@ -16,8 +16,10 @@ class AccountInvoiceLine(models.Model):
 
     price_subtotal_brut = fields.Float(string='Amount', digits=dp.get_precision('Account'),
                                        store=True, readonly=True, compute='_compute_price_brut', default=0.0)
-    total_included = fields.Float(string='total_included', digits=dp.get_precision('Account'),
+    total_included = fields.Float(string='Total Included', digits=dp.get_precision('Account'),
                                   store=True, readonly=True, compute='_compute_price_brut', default=0.0)
+    discount_amount = fields.Float(string='Discount Amount', digits=dp.get_precision('Account'),
+                                   store=True, readonly=True, compute='_compute_price_brut', default=0.0)
 
     @api.depends('price_unit', 'discount', 'invoice_line_tax_ids', 'quantity',
                  'product_id', 'invoice_id.partner_id', 'invoice_id.currency_id')
@@ -31,6 +33,7 @@ class AccountInvoiceLine(models.Model):
                                                                   partner=invoice_line.invoice_id.partner_id)
             invoice_line.price_subtotal_brut = taxes['total_excluded']
             invoice_line.total_included = taxes['total_included']
+            invoice_line.discount_amount = invoice_line.price_subtotal_brut * invoice_line.discount / 100
             if invoice_line.invoice_id:
                 invoice_line.price_subtotal_brut = invoice_line.invoice_id.currency_id.round(
                     invoice_line.price_subtotal_brut)

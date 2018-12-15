@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 12.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2018-12-10 22:05+0000\n"
-"PO-Revision-Date: 2018-12-10 22:05+0000\n"
+"POT-Creation-Date: 2018-12-12 22:16+0000\n"
+"PO-Revision-Date: 2018-12-12 22:16+0000\n"
 "Last-Translator: <>\n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -21,9 +21,19 @@ msgid "Amount"
 msgstr "Montant"
 
 #. module: stock_account_pharm
+#: model:ir.model.fields,field_description:stock_account_pharm.field_account_invoice__amount_ht
+msgid "Amount HT"
+msgstr "Montant HT"
+
+#. module: stock_account_pharm
 #: model:ir.model.fields,field_description:stock_account_pharm.field_account_invoice__amount_discount
 msgid "Discount"
 msgstr "Remise"
+
+#. module: stock_account_pharm
+#: model:ir.model.fields,field_description:stock_account_pharm.field_account_invoice_line__discount_amount
+msgid "Discount Amount"
+msgstr "Montant de la Réduction"
 
 #. module: stock_account_pharm
 #: model:ir.model.fields,field_description:stock_account_pharm.field_account_invoice__amount_without_tax
@@ -35,6 +45,12 @@ msgstr "Hors Taxe"
 #: model:product.template,name:stock_account_pharm.extra_discount_product_product_template
 msgid "Extra Discount"
 msgstr "Remise supp."
+
+#. module: stock_account_pharm
+#: model:product.product,name:stock_account_pharm.extra_discount_product_taxed
+#: model:product.template,name:stock_account_pharm.extra_discount_product_taxed_product_template
+msgid "Extra Discount (Taxed)"
+msgstr "Remise supplimentaire (Avec Taxe)"
 
 #. module: stock_account_pharm
 #: model:ir.model.fields,field_description:stock_account_pharm.field_account_invoice__amount_global_discount
@@ -85,7 +101,12 @@ msgstr "Mouvement du stock"
 #. module: stock_account_pharm
 #: model:ir.model.fields,field_description:stock_account_pharm.field_account_invoice__picking_ids
 msgid "Stock pickings"
-msgstr ""
+msgstr "Mouvement de stock"
+
+#. module: stock_account_pharm
+#: model:ir.model.fields,field_description:stock_account_pharm.field_account_invoice_line__total_included
+msgid "Total Included"
+msgstr "Total avec taxes"
 
 #. module: stock_account_pharm
 #: model:ir.model,name:stock_account_pharm.model_stock_picking
@@ -94,7 +115,9 @@ msgstr "Transfert"
 
 #. module: stock_account_pharm
 #: model:product.product,uom_name:stock_account_pharm.extra_discount_product
+#: model:product.product,uom_name:stock_account_pharm.extra_discount_product_taxed
 #: model:product.template,uom_name:stock_account_pharm.extra_discount_product_product_template
+#: model:product.template,uom_name:stock_account_pharm.extra_discount_product_taxed_product_template
 msgid "Unit(s)"
 msgstr "Unité(s)"
 
@@ -110,12 +133,9 @@ msgstr "Sans service"
 
 #. module: stock_account_pharm
 #: model:product.product,weight_uom_name:stock_account_pharm.extra_discount_product
+#: model:product.product,weight_uom_name:stock_account_pharm.extra_discount_product_taxed
 #: model:product.template,weight_uom_name:stock_account_pharm.extra_discount_product_product_template
+#: model:product.template,weight_uom_name:stock_account_pharm.extra_discount_product_taxed_product_template
 msgid "kg"
-msgstr ""
-
-#. module: stock_account_pharm
-#: model:ir.model.fields,field_description:stock_account_pharm.field_account_invoice_line__total_included
-msgid "total_included"
 msgstr ""
 

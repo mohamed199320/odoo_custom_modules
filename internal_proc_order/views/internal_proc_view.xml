@@ -34,7 +34,6 @@
 							<page string="Articles">
 								<field name="order_line" nolabel="1">
 									<tree editable="bottom" string="Articles">
-										<field name="attachement"/>
 										<field name="product_id"/>
 										<field name="description"/>
 										<field name="qty_uom"/>
