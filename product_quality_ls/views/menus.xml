@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <menuitem id="quality_menu_root" name="Quality" sequence="30"/>
+
+        <menuitem id="configuration_quality_menu"
+                  action="action_list_alerted_users"
+                  name="Configuration"
+                  parent="quality_menu_root"
+                  sequence="2"
+                  groups="stock.group_stock_manager"
+        />
+
+        <menuitem id="lot_menu_root"
+                  name="Stock"
+                  parent="quality_menu_root"
+                  sequence="1"/>
+
+        <menuitem id="normal_stock_menu"
+                  action="action_production_normal_stock"
+                  name="Normal stock"
+                  parent="lot_menu_root"
+                  sequence="1"/>
+
+        <menuitem id="expired_stock_menu"
+                  action="action_production_stock_expired"
+                  name="Expired stock"
+                  parent="lot_menu_root"
+                  sequence="2"/>
+
+        <menuitem id="alert_expiry_stock_menu"
+                  action="action_production_alert_expiry_stock"
+                  name="Alert expiry stock"
+                  parent="lot_menu_root"
+                  sequence="3"/>
+
+        <menuitem id="remove_stock_menu"
+                  action="action_production_stock_to_remove"
+                  name="Stock to remove"
+                  parent="lot_menu_root"
+                  sequence="4"/>
+
+        <menuitem id="best_before_stock_menu"
+                  action="action_production_best_before_expiry_stock"
+                  name="Best before expiry stock"
+                  parent="lot_menu_root"
+                  sequence="5"/>
+    </data>
+</odoo>

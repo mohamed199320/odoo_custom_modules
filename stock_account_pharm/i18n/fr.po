@@ -138,7 +138,6 @@ msgstr "Sans service"
 msgid "kg"
 msgstr ""
 
-=======
 #. module: audit_pharm
 #: model:ir.ui.menu,name:audit_pharm.audit_log_menu_root
 msgid "Audit"
@@ -374,3 +373,5 @@ msgid "or"
 msgstr "ou"
 
 >>>>>>> master
+=======
+>>>>>>> 3d786584476cc5c80986ca72695193abe84dd9eb

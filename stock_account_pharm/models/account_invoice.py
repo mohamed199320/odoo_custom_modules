@@ -105,12 +105,3 @@ class AccountInvoice(models.Model):
         self.ensure_one()
         return self.env['stock.picking'].search([('invoice_id', '=', self.id)], limit=1)
 
-    @api.multi
-    def compute_picking_ids(self):
-        for invoice in self:
-            orders = self.env['sale.order'].search([]).filtered(lambda so: invoice in so.invoice_ids)
-            if not orders:
-                orders = self.env['purchase.order'].search([]).filtered(lambda po: invoice in po.invoice_ids)
-
-            invoice.picking_ids = orders.mapped('picking_ids').filtered(lambda pick: pick.state != 'cancel')
-
