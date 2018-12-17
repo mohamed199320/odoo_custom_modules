@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <menuitem
+                name="Liberation Lot"
+                id="liberation_lot_menu"
+                parent="product_quality.quality_menu_root"
+                sequence="2"
+        />
+
+        <menuitem
+                name="Liberation Lot PF"
+                id="liberation_lot_pf_menu"
+                parent="liberation_lot_menu"
+                action="action_liberation_pf"
+                sequence="1"
+        />
+
+        <menuitem
+                name="Liberation Lot MP"
+                id="liberation_lot_mp_menu"
+                parent="liberation_lot_menu"
+                action="action_liberation_mp"
+                sequence="2"
+        />
+    </data>
+</odoo>
