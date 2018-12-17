@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+         <record model="ir.ui.view" id="quant_expiry_tree_view">
+            <field name="name">quant.expiry.tree.view</field>
+            <field name="model">stock.quant</field>
+            <field name="inherit_id" ref="stock.view_stock_quant_tree"/>
+            <field name="arch" type="xml">
+                 <field name="quantity" position="after">
+                    <field name="expiry_state"/>
+                </field>
+                <xpath expr="//tree" position="attributes">
+                    <attribute name="decoration-muted">expiry_state == 'best_before'</attribute>
+                    <attribute name="decoration-danger">expiry_state == 'expired'</attribute>
+                    <attribute name="decoration-info">expiry_state == 'normal'</attribute>
+                    <attribute name="decoration-primary">expiry_state == 'to_remove'</attribute>
+                    <attribute name="decoration-warning">expiry_state == 'alert'</attribute>
+                </xpath>
+            </field>
+        </record>
+
+        <!--*************************** Expired ****************************-->
+        <record id="action_production_stock_expired" model="ir.actions.act_window">
+            <field name="name">Expired stock</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">stock.quant</field>
+            <field name="domain">[('expiry_state', '=', 'expired')]</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+        <!--***********************Normal*********************************** -->
+
+
+        <record id="action_production_normal_stock" model="ir.actions.act_window">
+            <field name="name">Normal stock</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">stock.quant</field>
+            <field name="domain">[('expiry_state','=','normal')]</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+        <!--****************************alert***********************************-->
+
+
+        <record id="action_production_alert_expiry_stock" model="ir.actions.act_window">
+            <field name="name">Alert expiry stock</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">stock.quant</field>
+            <field name="domain">[('expiry_state','=','alert')]</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+        <!--*******************************to remove ******************************-->
+
+
+        <record id="action_production_stock_to_remove" model="ir.actions.act_window">
+            <field name="name">Stock to remove</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">stock.quant</field>
+            <field name="domain">[('expiry_state','=','to_remove')]</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+        <!--***************************best before*******************-->
+
+
+        <record id="action_production_best_before_expiry_stock" model="ir.actions.act_window">
+            <field name="name">Best before expiry</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">stock.quant</field>
+            <field name="domain">[('expiry_state','=','best_before')]</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+    </data>
+</odoo>

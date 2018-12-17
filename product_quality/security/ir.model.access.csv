@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_product_quality_product_quality_manager,product_quality.product_quality,model_alerted_user,product_lot_pharm.quality_assurance_manager,1,1,1,0
+access_product_quality_product_quality_user,product_quality.product_quality,model_alerted_user,product_lot_pharm.quality_assurance_user,1,0,0,0

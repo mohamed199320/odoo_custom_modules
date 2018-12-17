@@ -1,0 +1,222 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+#	* product_quality
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 12.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2018-12-13 09:35+0000\n"
+"PO-Revision-Date: 2018-12-13 09:35+0000\n"
+"Last-Translator: <>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: product_quality
+#: selection:stock.production.lot,expiry_state:0
+#: selection:stock.quant,expiry_state:0
+msgid "After the best before"
+msgstr "A consomé avant"
+
+#. module: product_quality
+#: model:ir.actions.act_window,name:product_quality.action_production_alert_expiry_stock
+#: model:ir.ui.menu,name:product_quality.alert_expiry_stock_menu
+msgid "Alert expiry stock"
+msgstr "Stock en alerte d'expiration"
+
+#. module: product_quality
+#: model_terms:ir.ui.view,arch_db:product_quality.stock_alert_configuration_id
+msgid "Alerted users"
+msgstr "Utilisateurs avertis"
+
+#. module: product_quality
+#: model:ir.actions.act_window,name:product_quality.action_production_best_before_expiry_stock
+msgid "Best before expiry"
+msgstr "Meilleur avant expiration"
+
+#. module: product_quality
+#: model:ir.ui.menu,name:product_quality.best_before_stock_menu
+msgid "Best before expiry stock"
+msgstr "Meilleur avant la date d'expiration"
+
+#. module: product_quality
+#: model:ir.ui.menu,name:product_quality.configuration_quality_menu
+msgid "Configuration"
+msgstr "Configuration"
+
+#. module: product_quality
+#: code:addons/product_quality/models/alerted_user.py:82
+#: code:addons/product_quality/models/stock_production_lot.py:76
+#, python-format
+msgid "Cordially."
+msgstr "Cordialement"
+
+#. module: product_quality
+#: model:ir.model.fields,field_description:product_quality.field_alerted_user__create_uid
+msgid "Created by"
+msgstr "Créé par"
+
+#. module: product_quality
+#: model:ir.model.fields,field_description:product_quality.field_alerted_user__create_date
+msgid "Created on"
+msgstr "Créé le"
+
+#. module: product_quality
+#: code:addons/product_quality/models/alerted_user.py:79
+#: code:addons/product_quality/models/stock_production_lot.py:73
+#, python-format
+msgid "Dear user,"
+msgstr "Cher(e) utilisateur"
+
+#. module: product_quality
+#: model:ir.model.fields,field_description:product_quality.field_alerted_user__display_name
+msgid "Display Name"
+msgstr "Nom affiché"
+
+#. module: product_quality
+#: selection:stock.production.lot,expiry_state:0
+#: selection:stock.quant,expiry_state:0
+msgid "Expired"
+msgstr "Expiré"
+
+#. module: product_quality
+#: model:ir.actions.act_window,name:product_quality.action_production_stock_expired
+#: model:ir.ui.menu,name:product_quality.expired_stock_menu
+msgid "Expired stock"
+msgstr "Stock expiré"
+
+#. module: product_quality
+#: model:ir.model.fields,field_description:product_quality.field_stock_quant__expiry_state
+msgid "Expiry State"
+msgstr "État d'expiration"
+
+#. module: product_quality
+#: model:ir.model.fields,field_description:product_quality.field_stock_production_lot__expiry_state
+msgid "Expiry state"
+msgstr "État d'expiration"
+
+#. module: product_quality
+#: model:ir.model.fields,field_description:product_quality.field_alerted_user__id
+msgid "ID"
+msgstr ""
+
+#. module: product_quality
+#: selection:stock.production.lot,expiry_state:0
+#: selection:stock.quant,expiry_state:0
+msgid "In alert"
+msgstr "En alerte"
+
+#. module: product_quality
+#: model:ir.model.fields,field_description:product_quality.field_alerted_user____last_update
+msgid "Last Modified on"
+msgstr "Dernière modification le"
+
+#. module: product_quality
+#: model:ir.model.fields,field_description:product_quality.field_alerted_user__write_uid
+msgid "Last Updated by"
+msgstr "Dernière mise à jour par"
+
+#. module: product_quality
+#: model:ir.model.fields,field_description:product_quality.field_alerted_user__write_date
+msgid "Last Updated on"
+msgstr "Dernière mise à jour le"
+
+#. module: product_quality
+#: model:ir.model,name:product_quality.model_stock_production_lot
+msgid "Lot/Serial"
+msgstr "Lot/N° série"
+
+#. module: product_quality
+#: model:ir.model.fields,field_description:product_quality.field_alerted_user__name
+msgid "Name"
+msgstr "Nom"
+
+#. module: product_quality
+#: selection:stock.production.lot,expiry_state:0
+#: selection:stock.quant,expiry_state:0
+msgid "Normal"
+msgstr ""
+
+#. module: product_quality
+#: model:ir.actions.act_window,name:product_quality.action_production_normal_stock
+#: model:ir.ui.menu,name:product_quality.normal_stock_menu
+msgid "Normal stock"
+msgstr ""
+
+#. module: product_quality
+#: code:addons/product_quality/models/alerted_user.py:83
+#: code:addons/product_quality/models/stock_production_lot.py:77
+#, python-format
+msgid "Osis Team"
+msgstr "Équipe Osis"
+
+#. module: product_quality
+#: code:addons/product_quality/models/stock_production_lot.py:71
+#, python-format
+msgid "Product"
+msgstr "Produit"
+
+#. module: product_quality
+#: model:ir.ui.menu,name:product_quality.quality_menu_root
+msgid "Quality"
+msgstr "Qualité"
+
+#. module: product_quality
+#: model:ir.model,name:product_quality.model_stock_quant
+msgid "Quants"
+msgstr ""
+
+#. module: product_quality
+#: model:ir.ui.menu,name:product_quality.lot_menu_root
+msgid "Stock"
+msgstr ""
+
+#. module: product_quality
+#: model:ir.actions.act_window,name:product_quality.action_list_alerted_users
+msgid "Stock Expiry Alerted users"
+msgstr ""
+
+#. module: product_quality
+#: model:ir.actions.act_window,name:product_quality.action_production_stock_to_remove
+#: model:ir.ui.menu,name:product_quality.remove_stock_menu
+msgid "Stock to remove"
+msgstr "Stock à enlever"
+
+#. module: product_quality
+#: selection:stock.production.lot,expiry_state:0
+#: selection:stock.quant,expiry_state:0
+msgid "To remove"
+msgstr "à enlever"
+
+#. module: product_quality
+#: model:ir.model.fields,field_description:product_quality.field_alerted_user__users_ids
+msgid "Users"
+msgstr "Utilisateurs"
+
+#. module: product_quality
+#: code:addons/product_quality/models/alerted_user.py:80
+#: code:addons/product_quality/models/stock_production_lot.py:74
+#, python-format
+msgid "We would like to inform you that the following lots have expired"
+msgstr "Nous tenons à vous informer que les lots suivants ont expiré"
+
+#. module: product_quality
+#: model:ir.actions.server,name:product_quality.ir_cron_scheduler_mail_alert_ir_actions_server
+#: model:ir.cron,cron_name:product_quality.ir_cron_scheduler_mail_alert
+#: model:ir.cron,name:product_quality.ir_cron_scheduler_mail_alert
+msgid "alert mail scheduler"
+msgstr ""
+
+#. module: product_quality
+#: model:ir.model,name:product_quality.model_alerted_user
+msgid "alerted.user"
+msgstr ""
+
+#. module: product_quality
+#: model:ir.model.fields,field_description:product_quality.field_alerted_user__email
+msgid "email"
+msgstr ""
+
