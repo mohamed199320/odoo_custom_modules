@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 
-from odoo import models, api, _
 from datetime import timedelta
+
+from odoo import models, api
 
 
 class StockProductionLot(models.Model):
@@ -16,4 +17,3 @@ class StockProductionLot(models.Model):
                 days=self.product_id.removal_time)
             self.alert_date = self.life_date + timedelta(
                 days=self.product_id.alert_time)
-

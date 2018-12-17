@@ -8,12 +8,14 @@
     'depends': [
         'sale',
         'account',
+        'product_quality_ls',
+        'sale_stock',
     ],
 
     'description': """
     """,
     'data': [
-        'views/product_product_views.xml'
+        'views/sale_order_views.xml'
     ],
     'installable': True,
     'auto_install': False,

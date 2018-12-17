@@ -372,6 +372,3 @@ msgstr ""
 msgid "or"
 msgstr "ou"
 
->>>>>>> master
-=======
->>>>>>> 3d786584476cc5c80986ca72695193abe84dd9eb

@@ -313,8 +313,4 @@ msgstr "Valeur"
 msgid "procurement type"
 msgstr "Mode d'approvisionnement"
 
-#. module: product_pharm
-#: model:ir.model,name:product_pharm.model_product_edit_wizard
-msgid "product.edit.wizard"
-msgstr ""
 
