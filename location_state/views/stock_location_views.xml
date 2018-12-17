@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="stock_location_form_ext" model="ir.ui.view">
+            <field name="model">stock.location</field>
+            <field name="inherit_id" ref="stock.view_location_form"/>
+            <field name="arch" type="xml">
+                <field name="partner_id" position="before">
+                    <field name="type"/>
+                </field>
+            </field>
+        </record>
+    </data>
+</odoo>
