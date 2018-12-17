@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data noupdate="1">
+        <record id="sequence_liberation_pf" model="ir.sequence">
+            <field name="name">Liberation PF</field>
+            <field name="code">stock.picking.type</field>
+            <field name="prefix">LIB PF/</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <record id="sequence_liberation_mp" model="ir.sequence">
+            <field name="name">Liberation MP</field>
+            <field name="code">stock.picking.type</field>
+            <field name="prefix">LIB MP/</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+    </data>
+    <data>
+        <record id="liberation_pf_location" model="stock.location">
+            <field name="name">Liberation PF</field>
+            <field name="location_id" ref="stock.stock_location_locations"/>
+            <field name="usage">internal</field>
+        </record>
+
+        <record id="liberation_pf" model="stock.picking.type">
+            <field name="name">Liberation PF</field>
+            <field name="sequence_id" ref="sequence_liberation_pf"/>
+            <field name="code">internal</field>
+            <field name="return_picking_type_id"/>
+            <field name="use_create_lots" eval="False"/>
+            <field name="use_existing_lots" eval="True"/>
+            <field name="default_location_source_id" ref="stock.stock_location_locations_virtual"/>
+            <field name="default_location_dest_id" ref="stock_liberation.liberation_pf_location"/>
+        </record>
+
+        <record id="liberation_mp_location" model="stock.location">
+            <field name="name">Liberation MP</field>
+            <field name="location_id" ref="stock.stock_location_locations"/>
+            <field name="usage">internal</field>
+        </record>
+
+        <record id="liberation_mp" model="stock.picking.type">
+            <field name="name">Liberation MP</field>
+            <field name="sequence_id" ref="sequence_liberation_mp"/>
+            <field name="code">internal</field>
+            <field name="return_picking_type_id"/>
+            <field name="use_create_lots" eval="False"/>
+            <field name="use_existing_lots" eval="True"/>
+            <field name="default_location_source_id" ref="stock.stock_location_locations_virtual"/>
+            <field name="default_location_dest_id" ref="stock_liberation.liberation_pf_location"/>
+        </record>
+    </data>
+</odoo>
