@@ -22,12 +22,10 @@ class StockValuationPDF(models.AbstractModel):
     def get_product_name(self, product_id):
         return self.env['product.product'].browse(product_id).mapped('name')
 
-    @api.multi
-    def _get_report_values(self, data=None):
-        import pdb
-        pdb.set_trace()
+    @api.model
+    def _get_report_values(self, docids, data=None):
         return {
-            'doc_ids': self._ids,
+            'doc_ids': docids,
             'docs': self,
             'lines': data['lines'],
             'totals': data['totals'],

@@ -155,7 +155,6 @@ class StockValuationAbstract(models.TransientModel):
                 'ending_qty': ending_qty,
                 'total_value': ending_qty * cost,
                 'company_id': self.company_id.id
-
             }
 
             lines.append(record)
@@ -177,7 +176,7 @@ class StockValuationAbstract(models.TransientModel):
     @api.multi
     def get_history_price(self, product_id, company_id, date=None):
         history = self.env['product.price.history'].search([
-            ('company_id', '=', company_id),
+            ('company_id', '=', company_id or self.env.user.company_id.id),
             ('product_id', '=', product_id),
             ('datetime', '<=', date or fields.Datetime.now())], order='datetime desc,id desc', limit=1)
         return history.cost or 0.0

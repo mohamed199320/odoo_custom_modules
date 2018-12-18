@@ -157,10 +157,10 @@
                                                                 <t t-esc="valuation['ending_qty']"/>
                                                             </td>
                                                             <td>
-                                                                <span t-esc="valuation['cost']"/>
+                                                                <span t-esc="'%.2f'%valuation['cost']"/>
                                                             </td>
                                                             <td>
-                                                                <t t-esc="valuation['total_value']"/>
+                                                                <t t-esc="'%.2f'%valuation['total_value']"/>
                                                             </td>
                                                         </tr>
                                                     </t>
@@ -213,13 +213,13 @@
                                                     </td>
                                                     <td>
                                                         <span>
-                                                            <t t-esc="total_cost"
+                                                            <t t-esc="float('%.2f'%total_cost)"
                                                                t-options="{'widget':'monetary', 'display_currency': company.currency_id}"/>
                                                         </span>
                                                     </td>
                                                     <td>
                                                         <span>
-                                                            <t t-esc="total_total_value"/>
+                                                            <t t-esc="'%.2f'%total_total_value"/>
                                                         </span>
                                                     </td>
                                                 </tr>
@@ -328,11 +328,11 @@
                                                         <t t-esc="inventory_total_ending"/>
                                                     </td>
                                                     <td>
-                                                        <t t-esc="inventory_total_cost"
+                                                        <t t-esc="float('%.2f'%inventory_total_cost)"
                                                            t-options="{'widget':'monetary', 'display_currency': company.currency_id}"/>
                                                     </td>
                                                     <td>
-                                                        <t t-esc="inventory_total_total_value"/>
+                                                        <t t-esc="'%.2f'%inventory_total_total_value"/>
                                                     </td>
                                                 </tr>
                                             </t>
