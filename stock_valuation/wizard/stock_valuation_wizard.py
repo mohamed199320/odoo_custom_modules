@@ -119,24 +119,19 @@ class StockValuationAbstract(models.TransientModel):
             stock_move_ids = self.env['stock.move'].search(domain)
             sale_qty = 0
             internal_qty = 0
-            internal_qty_in = 0
-            internal_qty_out = 0
             adjustment_qty = 0
             received_qty = 0
-            OUT_DEST_LOC = ['MGPROD', 'MGEXP']
             for stock_move in stock_move_ids:
                 if stock_move.location_id.usage == 'inventory' and stock_move.location_dest_id.usage == 'internal':
-                    received_qty += stock_move.product_qty
-                elif stock_move.location_id.usage == 'internal' and stock_move.location_dest_id.usage == 'inventory':
                     adjustment_qty += stock_move.product_qty
+                elif stock_move.location_id.usage == 'internal' and stock_move.location_dest_id.usage == 'inventory':
+                    adjustment_qty -= stock_move.product_qty
                 elif stock_move.location_id.usage == 'internal' and stock_move.location_dest_id.usage == 'internal':
-                    if stock_move.location_dest_id.name in OUT_DEST_LOC:
-                        internal_qty_out += stock_move.product_qty
-                    else:
-                        internal_qty_in += stock_move.product_qty
                     internal_qty += stock_move.product_qty
                 elif stock_move.location_id.usage == 'internal' and stock_move.location_dest_id.usage == 'customer':
                     sale_qty += stock_move.product_qty
+                elif stock_move.location_id.usage == 'supplier' and stock_move.location_dest_id.usage == 'internal':
+                    received_qty += stock_move.product_qty
 
             beginning_qty = self.calculate_beginning_qty(product, self.date_from, location_ids)
             ending_qty = received_qty + sale_qty + beginning_qty + adjustment_qty + internal_qty
@@ -146,8 +141,6 @@ class StockValuationAbstract(models.TransientModel):
                 'beginning_qty': beginning_qty,
                 'product_id': product.id,
                 'received_qty': received_qty,
-                'internal_qty_out': internal_qty_out,
-                'internal_qty_in': internal_qty_in,
                 'adjustment_qty': adjustment_qty * -1,
                 'internal_qty': internal_qty,
                 'sale_qty': sale_qty * -1,

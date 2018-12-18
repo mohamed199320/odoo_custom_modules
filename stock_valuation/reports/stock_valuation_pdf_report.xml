@@ -68,8 +68,6 @@
                                         <th>Received</th>
                                         <th>Sales</th>
                                         <th>Internal</th>
-                                        <th>Internal (IN)</th>
-                                        <th>Internal (OUT)</th>
                                         <th>Adjustments</th>
                                         <th>Ending</th>
                                         <th>Cost</th>
@@ -100,8 +98,6 @@
                                                 <t t-set="total_received" t-value="0"/>
                                                 <t t-set="total_sale" t-value="0"/>
                                                 <t t-set="total_internal" t-value="0"/>
-                                                <t t-set="total_internal_in" t-value="0"/>
-                                                <t t-set="total_internal_out" t-value="0"/>
                                                 <t t-set="total_adjustment" t-value="0"/>
                                                 <t t-set="total_ending" t-value="0"/>
                                                 <t t-set="total_cost" t-value="0"/>
@@ -115,10 +111,6 @@
                                                            t-value="total_received + valuation['received_qty']"/>
                                                         <t t-set="total_internal"
                                                            t-value="total_internal + valuation['internal_qty']"/>
-                                                        <t t-set="total_internal_in"
-                                                           t-value="total_internal_in + valuation['internal_qty_in']"/>
-                                                        <t t-set="total_internal_out"
-                                                           t-value="total_internal_out + valuation['internal_qty_out']"/>
                                                         <t t-set="total_adjustment"
                                                            t-value="total_adjustment + valuation['adjustment_qty']"/>
                                                         <t t-set="total_ending"
@@ -143,12 +135,6 @@
                                                             </td>
                                                             <td>
                                                                 <t t-esc="valuation['internal_qty']"/>
-                                                            </td>
-                                                            <td>
-                                                                <t t-esc="valuation['internal_qty_in']"/>
-                                                            </td>
-                                                            <td>
-                                                                <t t-esc="valuation['internal_qty_out']"/>
                                                             </td>
                                                             <td>
                                                                 <t t-esc="valuation['adjustment_qty']"/>
@@ -193,16 +179,6 @@
                                                     </td>
                                                     <td>
                                                         <span>
-                                                            <t t-esc="total_internal_in"/>
-                                                        </span>
-                                                    </td>
-                                                    <td>
-                                                        <span>
-                                                            <t t-esc="total_internal_out"/>
-                                                        </span>
-                                                    </td>
-                                                    <td>
-                                                        <span>
                                                             <t t-esc="total_adjustment"/>
                                                         </span>
                                                     </td>
@@ -241,12 +217,6 @@
                                                 <t t-esc="total_internal"/>
                                             </td>
                                             <td>
-                                                <t t-esc="total_internal_in"/>
-                                            </td>
-                                            <td>
-                                                <t t-esc="total_internal_out"/>
-                                            </td>
-                                            <td>
                                                 <t t-esc="total_adjustment"/>
                                             </td>
                                             <td>
@@ -265,8 +235,6 @@
                                                 <t t-set="inventory_total_received" t-value="0"/>
                                                 <t t-set="inventory_total_sale" t-value="0"/>
                                                 <t t-set="inventory_total_internal" t-value="0"/>
-                                                <t t-set="inventory_total_internal_in" t-value="0"/>
-                                                <t t-set="inventory_total_internal_out" t-value="0"/>
                                                 <t t-set="inventory_total_adjustment" t-value="0"/>
                                                 <t t-set="inventory_total_ending" t-value="0"/>
                                                 <t t-set="inventory_total_cost" t-value="0"/>
@@ -281,10 +249,6 @@
                                                            t-value="inventory_total_sale + valuation['sale_qty']"/>
                                                         <t t-set="inventory_total_internal"
                                                            t-value="inventory_total_internal + valuation['internal_qty']"/>
-                                                        <t t-set="inventory_total_internal_in"
-                                                           t-value="inventory_total_internal_in + valuation['internal_qty_in']"/>
-                                                        <t t-set="inventory_total_internal_out"
-                                                           t-value="inventory_total_internal_out + valuation['internal_qty_out']"/>
                                                         <t t-set="inventory_total_adjustment"
                                                            t-value="inventory_total_adjustment + valuation['adjustment_qty']"/>
                                                         <t t-set="inventory_total_ending"
@@ -314,12 +278,6 @@
                                                     </td>
                                                     <td>
                                                         <t t-esc="inventory_total_internal"/>
-                                                    </td>
-                                                    <td>
-                                                        <t t-esc="inventory_total_internal_in"/>
-                                                    </td>
-                                                    <td>
-                                                        <t t-esc="inventory_total_internal_out"/>
                                                     </td>
                                                     <td>
                                                         <t t-esc="inventory_total_adjustment"/>
