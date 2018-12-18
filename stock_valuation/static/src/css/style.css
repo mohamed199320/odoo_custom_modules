@@ -1,0 +1,17 @@
+.note
+{
+    font-size: 12px;
+    text-color: #656565;
+    padding-left: 8px;
+    border-left: 4px solid #eee;
+    margin-left:8px !important;
+    margin-right:8px !important;
+    margin-top:0px !important;
+    margin-bottom:0px !important;
+}
+.report-title
+{
+    width:100%;
+    text-align:center;
+    padding:8px;
+}
