@@ -20,6 +20,7 @@ class ValuationValue(models.Model):
     _name = "valuation.value"
 
     purchase_order_id = fields.Many2one('purchase.order', 'Purchase order')
+    partner_id = fields.Many2one('res.partner', 'Supplier')
     valuation_factor_id = fields.Many2one('valuation.factor', 'Factor', required=True)
     value = fields.Integer('Mark', required=True)
 
