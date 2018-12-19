@@ -27,7 +27,7 @@ class Product(models.Model):
                 available_qty = self.get_available_qty_in_warehouse(product.id, warehouse)
                 name = '%s | %s %s' % (
                     product.display_name,
-                    available_qty,
+                    '{:,}'.format(available_qty).replace(',', ' '),
                     product.uom_id.name if product.uom_id else ''
                 ) if product.type == 'product' else product.display_name
                 results.append((product.id, name))
