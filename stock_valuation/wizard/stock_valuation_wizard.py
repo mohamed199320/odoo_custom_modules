@@ -141,7 +141,7 @@ class StockValuationAbstract(models.TransientModel):
                 'sale_qty': sale_qty * -1,
                 'cost': cost,
                 'ending_qty': ending_qty,
-                'total_value': ending_qty * cost,
+                'total_value': abs(ending_qty) * cost,
                 'company_id': self.company_id.id
             }
 

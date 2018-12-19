@@ -236,8 +236,7 @@
                                         </tr>
                                     </t>
                                     <t t-else="">
-                                        <t t-foreach="all_categories" t-as="category">t-options="{'widget':'monetary',
-                                            'display_currency': company.currency_id}"
+                                        <t t-foreach="all_categories" t-as="category">
                                             <t t-if="cat_has_valuation(categs, category) == True">
                                                 <t t-set="inventory_total_beginning" t-value="0"/>
                                                 <t t-set="inventory_total_received" t-value="0"/>
@@ -299,7 +298,7 @@
                                                     </td>
                                                     <td>
                                                         <t t-if="inventory_total_total_value"
-                                                           t-esc="'%.2f'%inventory_total_total_value"
+                                                           t-esc="float('%.2f'%inventory_total_total_value)"
                                                            t-options="{'widget':'monetary', 'display_currency': company.currency_id}"/>
                                                     </td>
                                                 </tr>
