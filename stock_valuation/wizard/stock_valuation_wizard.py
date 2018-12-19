@@ -16,18 +16,6 @@ class StockValuationAbstract(models.TransientModel):
     display_only_summary = fields.Boolean("Display Only Summary?")
 
     category_ids = fields.Many2many("product.category", string="Categories")
-    stock_valuation_lines = fields.One2many('stock_valuation.stock_valuation_line', "stock_valuation_id",
-                                            'Valuation lines')
-    total_beginning = fields.Float("Beginning", compute="calculate_totals")
-    total_sale = fields.Float("Sale", compute="calculate_totals")
-    total_internal = fields.Float("Internal", compute="calculate_totals")
-    total_internal_in = fields.Float("Internal (IN)", compute="calculate_totals")
-    total_internal_out = fields.Float("Internal (OUT)", compute="calculate_totals")
-    total_receive = fields.Float("Receive", compute="calculate_totals")
-    total_adjustment = fields.Float("Adjustment", compute="calculate_totals")
-    total_ending = fields.Float("Ending", compute="calculate_totals")
-    total_cost = fields.Float("Cost", compute="calculate_totals")
-    total_total_value = fields.Float("Total Value", compute="calculate_totals")
 
     def print_warehouse_names(self):
         if not self.warehouse_ids:
@@ -36,29 +24,6 @@ class StockValuationAbstract(models.TransientModel):
         for warehouse in self.warehouse_ids:
             str += warehouse.name + "\t"
         return str
-
-    def calculate_totals(self):
-        res = {
-            'total_beginning': 0,
-            'total_sale': 0,
-            'total_internal': 0,
-            'total_receive': 0,
-            'total_adjustment': 0,
-            'total_ending': 0,
-            'total_total_value': 0,
-        }
-        for line in self.stock_valuation_lines:
-            res['total_beginning'] += line.beginning_qty
-            res['total_sale'] += line.sale_qty
-            res['total_internal'] += line.internal_qty
-            res['total_internal_in'] += line.internal_qty_in
-            res['total_internal_out'] += line.internal_qty_out
-            res['total_receive'] += line.received_qty
-            res['total_adjustment'] += line.adjustment_qty
-            res['total_ending'] += line.ending_qty
-            res['total_total_value'] += line.total_value
-            res['total_cost'] += line.cost
-        return res
 
     def get_all_companies(self):
         return self.env['res.company'].search([])
@@ -149,19 +114,6 @@ class StockValuationAbstract(models.TransientModel):
         return lines
 
     @api.multi
-    def generate_pdf_report(self):
-        data = {}
-        data['lines'] = self.calculate_validation_lines()
-        data['totals'] = self.calculate_totals()
-        data['warehouses'] = self.print_warehouse_names()
-        data['date_from'] = self.date_from
-        data['date_to'] = self.date_to
-        data['display_only_summary'] = self.display_only_summary
-        data['all_categories'] = self.get_all_categories()
-        data['company_ids'] = self.company_id.id if self.company_id else self.get_all_companies().mapped('id')
-        return self.env.ref('stock_valuation.stock_valuation_pdf_report').report_action([], data=data)
-
-    @api.multi
     def get_history_price(self, product_id, company_id, date=None):
         history = self.env['product.price.history'].search([
             ('company_id', '=', company_id or self.env.user.company_id.id),
@@ -169,7 +121,17 @@ class StockValuationAbstract(models.TransientModel):
             ('datetime', '<=', date or fields.Datetime.now())], order='datetime desc,id desc', limit=1)
         return history.cost or 0.0
 
+    def get_data(self):
+        data = {}
+        data['lines'] = self.calculate_validation_lines()
+        data['warehouses'] = self.print_warehouse_names()
+        data['date_from'] = self.date_from
+        data['date_to'] = self.date_to
+        data['display_only_summary'] = self.display_only_summary
+        data['all_categories'] = self.get_all_categories()
+        data['company_ids'] = self.company_id.id if self.company_id else self.get_all_companies().mapped('id')
+        return data
+
     @api.multi
-    def generate_xls_report(self):
-        self.calculate_validation_lines()
-        return self.env.ref('stock_valuation.report_stock_valuation_xlsx').report_action(self)
+    def generate_pdf_report(self):
+        return self.env.ref('stock_valuation.stock_valuation_pdf_report').report_action([], data=self.get_data())

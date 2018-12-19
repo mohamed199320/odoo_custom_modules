@@ -1,4 +1,4 @@
-<openerp>
+<odoo>
     <data>
         <template id="asset_backend" name="static_resources_demo assets" inherit_id="web.assets_backend">
             <xpath expr="." position="inside">
@@ -6,4 +6,4 @@
             </xpath>
         </template>
     </data>
-</openerp>
+</odoo>

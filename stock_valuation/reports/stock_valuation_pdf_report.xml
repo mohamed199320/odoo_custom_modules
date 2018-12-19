@@ -3,13 +3,11 @@
     <data>
         <template id="stock_valuation.stock_valuation_pdf_report_template">
             <t t-call="web.html_container">
-                <!--<t t-foreach="docs" t-as="docs">-->
                 <t t-call="web.internal_layout">
                     <t t-foreach="all_companies" t-as="company">
-                        <!--<t t-if="has_valuation(lines, company) == True">-->
                         <div class="page">
                             <h1 style="width:100%;text-align:center; padding:8px; ">
-                                Inventory Valuation Report
+                                Stock Balance Report
                             </h1>
                             <table style="border: 1px solid #656565; margin-bottom:32px; width: 100%;">
                                 <tbody>
@@ -76,6 +74,16 @@
                                 </thead>
                                 <tbody>
                                     <t t-if="display_only_summary == False">
+
+                                        <t t-set="categ_total_beginning" t-value="0"/>
+                                        <t t-set="categ_total_received" t-value="0"/>
+                                        <t t-set="categ_total_sale" t-value="0"/>
+                                        <t t-set="categ_total_internal" t-value="0"/>
+                                        <t t-set="categ_total_adjustment" t-value="0"/>
+                                        <t t-set="categ_total_ending" t-value="0"/>
+                                        <t t-set="categ_total_cost" t-value="0"/>
+                                        <t t-set="categ_total_total_value" t-value="0"/>
+
                                         <t t-foreach="all_categories" t-as="category">
                                             <t t-if="cat_has_valuation(categs, category) == True">
                                                 <tr>
@@ -94,6 +102,7 @@
                                                     <td></td>
                                                     <td></td>
                                                 </tr>
+
                                                 <t t-set="total_beginning" t-value="0"/>
                                                 <t t-set="total_received" t-value="0"/>
                                                 <t t-set="total_sale" t-value="0"/>
@@ -121,6 +130,7 @@
                                                            t-value="total_cost + valuation['cost']"/>
                                                         <t t-set="total_total_value"
                                                            t-value="total_total_value + valuation['total_value']"/>
+
                                                         <tr style="text-align:right;">
                                                             <td>
                                                                 <t t-esc="get_product_name(valuation['product_id'])"/>
@@ -204,6 +214,23 @@
                                                                t-options="{'widget':'monetary', 'display_currency': company.currency_id}"/>
                                                         </span>
                                                     </td>
+
+                                                    <t t-set="categ_total_beginning"
+                                                       t-value="categ_total_beginning + total_beginning"/>
+                                                    <t t-set="categ_total_received"
+                                                       t-value="categ_total_received + total_received"/>
+                                                    <t t-set="categ_total_sale"
+                                                       t-value="categ_total_sale + total_sale"/>
+                                                    <t t-set="categ_total_internal"
+                                                       t-value="categ_total_internal + total_internal"/>
+                                                    <t t-set="categ_total_adjustment"
+                                                       t-value="categ_total_adjustment + total_adjustment"/>
+                                                    <t t-set="categ_total_ending"
+                                                       t-value="categ_total_ending + total_ending"/>
+                                                    <t t-set="categ_total_cost"
+                                                       t-value="categ_total_cost + total_cost"/>
+                                                    <t t-set="categ_total_total_value"
+                                                       t-value="categ_total_total_value + total_total_value"/>
                                                 </tr>
                                             </t>
                                         </t>
@@ -211,26 +238,31 @@
                                             <td></td>
                                             <td>Total Inventory</td>
                                             <td>
-                                                <t t-esc="total_beginning"/>
+                                                <t t-esc="categ_total_beginning"/>
                                             </td>
                                             <td>
-                                                <t t-esc="total_receive"/>
+                                                <t t-esc="categ_total_received"/>
                                             </td>
                                             <td>
-                                                <t t-esc="total_sale"/>
+                                                <t t-esc="categ_total_sale"/>
                                             </td>
                                             <td>
-                                                <t t-esc="total_internal"/>
+                                                <t t-esc="categ_total_internal"/>
                                             </td>
                                             <td>
-                                                <t t-esc="total_adjustment"/>
+                                                <t t-esc="categ_total_adjustment"/>
                                             </td>
                                             <td>
-                                                <t t-esc="total_ending"/>
+                                                <t t-esc="categ_total_ending"/>
                                             </td>
-                                            <td></td>
                                             <td>
-                                                <t t-if="total_total_value" t-esc="float('%.2f'%total_total_value)"
+                                                <t t-if="categ_total_cost"
+                                                   t-esc="float('%.2f'%categ_total_cost)"
+                                                   t-options="{'widget':'monetary', 'display_currency': company.currency_id}"/>
+                                            </td>
+                                            <td>
+                                                <t t-if="categ_total_total_value"
+                                                   t-esc="float('%.2f'%categ_total_total_value)"
                                                    t-options="{'widget':'monetary', 'display_currency': company.currency_id}"/>
                                             </td>
                                         </tr>
@@ -297,8 +329,7 @@
                                                            t-options="{'widget':'monetary', 'display_currency': company.currency_id}"/>
                                                     </td>
                                                     <td>
-                                                        <t t-if="inventory_total_total_value"
-                                                           t-esc="float('%.2f'%inventory_total_total_value)"
+                                                        <t t-esc="float('%.2f'%inventory_total_total_value)"
                                                            t-options="{'widget':'monetary', 'display_currency': company.currency_id}"/>
                                                     </td>
                                                 </tr>
@@ -309,10 +340,8 @@
                             </table>
                         </div>
                         <p style="page-break-before:always;"/>
-                        <!--</t>-->
                     </t>
                 </t>
-                <!--</t>-->
             </t>
         </template>
 
@@ -331,9 +360,9 @@
 
         <report
                 id="stock_valuation.stock_valuation_pdf_report"
-                string="Stock Valuation"
+                string="Stock Balance"
                 model="stock_valuation.stock_valuation_wizard"
-                report_type="qweb-pdf"
+                report_type="qweb-html"
                 file="Stock Valuation Report"
                 name="stock_valuation.stock_valuation_pdf_report_template"
         />

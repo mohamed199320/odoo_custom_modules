@@ -1,14 +1,10 @@
-<openerp>
+<odoo>
     <data>
-        <menuitem name="Valuation Report"
-                  sequence="2"
-                  id="stock_valuation.stock_valuation_top_menu"
-                  groups="stock.group_stock_user,stock.group_stock_manager"
-                  parent="stock.menu_stock_root"/>
-        <menuitem name="Balance du stock"
+        <menuitem name="Stock balance"
                   id="stock_valuation.stock_valuation_menu"
-                  sequence="1"
+                  sequence="50"
                   action="stock_valuation.stock_valuation_wizard_action"
-                  parent="stock_valuation.stock_valuation_top_menu"/>
+                  groups="stock.group_stock_user"
+                  parent="stock.menu_warehouse_report"/>
     </data>
-</openerp>
+</odoo>

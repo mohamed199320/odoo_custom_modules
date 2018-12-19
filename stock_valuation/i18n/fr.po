@@ -4,10 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 11.0\n"
+"Project-Id-Version: Odoo Server 12.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2018-08-12 10:19+0000\n"
-"PO-Revision-Date: 2018-08-12 10:19+0000\n"
+"POT-Creation-Date: 2018-12-19 10:13+0000\n"
+"PO-Revision-Date: 2018-12-19 10:13+0000\n"
 "Last-Translator: <>\n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -16,418 +16,413 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: stock_valuation
-#: model:ir.ui.view,arch_db:stock_valuation.stock_valuation_abstract_form
+#: model_terms:ir.ui.view,arch_db:stock_valuation.stock_valuation_abstract_form
 msgid "(If you do not select any categories it will take all categories)"
-msgstr "(Si vous ne sélectionner aucune catégorie, il prendra toutes les catégories)"
+msgstr "(Si vous ne sélectionnez aucune catégorie, toutes les catégories seront prises)"
 
 #. module: stock_valuation
-#: model:ir.ui.view,arch_db:stock_valuation.stock_valuation_abstract_form
+#: model_terms:ir.ui.view,arch_db:stock_valuation.stock_valuation_abstract_form
 msgid "(If you do not select any location it will take all above warehouses internal\n"
 "                                        locations)"
-msgstr "(Si vous ne sélectionnez aucun emplacement, tous les emplacement des entrepôts ci-dessus seront pris)"
+msgstr "(Si vous ne sélectionnez aucun emplacement, tous les emplacements internes des entrepôts susmentionnés seront utilisés)"
 
 #. module: stock_valuation
-#: model:ir.ui.view,arch_db:stock_valuation.stock_valuation_abstract_form
+#: model_terms:ir.ui.view,arch_db:stock_valuation.stock_valuation_abstract_form
 msgid "(If you do not select company it will take all companies)"
-msgstr "(Si vous ne sélectionner aucune société, il prendra toutes les sociétés)"
+msgstr "(Si vous ne sélectionnez pas la société, toutes les sociétés seront prises)"
 
 #. module: stock_valuation
-#: model:ir.ui.view,arch_db:stock_valuation.stock_valuation_abstract_form
+#: model_terms:ir.ui.view,arch_db:stock_valuation.stock_valuation_abstract_form
 msgid "(If you do not select warehouse it will take all warehouses)"
-msgstr "(Si vous ne sélectionner aucune entrepôt, il prendra toutes les entrepôts)"
+msgstr "(Si vous ne sélectionnez pas d'entrepôt, cela prendra tous les entrepôts)"
 
 #. module: stock_valuation
-#: model:ir.ui.view,arch_db:stock_valuation.stock_valuation_pdf_report_template
+#: model_terms:ir.ui.view,arch_db:stock_valuation.stock_valuation_pdf_report_template
 msgid "<b>Amount in currency</b>"
 msgstr "<b>Montant en devise</b>"
 
 #. module: stock_valuation
-#: model:ir.ui.view,arch_db:stock_valuation.stock_valuation_pdf_report_template
+#: model_terms:ir.ui.view,arch_db:stock_valuation.stock_valuation_pdf_report_template
 msgid "<b>Company</b>"
 msgstr "<b>Société</b>"
 
 #. module: stock_valuation
-#: model:ir.ui.view,arch_db:stock_valuation.stock_valuation_pdf_report_template
+#: model_terms:ir.ui.view,arch_db:stock_valuation.stock_valuation_pdf_report_template
 msgid "<b>To</b>"
-msgstr "<b>Jusqu'à</b>"
+msgstr "À"
 
 #. module: stock_valuation
-#: model:ir.ui.view,arch_db:stock_valuation.stock_valuation_pdf_report_template
+#: model_terms:ir.ui.view,arch_db:stock_valuation.stock_valuation_pdf_report_template
 msgid "<b>Valuation Date</b>"
-msgstr "<b>Date de Valuation</b>"
+msgstr "<b>Date de valorisation</b>"
 
 #. module: stock_valuation
-#: model:ir.ui.view,arch_db:stock_valuation.stock_valuation_pdf_report_template
+#: model_terms:ir.ui.view,arch_db:stock_valuation.stock_valuation_pdf_report_template
 msgid "<b>Warehouse</b>"
 msgstr "<b>Entrepôt</b>"
 
 #. module: stock_valuation
-#: code:addons/stock_valuation/reports/stock_valuation_xls_report.py:14
-#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_line_adjustment_qty
-#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_wizard_total_adjustment
+#: code:addons/stock_valuation/reports/stock_valuation_xls_report.py:11
+#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_line__adjustment_qty
+#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_wizard__total_adjustment
 #, python-format
 msgid "Adjustment"
-msgstr "Adjustment"
+msgstr "Adjustement"
 
 #. module: stock_valuation
-#: model:ir.ui.view,arch_db:stock_valuation.stock_valuation_pdf_report_template
+#: model_terms:ir.ui.view,arch_db:stock_valuation.stock_valuation_pdf_report_template
 msgid "Adjustments"
-msgstr "Adjustments"
+msgstr "Ajustement"
 
 #. module: stock_valuation
-#: code:addons/stock_valuation/reports/stock_valuation_xls_report.py:13
-#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_line_beginning_qty
-#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_wizard_total_beginning
-#: model:ir.ui.view,arch_db:stock_valuation.stock_valuation_pdf_report_template
+#: code:addons/stock_valuation/reports/stock_valuation_xls_report.py:10
+#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_line__beginning_qty
+#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_wizard__total_beginning
+#: model_terms:ir.ui.view,arch_db:stock_valuation.stock_valuation_pdf_report_template
 #, python-format
 msgid "Beginning"
 msgstr "Debut"
 
 #. module: stock_valuation
-#: model:ir.ui.view,arch_db:stock_valuation.stock_valuation_abstract_form
+#: model_terms:ir.ui.view,arch_db:stock_valuation.stock_valuation_abstract_form
 msgid "Cancel"
 msgstr "Annuler"
 
 #. module: stock_valuation
-#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_wizard_category_ids
+#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_wizard__category_ids
 msgid "Categories"
-msgstr "Categories"
+msgstr "Catégories"
 
 #. module: stock_valuation
-#: code:addons/stock_valuation/reports/stock_valuation_xls_report.py:12
-#: code:addons/stock_valuation/reports/stock_valuation_xls_report.py:17
+#: code:addons/stock_valuation/reports/stock_valuation_xls_report.py:9
+#: code:addons/stock_valuation/reports/stock_valuation_xls_report.py:14
 #, python-format
 msgid "Category Name"
 msgstr "Nome du Categorie"
 
 #. module: stock_valuation
-#: code:addons/stock_valuation/reports/stock_valuation_xls_report.py:122
-#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_line_company_id
-#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_wizard_company_id
-#: model:ir.ui.view,arch_db:stock_valuation.stock_valuation_abstract_form
+#: code:addons/stock_valuation/reports/stock_valuation_xls_report.py:120
+#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_line__company_id
+#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_wizard__company_id
+#: model_terms:ir.ui.view,arch_db:stock_valuation.stock_valuation_abstract_form
 #, python-format
 msgid "Company"
 msgstr "Société"
 
 #. module: stock_valuation
-#: code:addons/stock_valuation/reports/stock_valuation_xls_report.py:15
-#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_line_cost
-#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_wizard_total_cost
-#: model:ir.ui.view,arch_db:stock_valuation.stock_valuation_pdf_report_template
+#: code:addons/stock_valuation/reports/stock_valuation_xls_report.py:12
+#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_line__cost
+#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_wizard__total_cost
+#: model_terms:ir.ui.view,arch_db:stock_valuation.stock_valuation_pdf_report_template
 #, python-format
 msgid "Cost"
 msgstr "Coût"
 
 #. module: stock_valuation
-#: model:ir.model.fields,help:stock_valuation.field_stock_valuation_stock_valuation_line_cost
-msgid "Cost used for stock valuation in standard price and as a first price to set in average/fifo. Also used as a base price for pricelists. Expressed in the default unit of measure of the product."
-msgstr "Coût utilisé pour la valorisation des stocks au tarif standard et en tant que premier prix pour définir la moyenne/FIFO. Également utilisé comme prix de base pour les listes. Exprimé dans l'unité de mesure par défaut du produit."
-
-#. module: stock_valuation
-#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_line_create_uid
-#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_wizard_create_uid
+#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_line__create_uid
+#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_wizard__create_uid
 msgid "Created by"
 msgstr "Créé par"
 
 #. module: stock_valuation
-#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_line_create_date
-#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_wizard_create_date
+#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_line__create_date
+#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_wizard__create_date
 msgid "Created on"
 msgstr "Créé le"
 
 #. module: stock_valuation
-#: code:addons/stock_valuation/reports/stock_valuation_xls_report.py:124
+#: code:addons/stock_valuation/reports/stock_valuation_xls_report.py:122
+#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_line__currency_id
 #, python-format
 msgid "Currency"
 msgstr "Devise"
 
 #. module: stock_valuation
-#: code:addons/stock_valuation/reports/stock_valuation_xls_report.py:121
+#: code:addons/stock_valuation/reports/stock_valuation_xls_report.py:119
 #, python-format
 msgid "Date"
 msgstr "Date"
 
 #. module: stock_valuation
-#: code:addons/stock_valuation/reports/stock_valuation_xls_report.py:13
+#: code:addons/stock_valuation/reports/stock_valuation_xls_report.py:10
 #, python-format
 msgid "Default Code"
 msgstr "Code par Default"
 
 #. module: stock_valuation
-#: code:addons/stock_valuation/reports/stock_valuation_xls_report.py:131
+#: code:addons/stock_valuation/reports/stock_valuation_xls_report.py:129
 #, python-format
 msgid "Detail Report"
 msgstr "Details du Rapport"
 
 #. module: stock_valuation
-#: code:addons/stock_valuation/reports/stock_valuation_xls_report.py:125
+#: code:addons/stock_valuation/reports/stock_valuation_xls_report.py:123
 #, python-format
 msgid "Display"
-msgstr "Display"
+msgstr "Affichage"
 
 #. module: stock_valuation
-#: model:ir.model.fields,field_description:stock_valuation.field_report_stock_valuation_stock_valuation_report_xlsx_display_name
-#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_line_display_name
-#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_wizard_display_name
+#: model:ir.model.fields,field_description:stock_valuation.field_report_stock_valuation_stock_valuation_pdf_report_template__display_name
+#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_line__display_name
+#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_wizard__display_name
 msgid "Display Name"
-msgstr "Nom à afficher"
+msgstr "Nom affiché"
 
 #. module: stock_valuation
-#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_wizard_display_only_summary
+#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_wizard__display_only_summary
 msgid "Display Only Summary?"
 msgstr "Afficher uniquement le résumé ?"
 
 #. module: stock_valuation
-#: code:addons/stock_valuation/reports/stock_valuation_xls_report.py:14
-#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_line_ending_qty
-#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_wizard_total_ending
-#: model:ir.ui.view,arch_db:stock_valuation.stock_valuation_pdf_report_template
+#: code:addons/stock_valuation/reports/stock_valuation_xls_report.py:11
+#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_line__ending_qty
+#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_wizard__total_ending
+#: model_terms:ir.ui.view,arch_db:stock_valuation.stock_valuation_pdf_report_template
 #, python-format
 msgid "Ending"
 msgstr "Fin"
 
 #. module: stock_valuation
-#: model:ir.ui.view,arch_db:stock_valuation.stock_valuation_abstract_form
-msgid "Excel"
-msgstr "Excel"
-
-#. module: stock_valuation
-#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_wizard_date_from
+#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_wizard__date_from
 msgid "From Date"
-msgstr "À partir de la Date"
+msgstr "À partir de la date"
 
 #. module: stock_valuation
-#: code:addons/stock_valuation/reports/stock_valuation_xls_report.py:66
-#: code:addons/stock_valuation/reports/stock_valuation_xls_report.py:99
+#: code:addons/stock_valuation/reports/stock_valuation_xls_report.py:64
+#: code:addons/stock_valuation/reports/stock_valuation_xls_report.py:97
 #, python-format
 msgid "Grand Total"
-msgstr "Grand Total"
+msgstr ""
 
 #. module: stock_valuation
-#: model:ir.model.fields,field_description:stock_valuation.field_report_stock_valuation_stock_valuation_report_xlsx_id
-#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_line_id
-#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_wizard_id
+#: model:ir.model.fields,field_description:stock_valuation.field_report_stock_valuation_stock_valuation_pdf_report_template__id
+#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_line__id
+#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_wizard__id
 msgid "ID"
-msgstr "ID"
+msgstr ""
 
 #. module: stock_valuation
-#: code:addons/stock_valuation/reports/stock_valuation_xls_report.py:14
-#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_line_internal_qty
-#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_wizard_total_internal
-#: model:ir.ui.view,arch_db:stock_valuation.stock_valuation_pdf_report_template
+#: code:addons/stock_valuation/reports/stock_valuation_xls_report.py:11
+#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_line__internal_qty
+#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_wizard__total_internal
+#: model_terms:ir.ui.view,arch_db:stock_valuation.stock_valuation_pdf_report_template
 #, python-format
 msgid "Internal"
 msgstr "Interne"
 
 #. module: stock_valuation
+#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_line__internal_qty_in
+#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_wizard__total_internal_in
+msgid "Internal (IN)"
+msgstr "Interne (IN)"
+
+#. module: stock_valuation
+#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_line__internal_qty_out
+#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_wizard__total_internal_out
+msgid "Internal (OUT)"
+msgstr "Interne (OUT)"
+
+#. module: stock_valuation
 #: model:ir.actions.act_window,name:stock_valuation.stock_valuation_wizard_action
-#: model:ir.ui.menu,name:stock_valuation.stock_valuation_menu
 msgid "Inventory Valuation"
 msgstr "Valorisation de l'inventaire"
 
 #. module: stock_valuation
-#: model:ir.ui.view,arch_db:stock_valuation.stock_valuation_pdf_report_template
-msgid "Inventory Valuation Report"
-msgstr "Rapport d'évaluation de l'inventory"
-
-#. module: stock_valuation
-#: model:ir.model.fields,field_description:stock_valuation.field_report_stock_valuation_stock_valuation_report_xlsx___last_update
-#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_line___last_update
-#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_wizard___last_update
+#: model:ir.model.fields,field_description:stock_valuation.field_report_stock_valuation_stock_valuation_pdf_report_template____last_update
+#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_line____last_update
+#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_wizard____last_update
 msgid "Last Modified on"
 msgstr "Dernière modification le"
 
 #. module: stock_valuation
-#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_line_write_uid
-#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_wizard_write_uid
+#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_line__write_uid
+#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_wizard__write_uid
 msgid "Last Updated by"
 msgstr "Dernière mise à jour par"
 
 #. module: stock_valuation
-#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_line_write_date
-#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_wizard_write_date
+#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_line__write_date
+#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_wizard__write_date
 msgid "Last Updated on"
 msgstr "Dernière mise à jour le"
 
 #. module: stock_valuation
-#: model:ir.ui.view,arch_db:stock_valuation.stock_valuation_abstract_form
+#: model_terms:ir.ui.view,arch_db:stock_valuation.stock_valuation_abstract_form
 msgid "Location"
 msgstr "Lieu"
 
 #. module: stock_valuation
-#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_wizard_location_id
+#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_wizard__location_id
 msgid "Locations"
-msgstr "Lieu"
+msgstr "Emplacements"
 
 #. module: stock_valuation
-#: model:ir.ui.view,arch_db:stock_valuation.stock_valuation_abstract_form
+#: model_terms:ir.ui.view,arch_db:stock_valuation.stock_valuation_abstract_form
 msgid "PDF"
-msgstr "PDF"
+msgstr ""
 
 #. module: stock_valuation
-#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_line_product_id
+#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_line__product_id
 msgid "Product"
 msgstr "Article"
 
 #. module: stock_valuation
-#: code:addons/stock_valuation/reports/stock_valuation_xls_report.py:12
+#: code:addons/stock_valuation/reports/stock_valuation_xls_report.py:9
 #, python-format
 msgid "Product Barcode"
-msgstr "Product Barcode"
+msgstr "Code à bare"
 
 #. module: stock_valuation
-#: code:addons/stock_valuation/reports/stock_valuation_xls_report.py:12
+#: code:addons/stock_valuation/reports/stock_valuation_xls_report.py:9
 #, python-format
 msgid "Product Name"
-msgstr "Product Name"
+msgstr "Nom de produit"
 
 #. module: stock_valuation
-#: code:addons/stock_valuation/reports/stock_valuation_xls_report.py:13
-#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_wizard_total_receive
+#: code:addons/stock_valuation/reports/stock_valuation_xls_report.py:10
+#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_wizard__total_receive
 #, python-format
 msgid "Receive"
 msgstr "Recevoire"
 
 #. module: stock_valuation
-#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_line_received_qty
-#: model:ir.ui.view,arch_db:stock_valuation.stock_valuation_pdf_report_template
+#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_line__received_qty
+#: model_terms:ir.ui.view,arch_db:stock_valuation.stock_valuation_pdf_report_template
 msgid "Received"
 msgstr "Reçu"
 
 #. module: stock_valuation
-#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_wizard_total_sale
+#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_wizard__total_sale
 msgid "Sale"
 msgstr "Vente"
 
 #. module: stock_valuation
-#: code:addons/stock_valuation/reports/stock_valuation_xls_report.py:13
-#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_line_sale_qty
-#: model:ir.ui.view,arch_db:stock_valuation.stock_valuation_pdf_report_template
+#: code:addons/stock_valuation/reports/stock_valuation_xls_report.py:10
+#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_line__sale_qty
+#: model_terms:ir.ui.view,arch_db:stock_valuation.stock_valuation_pdf_report_template
 #, python-format
 msgid "Sales"
 msgstr "Vente"
 
 #. module: stock_valuation
-#: model:ir.ui.view,arch_db:stock_valuation.stock_valuation_abstract_form
+#: model_terms:ir.ui.view,arch_db:stock_valuation.stock_valuation_abstract_form
 msgid "Select Location"
 msgstr "Sélectionnez l'emplacement"
 
 #. module: stock_valuation
-#: model:ir.ui.view,arch_db:stock_valuation.stock_valuation_abstract_form
+#: model_terms:ir.ui.view,arch_db:stock_valuation.stock_valuation_abstract_form
 msgid "Select categories"
-msgstr "Sélectionnez categories"
+msgstr "Sélectionnez les catégories"
 
 #. module: stock_valuation
-#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_line_stock_valuation_id
+#: model:ir.actions.report,name:stock_valuation.stock_valuation_pdf_report
+msgid "Stock Balance"
+msgstr "Balance des stocks"
+
+#. module: stock_valuation
+#: model_terms:ir.ui.view,arch_db:stock_valuation.stock_valuation_pdf_report_template
+msgid "Stock Balance Report"
+msgstr "Rapport de balance des stocks"
+
+#. module: stock_valuation
+#: model:ir.ui.menu,name:stock_valuation.stock_valuation_menu
+msgid "Stock balance"
+msgstr "Balance des stocks"
+
+#. module: stock_valuation
+#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_line__stock_valuation_id
 msgid "Stock valuation id"
-msgstr "ID d'évaluation de Stock "
+msgstr "ID valorisation de stock"
 
 #. module: stock_valuation
-#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_wizard_date_to
+#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_wizard__date_to
 msgid "To Date"
-msgstr "Jusqu'à la Date"
+msgstr "À la date"
 
 #. module: stock_valuation
-#: code:addons/stock_valuation/reports/stock_valuation_xls_report.py:19
+#: code:addons/stock_valuation/reports/stock_valuation_xls_report.py:16
 #, python-format
 msgid "Total Adjustment"
-msgstr "Total Adjustment"
+msgstr "Adjustement Total"
 
 #. module: stock_valuation
-#: code:addons/stock_valuation/reports/stock_valuation_xls_report.py:17
+#: code:addons/stock_valuation/reports/stock_valuation_xls_report.py:14
 #, python-format
 msgid "Total Beginning"
-msgstr "Total Beginning"
+msgstr "Début total"
 
 #. module: stock_valuation
-#: code:addons/stock_valuation/reports/stock_valuation_xls_report.py:19
+#: code:addons/stock_valuation/reports/stock_valuation_xls_report.py:16
 #, python-format
 msgid "Total Ending"
-msgstr "Total Ending"
-
-#. module: stock_valuation
-#: code:addons/stock_valuation/reports/stock_valuation_xls_report.py:18
-#, python-format
-msgid "Total Internal"
-msgstr "Total Internal"
-
-#. module: stock_valuation
-#: model:ir.ui.view,arch_db:stock_valuation.stock_valuation_pdf_report_template
-msgid "Total Inventory"
-msgstr "Inventaire total"
-
-#. module: stock_valuation
-#: code:addons/stock_valuation/reports/stock_valuation_xls_report.py:17
-#, python-format
-msgid "Total Received"
-msgstr "Total Received"
-
-#. module: stock_valuation
-#: code:addons/stock_valuation/reports/stock_valuation_xls_report.py:18
-#, python-format
-msgid "Total Sales"
-msgstr "Total Sales"
+msgstr "Total final"
 
 #. module: stock_valuation
 #: code:addons/stock_valuation/reports/stock_valuation_xls_report.py:15
-#: code:addons/stock_valuation/reports/stock_valuation_xls_report.py:19
-#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_line_total_value
-#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_wizard_total_total_value
-#: model:ir.ui.view,arch_db:stock_valuation.stock_valuation_pdf_report_template
+#, python-format
+msgid "Total Internal"
+msgstr "Total interne"
+
+#. module: stock_valuation
+#: model_terms:ir.ui.view,arch_db:stock_valuation.stock_valuation_pdf_report_template
+msgid "Total Inventory"
+msgstr "Total inventaire"
+
+#. module: stock_valuation
+#: code:addons/stock_valuation/reports/stock_valuation_xls_report.py:14
+#, python-format
+msgid "Total Received"
+msgstr "Total reçu"
+
+#. module: stock_valuation
+#: code:addons/stock_valuation/reports/stock_valuation_xls_report.py:15
+#, python-format
+msgid "Total Sales"
+msgstr "Total vendu"
+
+#. module: stock_valuation
+#: code:addons/stock_valuation/reports/stock_valuation_xls_report.py:12
+#: code:addons/stock_valuation/reports/stock_valuation_xls_report.py:16
+#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_line__total_value
+#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_wizard__total_total_value
+#: model_terms:ir.ui.view,arch_db:stock_valuation.stock_valuation_pdf_report_template
 #, python-format
 msgid "Total Value"
 msgstr "Valeur totale"
 
 #. module: stock_valuation
-#: model:ir.ui.view,arch_db:stock_valuation.stock_valuation_abstract_form
+#: model_terms:ir.ui.view,arch_db:stock_valuation.stock_valuation_abstract_form
 msgid "Valuation"
-msgstr "Évaluation"
+msgstr "Valorisation"
 
 #. module: stock_valuation
-#: model:ir.actions.report,name:stock_valuation.report_stock_valuation_xlsx
-#: model:ir.ui.menu,name:stock_valuation.stock_valuation_top_menu
-msgid "Valuation Report"
-msgstr "Rapport d'évaluation"
-
-#. module: stock_valuation
-#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_wizard_stock_valuation_lines
+#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_wizard__stock_valuation_lines
 msgid "Valuation lines"
-msgstr "Lignes d'évaluation"
+msgstr "Lignes de valorisation"
 
 #. module: stock_valuation
-#: code:addons/stock_valuation/reports/stock_valuation_xls_report.py:123
+#: code:addons/stock_valuation/reports/stock_valuation_xls_report.py:121
 #, python-format
 msgid "Warehouse(s)"
 msgstr "Entrepôt(s)"
 
 #. module: stock_valuation
-#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_wizard_warehouse_ids
-#: model:ir.ui.view,arch_db:stock_valuation.stock_valuation_abstract_form
+#: model:ir.model.fields,field_description:stock_valuation.field_stock_valuation_stock_valuation_wizard__warehouse_ids
+#: model_terms:ir.ui.view,arch_db:stock_valuation.stock_valuation_abstract_form
 msgid "Warehouses"
 msgstr "Entrepôts"
 
 #. module: stock_valuation
-#: model:ir.ui.view,arch_db:stock_valuation.stock_valuation_abstract_form
+#: model_terms:ir.ui.view,arch_db:stock_valuation.stock_valuation_abstract_form
 msgid "or"
 msgstr "ou"
 
 #. module: stock_valuation
-#: model:ir.model,name:stock_valuation.model_report_stock_valuation_stock_valuation_report_xlsx
-msgid "report.stock_valuation.stock_valuation_report.xlsx"
-msgstr "report.stock_valuation.stock_valuation_report.xlsx"
-
-#. module: stock_valuation
-#: model:ir.model,name:stock_valuation.model_stock_valuation_stock_valuation_line
-msgid "stock_valuation.stock_valuation_line"
-msgstr "stock_valuation.stock_valuation_line"
-
-#. module: stock_valuation
-#: model:ir.actions.report,name:stock_valuation.stock_valuation_pdf_report
-msgid "stock_valuation.stock_valuation_pdf_report_template"
-msgstr "stock_valuation.stock_valuation_pdf_report_template"
+#: model:ir.model,name:stock_valuation.model_report_stock_valuation_stock_valuation_pdf_report_template
+msgid "report.stock_valuation.stock_valuation_pdf_report_template"
+msgstr ""
 
 #. module: stock_valuation
 #: model:ir.model,name:stock_valuation.model_stock_valuation_stock_valuation_wizard
 msgid "stock_valuation.stock_valuation_wizard"
-msgstr "stock_valuation.stock_valuation_wizard"
-
+msgstr ""

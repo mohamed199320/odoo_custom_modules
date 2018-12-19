@@ -28,7 +28,6 @@ class StockValuationPDF(models.AbstractModel):
             'doc_ids': docids,
             'docs': self,
             'lines': data['lines'],
-            'totals': data['totals'],
             'categs': self.env['product.product'].browse(
                 [valuation['product_id'] for valuation in data['lines']]).mapped('categ_id'),
             'warehouses': data['warehouses'],
