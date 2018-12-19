@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <record id="purchase_tco.purchase_tco_paper_format" model="report.paperformat">
-        <field name="name">Account Balance PDF Paper Format</field>
+        <field name="name">Offer comparison table</field>
         <field name="format">A4</field>
         <field name="default" eval="True"/>
         <field name="orientation">Landscape</field>
@@ -16,7 +16,7 @@
     <report
             id="purchase_tco.purchase_tco_pdf"
             model="report.purchase_tco.purchase_tco_report"
-            string="Account Balance Report"
+            string="Offer comparison table"
             report_type="qweb-html"
             name="purchase_tco.purchase_tco_report"
             file="TCO"

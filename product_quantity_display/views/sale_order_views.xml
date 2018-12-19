@@ -1,0 +1,42 @@
+<?xml version="1.1" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_order_form_inherit" model="ir.ui.view">
+            <field name="name">sale.order.form.inherit</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//notebook/page[1]//tree//field[@name='product_id']" position="before">
+                    <field name="warehouse_id" invisible="1"/>
+                </xpath>
+                <xpath expr="//notebook/page[1]//form//group//group[1]//field[@name='product_id']" position="before">
+                    <field name="warehouse_id" invisible="1"/>
+                </xpath>
+                <field name="order_line" position="attributes">
+                    <attribute name="context">
+                        {
+                        'default_warehouse_id': warehouse_id
+                        }
+                    </attribute>
+                </field>
+                <xpath expr="//notebook/page[1]//tree//field[@name='product_id']" position="attributes">
+                    <attribute name="context">
+                        {
+                        'display_qty_on_name': True,
+                        'warehouse_id': warehouse_id
+                        }
+                    </attribute>
+                </xpath>
+                <xpath expr="//notebook/page[1]//form//group//group[1]//field[@name='product_id']" position="attributes">
+                    <attribute name="context">
+                        {
+                        'display_qty_on_name': True,
+                        'warehouse_id': warehouse_id
+                        }
+                    </attribute>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

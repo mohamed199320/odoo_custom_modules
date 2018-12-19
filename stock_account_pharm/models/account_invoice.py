@@ -104,3 +104,4 @@ class AccountInvoice(models.Model):
     def get_picking_id(self):
         self.ensure_one()
         return self.env['stock.picking'].search([('invoice_id', '=', self.id)], limit=1)
+

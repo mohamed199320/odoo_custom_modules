@@ -7,7 +7,7 @@
             <field name="arch" type="xml">
                 <form string="Tender Order">
                     <header>
-                        <button string="Calculate best offer" name="calculate_best_offer" type="object"
+                        <button string="Compare offers" name="calculate_best_offer" type="object"
                                 class="oe_highlight"/>
                         <button string="Print Orders" name="print_orders" type="object" class="oe_highlight"/>
                     </header>
@@ -28,7 +28,7 @@
                             <page string="Purchase Orders">
                                 <group>
                                     <field name="purchase_order_ids" nolabel="1"
-                                           domain="[('proc_order_id', 'in', procurement_ids)]"
+                                           
                                            context="{'proc_order_id': procurement_ids}">
                                         <tree>
                                             <field name="name" context="{'tender_order': parent.procurement_ids}"/>

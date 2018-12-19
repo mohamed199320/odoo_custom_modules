@@ -47,3 +47,4 @@ class AccountInvoiceLine(models.Model):
                 .mapped('sale_line_ids.move_ids') \
                 .filtered(lambda move: move.product_id == invoice_line.product_id)
             invoice_line.move_id = move_id[0] if move_id and len(move_id) > 0 else move_id
+

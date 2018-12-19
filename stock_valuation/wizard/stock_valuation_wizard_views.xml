@@ -1,0 +1,80 @@
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="stock_valuation.stock_valuation_abstract_form">
+            <field name="name">stock_valuation list</field>
+            <field name="model">stock_valuation.stock_valuation_wizard</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <group string="Company">
+                                <div>
+                                    <group>
+                                        <field name="company_id"/>
+                                    </group>
+                                    <div class="o_row note">
+                                        (If you do not select company it will take all companies)
+                                    </div>
+                                </div>
+                            </group>
+                            <group string="Warehouses">
+                                <div>
+                                    <group>
+                                        <field name="warehouse_ids" widget="many2many_tags"/>
+                                    </group>
+                                    <div class="o_row note">
+                                        (If you do not select warehouse it will take all warehouses)
+                                    </div>
+                                </div>
+                            </group>
+                            <group string="Location">
+
+                                <div>
+                                    <group>
+                                        <field name="location_id" string="Select Location"/>
+                                    </group>
+                                    <div class="o_row note">
+                                        (If you do not select any location it will take all above warehouses internal
+                                        locations)
+                                    </div>
+                                </div>
+                            </group>
+                            <group string="Valuation">
+                                <field name="date_from"/>
+                                <field name="date_to"/>
+                                <field name="display_only_summary"/>
+                            </group>
+                        </group>
+                        <group string="Select categories">
+                            <div>
+                                <div class="o_row note">
+                                    (If you do not select any categories it will take all categories)
+                                </div>
+                                <group>
+                                    <field name="category_ids" nolabel="1">
+                                        <tree>
+                                            <field name="name"/>
+                                        </tree>
+                                    </field>
+                                </group>
+
+                            </div>
+                        </group>
+                    </sheet>
+                    <footer>
+                        <button name="generate_pdf_report" string="PDF" type="object" class="oe_highlight"/>
+                        or
+                        <button string="Cancel" class="oe_link" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="stock_valuation.stock_valuation_wizard_action">
+            <field name="name">Inventory Valuation</field>
+            <field name="res_model">stock_valuation.stock_valuation_wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+    </data>
+</odoo>

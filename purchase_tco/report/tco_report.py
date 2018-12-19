@@ -10,7 +10,8 @@ class TCOReport(models.AbstractModel):
     def get_tco_values(self, data):
         purchase_orders = self.env['purchase.order'].browse(data.get('purchase_order_ids'))
         suppliers = purchase_orders.mapped('partner_id')
-        products = self.env['product.product'].search([('id', 'in', purchase_orders.mapped('order_line.product_id.id'))])
+        products = self.env['product.product'].search(
+            [('id', 'in', purchase_orders.mapped('order_line.product_id.id'))])
         values = []
         for product in products:
             val = {'product': product, 'suppliers': []}
@@ -27,7 +28,7 @@ class TCOReport(models.AbstractModel):
                             continue
                         sub_val['prices'].append({
                             'product_qty': order_line.product_qty,
-                            'price_unit': order_line.price_unit
+                            'price_unit': order_line.price_unit,
                         })
                 val['suppliers'].append(sub_val)
             values.append(val)
@@ -44,7 +45,7 @@ class TCOReport(models.AbstractModel):
                     supplier_prices = []
                     for sup in suppliers:
                         supplier_price = self.get_supplier_price_by_qty(sup, val.get('product'),
-                                                                                   price.get('product_qty'), values)
+                                                                        price.get('product_qty'), values)
                         if supplier_price >= 0:
                             supplier_prices.append(supplier_price)
                         template_val[str(sup.id)] = supplier_price
@@ -73,6 +74,7 @@ class TCOReport(models.AbstractModel):
             break
         return -1
 
+    @api.model
     def calculate_totals(self, values):
         total_ht = 0
         for val in values:
@@ -80,12 +82,45 @@ class TCOReport(models.AbstractModel):
         return {
             'ht': total_ht,
             'tva': total_ht * 19 / 100,
-            'ttc': total_ht * (1+19/100)
+            'ttc': total_ht * (1 + 19 / 100)
         }
+
+    @api.model
+    def calculate_valuations(self, data):
+        purchase_orders = self.env['purchase.order'].browse(data.get('purchase_order_ids'))
+        coefficients = self.env['tender.order'].browse(data.get('context').get('active_id')).mapped(
+            'valuation_coefficient_ids')
+        valuations = {}
+        best_mark = -1
+        for order in purchase_orders:
+            valuation_values = order.mapped('valuation_value_ids')
+            coef_sum = 0
+            value_sum = 0
+            for coefficient in coefficients:
+                factor = coefficient.valuation_factor_id.id
+                coef = coefficient.coefficient
+                value = valuation_values.filtered(lambda v: v.valuation_factor_id.id == factor)[0].value * coef
+                coef_sum += coef
+                value_sum += value
+                if not valuations.get(order.partner_id.id):
+                    valuations[order.partner_id.id] = {}
+                valuations[order.partner_id.id][factor] = value
+            global_mark = value_sum / coef_sum if coef_sum > 0 else 0
+            if best_mark == -1:
+                best_mark = global_mark
+            elif best_mark < global_mark:
+                best_mark = global_mark
+            if valuations.get(order.partner_id.id):
+                valuations[order.partner_id.id]['global_mark'] = global_mark
+        for partner_id in purchase_orders.mapped('partner_id.id'):
+            if valuations.get(partner_id):
+                valuations[partner_id]['is_best'] = valuations[partner_id]['global_mark'] == best_mark
+        return coefficients, valuations
 
     @api.model
     def _get_report_values(self, docids, data=None):
         products, suppliers, values = self.get_tco_values(data)
+        factors, valuations = self.calculate_valuations(data)
         return {
             'doc_ids': docids,
             'docs': self.env['tender.order'].browse(self.env.context.get('active_id')),
@@ -93,5 +128,7 @@ class TCOReport(models.AbstractModel):
             'products': products,
             'suppliers': suppliers,
             'totals': self.calculate_totals(values),
+            'valuations': valuations,
+            'factors': factors,
             'company': self.env.user.company_id,
         }

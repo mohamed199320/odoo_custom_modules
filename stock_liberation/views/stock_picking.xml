@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="action_liberation_pf" model="ir.actions.act_window">
+            <field name="name">Liberation lot PF</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">stock.picking</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="context">{'liberation_pf': True }</field>
+            <field name="domain" eval="[('picking_type_id', '=', ref('stock_liberation.liberation_pf'))]"/>
+        </record>
+
+        <record id="action_liberation_mp" model="ir.actions.act_window">
+            <field name="name">Liberation lot MP</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">stock.picking</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain" eval="[('picking_type_id', '=', ref('stock_liberation.liberation_mp'))]"/>
+            <field name="context">{'liberation_mp': True }</field>
+        </record>
+    </data>
+</odoo>

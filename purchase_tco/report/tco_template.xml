@@ -86,6 +86,10 @@
                         {
                         text-align:right !important;
                         }
+                        .valuation th
+                        {
+                        padding: 8px !important;
+                        }
                     </style>
                     <div class="page" style="padding-top:8px !important;">
                         <div style="margin-bottom:20px !important;">
@@ -100,16 +104,13 @@
                                 <table>
                                     <tbody>
                                         <tr>
-                                            <td class="colorized">Structure</td>
-                                            <td>
+                                            <td t-if="doc.procurement_ids">
                                                 <t t-esc="doc.procurement_ids[0].section.name"/>
                                             </td>
                                             <td class="colorized">Date</td>
                                             <td>
                                                 <t t-esc="doc.date"/>
                                             </td>
-                                            <td class="colorized">CDC N°</td>
-                                            <td/>
                                             <td class="colorized">PO N°</td>
                                             <td>
                                                 <t t-esc="doc.name"/>
@@ -129,7 +130,7 @@
                                                 class="teal"
                                                 t-esc="supplier.name"/>
                                         </t>
-                                        <th colspan="2" class="magenta">Best Offer</th>
+                                        <th colspan="2" class="magenta">Best Price</th>
                                     </tr>
                                     <tr>
                                         <th class="teal">ITEM</th>
@@ -152,12 +153,14 @@
                                             <td t-esc="val['label'].name"/>
                                             <td t-esc="val['qty']"/>
                                             <t t-foreach="suppliers" t-as="supplier">
-                                                <td class="data-cell">
+                                                <td class="data-cell"
+                                                    t-attf-class="#{'colorized' if val[str(supplier.id)] == val['best'] else ''}">
                                                     <span t-if="val[str(supplier.id)] >= 0"
                                                           t-esc="val[str(supplier.id)]"/>
                                                     <span t-else="">/</span>
                                                 </td>
-                                                <td class="data-cell">
+                                                <td class="data-cell"
+                                                    t-attf-class="#{'colorized' if val[str(supplier.id)] == val['best'] else ''}">
                                                     <span t-if="val[str(supplier.id)] >= 0"
                                                           t-esc="val[str(supplier.id)] * val['qty']"/>
                                                     <span t-else="">/</span>
@@ -171,71 +174,38 @@
                                             </td>
                                         </tr>
                                     </t>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div>
+                            <table class="valuation" t-if="valuations">
+                                <thead>
                                     <tr>
-                                        <td colspan="3" style="border:hidden;border-top:solid 1px !important;"/>
-                                        <td colspan="2" t-foreach="suppliers" t-as="supplier" style="border:none;border-top:solid 1px !important;"/>
-                                        <td class="colorized" style="border-left:solid 1px !important;">Total Prix HT</td>
-                                        <td t-esc="'%.2f'%totals['ht']" class="data-cell"/>
+                                        <th class="teal" colspan="1" rowspan="2">Suppliers</th>
+                                        <th class="teal" t-att-colspan="len(factors)">Factors</th>
+                                        <th rowspan="2" class="magenta">Global Mark</th>
                                     </tr>
                                     <tr>
-                                        <td colspan="3" style="border:hidden;"/>
-                                        <td colspan="2" t-foreach="suppliers" t-as="supplier" style="border:hidden;border-right:none;"/>
-                                        <td class="colorized" style="border-left:solid 1px !important;">TVA 19%</td>
-                                        <td t-esc="'%.2f'%totals['tva']" class="data-cell"/>
+                                        <th class="teal" t-foreach="factors" t-as="factor">
+                                            <span
+                                                    t-field="factor.valuation_factor_id"/>
+                                        </th>
                                     </tr>
-                                    <tr>
-                                        <td colspan="3" style="border:hidden;"/>
-                                        <td colspan="2" t-foreach="suppliers" t-as="supplier" style="border:hidden;border-right:none;"/>
-                                        <td class="colorized" style="border-left:solid 1px !important;">Total TTC</td>
-                                        <td t-esc="'%.2f'%totals['ttc']" class="data-cell"/>
-                                    </tr>
-                                    <tr style="border-bottom:none !important;">
-                                        <td colspan="3" style="border:hidden;border-bottom:none;"/>
-                                        <td colspan="2" t-foreach="suppliers" t-as="supplier" style="border:none;border-right:none;"/>
-                                        <td class="colorized" style="border-left:solid 1px !important;">Transport Cost</td>
-                                        <td class="data-cell"/>
-                                    </tr>
-                                    <tr>
-                                        <!--<td style="border:hidden;border-right:none;"/>-->
-                                        <td colspan="2" class="colorized">Deadline</td>
-                                        <td>Days</td>
-                                        <t t-foreach="suppliers" t-as="supplier">
-                                            <td style="border:none;border-top:hidden;border-bottom:hidden;"/>
-                                            <td class="colorized"/>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="suppliers" t-as="supplier">
+                                        <t t-if="valuations.get(supplier.id)">
+                                            <tr t-attf-class="#{'colorized' if valuations[supplier.id]['is_best'] else ''}">
+                                                <td>
+                                                    <span t-esc="supplier.name"/>
+                                                </td>
+                                                <t t-foreach="factors" t-as="factor">
+                                                    <td t-esc="'%.2f'%valuations[supplier.id][factor.valuation_factor_id.id]"/>
+                                                </t>
+                                                <td t-esc="'%.2f'%valuations[supplier.id]['global_mark']"/>
+                                            </tr>
                                         </t>
-                                        <td class="colorized" style="border-left:solid 1px black;">TTC Rendu</td>
-                                        <td class="data-cell"/>
-                                    </tr>
-                                    <tr>
-                                        <!--<td style="border:hidden;border-right:none;"/>-->
-                                        <td colspan="2">Cost of transport if applicable</td>
-                                        <td style="border:none;border-bottom:hidden;"/>
-                                        <t t-foreach="suppliers" t-as="supplier">
-                                            <td style="border:none;border-top:hidden;border-bottom:hidden;"/>
-                                            <td/>
-                                        </t>
-                                        <td colspan="2" style="border-bottom:hidden; border-right:hidden;"/>
-                                    </tr>
-                                    <tr>
-                                        <!--<td style="border:hidden;border-right:none;"/>-->
-                                        <td colspan="2">Budget Impact</td>
-                                        <td style="border:none;border-bottom:hidden;"/>
-                                        <t t-foreach="suppliers" t-as="supplier">
-                                            <td style="border:none;border-top:hidden;border-bottom:hidden;"/>
-                                            <td/>
-                                        </t>
-                                        <td colspan="2" style="border-bottom:hidden; border-right:hidden;"/>
-                                    </tr>
-                                    <tr>
-                                        <!--<td style="border:hidden;border-right:none;"/>-->
-                                        <td colspan="2">Offer Analysis</td>
-                                        <td style="border:none;border-bottom:hidden;"/>
-                                        <t t-foreach="suppliers" t-as="supplier">
-                                            <td style="border:none;border-top:hidden;border-bottom:hidden;"/>
-                                            <td/>
-                                        </t>
-                                        <td colspan="2" style="border-bottom:hidden; border-right:hidden;"/>
-                                    </tr>
+                                    </t>
                                 </tbody>
                             </table>
                         </div>

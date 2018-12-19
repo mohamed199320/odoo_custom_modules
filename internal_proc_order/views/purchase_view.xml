@@ -1,31 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-   <record id="view_purchase_order_filter_inherit" model="ir.ui.view">
-		<field name="name">request.quotation.select.inherit</field>
-		<field name="model">purchase.order</field>
-		<field name="inherit_id" ref="purchase.view_purchase_order_filter"/>
-		<field name="arch" type="xml">
-			<field name="name" position="after">
-				<field name="devis" string="Devis"/>
-			</field>
-		</field>
-	</record>
+    <record id="view_purchase_order_filter_inherit" model="ir.ui.view">
+        <field name="name">request.quotation.select.inherit</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.view_purchase_order_filter"/>
+        <field name="arch" type="xml">
+            <field name="name" position="after">
+                <field name="devis" string="Devis"/>
+            </field>
+        </field>
+    </record>
 
-	<record id="purchase_procurement_order_form_inherit" model="ir.ui.view">
-		<field name="name">purchase.procurement.form.inherit</field>
-		<field name="model">purchase.order</field>
-		<field name="inherit_id" ref="purchase.purchase_order_form"/>
-		<field name="arch" type="xml">
-			<field name="name" position="after">
-				<h4>
-					<field name="devis" readonly="1"/>
-				</h4>
-			</field>
-			<field name="partner_ref" position="after">
-				<field name="proc_order_id" options="{'no_create':True, 'no_open':True}" widget="many2many_tags"/>
-			</field>
-		</field>
-	</record>
+    <record id="purchase_procurement_order_form_inherit" model="ir.ui.view">
+        <field name="name">purchase.procurement.form.inherit</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <field name="name" position="after">
+                <h4>
+                    <field name="devis" readonly="1"/>
+                </h4>
+            </field>
+            <field name="name" position="after">
+                <h4>
+                    <field name="devis" readonly="1"/>
+                </h4>
+            </field>
+            <field name="partner_ref" position="after">
+                <field name="proc_order_id" options="{'no_create':True, 'no_open':True}" widget="many2many_tags"/>
+            </field>
+        </field>
+    </record>
 
 </odoo>
 
