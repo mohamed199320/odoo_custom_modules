@@ -68,12 +68,10 @@ class StockValuationAbstract(models.TransientModel):
 
     def calculate_beginning_qty(self, product, date_from, location_ids=[]):
         year = datetime.strptime(str(self.date_to), '%Y-%m-%d').year
-        first_day_in_year = datetime.strptime("{0}-01-01".format(year), '%Y-%m-%d').date()
         if location_ids:
-            stock_moves = self.env['stock.move'].search(['&', '&', '&', '|',
+            stock_moves = self.env['stock.move'].search(['&', '&', '|',
                                                          ("product_id", "=", product.id),
                                                          ("date", "<", date_from),
-                                                         # ("date", ">=", str(first_day_in_year)),
                                                          ('location_dest_id', 'in', location_ids),
                                                          ('location_id', 'in', location_ids)])
         else:
@@ -95,7 +93,7 @@ class StockValuationAbstract(models.TransientModel):
         move_domain = [('date', '>=', self.date_from), ('date', '<=', self.date_to)]
         if self.company_id:
             move_domain.append(('company_id', '=', self.company_id.id))
-        location_ids = [self.location_id] if self.location_id else []
+        location_ids = [self.location_id.id] if self.location_id else []
         if self.warehouse_ids:
             for warehouse in self.warehouse_ids:
                 parent_location_id = self.env['stock.location'].search([('name', '=', warehouse.code)])
@@ -104,24 +102,21 @@ class StockValuationAbstract(models.TransientModel):
                 for location in locations:
                     location_ids.append(location.id)
         if len(location_ids) != 0:
-            move_domain.append('&')
             move_domain.append('|')
             move_domain.append(('location_id', 'in', location_ids))
             move_domain.append(('location_dest_id', 'in', location_ids))
         product_ids = self.env['product.product'] \
-            .search([('categ_id', 'in', [category.id for category in self.category_ids])] if self.category_ids else [])
+            .search([('type', '!=', 'service'), ('categ_id', 'in', self.category_ids.ids)] if self.category_ids else [
+            ('type', '!=', 'service')])
         lines = []
+        stock_move_ids = self.env['stock.move'].search(move_domain)
         for product in product_ids:
-            if product.type == 'service':
-                continue
-            domain = move_domain[:]
-            domain.append(('product_id', '=', product.id))
-            stock_move_ids = self.env['stock.move'].search(domain)
+            product_move_ids = stock_move_ids.filtered(lambda move: move.product_id == product)
             sale_qty = 0
             internal_qty = 0
             adjustment_qty = 0
             received_qty = 0
-            for stock_move in stock_move_ids:
+            for stock_move in product_move_ids:
                 if stock_move.location_id.usage == 'inventory' and stock_move.location_dest_id.usage == 'internal':
                     adjustment_qty += stock_move.product_qty
                 elif stock_move.location_id.usage == 'internal' and stock_move.location_dest_id.usage == 'inventory':

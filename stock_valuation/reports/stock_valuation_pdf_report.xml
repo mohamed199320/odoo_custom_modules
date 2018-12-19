@@ -199,7 +199,8 @@
                                                     </td>
                                                     <td>
                                                         <span>
-                                                            <t t-if="total_total_value" t-esc="float('%.2f'%total_total_value)"
+                                                            <t t-if="total_total_value"
+                                                               t-esc="float('%.2f'%total_total_value)"
                                                                t-options="{'widget':'monetary', 'display_currency': company.currency_id}"/>
                                                         </span>
                                                     </td>
@@ -297,7 +298,8 @@
                                                            t-options="{'widget':'monetary', 'display_currency': company.currency_id}"/>
                                                     </td>
                                                     <td>
-                                                        <t t-if="inventory_total_total_value" t-esc="'%.2f'%inventory_total_total_value"
+                                                        <t t-if="inventory_total_total_value"
+                                                           t-esc="'%.2f'%inventory_total_total_value"
                                                            t-options="{'widget':'monetary', 'display_currency': company.currency_id}"/>
                                                     </td>
                                                 </tr>
