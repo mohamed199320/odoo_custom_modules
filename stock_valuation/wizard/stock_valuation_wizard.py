@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 
-from datetime import datetime
+from datetime import datetime, date
+from dateutil.relativedelta import *
 
 from odoo import models, fields, api
 
@@ -8,11 +9,11 @@ from odoo import models, fields, api
 class StockValuationAbstract(models.TransientModel):
     _name = 'stock_valuation.stock_valuation_wizard'
 
-    company_id = fields.Many2one("res.company", "Company")
+    company_id = fields.Many2one("res.company", "Company", default=lambda self: self.env.user.company_id)
     warehouse_ids = fields.Many2many("stock.warehouse", "wizard_warehouse_rel", string="Warehouses")
-    location_id = fields.Many2one("stock.location", "Locations")
-    date_from = fields.Date("From Date", required=True)
-    date_to = fields.Date("To Date", required=True)
+    location_id = fields.Many2one("stock.location", "Locations", domain=[('usage', '=', 'internal')])
+    date_from = fields.Date("From Date", required=True, default=date.today().replace(day=1))
+    date_to = fields.Date("To Date", required=True, default=date.today().replace(day=1) + relativedelta(day=31))
     display_only_summary = fields.Boolean("Display Only Summary?")
 
     category_ids = fields.Many2many("product.category", string="Categories")

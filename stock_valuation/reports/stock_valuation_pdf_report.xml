@@ -366,5 +366,9 @@
                 file="Stock Valuation Report"
                 name="stock_valuation.stock_valuation_pdf_report_template"
         />
+        <record id="stock_valuation.stock_valuation_pdf_report" model="ir.actions.report">
+            <field name="paperformat_id" ref="stock_valuation.stock_valuation_pdf_paper_format"/>
+        </record>
+
     </data>
 </odoo>
