@@ -85,7 +85,7 @@ class StockValuationAbstract(models.TransientModel):
                 beginning_qty += stock_move.product_qty
             elif stock_move.location_id.usage == 'internal' and stock_move.location_dest_id.usage == 'inventory':
                 beginning_qty -= stock_move.product_qty
-            elif stock_move.location_id.usage == 'internal' and stock_move.location_dest_id.usage == 'internal':
+            elif stock_move.location_id.usage == 'supplier' and stock_move.location_dest_id.usage == 'internal':
                 beginning_qty += stock_move.product_qty
             elif stock_move.location_id.usage == 'internal' and stock_move.location_dest_id.usage == 'customer':
                 beginning_qty -= stock_move.product_qty
@@ -134,14 +134,14 @@ class StockValuationAbstract(models.TransientModel):
                     received_qty += stock_move.product_qty
 
             beginning_qty = self.calculate_beginning_qty(product, self.date_from, location_ids)
-            ending_qty = received_qty + sale_qty + beginning_qty + adjustment_qty + internal_qty
+            ending_qty = received_qty - sale_qty + beginning_qty + adjustment_qty
             cost = self.get_history_price(product.id, self.company_id.id, self.date_to)
 
             record = {
                 'beginning_qty': beginning_qty,
                 'product_id': product.id,
                 'received_qty': received_qty,
-                'adjustment_qty': adjustment_qty * -1,
+                'adjustment_qty': adjustment_qty,
                 'internal_qty': internal_qty,
                 'sale_qty': sale_qty * -1,
                 'cost': cost,

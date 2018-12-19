@@ -20,7 +20,7 @@ class StockValuationPDF(models.AbstractModel):
         return self.env['product.product'].browse(product_id).categ_id.id == categ_id
 
     def get_product_name(self, product_id):
-        return self.env['product.product'].browse(product_id).mapped('name')
+        return self.env['product.product'].browse(product_id).mapped('display_name')[0]
 
     @api.model
     def _get_report_values(self, docids, data=None):
