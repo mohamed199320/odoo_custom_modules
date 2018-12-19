@@ -10,6 +10,8 @@
                         <button string="Compare offers" name="calculate_best_offer" type="object"
                                 class="oe_highlight"/>
                         <button string="Print Orders" name="print_orders" type="object" class="oe_highlight"/>
+                        <button string="Close" name="close_tender_order" type="object"/>
+                        <field name="state" widget="statusbar"/>
                     </header>
                     <sheet>
                         <label for="name"/>

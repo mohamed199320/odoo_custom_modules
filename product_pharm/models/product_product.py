@@ -3,11 +3,6 @@
 from odoo import fields, models, api
 from odoo.addons import decimal_precision as dp
 
-<<<<<<< HEAD
-class ProductEditWizard(models.Model):
-    _name = 'product.edit.wizard'
-=======
->>>>>>> 17a23e7eaf667fb1862a02fd44f4c53bdedba27e
 
 class ProductProduct(models.Model):
     _inherit = 'product.product'

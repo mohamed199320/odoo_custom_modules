@@ -77,9 +77,9 @@
                         <th>
                             <strong>Packing</strong>
                         </th>
-                        <!--<th>-->
-                        <!--<strong>Number of Cartons</strong>-->
-                        <!--</th>-->
+                        <th>
+                            <strong>Number of Cartons</strong>
+                        </th>
                     </tr>
                 </thead>
                 <tbody>
@@ -115,9 +115,9 @@
                                 <td>
                                     <span t-field="move.product_id.packing"/>
                                 </td>
-                                <!--<td>-->
-                                <!--<span/>-->
-                                <!--</td>-->
+                                <td>
+                                    <span t-esc="'%s C %s U' % (move_line.qty_done // move.product_id.packing, move_line.qty_done % move.product_id.packing)"/>
+                                </td>
                             </tr>
                         </t>
                         <t t-else="">
@@ -159,7 +159,7 @@
                     <tr>
                         <th style="width:33%; text-align:center;">Commercial</th>
                         <th style="width:34%; text-align:center;">Stock</th>
-                        <th style="width:33%; text-align:center;">Client</th>
+                        <th style="width:33%; text-align:center;">Costumer</th>
                     </tr>
                 </thead>
             </table>

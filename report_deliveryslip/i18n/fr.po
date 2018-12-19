@@ -1,13 +1,13 @@
 # Translation of Odoo Server.
 # This file contains the translation of the following modules:
-#	* account_report_pharm
+#	* report_deliveryslip
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 12.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2018-12-12 22:19+0000\n"
-"PO-Revision-Date: 2018-12-12 22:19+0000\n"
+"POT-Creation-Date: 2018-12-19 21:46+0000\n"
+"PO-Revision-Date: 2018-12-19 21:46+0000\n"
 "Last-Translator: <>\n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -15,183 +15,77 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
 
-#. module: account_report_pharm
-#: model_terms:ir.ui.view,arch_db:account_report_pharm.report_invoice_document_inherit
-msgid ",\n"
-"                    Qty:"
-msgstr "                    Qté"
+#. module: report_deliveryslip
+#: model_terms:ir.ui.view,arch_db:report_deliveryslip.report_delivery_document_inherit
+msgid "<b>Customer address:</b>"
+msgstr "<b>Adresse du client :</b>"
 
-#. module: account_report_pharm
-#: model_terms:ir.ui.view,arch_db:account_report_pharm.report_invoice_document_inherit
-msgid ", Expiry:"
-msgstr ", Expiration:"
+#. module: report_deliveryslip
+#: model_terms:ir.ui.view,arch_db:report_deliveryslip.report_delivery_document_inherit
+msgid "<strong>Designation</strong>"
+msgstr "<strong>Désignation</strong>"
 
-#. module: account_report_pharm
-#: model_terms:ir.ui.view,arch_db:account_report_pharm.report_invoice_document_inherit
-msgid "<b>HEREBY ORDERS THIS INVOICE AT:</b>\n"
-"                <br/>"
-msgstr "<b>ARRETE LA PRESENETE FACTURE A LA SOMME DE :</b>\n"
-"                <br/"
-
-#. module: account_report_pharm
-#: model_terms:ir.ui.view,arch_db:account_report_pharm.report_invoice_document_inherit
-msgid "<br/>\n"
-"                    Lot:"
+#. module: report_deliveryslip
+#: model_terms:ir.ui.view,arch_db:report_deliveryslip.report_delivery_document_inherit
+msgid "<strong>Lot</strong>"
 msgstr ""
 
-#. module: account_report_pharm
-#: model_terms:ir.ui.view,arch_db:account_report_pharm.report_invoice_document_inherit
-msgid "<span groups=\"account.group_show_line_subtotals_tax_excluded\">Amount Brut</span>\n"
-"                <span groups=\"account.group_show_line_subtotals_tax_included\">Total Price</span>"
+#. module: report_deliveryslip
+#: model_terms:ir.ui.view,arch_db:report_deliveryslip.report_delivery_document_inherit
+msgid "<strong>Number of Cartons</strong>"
+msgstr "<strong>Nombre Cartons</strong>"
+
+#. module: report_deliveryslip
+#: model_terms:ir.ui.view,arch_db:report_deliveryslip.report_delivery_document_inherit
+msgid "<strong>PPA</strong>"
 msgstr ""
 
-#. module: account_report_pharm
-#: model_terms:ir.ui.view,arch_db:account_report_pharm.report_invoice_document_inherit
-msgid "<span>Description</span>"
+#. module: report_deliveryslip
+#: model_terms:ir.ui.view,arch_db:report_deliveryslip.report_delivery_document_inherit
+msgid "<strong>Packing</strong>"
+msgstr "<strong>Colisage</strong>"
+
+#. module: report_deliveryslip
+#: model_terms:ir.ui.view,arch_db:report_deliveryslip.report_delivery_document_inherit
+msgid "<strong>Perm. Date</strong>"
+msgstr "<strong>Date Perm.</strong>"
+
+#. module: report_deliveryslip
+#: model_terms:ir.ui.view,arch_db:report_deliveryslip.report_delivery_document_inherit
+msgid "<strong>Qty</strong>"
+msgstr "<strong>Qté</strong>"
+
+#. module: report_deliveryslip
+#: model_terms:ir.ui.view,arch_db:report_deliveryslip.report_delivery_document_inherit
+msgid "Commercial"
 msgstr ""
 
-#. module: account_report_pharm
-#: model_terms:ir.ui.view,arch_db:account_report_pharm.report_invoice_document_inherit
-msgid "<span>Disc.(%)</span>"
-msgstr "<span>Rem.(%)</span>"
+#. module: report_deliveryslip
+#: model_terms:ir.ui.view,arch_db:report_deliveryslip.report_delivery_document_inherit
+msgid "Costumer"
+msgstr "Client"
 
-#. module: account_report_pharm
-#: model_terms:ir.ui.view,arch_db:account_report_pharm.report_invoice_document_inherit
-msgid "<span>Disc.V</span>"
-msgstr "<span>V.Rem</span>"
+#. module: report_deliveryslip
+#: model_terms:ir.ui.view,arch_db:report_deliveryslip.report_delivery_document_inherit
+msgid "Date"
+msgstr "Date "
 
-#. module: account_report_pharm
-#: model_terms:ir.ui.view,arch_db:account_report_pharm.report_invoice_document_inherit
-msgid "<span>PPA</span>"
+#. module: report_deliveryslip
+#: model_terms:ir.ui.view,arch_db:report_deliveryslip.report_delivery_document_inherit
+msgid "Delivery order"
+msgstr "Bon de livraison"
+
+#. module: report_deliveryslip
+#: model_terms:ir.ui.view,arch_db:report_deliveryslip.report_delivery_document_inherit
+msgid "Order"
+msgstr "Commande"
+
+#. module: report_deliveryslip
+#: model_terms:ir.ui.view,arch_db:report_deliveryslip.report_delivery_document_inherit
+msgid "Receipt order"
+msgstr "Bon de réception"
+
+#. module: report_deliveryslip
+#: model_terms:ir.ui.view,arch_db:report_deliveryslip.report_delivery_document_inherit
+msgid "Stock"
 msgstr ""
-
-#. module: account_report_pharm
-#: model_terms:ir.ui.view,arch_db:account_report_pharm.report_invoice_document_inherit
-msgid "<span>Pharm.P</span>"
-msgstr "<span>P.Pharm</span>"
-
-#. module: account_report_pharm
-#: model_terms:ir.ui.view,arch_db:account_report_pharm.report_invoice_document_inherit
-msgid "<span>Quantity</span>"
-msgstr "<span>Quantité</span>"
-
-#. module: account_report_pharm
-#: model_terms:ir.ui.view,arch_db:account_report_pharm.report_invoice_document_inherit
-msgid "<span>SHP</span>"
-msgstr ""
-
-#. module: account_report_pharm
-#: model_terms:ir.ui.view,arch_db:account_report_pharm.report_invoice_document_inherit
-msgid "<span>Source Document</span>"
-msgstr "<span>Document source</span>"
-
-#. module: account_report_pharm
-#: model_terms:ir.ui.view,arch_db:account_report_pharm.report_invoice_document_inherit
-msgid "<span>Unit Price</span>"
-msgstr "<span>Prix unitaire</span>"
-
-#. module: account_report_pharm
-#: model_terms:ir.ui.view,arch_db:account_report_pharm.report_invoice_document_inherit
-msgid "<strong>Extra discount</strong>"
-msgstr "<strong>Réduction supplémentaire</strong>"
-
-#. module: account_report_pharm
-#: model_terms:ir.ui.view,arch_db:account_report_pharm.report_invoice_document_inherit
-msgid "<strong>Net untaxed</strong>"
-msgstr "<strong>Montant Net HT</strong>"
-
-#. module: account_report_pharm
-#: model_terms:ir.ui.view,arch_db:account_report_pharm.report_invoice_document_inherit
-msgid "<strong>Product discounts</strong>"
-msgstr "<strong>Remises sur les articles</strong>"
-
-#. module: account_report_pharm
-#: model_terms:ir.ui.view,arch_db:account_report_pharm.report_invoice_document_inherit
-msgid "<strong>TTC amount</strong>"
-msgstr "Montant TTC"
-
-#. module: account_report_pharm
-#: model_terms:ir.ui.view,arch_db:account_report_pharm.report_invoice_document_inherit
-msgid "<strong>TVA amount</strong>"
-msgstr "<strong>Montant TVA</strong>"
-
-#. module: account_report_pharm
-#: model_terms:ir.ui.view,arch_db:account_report_pharm.report_invoice_document_inherit
-msgid "<strong>Total untaxed</strong>"
-msgstr "<strong>Total HT</strong>"
-
-#. module: account_report_pharm
-#: model_terms:ir.ui.view,arch_db:account_report_pharm.report_invoice_document_inherit
-msgid "Article N° :"
-msgstr ""
-
-#. module: account_report_pharm
-#: model_terms:ir.ui.view,arch_db:account_report_pharm.report_invoice_document_inherit
-msgid "Cancelled Invoice"
-msgstr "Facture annulée"
-
-#. module: account_report_pharm
-#: model_terms:ir.ui.view,arch_db:account_report_pharm.report_invoice_document_inherit
-msgid "Credit Note"
-msgstr "Avoir"
-
-#. module: account_report_pharm
-#: model_terms:ir.ui.view,arch_db:account_report_pharm.report_invoice_document_inherit
-msgid "DO N°:"
-msgstr "BL N° :"
-
-#. module: account_report_pharm
-#: model_terms:ir.ui.view,arch_db:account_report_pharm.report_invoice_document_inherit
-msgid "Delegate:"
-msgstr "Délégué"
-
-#. module: account_report_pharm
-#: model_terms:ir.ui.view,arch_db:account_report_pharm.report_invoice_document_inherit
-msgid "Doc Date:"
-msgstr "Date Doc"
-
-#. module: account_report_pharm
-#: model_terms:ir.ui.view,arch_db:account_report_pharm.report_invoice_document_inherit
-msgid "Draft Invoice"
-msgstr "Facture en brouillon"
-
-#. module: account_report_pharm
-#: model_terms:ir.ui.view,arch_db:account_report_pharm.report_invoice_document_inherit
-msgid "Invoice"
-msgstr "Facture"
-
-#. module: account_report_pharm
-#: model_terms:ir.ui.view,arch_db:account_report_pharm.report_invoice_document_inherit
-msgid "Payment:"
-msgstr "Paiement"
-
-#. module: account_report_pharm
-#: model_terms:ir.ui.view,arch_db:account_report_pharm.report_invoice_document_inherit
-msgid "RC. :"
-msgstr ""
-
-#. module: account_report_pharm
-#: model_terms:ir.ui.view,arch_db:account_report_pharm.report_invoice_document_inherit
-msgid "Reference:"
-msgstr "Référence :"
-
-#. module: account_report_pharm
-#: model_terms:ir.ui.view,arch_db:account_report_pharm.report_invoice_document_inherit
-msgid "Reserved for Commercial"
-msgstr "Résérvé au Commercial"
-
-#. module: account_report_pharm
-#: model_terms:ir.ui.view,arch_db:account_report_pharm.report_invoice_document_inherit
-msgid "Tax identification :"
-msgstr "Identification fiscale :"
-
-#. module: account_report_pharm
-#: model_terms:ir.ui.view,arch_db:account_report_pharm.report_invoice_document_inherit
-msgid "Vendor Bill"
-msgstr "Facture fournisseur"
-
-#. module: account_report_pharm
-#: model_terms:ir.ui.view,arch_db:account_report_pharm.report_invoice_document_inherit
-msgid "Vendor Credit Note"
-msgstr "Avoir de fournisseur"
-
