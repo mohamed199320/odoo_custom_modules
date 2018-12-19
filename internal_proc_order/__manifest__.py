@@ -6,6 +6,7 @@
     'version': '1.0',
     'depends': ['purchase',
                 'hr',
+                'product_pharm',
                 'purchase_requisition'],
     'author': 'Osis',
     'website': 'https://www.osis.dz',

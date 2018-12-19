@@ -10,7 +10,7 @@
                         <button string="Compare offers" name="calculate_best_offer" type="object"
                                 class="oe_highlight"/>
                         <button string="Print Orders" name="print_orders" type="object" class="oe_highlight"/>
-                        <button string="Close" name="close_tender_order" type="object"/>
+                        <button string="Close" name="close_tender_order" type="object" attrs="{'invisible': [('state', '=', 'closed')]}"/>
                         <field name="state" widget="statusbar"/>
                     </header>
                     <sheet>

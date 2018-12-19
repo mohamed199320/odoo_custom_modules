@@ -14,6 +14,28 @@ class AccountInvoiceLine(models.Model):
                                string='Lots',
                                compute='compute_moves')
 
+
+    ppa = fields.Float(
+        string='P.P.A', help="Public price applied",
+        track_visibility='always',
+        related="product_id.ppa",
+        digits=dp.get_precision('Product Price')
+    )
+
+    pph = fields.Float(
+        string='P.P.A', help="Public price applied",
+        track_visibility='always',
+        related="product_id.ppa",
+        digits=dp.get_precision('Product Price')
+    )
+
+    shp = fields.Float(
+        string='P.P.A', help="Public price applied",
+        track_visibility='always',
+        related="product_id.ppa",
+        digits=dp.get_precision('Product Price')
+    )
+
     price_subtotal_brut = fields.Float(string='Amount', digits=dp.get_precision('Account'),
                                        store=True, readonly=True, compute='_compute_price_brut', default=0.0)
     total_included = fields.Float(string='Total Included', digits=dp.get_precision('Account'),

@@ -16,6 +16,7 @@
     'description': """
     """,
     'data': [
+        'views/invoice_views.xml',
         'data/discount_product_data.xml',
     ],
     'installable': True,
