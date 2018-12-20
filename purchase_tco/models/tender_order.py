@@ -24,21 +24,28 @@ class TenderOrder(models.Model):
         readonly=True,
         track_visibility='onchange'
     )
-    date = fields.Date("Date", required=True, states={'closed': [('readonly', True)]},)
-    procurement_ids = fields.Many2many("internal.procurement.order",
-                                       "tender_procurement_rel",
-                                       domain=[('state', 'in', ['all_done'])],
-                                       states={'closed': [('readonly', True)]},
-                                       string="Procurements")
-    purchase_order_ids = fields.Many2many("purchase.order",
-                                          "tender_purchase_order_rel",
-                                          states={'closed': [('readonly', True)]},
-                                          string="Purchase Orders")
+    date = fields.Date(
+        "Date",
+        required=True,
+        # states={'closed': [('readonly', True)]}
+    )
+    procurement_ids = fields.Many2many(
+        "internal.procurement.order",
+        "tender_procurement_rel",
+        domain=[('state', 'in', ['all_done'])],
+        # states={'closed': [('readonly', True)]},
+        string="Procurements")
+    purchase_order_ids = fields.Many2many(
+        "purchase.order",
+        "tender_purchase_order_rel",
+        # states={'closed': [('readonly', True)]},
+        string="Purchase Orders")
 
-    valuation_coefficient_ids = fields.One2many('valuation.coefficient',
-                                                'tender_order_id',
-                                                states={'closed': [('readonly', True)]},
-                                                string='Valuations')
+    valuation_coefficient_ids = fields.One2many(
+        'valuation.coefficient',
+        'tender_order_id',
+        # states={'closed': [('readonly', True)]},
+        string='Valuations')
 
     @api.onchange('procurement_ids')
     def on_procurement_ids_change(self):

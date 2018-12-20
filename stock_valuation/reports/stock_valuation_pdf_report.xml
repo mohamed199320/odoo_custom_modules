@@ -137,22 +137,22 @@
                                                             </td>
                                                             <td></td>
                                                             <td>
-                                                                <t t-esc="valuation['beginning_qty']"/>
+                                                                <t t-esc="'{0:,.2f}'.format(valuation['beginning_qty'])"/>
                                                             </td>
                                                             <td>
-                                                                <t t-esc="valuation['received_qty']"/>
+                                                                <t t-esc="'{0:,.2f}'.format(valuation['received_qty'])"/>
                                                             </td>
                                                             <td>
-                                                                <t t-esc="valuation['sale_qty']"/>
+                                                                <t t-esc="'{0:,.2f}'.format(valuation['sale_qty'])"/>
                                                             </td>
                                                             <td>
-                                                                <t t-esc="valuation['internal_qty']"/>
+                                                                <t t-esc="'{0:,.2f}'.format(valuation['internal_qty'])"/>
                                                             </td>
                                                             <td>
-                                                                <t t-esc="valuation['adjustment_qty']"/>
+                                                                <t t-esc="'{0:,.2f}'.format(valuation['adjustment_qty'])"/>
                                                             </td>
                                                             <td>
-                                                                <t t-esc="valuation['ending_qty']"/>
+                                                                <t t-esc="'{0:,.2f}'.format(valuation['ending_qty'])"/>
                                                             </td>
                                                             <td>
                                                                 <span t-esc="float('%.2f'%valuation['cost'])"
@@ -173,32 +173,32 @@
                                                     </td>
                                                     <td>
                                                         <span>
-                                                            <t t-esc="total_beginning"/>
+                                                            <t t-esc="'{0:,.2f}'.format(total_beginning)"/>
                                                         </span>
                                                     </td>
                                                     <td>
                                                         <span>
-                                                            <t t-esc="total_received"/>
+                                                            <t t-esc="'{0:,.2f}'.format(total_received)"/>
                                                         </span>
                                                     </td>
                                                     <td>
                                                         <span>
-                                                            <t t-esc="total_sale"/>
+                                                            <t t-esc="'{0:,.2f}'.format(total_sale)"/>
                                                         </span>
                                                     </td>
                                                     <td>
                                                         <span>
-                                                            <t t-esc="total_internal"/>
+                                                            <t t-esc="'{0:,.2f}'.format(total_internal)"/>
                                                         </span>
                                                     </td>
                                                     <td>
                                                         <span>
-                                                            <t t-esc="total_adjustment"/>
+                                                            <t t-esc="'{0:,.2f}'.format(total_adjustment)"/>
                                                         </span>
                                                     </td>
                                                     <td>
                                                         <span>
-                                                            <t t-esc="total_ending"/>
+                                                            <t t-esc="'{0:,.2f}'.format(total_ending)"/>
                                                         </span>
                                                     </td>
                                                     <td>
@@ -238,22 +238,22 @@
                                             <td></td>
                                             <td>Total Inventory</td>
                                             <td>
-                                                <t t-esc="categ_total_beginning"/>
+                                                <t t-esc="'{0:,.2f}'.format(categ_total_beginning)"/>
                                             </td>
                                             <td>
-                                                <t t-esc="categ_total_received"/>
+                                                <t t-esc="'{0:,.2f}'.format(categ_total_received)"/>
                                             </td>
                                             <td>
-                                                <t t-esc="categ_total_sale"/>
+                                                <t t-esc="'{0:,.2f}'.format(categ_total_sale)"/>
                                             </td>
                                             <td>
-                                                <t t-esc="categ_total_internal"/>
+                                                <t t-esc="'{0:,.2f}'.format(categ_total_internal)"/>
                                             </td>
                                             <td>
-                                                <t t-esc="categ_total_adjustment"/>
+                                                <t t-esc="'{0:,.2f}'.format(categ_total_adjustment)"/>
                                             </td>
                                             <td>
-                                                <t t-esc="categ_total_ending"/>
+                                                <t t-esc="'{0:,.2f}'.format(categ_total_ending)"/>
                                             </td>
                                             <td>
                                                 <t t-if="categ_total_cost"
@@ -307,22 +307,22 @@
                                                         </span>
                                                     </td>
                                                     <td>
-                                                        <t t-esc="inventory_total_beginning"/>
+                                                        <t t-esc="'{0:,.2f}'.format(inventory_total_beginning)"/>
                                                     </td>
                                                     <td>
-                                                        <t t-esc="inventory_total_received"/>
+                                                        <t t-esc="'{0:,.2f}'.format(inventory_total_received)"/>
                                                     </td>
                                                     <td>
-                                                        <t t-esc="inventory_total_sale"/>
+                                                        <t t-esc="'{0:,.2f}'.format(inventory_total_sale)"/>
                                                     </td>
                                                     <td>
-                                                        <t t-esc="inventory_total_internal"/>
+                                                        <t t-esc="'{0:,.2f}'.format(inventory_total_internal)"/>
                                                     </td>
                                                     <td>
-                                                        <t t-esc="inventory_total_adjustment"/>
+                                                        <t t-esc="'{0:,.2f}'.format(inventory_total_adjustment)"/>
                                                     </td>
                                                     <td>
-                                                        <t t-esc="inventory_total_ending"/>
+                                                        <t t-esc="'{0:,.2f}'.format(inventory_total_ending)"/>
                                                     </td>
                                                     <td>
                                                         <t t-esc="float('%.2f'%inventory_total_cost)"

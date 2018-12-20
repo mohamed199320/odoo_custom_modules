@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="supplier_valuation_wizard_form_view" model="ir.ui.view">
+            <field name="name">supplier.valuation.wizard.form</field>
+            <field name="model">supplier.valuation.wizard</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="partner_id"/>
+                        </group>
+                        <group string="Valuations">
+                            <field name="line_ids" nolabel="1">
+                                <tree editable="bottom">
+                                    <field name="valuation_factor_id"/>
+                                    <field name="value"/>
+                                </tree>
+                            </field>
+                        </group>
+                    </sheet>
+                    <footer>
+                        <button name="save_action" string="Save" type="object" class="oe_highlight"/>
+                        or
+                        <button string="Cancel" class="oe_link" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

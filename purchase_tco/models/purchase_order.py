@@ -41,6 +41,20 @@ class PurchaseOrder(models.Model):
                 date = line.date_dispo
         return date
 
+    @api.onchange('partner_id')
+    def on_partner_change(self):
+        if not self.partner_id:
+            self.valuation_value_ids = False
+        else:
+            values = []
+            for valuation in self.partner_id.valuation_ids:
+                values.append((0, 0, {
+                    'partner_id': self.partner_id.id,
+                    'valuation_factor_id': valuation.valuation_factor_id.id,
+                    'value': valuation.global_mark,
+                }))
+            self.valuation_value_ids = values
+
     @api.depends('order_line.date_planned')
     def _compute_date_planned(self):
         for order in self:

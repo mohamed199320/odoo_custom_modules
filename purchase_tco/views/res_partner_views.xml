@@ -8,10 +8,10 @@
         <field name="arch" type="xml">
             <xpath expr="//notebook/page[@name='sales_purchases']" position="inside">
                 <group string="Valuation">
-                    <field name="valuation_value_ids" attrs="{'invisible': [('supplier', '=', False)]}" nolabel="1">
+                    <field name="valuation_ids" attrs="{'invisible': [('supplier', '=', False)]}" nolabel="1">
                         <tree editable="bottom">
                             <field name="valuation_factor_id"/>
-                            <field name="value"/>
+                            <field name="global_mark"/>
                         </tree>
                     </field>
                 </group>

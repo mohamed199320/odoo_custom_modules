@@ -17,6 +17,8 @@
         'views/tender_order_views.xml',
         'views/purchase_views.xml',
         'views/res_partner_views.xml',
+        'views/stock_picking_views.xml',
+        'wizard/supplier_valuation_wizard_views.xml',
         'data/tender_order_sequence.xml',
     ],
 }

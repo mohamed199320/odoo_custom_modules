@@ -99,7 +99,8 @@ class TCOReport(models.AbstractModel):
             for coefficient in coefficients:
                 factor = coefficient.valuation_factor_id.id
                 coef = coefficient.coefficient
-                value = valuation_values.filtered(lambda v: v.valuation_factor_id.id == factor)[0].value * coef
+                valuation_value = valuation_values.filtered(lambda v: v.valuation_factor_id.id == factor)
+                value = valuation_value[0].value * coef if valuation_value else 0
                 coef_sum += coef
                 value_sum += value
                 if not valuations.get(order.partner_id.id):
