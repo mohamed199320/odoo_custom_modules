@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 12.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2018-11-27 23:30+0000\n"
-"PO-Revision-Date: 2018-11-27 23:30+0000\n"
+"POT-Creation-Date: 2018-12-20 16:12+0000\n"
+"PO-Revision-Date: 2018-12-20 16:12+0000\n"
 "Last-Translator: <>\n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -19,6 +19,21 @@ msgstr ""
 #: model:ir.model.fields,field_description:product_lot_pharm.field_stock_location__allow_expired_lot_transfer
 msgid "Allow transfer of expired lots?"
 msgstr "Autoriser le transfert de lots expirés"
+
+#. module: product_lot_pharm
+#: selection:product.template,tracking:0
+msgid "By Lots"
+msgstr "Par lots"
+
+#. module: product_lot_pharm
+#: selection:product.template,tracking:0
+msgid "By Unique Serial Number"
+msgstr "Par numéro de série unique"
+
+#. module: product_lot_pharm
+#: model:ir.model.fields,help:product_lot_pharm.field_product_template__tracking
+msgid "Ensure the traceability of a storable product in your warehouse."
+msgstr "Assure la tracabilité d'un article stockable dans votre entrepôt"
 
 #. module: product_lot_pharm
 #: model:ir.model.fields,help:product_lot_pharm.field_stock_location__allow_expired_lot_transfer
@@ -36,6 +51,11 @@ msgid "Inventory Locations"
 msgstr "Emplacements de stock"
 
 #. module: product_lot_pharm
+#: model:ir.model.fields,field_description:product_lot_pharm.field_stock_move_line__lot_life_date
+msgid "Life date"
+msgstr "Date de péremption"
+
+#. module: product_lot_pharm
 #: model:ir.model,name:product_lot_pharm.model_stock_production_lot
 msgid "Lot/Serial"
 msgstr "Lot/N° série"
@@ -46,9 +66,24 @@ msgid "Manager"
 msgstr "Gestionnaire"
 
 #. module: product_lot_pharm
+#: selection:product.template,tracking:0
+msgid "No Tracking"
+msgstr "Pas de suivi"
+
+#. module: product_lot_pharm
 #: model:ir.model,name:product_lot_pharm.model_product_category
 msgid "Product Category"
 msgstr "Catégorie d'article"
+
+#. module: product_lot_pharm
+#: model:ir.model,name:product_lot_pharm.model_stock_move_line
+msgid "Product Moves (Stock Move Line)"
+msgstr "Mouvements d'articles (Ligne de mouvement de stock)"
+
+#. module: product_lot_pharm
+#: model:ir.model,name:product_lot_pharm.model_product_template
+msgid "Product Template"
+msgstr "Modèle d'article"
 
 #. module: product_lot_pharm
 #: model:ir.module.category,name:product_lot_pharm.quality_assurance_group_category
@@ -66,6 +101,11 @@ msgid "Stock availibility"
 msgstr "Valorisation par lot"
 
 #. module: product_lot_pharm
+#: model:ir.model.fields,field_description:product_lot_pharm.field_product_template__tracking
+msgid "Tracking"
+msgstr "Suivi"
+
+#. module: product_lot_pharm
 #: model:ir.model,name:product_lot_pharm.model_stock_picking
 msgid "Transfer"
 msgstr "Transfert"
@@ -81,8 +121,7 @@ msgid "User access level for the quality assurance management system"
 msgstr "Niveau d'accès utilisateur pour le système de gestion de l'assurance qualité"
 
 #. module: product_lot_pharm
-#: code:addons/product_lot_pharm/models/stock_picking.py:17
+#: code:addons/product_lot_pharm/models/stock_picking.py:18
 #, python-format
 msgid "You are not allowed to transfer the expiry lot: {0} to location: {1}"
 msgstr "Vous n'êtes pas autorisé à transférer le lot expiré: {0} vers l'emplacement: {1}."
-
