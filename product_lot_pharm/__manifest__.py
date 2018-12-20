@@ -18,6 +18,7 @@
         'views/stock_location_views.xml',
         'views/product_category_views.xml',
         'views/stock_quant_views.xml',
+        'views/stock_move_line_views.xml',
         'data/product_category_sequence.xml',
     ]
 }
