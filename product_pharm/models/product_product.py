@@ -39,9 +39,10 @@ class ProductProduct(models.Model):
         record = super(ProductProduct, self).create(
             values
         )
-        record.update({
-            'active': False
-        })
+        if record.type_id not in ['MG','PR']: 
+           record.update({
+		    'active': False
+		})
         return record
 
     @api.depends('attribute_value_ids', 'default_code')

@@ -25,11 +25,10 @@ class ProductTemplate(models.Model):
         track_visibility='always',
         copy=False
     )
-    type_id = fields.Many2one(
-        'product.category.type',
+    type_id = fields.Char(
         string='Type',
-        related="categ_id.type_id",
-        track_visibility='always', track_sequence=1,
+        related="categ_id.type_id.name",
+        store=True, readonly=True
     )
 
     storage_rule_ids = fields.One2many(

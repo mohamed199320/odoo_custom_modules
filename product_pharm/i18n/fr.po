@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 12.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2018-12-05 16:46+0000\n"
-"PO-Revision-Date: 2018-12-05 16:46+0000\n"
+"POT-Creation-Date: 2018-12-22 16:55+0000\n"
+"PO-Revision-Date: 2018-12-22 16:55+0000\n"
 "Last-Translator: <>\n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -26,9 +26,14 @@ msgid "Bonus"
 msgstr ""
 
 #. module: product_pharm
+#: model_terms:ir.actions.act_window,help:product_pharm.product_normal_action_puchased_mg
+msgid "Click to define a new product."
+msgstr ""
+
+#. module: product_pharm
 #: model:ir.model.fields,field_description:product_pharm.field_storage_rules_line__storage_rule_id
 msgid "Condition"
-msgstr ""
+msgstr "Condition"
 
 #. module: product_pharm
 #: model:ir.model.fields,field_description:product_pharm.field_pharmaceutical_form__create_uid
@@ -55,7 +60,7 @@ msgstr "Créé le"
 #. module: product_pharm
 #: model:ir.model.fields,field_description:product_pharm.field_product_template__dci
 msgid "D.C.I"
-msgstr ""
+msgstr "D.C.I"
 
 #. module: product_pharm
 #: model:ir.model,name:product_pharm.model_product_dci
@@ -82,7 +87,7 @@ msgstr "Nom affiché"
 #: model:ir.model.fields,field_description:product_pharm.field_product_product__display_name
 #: model:ir.model.fields,field_description:product_pharm.field_product_template__display_name
 msgid "Display name"
-msgstr ""Nom affiché"
+msgstr "Nom affiché"
 
 #. module: product_pharm
 #: model:ir.model.fields,field_description:product_pharm.field_pharmaceutical_form__id
@@ -231,7 +236,6 @@ msgid "Product category type"
 msgstr "Type de catégorie de l'article"
 
 #. module: product_pharm
-#: model:ir.model.fields,field_description:product_pharm.field_product_product__product_code
 #: model:ir.model.fields,field_description:product_pharm.field_product_template__product_code
 msgid "Product code"
 msgstr "Code d'article"
@@ -244,12 +248,18 @@ msgstr "Fabricant de produits"
 #. module: product_pharm
 #: model:ir.model,name:product_pharm.model_storage_rules
 msgid "Product storage rule"
-msgstr "Condition de stockage"
+msgstr ""
 
 #. module: product_pharm
 #: model:ir.model,name:product_pharm.model_storage_rules_line
 msgid "Product storage rule line"
 msgstr "Valeur de condition de stockage"
+
+#. module: product_pharm
+#: model:ir.actions.act_window,name:product_pharm.product_normal_action_puchased_mg
+#: model:ir.ui.menu,name:product_pharm.menu_procurement_partner_contact_form_mg
+msgid "Products (MG)"
+msgstr "Articles (MG)"
 
 #. module: product_pharm
 #: model:ir.model.fields,help:product_pharm.field_product_product__ppa
@@ -259,7 +269,7 @@ msgstr "Prix ​​public appliqué"
 #. module: product_pharm
 #: model:ir.model.fields,field_description:product_pharm.field_product_product__shp
 msgid "S.H.P"
-msgstr ""
+msgstr "S.H.P"
 
 #. module: product_pharm
 #: model:ir.model.fields,help:product_pharm.field_product_product__shp
@@ -288,10 +298,17 @@ msgid "Supplier Pricelist"
 msgstr "Liste de prix du fournisseur"
 
 #. module: product_pharm
+#: model_terms:ir.actions.act_window,help:product_pharm.product_normal_action_puchased_mg
+msgid "The product form contains detailed information to improve the\n"
+"		    purchase process: prices, procurement logistics, accounting data,\n"
+"		    available vendors, etc."
+msgstr ""
+
+#. module: product_pharm
 #: model:ir.model.fields,field_description:product_pharm.field_product_category__type_id
 #: model:ir.model.fields,field_description:product_pharm.field_product_template__type_id
 msgid "Type"
-msgstr ""
+msgstr "Type"
 
 #. module: product_pharm
 #: model:res.groups,name:product_pharm.product_user
@@ -309,8 +326,19 @@ msgid "Value"
 msgstr "Valeur"
 
 #. module: product_pharm
+#: model_terms:ir.actions.act_window,help:product_pharm.product_normal_action_puchased_mg
+msgid "You must define a product for everything you purchase, whether\n"
+"		    it's a physical product, a consumable or services you buy to\n"
+"		    subcontractors."
+msgstr ""
+
+#. module: product_pharm
 #: model:ir.model,name:product_pharm.model_procurement_type
 msgid "procurement type"
 msgstr "Mode d'approvisionnement"
 
+#. module: product_pharm
+#: model:ir.model,name:product_pharm.model_product_edit_wizard
+msgid "product.edit.wizard"
+msgstr ""
 

@@ -23,6 +23,7 @@
         'views/product_product_views.xml',
         'views/product_category_views.xml',
         'views/product_supplierinfo_views.xml',
+        'views/menu.xml',
         'data/product_category_type_data.xml',
         'data/product_storage_rules_data.xml',
         'data/product_procurement_type_data.xml',
