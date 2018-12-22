@@ -2,26 +2,11 @@
 
 from datetime import datetime
 
-from odoo import models, fields, api
-
+from odoo import models, fields, api, _
+from odoo.exceptions import UserError
 
 class SalePrevisionWizard(models.TransientModel):
     _name = "sale.prevision.wizard"
-
-    @api.model
-    def get_default_prevision_lines(self):
-        product_template_ids = self.env['product.template'].search(
-            [
-                ('sale_ok', '=', True),
-                ('type', '=', 'product')
-            ]
-        )
-        return [
-            (0, 0, {
-                'product_template_id': product.id,
-                'prevision_qty': 0,
-            }) for product in product_template_ids
-        ]
 
     date = fields.Date(
         'Date',
@@ -46,17 +31,31 @@ class SalePrevisionWizard(models.TransientModel):
     prevision_line_ids = fields.Many2many(
         'sale.prevision.line.wizard',
         string='Lines',
-        default=get_default_prevision_lines
     )
     location_ids = fields.Many2many(
         'stock.location',
         string='Locations',
-        domain=[('usage', '=', 'internal')]
+        domain=[('is_sale_location', '=', True)],
+        default=lambda self: self.env['stock.location'].search([('is_sale_location', '=', True)])
     )
     warehouse_ids = fields.Many2many(
         'stock.warehouse',
         string='Warehouses'
     )
+
+    @api.onchange('fiscal_year_id')
+    def on_fiscal_year_change(self):
+        lines = []
+        if self.fiscal_year_id:
+            sale_prevision_id = self.env['sale.prevision'].search([
+                ('fiscal_year_id', '=', self.fiscal_year_id.id)
+            ], limit=1)
+            for line in sale_prevision_id.prevision_line_ids:
+                lines.append((0, 0, {
+                    'product_template_id': line.product_template_id.id,
+                    'prevision_qty': line.prevision_qty,
+                }))
+        self.prevision_line_ids = lines
 
     @api.multi
     def compute_prevision_lines(self):
@@ -122,6 +121,13 @@ class SalePrevisionWizard(models.TransientModel):
 
     @api.multi
     def print_report(self):
+        sale_prevision_id = self.env['sale.prevision'].search([
+            ('fiscal_year_id', '=', self.fiscal_year_id.id)
+        ], limit=1)
+        if not sale_prevision_id:
+            raise UserError(
+                _('There is no prevision data for this fiscal year !')
+            )
         data = self.compute_prevision_lines()
         return self.env.ref('sales_prevision.sales_prevision_report_html').report_action([], data=data)
 

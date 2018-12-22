@@ -8,6 +8,14 @@
                 <form>
                     <sheet>
                         <group>
+                            <group>
+                                <field name="date"/>
+                                <field name="fiscal_year_id"/>
+                            </group>
+                            <group>
+                                <field name="date_from"/>
+                                <field name="date_to"/>
+                            </group>
                             <group string="Warehouses">
                                 <div>
                                     <group>
@@ -29,16 +37,8 @@
                                     </div>
                                 </div>
                             </group>
-                            <group>
-                                <field name="date"/>
-                                <field name="fiscal_year_id"/>
-                            </group>
-                            <group>
-                                <field name="date_from"/>
-                                <field name="date_to"/>
-                            </group>
                         </group>
-                        <group string="Previsions">
+                        <group string="Previsions" invisible="1">
                             <div>
                                 <div class="o_row note">
                                     (Add prevision quantity for each product please.)
