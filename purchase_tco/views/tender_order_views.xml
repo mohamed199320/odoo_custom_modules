@@ -35,7 +35,7 @@
                                         <tree>
                                             <field name="name" context="{'tender_order': parent.procurement_ids}"/>
                                             <field name="partner_id"/>
-                                            <field name="partner_id"/>
+                                            <field name="date_order"/>
                                             <field name="amount_total"/>
                                             <field name="state" invisible="1"/>
                                             <button string="Confirm" name="button_confirm"
