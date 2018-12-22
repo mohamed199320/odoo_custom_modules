@@ -22,6 +22,7 @@
 							<field name="name"/>
 						</h1>
 						<group col="4">
+							<field name="type_id"/>
 							<field name="date"/>
 							<field name="user_demandeur_id"/>
 							<field name="current_user_can_approve" invisible="1"/>
@@ -34,7 +35,8 @@
 							<page string="Articles">
 								<field name="order_line" nolabel="1">
 									<tree editable="bottom" string="Articles">
-										<field name="product_id" context="{'procurement': True}"/>
+										<field name="product_id" context="{'procurement': True}"
+domain="[('purchase_ok','=',True)]" options="{'create': false, 'create_edit': false}" />
 										<field name="description"/>
 										<field name="qty_uom"/>
 										<field name="initial_price"/>

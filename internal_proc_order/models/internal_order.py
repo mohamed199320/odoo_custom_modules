@@ -59,6 +59,8 @@ class InternalProcurementOrder(models.Model):
     utilisation = fields.Text("Utilisation")
     current_user_can_approve = fields.Boolean("Can approve", compute="_get_current_user_bol")
     is_dg = fields.Boolean("Is DG", compute="_get_current_user_bol")
+    type_id = fields.Selection([('mg', 'MG'), ('mp', 'MP'), ('pr', 'PR')], string='Type', default="",
+        required=True, index=True, copy=False)
 
     _sql_constraints = [
         ('name_uniq', 'unique(name)', 'La référence doit être unique !'),
@@ -110,6 +112,7 @@ class MailActivty(models.Model):
 
 class InternalProcurementOrderLine(models.Model):
     _name = "internal.procurement.order.line"
+
     product_id = fields.Many2one('product.product', 'Article', required=True)
     description = fields.Text('Description', required=True)
     qty_uom = fields.Float('Quantité', required=True)

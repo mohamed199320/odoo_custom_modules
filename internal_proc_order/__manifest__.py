@@ -3,7 +3,7 @@
 
 {
     'name': "Demande d'appro Interne",
-    'version': '1.0',
+    'version': '11.0.0.1',
     'depends': ['purchase',
                 'hr',
                 'product_pharm',
