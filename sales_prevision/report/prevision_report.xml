@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="sales_prevision_paper_format" model="report.paperformat">
+        <field name="name">Sales Prevision</field>
+        <field name="format">A4</field>
+        <field name="default" eval="True"/>
+        <field name="orientation">Landscape</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">4</field>
+        <field name="margin_top">8</field>
+        <field name="margin_left">8</field>
+        <field name="margin_right">8</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <report
+            id="sales_prevision.sales_prevision_report_html"
+            model="report.sales_prevision.sales_prevision_report"
+            string="Sales Prevision"
+            report_type="qweb-html"
+            name="sales_prevision.sales_prevision_report"
+            file="Sales Prevision"
+            attachment_use="False"
+    />
+
+    <record id="sales_prevision.sales_prevision_report_html" model="ir.actions.report">
+        <field name="paperformat_id" ref="sales_prevision_paper_format"/>
+    </record>
+</odoo>

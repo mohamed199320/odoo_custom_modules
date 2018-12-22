@@ -1,0 +1,100 @@
+<odoo>
+    <template id="sales_prevision.sales_prevision_report">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.internal_layout">
+                    <style type="text/css">
+                        body
+                        {
+                        font-family: Verdana,sans-serif;
+                        font-size: 15px;
+                        line-height: 1;
+                        }
+                        table, tr, th, td
+                        {
+                        text-align: center !important;
+                        }
+                        table
+                        {
+                        text-align: center;
+                        margin-top:48px;
+                        }
+                        .subtotal
+                        {
+                        background: #F0F0F0;
+                        color: #875A7B;
+                        font-weight: bold;
+                        }
+                        .left
+                        {
+                        position:relative;float:left;width:20%;
+                        }
+                        .right
+                        {
+                        position:relative;float:right;width:80%;
+                        }
+                        .bold
+                        {
+                        font-weight: bold;
+                        font-size: 16px;
+                        }
+                        .colorized
+                        {
+                        background-color: #ccc;
+                        text-align: center;
+                        margin-left:4px;
+                        padding-left:4px;
+                        padding-right:4px;
+                        border: solid 1px black !important;
+                        }
+                        .centred
+                        {
+                        vertical-align: middle;
+                        text-align: center;
+                        }
+                        table, tr, td, th
+                        {
+                        border: 1px solid black;
+                        vertical-align: middle;
+                        }
+                        table
+                        {
+                        width:100%;
+                        text-align: center;
+                        }
+                        .teal
+                        {
+                        background-color:#008080;
+                        }
+                        .magenta
+                        {
+                        background-color:#e0115f;
+                        }
+                        thead th
+                        {
+                        color: white;
+                        font-size: 16px;
+                        padding: 16px;
+                        border: solid 2px #ccc;
+                        font-weight: bold;
+                        }
+                        tbody td
+                        {
+                        padding:4px;
+                        }
+                        .data-cell
+                        {
+                        text-align:right !important;
+                        }
+                        .valuation th
+                        {
+                        padding: 8px !important;
+                        }
+                    </style>
+                    <div class="page" style="padding-top:8px !important;">
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

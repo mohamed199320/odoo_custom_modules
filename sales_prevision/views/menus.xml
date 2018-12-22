@@ -1,0 +1,10 @@
+<odoo>
+    <data>
+        <menuitem name="Sales Prevision"
+                  id="sale_prevision_menu"
+                  sequence="50"
+                  action="sale_prevision_wizard_action"
+                  groups="sales_team.group_sale_manager"
+                  parent="sale.menu_sale_report"/>
+    </data>
+</odoo>

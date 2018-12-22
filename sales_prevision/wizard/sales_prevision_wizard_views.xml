@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="sale_prevision_wizard_form_view" model="ir.ui.view">
+            <field name="name">sale.prevision.wizard.form</field>
+            <field name="model">sale.prevision.wizard</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <group string="Warehouses">
+                                <div>
+                                    <group>
+                                        <field name="warehouse_ids" string="Select Warehouses" widget="many2many_tags"/>
+                                    </group>
+                                    <div class="o_row note">
+                                        (If you do not select warehouse it will take all warehouses)
+                                    </div>
+                                </div>
+                            </group>
+                            <group string="Locations">
+                                <div>
+                                    <group>
+                                        <field name="location_ids" string="Select Locations" widget="many2many_tags"/>
+                                    </group>
+                                    <div class="o_row note">
+                                        (If you do not select any location it will take all selected warehouses
+                                        internal locations)
+                                    </div>
+                                </div>
+                            </group>
+                            <group>
+                                <field name="fiscal_year_id"/>
+                            </group>
+                        </group>
+                        <group string="Previsions">
+                            <div>
+                                <div class="o_row note">
+                                    (Add prevision quantity for each product please.)
+                                </div>
+                                <group>
+                                    <field name="prevision_line_ids" nolabel="1">
+                                        <tree editable="bottom">
+                                            <field name="product_template_id"/>
+                                            <field name="pharmaceutical_form"/>
+                                            <field name="prevision_qty"/>
+                                        </tree>
+                                    </field>
+                                </group>
+                            </div>
+                        </group>
+                    </sheet>
+                    <footer>
+                        <button name="print_report" string="Print" type="object" class="oe_highlight"/>
+                        or
+                        <button string="Cancel" class="oe_link" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="sale_prevision_wizard_action">
+            <field name="name">Sales Prevision</field>
+            <field name="res_model">sale.prevision.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+    </data>
+</odoo>
