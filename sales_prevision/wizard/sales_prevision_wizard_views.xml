@@ -30,7 +30,12 @@
                                 </div>
                             </group>
                             <group>
+                                <field name="date"/>
                                 <field name="fiscal_year_id"/>
+                            </group>
+                            <group>
+                                <field name="date_from"/>
+                                <field name="date_to"/>
                             </group>
                         </group>
                         <group string="Previsions">

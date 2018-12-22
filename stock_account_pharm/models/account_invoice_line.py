@@ -16,23 +16,23 @@ class AccountInvoiceLine(models.Model):
 
 
     ppa = fields.Float(
-        string='P.P.A', help="Public price applied",
+        string='P.P.A',
         track_visibility='always',
         related="product_id.ppa",
         digits=dp.get_precision('Product Price')
     )
 
     pph = fields.Float(
-        string='P.P.A', help="Public price applied",
+        string='P.P.H',
         track_visibility='always',
-        related="product_id.ppa",
+        related="product_id.pph",
         digits=dp.get_precision('Product Price')
     )
 
     shp = fields.Float(
-        string='P.P.A', help="Public price applied",
+        string='S.H.P',
         track_visibility='always',
-        related="product_id.ppa",
+        related="product_id.shp",
         digits=dp.get_precision('Product Price')
     )
 

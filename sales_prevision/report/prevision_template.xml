@@ -92,6 +92,78 @@
                         }
                     </style>
                     <div class="page" style="padding-top:8px !important;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th class="magenta">PRODUCT</th>
+                                    <th class="magenta">FORM</th>
+                                    <th class="teal">INVENTORY</th>
+                                    <th class="teal">PREVISION</th>
+                                    <th class="teal">PRODUCTION</th>
+                                    <th class="teal">P1</th>
+                                    <th class="teal">P2</th>
+                                    <th class="teal">P3</th>
+                                    <th class="teal">P4</th>
+                                    <t t-foreach="warehouse_ids" t-as="warehouse">
+                                        <th class="teal">
+                                            <span t-esc="warehouse.name"/>
+                                            <br/>
+                                            <span>(MONTH SALES)</span>
+                                        </th>
+                                    </t>
+                                    <th class="magenta">
+                                        <span>Total</span>
+                                        <br/>
+                                        <span>(MONTH SALES)</span>
+                                    </th>
+                                    <t t-foreach="warehouse_ids" t-as="warehouse">
+                                        <th class="teal">
+                                            <span t-esc="warehouse.name"/>
+                                            <br/>
+                                            <span>(YEAR SALES)</span>
+                                        </th>
+                                    </t>
+                                    <th class="magenta">Total Sales</th>
+                                    <th class="teal">Actual Stock</th>
+                                    <t t-foreach="location_ids" t-as="location">
+                                        <th class="teal">
+                                            <span t-esc="location.display_name"/>
+                                        </th>
+                                    </t>
+                                    <th class="teal">Security</th>
+                                    <th class="magenta">Remains to be manufactured</th>
+                                </tr>
+
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="lines" t-as="line"
+                                    t-attf-class="#{'colorized' if line['security'] > line['total_qty'] else ''}">
+                                    <td t-esc="line['product']"/>
+                                    <td t-esc="line['form']"/>
+                                    <td t-esc="'{0:,.2f}'.format(line['inventory'])"/>
+                                    <td t-esc="'{0:,.2f}'.format(line['prevision_qty'])"/>
+                                    <td t-esc="'{0:,.2f}'.format(line['productions'])"/>
+                                    <td t-esc="'{0:,.2f}'.format(line['p1'])"/>
+                                    <td t-esc="'{0:,.2f}'.format(line['p1'])"/>
+                                    <td t-esc="'{0:,.2f}'.format(line['p1'])"/>
+                                    <td t-esc="'{0:,.2f}'.format(line['p1'])"/>
+                                    <t t-foreach="warehouse_ids" t-as="warehouse">
+                                        <td t-esc="'{0:,.2f}'.format(line['%s_month' % warehouse.code])"/>
+                                    </t>
+                                    <td t-esc="'{0:,.2f}'.format(line['sales_total_month'])"/>
+                                    <t t-foreach="warehouse_ids" t-as="warehouse">
+                                        <td t-esc="'{0:,.2f}'.format(line['%s_year' % warehouse.code])"/>
+                                    </t>
+                                    <td t-esc="'{0:,.2f}'.format(line['sales_total_year'])"/>
+                                    <td t-esc="'{0:,.2f}'.format(line['total_qty'])"/>
+                                    <t t-foreach="location_ids" t-as="location">
+                                        <td t-esc="'{0:,.2f}'.format(line['stock_location_%s' % location.id])"/>
+                                    </t>
+                                    <td t-esc="'{0:,.2f}'.format(line['security'])"/>
+                                    <td t-esc="'{0:,.2f}'.format(line['must_be_produced'])"/>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
                 </t>
             </t>
