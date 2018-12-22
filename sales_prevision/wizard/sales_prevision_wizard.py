@@ -2,8 +2,8 @@
 
 from datetime import datetime
 
-from odoo import models, fields, api
-
+from odoo import models, fields, api, _
+from odoo.exceptions import UserError
 
 class SalePrevisionWizard(models.TransientModel):
     _name = "sale.prevision.wizard"
@@ -121,6 +121,10 @@ class SalePrevisionWizard(models.TransientModel):
 
     @api.multi
     def print_report(self):
+        if not self.prevision_line_ids:
+            raise UserError(
+                _('There is no prevision data for this fiscal year !')
+            )
         data = self.compute_prevision_lines()
         return self.env.ref('sales_prevision.sales_prevision_report_html').report_action([], data=data)
 

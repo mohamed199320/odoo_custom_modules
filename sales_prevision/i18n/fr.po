@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 12.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2018-12-22 18:01+0000\n"
-"PO-Revision-Date: 2018-12-22 18:01+0000\n"
+"POT-Creation-Date: 2018-12-22 18:30+0000\n"
+"PO-Revision-Date: 2018-12-22 18:30+0000\n"
 "Last-Translator: <>\n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -272,6 +272,12 @@ msgstr "Sélectionner les emplacements"
 #: model_terms:ir.ui.view,arch_db:sales_prevision.sale_prevision_wizard_form_view
 msgid "Select Warehouses"
 msgstr "Sélectionner les entrepôts"
+
+#. module: sales_prevision
+#: code:addons/sales_prevision/wizard/sales_prevision_wizard.py:126
+#, python-format
+msgid "There is no prevision data for this fiscal year !"
+msgstr "Il n'y a pas de données prévisionnelles pour cet exercice!"
 
 #. module: sales_prevision
 #: model:ir.model.fields,field_description:sales_prevision.field_sale_prevision_wizard__date_to
