@@ -121,7 +121,10 @@ class SalePrevisionWizard(models.TransientModel):
 
     @api.multi
     def print_report(self):
-        if not self.prevision_line_ids:
+        sale_prevision_id = self.env['sale.prevision'].search([
+            ('fiscal_year_id', '=', self.fiscal_year_id.id)
+        ], limit=1)
+        if not sale_prevision_id:
             raise UserError(
                 _('There is no prevision data for this fiscal year !')
             )

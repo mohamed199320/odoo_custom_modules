@@ -12,9 +12,7 @@ class SalePrevision(models.Model):
         product_template_ids = self.env['product.template'].search([
             ('sale_ok', '=', True),
             ('type', '=', 'product')
-        ]).filtered(
-            lambda product: product.categ_id.type_id == self.env.ref('product_pharm.product_category_type_pf')
-        )
+        ])
         return [
             (0, 0, {
                 'product_template_id': product.id,
