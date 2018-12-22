@@ -12,7 +12,8 @@ manager_access_product_fabriquant,product.maker,product_pharm.model_product_make
 user_base_access_product_form_galenique,pharmaceutical.form,product_pharm.model_pharmaceutical_form,base.group_user,1,0,0,0
 user_access_product_form_galenique,pharmaceutical.form,product_pharm.model_pharmaceutical_form,product_pharm.product_user,1,0,0,0
 manager_access_product_form_galenique,pharmaceutical.form,product_pharm.model_pharmaceutical_form,product_pharm.product_manager,1,1,1,0
-user_access_product_category_type,product.category.type,product_pharm.model_product_category_type,product_pharm.product_user,1,0,0,0
+base_access_product_category_type,product.category.type,product_pharm.model_product_category_type,base.group_user,1,0,0,0
+user_access_product_category_type,product.category.type,product_pharm.model_product_category_type,product_pharm.product_user,1,1,0,0
 manager_access_product_category_type,product.category.type,product_pharm.model_product_category_type,product_pharm.product_manager,1,1,1,0
 account.access_product_product_account_manager,product.product.account.manager,product.model_product_product,account.group_account_manager,1,0,0,0
 account.access_product_template_account_manager,product.template.account.manager,product.model_product_template,account.group_account_manager,1,0,0,0
