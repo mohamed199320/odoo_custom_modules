@@ -23,10 +23,24 @@ class SalePrevisionWizard(models.TransientModel):
             }) for product in product_template_ids
         ]
 
-    date = fields.Date('Date', default=fields.date.today())
+    date = fields.Date(
+        'Date',
+        default=fields.date.today(),
+        readonly=True
+    )
+    date_from = fields.Date(
+        'From Date',
+        default=fields.date.today().replace(month=1, day=1),
+        required=True
+    )
+    date_to = fields.Date(
+        'To Date',
+        default=fields.date.today().replace(month=12, day=31),
+        required=True
+    )
     fiscal_year_id = fields.Many2one(
         'account.fiscal.year',
-        'Year',
+        'Fiscal Year',
         required=True
     )
     prevision_line_ids = fields.Many2many(
@@ -61,15 +75,15 @@ class SalePrevisionWizard(models.TransientModel):
             else:
                 location_ids = self.env['stock.location'].search([('usage', '=', 'internal')])
 
-        date_from = self.fiscal_year_id.date_from
-        date_to = self.fiscal_year_id.date_to
+        date_from = self.date_from
+        date_to = self.date_to
         month = datetime.strptime(str(self.date), '%Y-%m-%d').month
         lines = []
         for line in self.prevision_line_ids:
             production, p1, p2, p3, p4 = line.compute_production(date_from, date_to, location_ids)
             data = {
-                'product': line.product_template_id,
-                'form': line.pharmaceutical_form,
+                'product': line.product_template_id.name,
+                'form': line.pharmaceutical_form.name,
                 'inventory': line.compute_inventory(date_from, date_to, location_ids),
                 'prevision_qty': line.prevision_qty,
                 'productions': production,
@@ -93,7 +107,7 @@ class SalePrevisionWizard(models.TransientModel):
             for location_id in location_ids:
                 quantity = line.compute_quantity(location_id)
                 total_qty += quantity
-                data[location_id.name] = quantity
+                data['stock_location_%s' % location_id.id] = quantity
             data['total_qty'] = total_qty
 
             data['security'] = int(line.prevision_qty / 6)
@@ -101,7 +115,9 @@ class SalePrevisionWizard(models.TransientModel):
 
             lines.append(data)
         return {
-            'lines': lines
+            'lines': lines,
+            'warehouse_ids': warehouse_ids.ids,
+            'location_ids': location_ids.ids,
         }
 
     @api.multi
