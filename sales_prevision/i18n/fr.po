@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 12.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2018-12-22 16:07+0000\n"
-"PO-Revision-Date: 2018-12-22 16:07+0000\n"
+"POT-Creation-Date: 2018-12-22 18:01+0000\n"
+"PO-Revision-Date: 2018-12-22 18:01+0000\n"
 "Last-Translator: <>\n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -60,17 +60,31 @@ msgid "Actual Stock"
 msgstr "Stock Actuel"
 
 #. module: sales_prevision
+#: model:ir.ui.menu,name:sales_prevision.sale_add_prevision_menu
+msgid "Add Prevision"
+msgstr "Ajouter les prévisions"
+
+#. module: sales_prevision
 #: model_terms:ir.ui.view,arch_db:sales_prevision.sale_prevision_wizard_form_view
 msgid "Cancel"
 msgstr "Annuler"
 
 #. module: sales_prevision
+#: model:ir.ui.menu,name:sales_prevision.sale_compute_prevision_menu
+msgid "Compute Prevision"
+msgstr "Calculer les prévisions"
+
+#. module: sales_prevision
+#: model:ir.model.fields,field_description:sales_prevision.field_sale_prevision__create_uid
+#: model:ir.model.fields,field_description:sales_prevision.field_sale_prevision_line__create_uid
 #: model:ir.model.fields,field_description:sales_prevision.field_sale_prevision_line_wizard__create_uid
 #: model:ir.model.fields,field_description:sales_prevision.field_sale_prevision_wizard__create_uid
 msgid "Created by"
 msgstr "Créé par"
 
 #. module: sales_prevision
+#: model:ir.model.fields,field_description:sales_prevision.field_sale_prevision__create_date
+#: model:ir.model.fields,field_description:sales_prevision.field_sale_prevision_line__create_date
 #: model:ir.model.fields,field_description:sales_prevision.field_sale_prevision_line_wizard__create_date
 #: model:ir.model.fields,field_description:sales_prevision.field_sale_prevision_wizard__create_date
 msgid "Created on"
@@ -83,6 +97,8 @@ msgstr "Date "
 
 #. module: sales_prevision
 #: model:ir.model.fields,field_description:sales_prevision.field_report_sales_prevision_sales_prevision_report__display_name
+#: model:ir.model.fields,field_description:sales_prevision.field_sale_prevision__display_name
+#: model:ir.model.fields,field_description:sales_prevision.field_sale_prevision_line__display_name
 #: model:ir.model.fields,field_description:sales_prevision.field_sale_prevision_line_wizard__display_name
 #: model:ir.model.fields,field_description:sales_prevision.field_sale_prevision_wizard__display_name
 msgid "Display Name"
@@ -94,6 +110,7 @@ msgid "FORM"
 msgstr "Form galenique"
 
 #. module: sales_prevision
+#: model:ir.model.fields,field_description:sales_prevision.field_sale_prevision__fiscal_year_id
 #: model:ir.model.fields,field_description:sales_prevision.field_sale_prevision_wizard__fiscal_year_id
 msgid "Fiscal Year"
 msgstr "Exercice fiscal"
@@ -105,6 +122,8 @@ msgstr "À partir de"
 
 #. module: sales_prevision
 #: model:ir.model.fields,field_description:sales_prevision.field_report_sales_prevision_sales_prevision_report__id
+#: model:ir.model.fields,field_description:sales_prevision.field_sale_prevision__id
+#: model:ir.model.fields,field_description:sales_prevision.field_sale_prevision_line__id
 #: model:ir.model.fields,field_description:sales_prevision.field_sale_prevision_line_wizard__id
 #: model:ir.model.fields,field_description:sales_prevision.field_sale_prevision_wizard__id
 msgid "ID"
@@ -116,25 +135,42 @@ msgid "INVENTORY"
 msgstr "INVENTAIRE"
 
 #. module: sales_prevision
+#: model:ir.model,name:sales_prevision.model_stock_location
+msgid "Inventory Locations"
+msgstr "Emplacements de stock"
+
+#. module: sales_prevision
+#: model:ir.model.fields,field_description:sales_prevision.field_stock_location__is_sale_location
+msgid "Is sale location?"
+msgstr "Emplacement de vente ?"
+
+#. module: sales_prevision
 #: model:ir.model.fields,field_description:sales_prevision.field_report_sales_prevision_sales_prevision_report____last_update
+#: model:ir.model.fields,field_description:sales_prevision.field_sale_prevision____last_update
+#: model:ir.model.fields,field_description:sales_prevision.field_sale_prevision_line____last_update
 #: model:ir.model.fields,field_description:sales_prevision.field_sale_prevision_line_wizard____last_update
 #: model:ir.model.fields,field_description:sales_prevision.field_sale_prevision_wizard____last_update
 msgid "Last Modified on"
 msgstr "Dernière modification le"
 
 #. module: sales_prevision
+#: model:ir.model.fields,field_description:sales_prevision.field_sale_prevision__write_uid
+#: model:ir.model.fields,field_description:sales_prevision.field_sale_prevision_line__write_uid
 #: model:ir.model.fields,field_description:sales_prevision.field_sale_prevision_line_wizard__write_uid
 #: model:ir.model.fields,field_description:sales_prevision.field_sale_prevision_wizard__write_uid
 msgid "Last Updated by"
 msgstr "Dernière mise à jour par"
 
 #. module: sales_prevision
+#: model:ir.model.fields,field_description:sales_prevision.field_sale_prevision__write_date
+#: model:ir.model.fields,field_description:sales_prevision.field_sale_prevision_line__write_date
 #: model:ir.model.fields,field_description:sales_prevision.field_sale_prevision_line_wizard__write_date
 #: model:ir.model.fields,field_description:sales_prevision.field_sale_prevision_wizard__write_date
 msgid "Last Updated on"
 msgstr "Dernière mise à jour le"
 
 #. module: sales_prevision
+#: model:ir.model.fields,field_description:sales_prevision.field_sale_prevision__prevision_line_ids
 #: model:ir.model.fields,field_description:sales_prevision.field_sale_prevision_wizard__prevision_line_ids
 msgid "Lines"
 msgstr "Lignes"
@@ -178,19 +214,22 @@ msgstr "ARTICLE"
 #. module: sales_prevision
 #: model_terms:ir.ui.view,arch_db:sales_prevision.sales_prevision_report
 msgid "PRODUCTION"
-msgstr "PRODUCTION"
+msgstr ""
 
 #. module: sales_prevision
+#: model:ir.model.fields,field_description:sales_prevision.field_sale_prevision_line__pharmaceutical_form
 #: model:ir.model.fields,field_description:sales_prevision.field_sale_prevision_line_wizard__pharmaceutical_form
 msgid "Pharmaceutical form"
 msgstr "Form Galénique"
 
 #. module: sales_prevision
+#: model:ir.model.fields,field_description:sales_prevision.field_sale_prevision_line__prevision_qty
 #: model:ir.model.fields,field_description:sales_prevision.field_sale_prevision_line_wizard__prevision_qty
 msgid "Prevision"
 msgstr "Prévision"
 
 #. module: sales_prevision
+#: model_terms:ir.ui.view,arch_db:sales_prevision.sale_prevision_form_view
 #: model_terms:ir.ui.view,arch_db:sales_prevision.sale_prevision_wizard_form_view
 msgid "Previsions"
 msgstr "Prévisions"
@@ -201,6 +240,7 @@ msgid "Print"
 msgstr "Imprimer"
 
 #. module: sales_prevision
+#: model:ir.model.fields,field_description:sales_prevision.field_sale_prevision_line__product_template_id
 #: model:ir.model.fields,field_description:sales_prevision.field_sale_prevision_line_wizard__product_template_id
 msgid "Product"
 msgstr "Article"
@@ -211,6 +251,7 @@ msgid "Remains to be manufactured"
 msgstr "Reste à fabriquer"
 
 #. module: sales_prevision
+#: model:ir.actions.act_window,name:sales_prevision.sale_prevision_action
 #: model:ir.actions.act_window,name:sales_prevision.sale_prevision_wizard_action
 #: model:ir.actions.report,name:sales_prevision.sales_prevision_report_html
 #: model:ir.ui.menu,name:sales_prevision.sale_prevision_menu
@@ -256,6 +297,16 @@ msgstr "ou"
 #. module: sales_prevision
 #: model:ir.model,name:sales_prevision.model_report_sales_prevision_sales_prevision_report
 msgid "report.sales_prevision.sales_prevision_report"
+msgstr ""
+
+#. module: sales_prevision
+#: model:ir.model,name:sales_prevision.model_sale_prevision
+msgid "sale.prevision"
+msgstr ""
+
+#. module: sales_prevision
+#: model:ir.model,name:sales_prevision.model_sale_prevision_line
+msgid "sale.prevision.line"
 msgstr ""
 
 #. module: sales_prevision

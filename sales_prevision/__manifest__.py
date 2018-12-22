@@ -25,6 +25,8 @@
         'report/prevision_template.xml',
         'report/prevision_report.xml',
         'wizard/sales_prevision_wizard_views.xml',
+        'views/sales_prevision_views.xml',
+        'views/stock_location_views.xml',
         'views/menus.xml',
     ],
 }

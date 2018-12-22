@@ -3,8 +3,19 @@
         <menuitem name="Sales Prevision"
                   id="sale_prevision_menu"
                   sequence="50"
-                  action="sale_prevision_wizard_action"
                   groups="sales_team.group_sale_manager"
                   parent="sale.menu_sale_report"/>
+
+        <menuitem name="Add Prevision"
+                  id="sale_add_prevision_menu"
+                  sequence="1"
+                  action="sale_prevision_action"
+                  parent="sale_prevision_menu"/>
+
+        <menuitem name="Compute Prevision"
+                  id="sale_compute_prevision_menu"
+                  sequence="2"
+                  action="sale_prevision_wizard_action"
+                  parent="sale_prevision_menu"/>
     </data>
 </odoo>
