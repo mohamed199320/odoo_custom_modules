@@ -38,22 +38,22 @@
                                 </div>
                             </group>
                         </group>
-                        <!--<group string="Previsions">-->
-                            <!--<div>-->
-                                <!--<div class="o_row note">-->
-                                    <!--(Add prevision quantity for each product please.)-->
-                                <!--</div>-->
-                                <!--<group>-->
-                                    <!--<field name="prevision_line_ids" nolabel="1">-->
-                                        <!--<tree editable="bottom">-->
-                                            <!--<field name="product_template_id"/>-->
-                                            <!--<field name="pharmaceutical_form"/>-->
-                                            <!--<field name="prevision_qty"/>-->
-                                        <!--</tree>-->
-                                    <!--</field>-->
-                                <!--</group>-->
-                            <!--</div>-->
-                        <!--</group>-->
+                        <group string="Previsions" invisible="1">
+                            <div>
+                                <div class="o_row note">
+                                    (Add prevision quantity for each product please.)
+                                </div>
+                                <group>
+                                    <field name="prevision_line_ids" nolabel="1">
+                                        <tree editable="bottom">
+                                            <field name="product_template_id"/>
+                                            <field name="pharmaceutical_form"/>
+                                            <field name="prevision_qty"/>
+                                        </tree>
+                                    </field>
+                                </group>
+                            </div>
+                        </group>
                     </sheet>
                     <footer>
                         <button name="print_report" string="Print" type="object" class="oe_highlight"/>
