@@ -8,7 +8,6 @@
     'depends': [
         'sale',
         'account',
-        'product_quality_ls',
         'sale_stock',
     ],
 
