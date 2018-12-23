@@ -17,9 +17,11 @@ class StockQuant(models.Model):
         store=True,
     )
 
+    usage = fields.Selection(related='location_id.usage', store=True)
+    dci_id = fields.Many2one('product.dci')
+
     @api.multi
     @api.depends('lot_id.life_date')
     def get_lot_state(self):
         for quant in self:
             quant.expiry_state = self.env['stock.production.lot']._get_status(quant.mapped('lot_id'))
-

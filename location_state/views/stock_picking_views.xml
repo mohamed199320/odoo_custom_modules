@@ -7,21 +7,21 @@
             <field name="arch" type="xml">
                 <data>
                     <field name="origin" position="after">
-                        <field name="op_type" invisible="1"/>
+                        <field name="operation_type" invisible="1"/>
                     </field>
                     <button name="button_scrap" position="attributes">
-                        <attribute name="attrs">{'invisible': ['|', ('op_type', '=', 'No conform'), '|', '|', '&amp;',
+                        <attribute name="attrs">{'invisible': ['|', ('operation_type', '=', 'no_conform'), '|', '|', '&amp;',
                             ('picking_type_code', '!=', 'incoming'), ('state', 'in', ('draft', 'cancel', 'waiting')), '&amp;',
                             ('picking_type_code', '=', 'incoming'), ('state', '!=', 'done'), ('is_locked', '=', False)]}
                         </attribute>
                     </button>
                     <!--This button is 'return button'-->
                     <xpath expr="//header/button[7]" position="attributes">
-                        <attribute name="attrs">{'invisible': ['|', ('op_type', '=', 'No conform'), '|', ('state', '!=', 'done'), ('is_locked', '=', False),]}
+                        <attribute name="attrs">{'invisible': ['|', ('operation_type', '=', 'no_conform'), '|', ('state', '!=', 'done'), ('is_locked', '=', False),]}
                         </attribute>
                     </xpath>
                     <button name="action_toggle_is_locked" position="attributes">
-                        <attribute name="attrs">{'invisible': ['|', ('op_type', '=', 'No conform'), '|', ('state', 'in', ('draft','cancel')), ('is_locked','=', False), ]}
+                        <attribute name="attrs">{'invisible': ['|', ('operation_type', '=', 'no_conform'), '|', ('state', 'in', ('draft','cancel')), ('is_locked','=', False), ]}
                         </attribute>
                     </button>
                 </data>

@@ -1,0 +1,59 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+#	* location_state
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 12.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2018-12-23 13:27+0000\n"
+"PO-Revision-Date: 2018-12-23 13:27+0000\n"
+"Last-Translator: <>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: location_state
+#: selection:stock.location,type:0
+msgid "Free"
+msgstr "Libre"
+
+#. module: location_state
+#: model:ir.model,name:location_state.model_stock_location
+msgid "Inventory Locations"
+msgstr "Emplacements de stock"
+
+#. module: location_state
+#: selection:stock.location,type:0
+#: model:stock.picking.type,name:location_state.no_conform_data
+msgid "No conform"
+msgstr "Non conforme"
+
+#. module: location_state
+#: model:ir.model.fields,field_description:location_state.field_stock_picking__operation_type
+msgid "Operation"
+msgstr "Opération"
+
+#. module: location_state
+#: model:ir.model,name:location_state.model_stock_quant
+msgid "Quants"
+msgstr ""
+
+#. module: location_state
+#: selection:stock.location,type:0
+msgid "Quarantine"
+msgstr "Quarantaine"
+
+#. module: location_state
+#: model:ir.model,name:location_state.model_stock_picking
+msgid "Transfer"
+msgstr "Transfert"
+
+#. module: location_state
+#: model:ir.model.fields,field_description:location_state.field_stock_location__type
+#: model:ir.model.fields,field_description:location_state.field_stock_quant__operation_type
+msgid "Type"
+msgstr "Type"
+

@@ -24,7 +24,8 @@
                 'stock',
                 'product_expiry',
                 'mail',
-                'product_lot_pharm'
+                'product_lot_pharm',
+                'product_pharm'
                 ],
 
     # always loaded
