@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <menuitem id="menu_stock" name="Stocks"
+            parent="purchase.menu_purchase_root" sequence="1" />
+
+	    <record id="action_stock_quant_view_tree" model="ir.actions.act_window">
+		<field name="name">Etat de Stocks</field>
+		<field name="type">ir.actions.act_window</field>
+		<field name="res_model">stock.quant</field>
+		<field name="view_type">form</field>
+		<field name="view_mode">tree</field>
+		<field name="context">{}</field>
+		<field name="domain">[('type' ,'=', 'free'),('location_id.usage', '=', 'internal')]</field>
+		<field name="search_view_id" eval="False"/> <!-- Force empty -->
+		<field name="view_id" eval="False"/> <!-- Force empty -->
+	    </record>
+
+      <!-- Stock menu-->
+      <menuitem name="Etat de Stocks" 
+		id="menu_stock_quant_view_tree" 
+		action="action_stock_quant_view_tree"
+          	parent="menu_stock" sequence="10"/>
+
+      <menuitem name="Valorisation de stock" 
+		id="menu_action_stock_inventory_valuation" 
+		action="stock_account.action_stock_inventory_valuation"
+          	parent="menu_stock" sequence="30"/>
+
+
+    </data>
+</odoo>
