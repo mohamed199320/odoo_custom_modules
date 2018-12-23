@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 {
-    'name': "product quality ls",
+    'name': "Product quality ls",
 
     'summary': """
         Short (1 phrase/line) summary of the module's purpose, used as

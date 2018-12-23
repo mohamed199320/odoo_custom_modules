@@ -27,6 +27,12 @@
                     <filter name="group_dci_id" string="DCI"
                             domain="[]"
                             context="{'group_by':'dci_id'}"/>
+                    <filter name="group_categ_id" string="Category"
+                            domain="[]"
+                            context="{'group_by':'categ_id'}"/>
+                    <filter name="group_product_tmpl_id" string="Article"
+                            domain="[]"
+                            context="{'group_by':'product_tmpl_id'}"/>
                 </xpath>
 
             </field>
