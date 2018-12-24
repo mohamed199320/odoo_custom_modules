@@ -7,6 +7,7 @@ class StockMove(models.Model):
     @api.onchange('location_id')
     def _onchange_products(self):
         res = {}
-        quant_ids = self.env['stock.quant'].search([('quantity', '>', 0), ('location_id', '=', self.location_id.id)])
+        quant_ids = self.env['stock.quant'].search(
+            ['&', ('quantity', '>', 0), ('location_id', '=', self.location_id.id)])
         res['domain'] = {'product_id': [('id', 'in', quant_ids.mapped('product_id.id'))]}
         return res
