@@ -3,7 +3,7 @@
     'name': "Product quality ls",
 
     'summary': """
-        Alert users when stock expire by mail""",
+        Alert users when stock expire by mail alert""",
 
     'author': "Osis",
     'website': "http://www.osis.dz",
