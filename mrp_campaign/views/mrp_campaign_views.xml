@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="mrp_campaign_form_view" model="ir.ui.view">
+            <field name="name">mrp.campaign.form</field>
+            <field name="model">mrp.campaign</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <h1>
+                            <field name="reference"/>
+                        </h1>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="calendar"/>
+                            </group>
+                            <group>
+                                <field name="date_start"/>
+                                <field name="date_end"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Production">
+                                <field name="mrp_production_ids"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="mrp_campaign_tree_view" model="ir.ui.view">
+            <field name="name">mrp.campaign.tree</field>
+            <field name="model">mrp.campaign</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="reference"/>
+                    <field name="name"/>
+                    <field name="calendar"/>
+                    <field name="date_start"/>
+                    <field name="date_end"/>
+                </tree>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="mrp_campaign_action">
+            <field name="name">MRP Campaign</field>
+            <field name="res_model">mrp.campaign</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+    </data>
+</odoo>

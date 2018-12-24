@@ -52,8 +52,6 @@ class SalePrevisionWizard(models.TransientModel):
                     str(location.display_name).startswith(warehouse.code) for warehouse in self.warehouse_ids
                     )
             )
-            import pdb
-            pdb.set_trace()
             self.location_ids = locations
             domain.append(('id', 'in', locations.ids))
         return {

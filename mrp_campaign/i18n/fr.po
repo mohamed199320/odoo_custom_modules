@@ -1,0 +1,119 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+#	* mrp_campaign
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 12.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2018-12-24 07:45+0000\n"
+"PO-Revision-Date: 2018-12-24 07:45+0000\n"
+"Last-Translator: <>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: mrp_campaign
+#: model:ir.model.fields,field_description:mrp_campaign.field_mrp_campaign__calendar
+msgid "Calendar"
+msgstr "Calendrier"
+
+#. module: mrp_campaign
+#: model:ir.model.fields,field_description:mrp_campaign.field_mrp_production__campaign_id
+#: model:ir.ui.menu,name:mrp_campaign.mrp_campaign_menu
+msgid "Campaign"
+msgstr "Campagne"
+
+#. module: mrp_campaign
+#: model:ir.model.fields,field_description:mrp_campaign.field_mrp_campaign__create_uid
+msgid "Created by"
+msgstr "Créé par"
+
+#. module: mrp_campaign
+#: model:ir.model.fields,field_description:mrp_campaign.field_mrp_campaign__create_date
+msgid "Created on"
+msgstr "Créé le"
+
+#. module: mrp_campaign
+#: model:ir.model.fields,field_description:mrp_campaign.field_mrp_campaign__date_end
+msgid "Date End"
+msgstr "Date fin"
+
+#. module: mrp_campaign
+#: model:ir.model.fields,field_description:mrp_campaign.field_mrp_campaign__date_start
+msgid "Date Start"
+msgstr "Date début"
+
+#. module: mrp_campaign
+#: model:ir.model.fields,field_description:mrp_campaign.field_mrp_campaign__display_name
+msgid "Display Name"
+msgstr "Nom affiché"
+
+#. module: mrp_campaign
+#: code:addons/mrp_campaign/models/mrp_campaign.py:53
+#, python-format
+msgid "From Week %s to %s"
+msgstr "À partir de la semaine %s jusqu'à %s"
+
+#. module: mrp_campaign
+#: model:ir.model.fields,field_description:mrp_campaign.field_mrp_campaign__id
+msgid "ID"
+msgstr ""
+
+#. module: mrp_campaign
+#: model:ir.model.fields,field_description:mrp_campaign.field_mrp_campaign____last_update
+msgid "Last Modified on"
+msgstr "Dernière modification le"
+
+#. module: mrp_campaign
+#: model:ir.model.fields,field_description:mrp_campaign.field_mrp_campaign__write_uid
+msgid "Last Updated by"
+msgstr "Dernière mise à jour par"
+
+#. module: mrp_campaign
+#: model:ir.model.fields,field_description:mrp_campaign.field_mrp_campaign__write_date
+msgid "Last Updated on"
+msgstr "Dernière mise à jour le"
+
+#. module: mrp_campaign
+#: model:ir.actions.act_window,name:mrp_campaign.mrp_campaign_action
+msgid "MRP Campaign"
+msgstr "Campagne MRP"
+
+#. module: mrp_campaign
+#: model:ir.model.fields,field_description:mrp_campaign.field_mrp_campaign__name
+msgid "Name"
+msgstr "Nom"
+
+#. module: mrp_campaign
+#: model_terms:ir.ui.view,arch_db:mrp_campaign.mrp_campaign_form_view
+msgid "Production"
+msgstr "Fabrication"
+
+#. module: mrp_campaign
+#: model:ir.model,name:mrp_campaign.model_mrp_production
+msgid "Production Order"
+msgstr "Ordre de fabrication"
+
+#. module: mrp_campaign
+#: model:ir.model.fields,field_description:mrp_campaign.field_mrp_campaign__mrp_production_ids
+msgid "Productions"
+msgstr "Fabrications"
+
+#. module: mrp_campaign
+#: model:ir.model.fields,field_description:mrp_campaign.field_mrp_campaign__reference
+msgid "Reference"
+msgstr "Référence"
+
+#. module: mrp_campaign
+#: code:addons/mrp_campaign/models/mrp_campaign.py:51
+#, python-format
+msgid "Week %s"
+msgstr "Semaine %s"
+
+#. module: mrp_campaign
+#: model:ir.model,name:mrp_campaign.model_mrp_campaign
+msgid "mrp.campaign"
+msgstr ""
