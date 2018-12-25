@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="account_report_pharm.report_invoice_document_inherit" inherit_id="mrp.report_mrporder">
+        <xpath expr="//table[@t-if='o.move_raw_ids']/thead/tr/th[5]" position="replace"/>
+        <xpath expr="//table[@t-if='o.move_raw_ids']/thead/tr/th[4]" position="replace">
+            <th width="15%">Lots</th>
+        </xpath>
+        <xpath expr="//table[@t-if='o.move_raw_ids']//tbody" position="replace">
+            <tbody>
+                <t t-if="o.move_raw_ids">
+                    <t t-foreach="o.move_raw_ids.filtered(lambda m: m.state not in ('assigned', 'done', 'cancel'))" t-as="move">
+                        <tr>
+                            <td>
+                                <span t-field="move.product_id"/>
+                            </td>
+                            <td>
+                                <span t-esc="move.product_uom_qty" t-if="move.state !='done'"/>
+                                <span t-esc="move.quantity_done" t-if="move.state =='done'"/>
+                                <span t-field="move.product_uom" groups="uom.group_uom"/>
+                            </td>
+                            <td>
+                                <span t-if="has_location">
+                                    <span t-field="move.location_id"/>
+                                </span>
+                            </td>
+                            <td t-esc="', '.join(move.manual_selected_lot_ids.mapped('name'))"/>
+                        </tr>
+                    </t>
+                </t>
+            </tbody>
+        </xpath>
+    </template>
+</odoo>
