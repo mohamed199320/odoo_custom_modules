@@ -17,6 +17,7 @@
     ],
     'data': [
         'views/mrp_production_views.xml',
+        'views/mrp_bom_views.xml',
         'data/picking_type_data.xml',
         'data/production_lot_sequence.xml',
         'report/mrp_production_templates.xml',
