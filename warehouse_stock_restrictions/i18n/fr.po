@@ -1,0 +1,63 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+#	* warehouse_stock_restrictions
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 12.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2018-12-23 11:34+0000\n"
+"PO-Revision-Date: 2018-12-23 11:34+0000\n"
+"Last-Translator: <>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: warehouse_stock_restrictions
+#: model_terms:ir.ui.view,arch_db:warehouse_stock_restrictions.view_location_security_users_form
+msgid "Allowed Stock Locations"
+msgstr "Emplacement de stock autorisé"
+
+#. module: warehouse_stock_restrictions
+#: model:ir.model.fields,field_description:warehouse_stock_restrictions.field_res_users__default_picking_type_ids
+msgid "Default Warehouse Operations"
+msgstr "Opérations d'entrepôt par défaut"
+
+#. module: warehouse_stock_restrictions
+#: code:addons/warehouse_stock_restrictions/models/stock_move.py:15
+#, python-format
+msgid "Invalid Location. You cannot process this move since you do not control the location \"%s\". Please contact your Adminstrator."
+msgstr "Location invalide. Vous ne pouvez pas traiter ce déplacement car vous ne contrôlez pas l'emplacement \ "% s \". Veuillez contacter votre administrateur."
+
+#. module: warehouse_stock_restrictions
+#: model_terms:ir.ui.view,arch_db:warehouse_stock_restrictions.view_location_security_users_form
+msgid "Locations"
+msgstr "Emplacements"
+
+#. module: warehouse_stock_restrictions
+#: model:ir.model.fields,field_description:warehouse_stock_restrictions.field_res_users__restrict_locations
+msgid "Restrict Location"
+msgstr "Restreindre l'emplacement"
+
+#. module: warehouse_stock_restrictions
+#: model:ir.model.fields,field_description:warehouse_stock_restrictions.field_res_users__stock_location_ids
+msgid "Stock Locations"
+msgstr "Stock Emplacements"
+
+#. module: warehouse_stock_restrictions
+#: model:ir.model,name:warehouse_stock_restrictions.model_stock_move
+msgid "Stock Move"
+msgstr "Mouvement de stock"
+
+#. module: warehouse_stock_restrictions
+#: model:ir.model,name:warehouse_stock_restrictions.model_res_users
+msgid "Users"
+msgstr "Utilisateurs"
+
+#. module: warehouse_stock_restrictions
+#: model_terms:ir.ui.view,arch_db:warehouse_stock_restrictions.view_users_form
+msgid "Warehouse Restrictions"
+msgstr "Restrictions sur les entrepôt"
+

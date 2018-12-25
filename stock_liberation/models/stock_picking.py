@@ -18,3 +18,4 @@ class StockPicking(models.Model):
         states={'draft': [('readonly', False)]},
         default=get_default_picking_type
     )
+
