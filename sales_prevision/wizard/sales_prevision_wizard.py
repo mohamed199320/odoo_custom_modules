@@ -5,6 +5,7 @@ from datetime import datetime
 from odoo import models, fields, api, _
 from odoo.exceptions import UserError
 
+
 class SalePrevisionWizard(models.TransientModel):
     _name = "sale.prevision.wizard"
 
@@ -35,13 +36,29 @@ class SalePrevisionWizard(models.TransientModel):
     location_ids = fields.Many2many(
         'stock.location',
         string='Locations',
-        domain=[('is_sale_location', '=', True)],
         default=lambda self: self.env['stock.location'].search([('is_sale_location', '=', True)])
     )
     warehouse_ids = fields.Many2many(
         'stock.warehouse',
         string='Warehouses'
     )
+
+    @api.onchange('warehouse_ids')
+    def on_warehouses_change(self):
+        domain = [('is_sale_location', '=', True)]
+        if self.warehouse_ids:
+            locations = self.location_ids = self.env['stock.location'].search(domain).filtered(
+                lambda location: any(
+                    str(location.display_name).startswith(warehouse.code) for warehouse in self.warehouse_ids
+                    )
+            )
+            self.location_ids = locations
+            domain.append(('id', 'in', locations.ids))
+        return {
+            'domain': {
+                'locations_ids': domain
+            }
+        }
 
     @api.onchange('fiscal_year_id')
     def on_fiscal_year_change(self):
@@ -55,6 +72,8 @@ class SalePrevisionWizard(models.TransientModel):
                     'product_template_id': line.product_template_id.id,
                     'prevision_qty': line.prevision_qty,
                 }))
+            self.date_from = self.fiscal_year_id.date_from.replace(day=1, month=1)
+            self.date_to = self.fiscal_year_id.date_to.replace(day=31, month=12)
         self.prevision_line_ids = lines
 
     @api.multi
