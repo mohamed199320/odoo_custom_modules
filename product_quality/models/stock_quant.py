@@ -18,9 +18,10 @@ class StockQuant(models.Model):
     )
 
     usage = fields.Selection(related='location_id.usage', store=True)
-    dci_id = fields.Many2one('product.dci')
+    dci_id = fields.Many2one('product.dci', related="product_id.dci", store=True)
     categ_id = fields.Many2one('product.category', related="product_id.categ_id", store=True)
     product_tmpl_id = fields.Many2one('product.template', related="product_id.product_tmpl_id", store=True)
+    type = fields.Char('product.type_id', related="product_id.type", store=True)
 
     @api.multi
     @api.depends('lot_id.life_date')
