@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <template id="account_report_pharm.report_invoice_document_inherit" inherit_id="mrp.report_mrporder">
+    <template id="report_mrporder_inherit" inherit_id="mrp.report_mrporder">
         <xpath expr="//table[@t-if='o.move_raw_ids']/thead/tr/th[5]" position="replace"/>
         <xpath expr="//table[@t-if='o.move_raw_ids']/thead/tr/th[4]" position="replace">
             <th width="15%">Lots</th>
