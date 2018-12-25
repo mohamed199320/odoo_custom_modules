@@ -16,10 +16,10 @@
         'product_expiry',
     ],
     'data': [
-        'views/mrp_production_views.xml',
-        'views/mrp_bom_views.xml',
         'data/picking_type_data.xml',
         'data/production_lot_sequence.xml',
+        'views/mrp_production_views.xml',
+        'views/mrp_bom_views.xml',
         'report/mrp_production_templates.xml',
     ],
 }
