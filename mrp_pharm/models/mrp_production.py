@@ -168,16 +168,17 @@ class Production(models.Model):
 
     @api.model
     def create(self, vals_list):
-        sequence_id = self.env['product.product'].browse(vals_list['product_id']).mapped(
-            'product_tmpl_id.sequence_id')
-        if not sequence_id:
-            raise ValidationError(
-                _('You must setup the produced lot sequence on the product form.')
-            )
-        lot_id = self.env['stock.production.lot'].create({
-            'name': sequence_id.next_by_id(),
-            'product_id': vals_list['product_id'],
-            'life_date': vals_list['lot_life_date']
-        })
-        vals_list['lot_id'] = lot_id.id
+        product_id = self.env['product.product'].browse(vals_list['product_id'])
+        if product_id.tracking == 'lot':
+            sequence_id = product_id.sequence_id
+            if not sequence_id:
+                raise ValidationError(
+                    _('You must setup the produced lot sequence on the product (%s) form.') % product_id.name
+                )
+            lot_id = self.env['stock.production.lot'].create({
+                'name': sequence_id.next_by_id(),
+                'product_id': product_id.id,
+                'life_date': vals_list['lot_life_date']
+            })
+            vals_list['lot_id'] = lot_id.id
         return super(Production, self).create(vals_list)
