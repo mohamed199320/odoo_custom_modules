@@ -8,7 +8,7 @@
             <field name="arch" type="xml">
                 <group name="messaging" position="before">
                     <group string="Warehouse Restrictions">
-                        <field name="default_picking_type_ids" widget="many2many_tags" groups="stock.group_stock_manager"/>
+                        <field name="default_picking_type_ids" widget="many2many_tags"/>
                     </group>
                 </group>
             </field>

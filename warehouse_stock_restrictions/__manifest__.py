@@ -19,8 +19,6 @@
     'depends': ['base', 'stock'],
 
     'data': [
-        'security/security.xml',
         'views/users_view.xml',
-
     ],
 }

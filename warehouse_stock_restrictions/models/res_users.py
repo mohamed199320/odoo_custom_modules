@@ -18,4 +18,3 @@ class ResUsers(models.Model):
         'stock.picking.type',
         string='Default Warehouse Operations')
 
-

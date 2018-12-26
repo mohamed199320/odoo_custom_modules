@@ -11,8 +11,9 @@
     'category': 'Uncategorized',
     'version': '0.1',
 
-    'depends': ['base',
-                'stock'],
+    'depends': [
+        'stock_liberation'
+    ],
 
     'data': [
         'data/operation_type_data.xml',
