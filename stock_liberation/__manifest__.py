@@ -8,9 +8,10 @@
     'author': "Osis",
     'website': "www.osis.dz",
     'version': '0.1',
-    'depends': ['base',
-                'stock',
-                'product_quality'],
+    'depends': [
+        'stock',
+        'product_quality'
+    ],
 
     'data': [
         'data/operation_type_data.xml',
