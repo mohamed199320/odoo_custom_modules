@@ -2,6 +2,7 @@
 
 from odoo import models, fields, api, _
 from odoo.addons import decimal_precision as dp
+from odoo.exceptions import ValidationError
 
 
 class Production(models.Model):
@@ -19,12 +20,9 @@ class Production(models.Model):
         domain=[('scrapped', '=', False)])
     lot_id = fields.Many2one(
         'stock.production.lot',
-        'Lot',
-        states={'confirmed': [('readonly', True)]}
-    )
-    lot_name = fields.Char(
-        'Lot code',
-        states={'confirmed': [('readonly', True)]}
+        'Produced Lot',
+        store=True,
+        readonly=True
     )
     lot_life_date = fields.Datetime(
         'Life date',
@@ -170,12 +168,16 @@ class Production(models.Model):
 
     @api.model
     def create(self, vals_list):
-        lot_name = vals_list.get('lot_name') or self.env['ir.sequence'].next_by_code('produced.lot')
+        sequence_id = self.env['product.product'].browse(vals_list['product_id']).mapped(
+            'product_tmpl_id.sequence_id')
+        if not sequence_id:
+            raise ValidationError(
+                _('You must setup the produced lot sequence on the product form.')
+            )
         lot_id = self.env['stock.production.lot'].create({
-            'name': lot_name,
+            'name': sequence_id.next_by_id(),
             'product_id': vals_list['product_id'],
             'life_date': vals_list['lot_life_date']
         })
         vals_list['lot_id'] = lot_id.id
-        vals_list['lot_name'] = lot_id.name
         return super(Production, self).create(vals_list)
