@@ -55,7 +55,7 @@ class ProductTemplate(models.Model):
     )
     sequence_id = fields.Many2one(
         'ir.sequence',
-        'Produced Lot sequence'
+        string='Produced Lot sequence'
     )
 
     @api.depends('product_code')
