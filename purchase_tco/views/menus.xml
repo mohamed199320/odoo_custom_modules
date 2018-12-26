@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <menuitem
+                name="Analyse"
+                id="purchase_analyse_menu"
+                parent="purchase.purchase_report"
+                action="purchase.action_purchase_order_report_all"
+                sequence="1"
+        />
+
+        <menuitem
+                name="Supplier Valuation"
+                id="supplier_valuation_menu"
+                parent="purchase.purchase_report"
+                action="action_supplier_valuation"
+                sequence="2"
+        />
+    </data>
+</odoo>
