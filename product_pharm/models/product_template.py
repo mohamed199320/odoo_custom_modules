@@ -48,11 +48,14 @@ class ProductTemplate(models.Model):
         string='Product code',
         index=True
     )
-
     display_name = fields.Char(
         "Display name",
         compute="compute_display_name",
         index=True
+    )
+    sequence_id = fields.Many2one(
+        'ir.sequence',
+        string='Produced Lot sequence'
     )
 
     @api.depends('product_code')

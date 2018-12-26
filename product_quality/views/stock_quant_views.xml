@@ -1,12 +1,19 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
     <data>
-         <record model="ir.ui.view" id="quant_expiry_tree_view">
+        <record model="ir.ui.view" id="quant_expiry_tree_view">
             <field name="name">quant.expiry.tree.view</field>
             <field name="model">stock.quant</field>
             <field name="inherit_id" ref="stock.view_stock_quant_tree"/>
             <field name="arch" type="xml">
-                 <field name="quantity" position="after">
+                <field name="product_id" position="before">
+                    <field name="product_tmpl_id"/>
+                    <field name="type" invisible="1"/>
+                    <field name="dci_id"/>
+                    <field name="categ_id"/>
+                </field>
+
+                <field name="quantity" position="after">
                     <field name="expiry_state"/>
                 </field>
                 <xpath expr="//tree" position="attributes">
@@ -19,12 +26,31 @@
             </field>
         </record>
 
+        <record id="view_stock_quant_search_ext" model="ir.ui.view">
+            <field name="model">stock.quant</field>
+            <field name="inherit_id" ref="stock.quant_search_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//search/group[2]">
+                    <filter name="group_dci_id" string="DCI"
+                            domain="[]"
+                            context="{'group_by':'dci_id'}"/>
+                    <filter name="group_categ_id" string="Category"
+                            domain="[]"
+                            context="{'group_by':'categ_id'}"/>
+                    <filter name="group_product_tmpl_id" string="Article"
+                            domain="[]"
+                            context="{'group_by':'product_tmpl_id'}"/>
+                </xpath>
+
+            </field>
+        </record>
         <!--*************************** Expired ****************************-->
         <record id="action_production_stock_expired" model="ir.actions.act_window">
             <field name="name">Expired stock</field>
             <field name="type">ir.actions.act_window</field>
             <field name="res_model">stock.quant</field>
-            <field name="domain">[('expiry_state', '=', 'expired')]</field>
+            <field name="domain">[('expiry_state', '=', 'expired'), ('usage', '=', 'internal')]</field>
+            <field name="context">{}</field>
             <field name="view_type">form</field>
             <field name="view_mode">tree,form</field>
         </record>
@@ -35,7 +61,8 @@
             <field name="name">Normal stock</field>
             <field name="type">ir.actions.act_window</field>
             <field name="res_model">stock.quant</field>
-            <field name="domain">[('expiry_state','=','normal')]</field>
+            <field name="domain">[('expiry_state','=','normal'), ('usage', '=', 'internal')]</field>
+            <field name="context">{}</field>
             <field name="view_type">form</field>
             <field name="view_mode">tree,form</field>
         </record>
@@ -46,18 +73,19 @@
             <field name="name">Alert expiry stock</field>
             <field name="type">ir.actions.act_window</field>
             <field name="res_model">stock.quant</field>
-            <field name="domain">[('expiry_state','=','alert')]</field>
+            <field name="domain">[('expiry_state','=','alert'), ('usage', '=', 'internal')]</field>
+            <field name="context">{}</field>
             <field name="view_type">form</field>
             <field name="view_mode">tree,form</field>
         </record>
         <!--*******************************to remove ******************************-->
 
-
         <record id="action_production_stock_to_remove" model="ir.actions.act_window">
             <field name="name">Stock to remove</field>
             <field name="type">ir.actions.act_window</field>
             <field name="res_model">stock.quant</field>
-            <field name="domain">[('expiry_state','=','to_remove')]</field>
+            <field name="domain">[('expiry_state','=','to_remove'), ('usage', '=', 'internal')]</field>
+            <field name="context">{}</field>
             <field name="view_type">form</field>
             <field name="view_mode">tree,form</field>
         </record>
@@ -68,9 +96,11 @@
             <field name="name">Best before expiry</field>
             <field name="type">ir.actions.act_window</field>
             <field name="res_model">stock.quant</field>
-            <field name="domain">[('expiry_state','=','best_before')]</field>
+            <field name="domain">[('expiry_state','=','best_before'), ('usage', '=', 'internal')]</field>
+            <field name="context">{}</field>
             <field name="view_type">form</field>
             <field name="view_mode">tree,form</field>
         </record>
+
     </data>
 </odoo>

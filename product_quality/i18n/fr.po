@@ -6,14 +6,33 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 12.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2018-12-13 09:35+0000\n"
-"PO-Revision-Date: 2018-12-13 09:35+0000\n"
+"POT-Creation-Date: 2018-12-23 16:22+0000\n"
+"PO-Revision-Date: 2018-12-23 16:22+0000\n"
 "Last-Translator: <>\n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
+
+#. module: product_quality
+#: model:ir.model.fields,help:product_quality.field_stock_quant__usage
+msgid "* Vendor Location: Virtual location representing the source location for products coming from your vendors\n"
+"* View: Virtual location used to create a hierarchical structures for your warehouse, aggregating its child locations ; can't directly contain products\n"
+"* Internal Location: Physical locations inside your own warehouses,\n"
+"* Customer Location: Virtual location representing the destination location for products sent to your customers\n"
+"* Inventory Loss: Virtual location serving as counterpart for inventory operations used to correct stock levels (Physical inventories)\n"
+"* Procurement: Virtual location serving as temporary counterpart for procurement operations when the source (vendor or production) is not known yet. This location should be empty when the procurement scheduler has finished running.\n"
+"* Production: Virtual counterpart location for production operations: this location consumes the raw material and produces finished products\n"
+"* Transit Location: Counterpart location that should be used in inter-company or inter-warehouses operations"
+msgstr "* Emplacement fournisseur : un emplacement virtuel qui correspond à l'emplacement d'origine des produits issus de vos fournisseurs.\n"
+"* Vue : emplacement virtuel utilisé pour créer des structures hiérarchiques pour votre entrepôt, en agrégeant ses emplacements enfants ; ne peut pas directement contenir de produits.\n"
+"* Emplacement interne : l'emplacement physique dans votre entrepôt.\n"
+"* Emplacement client : un emplacement virtuel qui correspond à l'emplacement de destination des produits envoyés à vos clients.\n"
+"* Perte de stock : emplacement virtuel servant de contre-valeur aux opérations d'inventaire utilisées pour corriger les niveaux de stock (inventaires physiques).\n"
+"* Approvisionnement : emplacement virtuel servant de contre-valeur temporaire pour les opérations d'approvisionnement lorsque la source (fournisseur ou fabrication) n'est pas encore connue. Normalement, cet emplacement est vide une fois que le planificateur d'approvisionnement a fini de s'exécuter.\n"
+"* Fabrication : emplacement de contre-valeur virtuel pour les opérations de fabrication. Cet emplacement consomme des matières premières et fabrique des produits finis.\n"
+"* Emplacement de transit : emplacement de contre-valeur à utiliser pour les opérations inter-entreprises et inter-entrepôts."
 
 #. module: product_quality
 #: selection:stock.production.lot,expiry_state:0
@@ -33,6 +52,11 @@ msgid "Alerted users"
 msgstr "Utilisateurs avertis"
 
 #. module: product_quality
+#: model_terms:ir.ui.view,arch_db:product_quality.view_stock_quant_search_ext
+msgid "Article"
+msgstr "Article"
+
+#. module: product_quality
 #: model:ir.actions.act_window,name:product_quality.action_production_best_before_expiry_stock
 msgid "Best before expiry"
 msgstr "Meilleur avant expiration"
@@ -43,13 +67,17 @@ msgid "Best before expiry stock"
 msgstr "Meilleur avant la date d'expiration"
 
 #. module: product_quality
+#: model_terms:ir.ui.view,arch_db:product_quality.view_stock_quant_search_ext
+msgid "Category"
+msgstr "Catégorie"
+
+#. module: product_quality
 #: model:ir.ui.menu,name:product_quality.configuration_quality_menu
 msgid "Configuration"
 msgstr "Configuration"
 
 #. module: product_quality
-#: code:addons/product_quality/models/alerted_user.py:82
-#: code:addons/product_quality/models/stock_production_lot.py:76
+#: code:addons/product_quality/models/stock_production_lot.py:77
 #, python-format
 msgid "Cordially."
 msgstr "Cordialement"
@@ -65,11 +93,20 @@ msgid "Created on"
 msgstr "Créé le"
 
 #. module: product_quality
-#: code:addons/product_quality/models/alerted_user.py:79
-#: code:addons/product_quality/models/stock_production_lot.py:73
+#: model_terms:ir.ui.view,arch_db:product_quality.view_stock_quant_search_ext
+msgid "DCI"
+msgstr "DCI"
+
+#. module: product_quality
+#: model:ir.model.fields,field_description:product_quality.field_stock_quant__dci_id
+msgid "Dci"
+msgstr "Dci"
+
+#. module: product_quality
+#: code:addons/product_quality/models/stock_production_lot.py:74
 #, python-format
 msgid "Dear user,"
-msgstr "Cher(e) utilisateur"
+msgstr "Cher utilisateur,"
 
 #. module: product_quality
 #: model:ir.model.fields,field_description:product_quality.field_alerted_user__display_name
@@ -125,6 +162,11 @@ msgid "Last Updated on"
 msgstr "Dernière mise à jour le"
 
 #. module: product_quality
+#: model:ir.model.fields,field_description:product_quality.field_stock_quant__usage
+msgid "Location Type"
+msgstr "Type d'emplacement"
+
+#. module: product_quality
 #: model:ir.model,name:product_quality.model_stock_production_lot
 msgid "Lot/Serial"
 msgstr "Lot/N° série"
@@ -147,17 +189,26 @@ msgid "Normal stock"
 msgstr ""
 
 #. module: product_quality
-#: code:addons/product_quality/models/alerted_user.py:83
-#: code:addons/product_quality/models/stock_production_lot.py:77
+#: code:addons/product_quality/models/stock_production_lot.py:78
 #, python-format
 msgid "Osis Team"
 msgstr "Équipe Osis"
 
 #. module: product_quality
-#: code:addons/product_quality/models/stock_production_lot.py:71
+#: code:addons/product_quality/models/stock_production_lot.py:72
 #, python-format
 msgid "Product"
 msgstr "Produit"
+
+#. module: product_quality
+#: model:ir.model.fields,field_description:product_quality.field_stock_quant__categ_id
+msgid "Product Category"
+msgstr "Catégorie d'article"
+
+#. module: product_quality
+#: model:ir.model.fields,field_description:product_quality.field_stock_quant__product_tmpl_id
+msgid "Product Template"
+msgstr "Modèle d'article"
 
 #. module: product_quality
 #: model:ir.ui.menu,name:product_quality.quality_menu_root
@@ -168,6 +219,11 @@ msgstr "Qualité"
 #: model:ir.model,name:product_quality.model_stock_quant
 msgid "Quants"
 msgstr ""
+
+#. module: product_quality
+#: model:ir.model.fields,help:product_quality.field_stock_quant__categ_id
+msgid "Select category for the current product"
+msgstr "Sélectionnez la catégorie de l'article actuel"
 
 #. module: product_quality
 #: model:ir.ui.menu,name:product_quality.lot_menu_root
@@ -197,8 +253,7 @@ msgid "Users"
 msgstr "Utilisateurs"
 
 #. module: product_quality
-#: code:addons/product_quality/models/alerted_user.py:80
-#: code:addons/product_quality/models/stock_production_lot.py:74
+#: code:addons/product_quality/models/stock_production_lot.py:75
 #, python-format
 msgid "We would like to inform you that the following lots have expired"
 msgstr "Nous tenons à vous informer que les lots suivants ont expiré"

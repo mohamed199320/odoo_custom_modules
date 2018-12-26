@@ -22,7 +22,7 @@ class ProductStorageRuleLine(models.Model):
     )
 
     _sql_constraints = [
-        ('storage_condition_uniq', 'unique(product_tmpl_id, storage_condition_id)',
+        ('storage_condition_uniq', 'unique(product_tmpl_id, storage_rule_id)',
          u'Storage condition value must be unique per product!')
     ]
 

@@ -40,6 +40,9 @@
                         </field>
                     </page>
                 </xpath>
+                <field name="tracking" position="after">
+                    <field name="sequence_id" attrs="{'invisible': [('tracking', '!=', 'lot')]}"/>
+                </field>
             </field>
         </record>
 

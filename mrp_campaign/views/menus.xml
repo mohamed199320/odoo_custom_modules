@@ -4,6 +4,7 @@
                   id="mrp_campaign_menu"
                   groups="mrp.group_mrp_manager"
                   action="mrp_campaign_action"
-                  parent="mrp.menu_mrp_bom"/>
+                  sequence="0"
+                  parent="mrp.menu_mrp_manufacturing"/>
     </data>
 </odoo>
