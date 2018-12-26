@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="view_supplier_valuation_pivot">
+            <field name="name">supplier.valuation.pivot</field>
+            <field name="model">supplier.valuation.mark</field>
+            <field name="arch" type="xml">
+                <pivot string="Supplier valuation mark">
+                    <field name="partner_id" type="row"/>
+                    <field name="picking_id" type="col"/>
+                    <field name="value" string="Value" type="measure"/>
+                </pivot>
+            </field>
+        </record>
+        <record model="ir.ui.view" id="view_supplier_valuation_tree">
+            <field name="name">supplier.valuation.tree</field>
+            <field name="model">supplier.valuation.mark</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="partner_id"/>
+                    <field name="picking_id"/>
+                    <field name="value"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_sale_graph" model="ir.ui.view">
+            <field name="name">supplier.valuation.graph</field>
+            <field name="model">supplier.valuation.mark</field>
+            <field name="arch" type="xml">
+                <graph string="Supplier valuation mark" type="line">
+                    <field name="partner_id" type="row"/>
+                    <field name="picking_id" type="col"/>
+                    <field name="value" string="Value" type="measure"/>
+                </graph>
+            </field>
+        </record>
+
+        <record id="action_supplier_valuation" model="ir.actions.act_window">
+            <field name="name">Suppliers valuation</field>
+            <field name="res_model">supplier.valuation.mark</field>
+            <field name="view_mode">tree,graph,pivot</field>
+        </record>
+    </data>
+</odoo>
