@@ -1,13 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<openerp>
+<odoo>
     <data>
-
         <record id="filter_user_stock_picking_type_allowed" model="ir.rule">
             <field name="name">Filter Stock Picking Type Allowed</field>
-            <field name="model_id" search="[('model','=','stock.picking.type')]" model="ir.model"/>
+            <field name="model_id" ref="stock.model_stock_picking_type"/>
             <field name="groups" eval="[(4, ref('base.group_user'))]"/>
-            <field name="domain_force">[('id','in', [ p.id for p in user.default_picking_type_ids ])]</field>
+            <field name="domain_force">[('id','in', [ p.id for p in user.picking_type_ids ])]</field>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
         </record>
-
     </data>
-</openerp>
+</odoo>

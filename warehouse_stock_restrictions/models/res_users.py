@@ -1,5 +1,4 @@
 # -*- coding: utf-8 -*-
-
 from odoo import models, fields, api, _
 
 
@@ -16,7 +15,7 @@ class ResUsers(models.Model):
         'Stock Locations')
 
     default_picking_type_ids = fields.Many2many(
-        'stock.picking.type', 'stock_picking_type_users_rel',
-        'user_id', 'picking_type_id', string='Default Warehouse Operations')
+        'stock.picking.type',
+        string='Default Warehouse Operations')
 
 

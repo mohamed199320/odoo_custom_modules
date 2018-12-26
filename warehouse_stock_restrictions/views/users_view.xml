@@ -7,8 +7,8 @@
             <field name="inherit_id" ref="base.view_users_form"/>
             <field name="arch" type="xml">
                 <group name="messaging" position="before">
-                    <group string="Warehouse Restrictions" attrs="{'invisible': [('login','=', 'admin')]}">
-                        <field name="default_picking_type_ids" widget="many2many_tags" attrs="{'invisible': [('login','=', 'admin')]}"/>
+                    <group string="Warehouse Restrictions">
+                        <field name="default_picking_type_ids" widget="many2many_tags" groups="stock.group_stock_manager"/>
                     </group>
                 </group>
             </field>
@@ -20,8 +20,8 @@
             <field name="inherit_id" ref="base.view_users_form"/>
             <field name="arch" type="xml">
                 <group name="messaging" position="before">
-                    <group string="Locations" attrs="{'invisible': [('login','=', 'admin')]}">
-                        <field name="restrict_locations" attrs="{'invisible': [('login','=', 'admin')]}"/>
+                    <group string="Locations">
+                        <field name="restrict_locations"/>
                     </group>
                 </group>
                 <notebook>
