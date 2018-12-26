@@ -77,3 +77,4 @@ class SupplierValuationMark(models.Model):
     supplier_valuation_id = fields.Many2one('supplier.valuation', 'Valuation', required=True)
     value = fields.Integer('Mark', required=True)
     picking_id = fields.Many2one('stock.picking', 'Picking')
+    partner_id = fields.Many2one(related="supplier_valuation_id.partner_id", string='Supplier', store=True)

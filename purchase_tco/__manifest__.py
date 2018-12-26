@@ -18,6 +18,8 @@
         'views/purchase_views.xml',
         'views/res_partner_views.xml',
         'views/stock_picking_views.xml',
+        'views/supplier_valuation.xml',
+        'views/menus.xml',
         'wizard/supplier_valuation_wizard_views.xml',
         'data/tender_order_sequence.xml',
     ],

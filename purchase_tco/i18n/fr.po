@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 12.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2018-12-20 13:22+0000\n"
-"PO-Revision-Date: 2018-12-20 13:22+0000\n"
+"POT-Creation-Date: 2018-12-24 17:13+0000\n"
+"PO-Revision-Date: 2018-12-24 17:13+0000\n"
 "Last-Translator: <>\n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -29,6 +29,11 @@ msgstr "Activités"
 #: model:ir.model.fields,field_description:purchase_tco.field_tender_order__activity_state
 msgid "Activity State"
 msgstr "Status de l'Activité"
+
+#. module: purchase_tco
+#: model:ir.ui.menu,name:purchase_tco.purchase_analyse_menu
+msgid "Analyse"
+msgstr ""
 
 #. module: purchase_tco
 #: model:ir.model.fields,field_description:purchase_tco.field_tender_order__message_attachment_count
@@ -68,7 +73,7 @@ msgstr "Confirmer"
 #. module: purchase_tco
 #: model:ir.model,name:purchase_tco.model_res_partner
 msgid "Contact"
-msgstr "Contact"
+msgstr ""
 
 #. module: purchase_tco
 #: model:ir.model.fields,field_description:purchase_tco.field_supplier_valuation__create_uid
@@ -442,7 +447,7 @@ msgstr "Sauvegarder"
 #. module: purchase_tco
 #: model:ir.model.fields,field_description:purchase_tco.field_tender_order__state
 msgid "Status"
-msgstr "État"
+msgstr "Statut"
 
 #. module: purchase_tco
 #: model:ir.model.fields,help:purchase_tco.field_tender_order__activity_state
@@ -457,6 +462,7 @@ msgstr "Statut basé sur les activités\n"
 
 #. module: purchase_tco
 #: model:ir.model.fields,field_description:purchase_tco.field_supplier_valuation__partner_id
+#: model:ir.model.fields,field_description:purchase_tco.field_supplier_valuation_mark__partner_id
 #: model:ir.model.fields,field_description:purchase_tco.field_supplier_valuation_wizard__partner_id
 #: model:ir.model.fields,field_description:purchase_tco.field_valuation_value__partner_id
 msgid "Supplier"
@@ -464,6 +470,7 @@ msgstr "Fournisseur"
 
 #. module: purchase_tco
 #: model:ir.model.fields,field_description:purchase_tco.field_stock_picking__supplier_valuation
+#: model:ir.ui.menu,name:purchase_tco.supplier_valuation_menu
 #: model_terms:ir.ui.view,arch_db:purchase_tco.stock_picking_form_inherit
 msgid "Supplier Valuation"
 msgstr "Évaluation du fournisseur"
@@ -475,9 +482,20 @@ msgid "Supplier valuation"
 msgstr "Évaluation du fournisseur"
 
 #. module: purchase_tco
+#: model_terms:ir.ui.view,arch_db:purchase_tco.view_sale_graph
+#: model_terms:ir.ui.view,arch_db:purchase_tco.view_supplier_valuation_pivot
+msgid "Supplier valuation mark"
+msgstr "Note d'évaluation du fournisseur"
+
+#. module: purchase_tco
 #: model_terms:ir.ui.view,arch_db:purchase_tco.purchase_tco_report
 msgid "Suppliers"
 msgstr "Fournisseurs"
+
+#. module: purchase_tco
+#: model:ir.actions.act_window,name:purchase_tco.action_supplier_valuation
+msgid "Suppliers valuation"
+msgstr "Evaluation des fournisseurs"
 
 #. module: purchase_tco
 #: model_terms:ir.ui.view,arch_db:purchase_tco.purchase_tco_report
@@ -551,6 +569,8 @@ msgstr "Évaluations"
 
 #. module: purchase_tco
 #: model:ir.model.fields,field_description:purchase_tco.field_supplier_valuation_line_wizard__value
+#: model_terms:ir.ui.view,arch_db:purchase_tco.view_sale_graph
+#: model_terms:ir.ui.view,arch_db:purchase_tco.view_supplier_valuation_pivot
 msgid "Value"
 msgstr "Valeur"
 
@@ -571,8 +591,8 @@ msgstr "Assistant"
 
 #. module: purchase_tco
 #: model:ir.model.fields,field_description:purchase_tco.field_valuation_coefficient__coefficient
-msgid "coefficient"
-msgstr "coefficient"
+msgid "Coefficient"
+msgstr "Coefficient"
 
 #. module: purchase_tco
 #: model_terms:ir.ui.view,arch_db:purchase_tco.view_tender_order_tree
@@ -633,3 +653,4 @@ msgstr ""
 #: model:ir.model,name:purchase_tco.model_valuation_value
 msgid "valuation.value"
 msgstr ""
+
