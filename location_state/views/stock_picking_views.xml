@@ -22,7 +22,7 @@
                         </attribute>
                     </xpath>
                     <button name="action_toggle_is_locked" position="attributes">
-                        <attribute name="attrs">{'invisible': ['|', ('o_type', '=', 'no_conform'), '|',
+                        <attribute name="attrs">{'invisible': ['|', ('op_type', '=', 'no_conform'), '|',
                             ('state', 'in', ('draft','cancel')), ('is_locked','=', False), ]}
                         </attribute>
                     </button>
