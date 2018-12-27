@@ -5,8 +5,23 @@
             <field name="model">stock.picking</field>
             <field name="inherit_id" ref="stock.view_picking_form"/>
             <field name="arch" type="xml">
+                <field name="partner_id" position="after">
+                    <field name="is_liberation_operation" invisible="1"/>
+                </field>
+                <field name="picking_type_id" position="attributes">
+                    <attribute name="readonly">context.get("liberation_pf") or context.get('liberation_mp')</attribute>
+                </field>
                 <field name="location_id" position="attributes">
-                    <attribute name="readonly">True</attribute>
+                    <attribute name="readonly">context.get("liberation_pf") or context.get('liberation_mp')</attribute>
+                    <attribute name="attrs">{'invisible': [('picking_type_code', '=', 'incoming')],
+                        'readonly': [('is_liberation_operation', '=', True)]}
+                    </attribute>
+                </field>
+                <field name="location_dest_id" position="attributes">
+                    <attribute name="readonly">context.get("liberation_pf") or context.get('liberation_mp')</attribute>
+                    <attribute name="attrs">{'invisible': [('picking_type_code', '=', 'incoming')],
+                        'readonly': [('is_liberation_operation', '=', True)]}
+                    </attribute>
                 </field>
             </field>
         </record>

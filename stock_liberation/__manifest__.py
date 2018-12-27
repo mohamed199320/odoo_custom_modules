@@ -14,8 +14,8 @@
 
     'data': [
         'data/operation_type_data.xml',
-        'views/stock_picking.xml',
         'views/stock_picking_type.xml',
+        'views/stock_picking.xml',
         'views/menus.xml',
     ],
 }

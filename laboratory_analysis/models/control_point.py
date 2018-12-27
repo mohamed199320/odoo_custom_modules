@@ -1,0 +1,54 @@
+# -*- coding: utf-8 -*-
+
+from odoo import models, fields, api
+
+
+class ControlPoint(models.Model):
+    _name = 'control.point'
+
+    name = fields.Char('Name', required=True)
+    product_id = fields.Many2one('product.product', "Article")
+    lot_id = fields.Many2one('stock.production.lot', "Lot")
+    type = fields.Selection([
+        ('pass_fail', 'Pass Fail'),
+        ('measure', 'Measure'),
+    ],
+        string="Type",
+        required=True)
+    responsible_id = fields.Many2one('res.users', string="Responsible")
+    norm_ids = fields.One2many('control.point.measure', 'control_point_id', "Norms")
+    conformity_ids = fields.One2many('control.point.conformity', 'control_point_id', "Norms")
+    location_id = fields.Many2one('stock.location',
+                                  'location',
+                                  default=lambda self: self.env.ref("laboratory_analysis.laboratory_location"),
+                                  readonly=True)
+    date = fields.Date('Date', default=fields.date.today())
+    note = fields.Html('Note')
+    reference = fields.Char('Reference', readonly=True)
+
+    @api.model
+    def create(self, vals):
+        seq = self.env['ir.sequence'].next_by_code('control.point') or '/'
+        vals['reference'] = seq
+        return super(ControlPoint, self).create(vals)
+
+
+class ControlPointMeasure(models.Model):
+    _name = 'control.point.measure'
+
+    norm = fields.Float('Norm', required=True)
+    norm_uom_id = fields.Many2one('product.uom', "UoM")
+    tolerance_min = fields.Float('Tolerance min')
+    tolerance_max = fields.Float('Tolerance max')
+    note = fields.Char('Note')
+    control_point_id = fields.Many2one('control.point', "Control Point")
+
+
+class ControlPointConformity(models.Model):
+    _name = 'control.point.conformity'
+
+    pass_fail = fields.Selection([('pass', 'Pass'),
+                                  ('fail', 'Fail')],
+                                 string="Pass/Fail")
+    note = fields.Char('Note')
+    control_point_id = fields.Many2one('control.point', "Control Point")

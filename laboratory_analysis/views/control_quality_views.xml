@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="view_control_quality_form" model="ir.ui.view">
+            <field name="name">Control quality</field>
+            <field name="model">control.quality</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="product_id"/>
+                                <field name="lot_id"/>
+                            </group>
+                            <group>
+                                <field name="location_id"/>
+                                <field name="control_point_id"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Notes">
+                                <field name="note" nolabel="1"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        <record id="view_control_quality_tree" model="ir.ui.view">
+            <field name="name">Control quality tree</field>
+            <field name="model">control.quality</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="product_id"/>
+                    <field name="lot_id"/>
+                    <field name="control_point_id"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_control_quality" model="ir.actions.act_window">
+            <field name="name">Control quality action</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">control.quality</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+
+    </data>
+</odoo>

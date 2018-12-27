@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="view_control_point_form" model="ir.ui.view">
+            <field name="name">Control point</field>
+            <field name="model">control.point</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <group>
+                                <h2>
+                                    <field name="reference" nolabel="1"/>
+                                </h2>
+                            </group>
+                            <group>
+                                <h3>
+                                    <field name="date" readonly="1"/>
+                                </h3>
+                            </group>
+                        </group>
+
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="product_id"/>
+                                <field name="lot_id"/>
+                            </group>
+                            <group>
+                                <field name="location_id"/>
+                                <field name="type"/>
+                                <field name="responsible_id"/>
+                            </group>
+                        </group>
+
+                        <notebook>
+                            <page string="Notes">
+                                <field name="note" nolabel="1"/>
+                            </page>
+                            <page string="Norm" attrs="{'invisible': [('type', '!=', 'measure')]}">
+                                <field name="norm_ids">
+                                    <tree editable="bottom">
+                                        <field name="norm"/>
+                                        <field name="norm_uom_id"/>
+                                        <field name="tolerance_min"/>
+                                        <field name="tolerance_max"/>
+                                        <field name="note"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Conformity" attrs="{'invisible': [('type', '!=', 'pass_fail')]}">
+                                <field name="conformity_ids">
+                                    <tree editable="bottom">
+                                        <field name="pass_fail"/>
+                                        <field name="note"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_control_point_tree" model="ir.ui.view">
+            <field name="name">Control point tree</field>
+            <field name="model">control.point</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="reference"/>
+                    <field name="name"/>
+                    <field name="product_id"/>
+                    <field name="date"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_control_point" model="ir.actions.act_window">
+            <field name="name">Control point action</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">control.point</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+
+    </data>
+</odoo>
