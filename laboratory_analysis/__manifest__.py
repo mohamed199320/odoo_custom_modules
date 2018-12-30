@@ -12,7 +12,8 @@
     'version': '0.1',
 
     'depends': [
-        'product_quality'
+        'product_quality',
+
     ],
 
     'data': [

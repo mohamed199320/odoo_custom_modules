@@ -21,6 +21,18 @@
                             <page string="Notes">
                                 <field name="note" nolabel="1"/>
                             </page>
+                            <page string="Results">
+                                <field name="norm_ids" nolabel="1">
+                                    <tree editable="bottom" create="false">
+                                        <field name="norm" readonly="1"/>
+                                        <field name="norm_uom_id" readonly="1"/>
+                                        <field name="tolerance_min" readonly="1"/>
+                                        <field name="tolerance_max" readonly="1"/>
+                                        <field name="result"/>
+                                        <field name="note"/>
+                                    </tree>
+                                </field>
+                            </page>
                         </notebook>
                     </sheet>
                 </form>
