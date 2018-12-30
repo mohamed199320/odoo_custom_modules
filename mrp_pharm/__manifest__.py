@@ -13,7 +13,7 @@
     'depends': [
         'mrp',
         'product_pharm',
-        'product_expiry',
+        'product_quality',
     ],
     'data': [
         'data/picking_type_data.xml',

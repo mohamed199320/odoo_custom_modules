@@ -53,10 +53,15 @@ class ProductTemplate(models.Model):
         compute="compute_display_name",
         index=True
     )
-    sequence_id = fields.Many2one(
+    produced_lot_sequence_id = fields.Many2one(
         'ir.sequence',
         string='Produced Lot sequence'
     )
+
+    @api.onchange('categ_id')
+    def on_category_change(self):
+        if self.categ_id.produced_lot_sequence_id:
+            self.produced_lot_sequence_id = self.categ_id.produced_lot_sequence_id
 
     @api.depends('product_code')
     def compute_display_name(self):

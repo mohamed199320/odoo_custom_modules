@@ -123,26 +123,15 @@ class Production(models.Model):
                     'mrp_production_id': production.id,
                     'origin': production.name
                 })
+                import pdb
+
+                picking_id.action_confirm()
+                pdb.set_trace()
+                picking_id.action_assign()
                 picking_ids.append(picking_id.id)
 
                 for move in move_ids:
                     move.picking_id = picking_id
-
-        tree_view = self.env.ref('stock.vpicktree')
-        form_view = self.env.ref('stock.view_picking_form')
-
-        return {
-            'name': _('Picking'),
-            'view_mode': 'tree,form',
-            'res_model': 'stock.picking',
-            'domain': [('id', 'in', picking_ids)],
-            'view_id': False,
-            'views': [
-                (tree_view.id, 'tree'),
-                (form_view.id, 'form'),
-            ],
-            'type': 'ir.actions.act_window',
-        }
 
     @api.onchange('lot_life_date')
     def on_lot_life_date(self):
@@ -170,7 +159,7 @@ class Production(models.Model):
     def create(self, vals_list):
         product_id = self.env['product.product'].browse(vals_list['product_id'])
         if product_id.tracking == 'lot':
-            sequence_id = product_id.sequence_id
+            sequence_id = product_id.produced_lot_sequence_id or product_id.categ_id.produced_lot_sequence_id
             if not sequence_id:
                 raise ValidationError(
                     _('You must setup the produced lot sequence on the product (%s) form.') % product_id.name
