@@ -1,0 +1,221 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+#	* quality_reception
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 12.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2018-12-30 11:47+0000\n"
+"PO-Revision-Date: 2018-12-30 11:47+0000\n"
+"Last-Translator: <>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: quality_reception
+#: model_terms:ir.ui.view,arch_db:quality_reception.bon_reception_report
+msgid "ANNEXE 3 : DELIVERY RECEIPT"
+msgstr "ANNEXE 3: RÉCEPTION DE LIVRAISON"
+
+#. module: quality_reception
+#: model_terms:ir.ui.view,arch_db:quality_reception.bon_reception_report
+msgid "BILL N°:"
+msgstr "N ° de facture:"
+
+#. module: quality_reception
+#: model_terms:ir.ui.view,arch_db:quality_reception.bon_reception_report
+msgid "C.O.A."
+msgstr ""
+
+#. module: quality_reception
+#: model_terms:ir.ui.view,arch_db:quality_reception.bon_reception_report
+msgid "Capt stop"
+msgstr ""
+
+#. module: quality_reception
+#: model_terms:ir.ui.view,arch_db:quality_reception.bon_reception_report
+msgid "Collis Nbr"
+msgstr ""
+
+#. module: quality_reception
+#: model_terms:ir.ui.view,arch_db:quality_reception.bon_reception_report
+msgid "Conform"
+msgstr "Conforme"
+
+#. module: quality_reception
+#: model_terms:ir.ui.view,arch_db:quality_reception.bon_reception_report
+msgid "DELIVERY RECEIPT:"
+msgstr ""
+
+#. module: quality_reception
+#: model:ir.actions.report,name:quality_reception.bon_reception
+msgid "Delivery Receipt"
+msgstr "Accusé de réception"
+
+#. module: quality_reception
+#: model:ir.model.fields,field_description:quality_reception.field_report_quality_reception_bon_reception_report__display_name
+msgid "Display Name"
+msgstr "Nom affiché"
+
+#. module: quality_reception
+#: model_terms:ir.ui.view,arch_db:quality_reception.bon_reception_report
+msgid "EXPIRATION DATE"
+msgstr "DATE D'EXPIRATION"
+
+#. module: quality_reception
+#: model:ir.model.fields,field_description:quality_reception.field_report_quality_reception_bon_reception_report__id
+msgid "ID"
+msgstr ""
+
+#. module: quality_reception
+#: model_terms:ir.ui.view,arch_db:quality_reception.bon_reception_report
+msgid "INTERNAL LOT NUM"
+msgstr "NUM INTERNE DE LOT"
+
+#. module: quality_reception
+#: model_terms:ir.ui.view,arch_db:quality_reception.bon_reception_report
+msgid "Identification N°"
+msgstr "N° d'identification"
+
+#. module: quality_reception
+#: model_terms:ir.ui.view,arch_db:quality_reception.bon_reception_report
+msgid "LOG-PG-006"
+msgstr ""
+
+#. module: quality_reception
+#: model:ir.model.fields,field_description:quality_reception.field_report_quality_reception_bon_reception_report____last_update
+msgid "Last Modified on"
+msgstr "Dernière modification le"
+
+#. module: quality_reception
+#: model_terms:ir.ui.view,arch_db:quality_reception.bon_reception_report
+msgid "Logistics and Purchasing"
+msgstr "Logistique et achats"
+
+#. module: quality_reception
+#: model_terms:ir.ui.view,arch_db:quality_reception.bon_reception_report
+msgid "MAKER"
+msgstr "FABRICANT"
+
+#. module: quality_reception
+#: model_terms:ir.ui.view,arch_db:quality_reception.bon_reception_report
+msgid "No"
+msgstr "Non"
+
+#. module: quality_reception
+#: model_terms:ir.ui.view,arch_db:quality_reception.bon_reception_report
+msgid "Not Conform"
+msgstr "Non conforme"
+
+#. module: quality_reception
+#: model_terms:ir.ui.view,arch_db:quality_reception.bon_reception_report
+msgid "OF:"
+msgstr "DE:"
+
+#. module: quality_reception
+#: model_terms:ir.ui.view,arch_db:quality_reception.bon_reception_report
+msgid "ORD NUM"
+msgstr "NUM ORD"
+
+#. module: quality_reception
+#: model_terms:ir.ui.view,arch_db:quality_reception.bon_reception_report
+msgid "Observation"
+msgstr ""
+
+#. module: quality_reception
+#: model_terms:ir.ui.view,arch_db:quality_reception.bon_reception_report
+msgid "PRODUCT CODE"
+msgstr "CODE D'ARTICLE"
+
+#. module: quality_reception
+#: model_terms:ir.ui.view,arch_db:quality_reception.bon_reception_report
+msgid "PRODUCT LABEL"
+msgstr "DESIGNATION D'ARTICLE"
+
+#. module: quality_reception
+#: model_terms:ir.ui.view,arch_db:quality_reception.bon_reception_report
+msgid "Presence of Sensor"
+msgstr "Présence de capteur"
+
+#. module: quality_reception
+#: model_terms:ir.ui.view,arch_db:quality_reception.bon_reception_report
+msgid "QUANT. VRAC"
+msgstr ""
+
+#. module: quality_reception
+#: model_terms:ir.ui.view,arch_db:quality_reception.bon_reception_report
+msgid "QUANTITY"
+msgstr "QUANTITÉ"
+
+#. module: quality_reception
+#: model_terms:ir.ui.view,arch_db:quality_reception.bon_reception_report
+msgid "Quality Control"
+msgstr "Contrôle de qualité"
+
+#. module: quality_reception
+#: model_terms:ir.ui.view,arch_db:quality_reception.bon_reception_report
+msgid "Quality assurance"
+msgstr "Assurance qualité"
+
+#. module: quality_reception
+#: model_terms:ir.ui.view,arch_db:quality_reception.bon_reception_report
+msgid "RECEIPT PROCEDURE OF GOODS"
+msgstr "PROCÉDURE DE RÉCEPTION DES MARCHANDISES"
+
+#. module: quality_reception
+#: model_terms:ir.ui.view,arch_db:quality_reception.bon_reception_report
+msgid "RECEIVED AT:"
+msgstr "REÇU LE:"
+
+#. module: quality_reception
+#: model_terms:ir.ui.view,arch_db:quality_reception.bon_reception_report
+msgid "SUPPLIER LOT NUM"
+msgstr "FOURNISSEUR LOT NUM"
+
+#. module: quality_reception
+#: model_terms:ir.ui.view,arch_db:quality_reception.bon_reception_report
+msgid "SUPPLIER:"
+msgstr "FOURNISSEUR"
+
+#. module: quality_reception
+#: model_terms:ir.ui.view,arch_db:quality_reception.bon_reception_report
+msgid "State of Seals"
+msgstr "Etat des phoques"
+
+#. module: quality_reception
+#: model_terms:ir.ui.view,arch_db:quality_reception.bon_reception_report
+msgid "State of the Goods"
+msgstr "Etat des marchandises"
+
+#. module: quality_reception
+#: model_terms:ir.ui.view,arch_db:quality_reception.bon_reception_report
+msgid "Stock manager"
+msgstr "Gestionnaire de stock"
+
+#. module: quality_reception
+#: model_terms:ir.ui.view,arch_db:quality_reception.bon_reception_report
+msgid "Storekeeper's name and signature"
+msgstr "Nom et signature du magasinier"
+
+#. module: quality_reception
+#: model_terms:ir.ui.view,arch_db:quality_reception.bon_reception_report
+msgid "Taking Pictures"
+msgstr "Prendre des photos"
+
+#. module: quality_reception
+#: model_terms:ir.ui.view,arch_db:quality_reception.bon_reception_report
+msgid "Version : 02"
+msgstr ""
+
+#. module: quality_reception
+#: model_terms:ir.ui.view,arch_db:quality_reception.bon_reception_report
+msgid "Yes"
+msgstr "Oui"
+
+#. module: quality_reception
+#: model:ir.model,name:quality_reception.model_report_quality_reception_bon_reception_report
+msgid "report.quality_reception.bon_reception_report"
+msgstr ""
