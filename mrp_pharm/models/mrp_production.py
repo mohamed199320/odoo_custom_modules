@@ -171,3 +171,12 @@ class Production(models.Model):
             })
             vals_list['lot_id'] = lot_id.id
         return super(Production, self).create(vals_list)
+
+    @api.multi
+    def _generate_workorders(self, exploded_boms):
+        workorders = super(Production, self)._generate_workorders(exploded_boms)
+        if self.lot_id:
+            workorders.filtered(lambda work: not work.final_lot_id).write({
+                'final_lot_id': self.lot_id.id
+            })
+        return workorders
