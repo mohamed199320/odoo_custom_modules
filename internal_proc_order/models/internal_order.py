@@ -116,7 +116,7 @@ class InternalProcurementOrderLine(models.Model):
     product_id = fields.Many2one('product.product', 'Article', required=True)
     description = fields.Text('Description', required=True)
     qty_uom = fields.Float('Quantité', required=True)
-    uom_id = fields.Many2one('product.uom', 'Unité de mesure')
+    uom_id = fields.Many2one('uom.uom', 'Unité de mesure')
     note = fields.Text('Observations')
     date_dispo = fields.Datetime('Date de besoin', required=True)
     order_id = fields.Many2one('internal.procurement.order', 'Commande', required=True, ondelete='cascade')
