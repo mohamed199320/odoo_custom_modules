@@ -2,6 +2,7 @@
 
 from odoo import models, fields, api, _
 from odoo.addons import decimal_precision as dp
+from odoo.exceptions import ValidationError
 
 
 class Production(models.Model):
@@ -19,12 +20,9 @@ class Production(models.Model):
         domain=[('scrapped', '=', False)])
     lot_id = fields.Many2one(
         'stock.production.lot',
-        'Lot',
-        states={'confirmed': [('readonly', True)]}
-    )
-    lot_name = fields.Char(
-        'Lot code',
-        states={'confirmed': [('readonly', True)]}
+        'Produced Lot',
+        store=True,
+        readonly=True
     )
     lot_life_date = fields.Datetime(
         'Life date',
@@ -125,26 +123,15 @@ class Production(models.Model):
                     'mrp_production_id': production.id,
                     'origin': production.name
                 })
+                import pdb
+
+                picking_id.action_confirm()
+                pdb.set_trace()
+                picking_id.action_assign()
                 picking_ids.append(picking_id.id)
 
                 for move in move_ids:
                     move.picking_id = picking_id
-
-        tree_view = self.env.ref('stock.vpicktree')
-        form_view = self.env.ref('stock.view_picking_form')
-
-        return {
-            'name': _('Picking'),
-            'view_mode': 'tree,form',
-            'res_model': 'stock.picking',
-            'domain': [('id', 'in', picking_ids)],
-            'view_id': False,
-            'views': [
-                (tree_view.id, 'tree'),
-                (form_view.id, 'form'),
-            ],
-            'type': 'ir.actions.act_window',
-        }
 
     @api.onchange('lot_life_date')
     def on_lot_life_date(self):
@@ -170,12 +157,26 @@ class Production(models.Model):
 
     @api.model
     def create(self, vals_list):
-        lot_name = vals_list.get('lot_name') or self.env['ir.sequence'].next_by_code('produced.lot')
-        lot_id = self.env['stock.production.lot'].create({
-            'name': lot_name,
-            'product_id': vals_list['product_id'],
-            'life_date': vals_list['lot_life_date']
-        })
-        vals_list['lot_id'] = lot_id.id
-        vals_list['lot_name'] = lot_id.name
+        product_id = self.env['product.product'].browse(vals_list['product_id'])
+        if product_id.tracking == 'lot':
+            sequence_id = product_id.produced_lot_sequence_id or product_id.categ_id.produced_lot_sequence_id
+            if not sequence_id:
+                raise ValidationError(
+                    _('You must setup the produced lot sequence on the product (%s) form.') % product_id.name
+                )
+            lot_id = self.env['stock.production.lot'].create({
+                'name': sequence_id.next_by_id(),
+                'product_id': product_id.id,
+                'life_date': vals_list['lot_life_date']
+            })
+            vals_list['lot_id'] = lot_id.id
         return super(Production, self).create(vals_list)
+
+    @api.multi
+    def _generate_workorders(self, exploded_boms):
+        workorders = super(Production, self)._generate_workorders(exploded_boms)
+        if self.lot_id:
+            workorders.filtered(lambda work: not work.final_lot_id).write({
+                'final_lot_id': self.lot_id.id
+            })
+        return workorders

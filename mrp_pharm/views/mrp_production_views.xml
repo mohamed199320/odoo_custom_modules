@@ -30,7 +30,7 @@
                 </button>
                 <field name="finished_move_line_ids" position="before">
                     <group colspan="4" col="6">
-                        <field name="lot_name" attrs="{'readonly': [('state', '=', 'done')]}"/>
+                        <field name="lot_id"/>
                         <field name="lot_life_date" attrs="{'readonly': [('state', '=', 'done')]}" required="1"/>
                         <field name="lot_production_date" attrs="{'readonly': [('state', '=', 'done')]}" required="1"/>
                     </group>

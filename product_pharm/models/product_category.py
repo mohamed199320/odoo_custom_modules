@@ -11,3 +11,8 @@ class ProductCategory(models.Model):
         string='Type',
         track_visibility='always'
     )
+
+    produced_lot_sequence_id = fields.Many2one(
+        'ir.sequence',
+        string='Produced Lot sequence'
+    )

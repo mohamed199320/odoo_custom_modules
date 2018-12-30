@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <template id="report_mrporder_inherit" inherit_id="mrp.report_mrporder">
-        <xpath expr="//table[@t-if='o.move_raw_ids']/thead/tr/th[5]" position="replace"/>
-        <xpath expr="//table[@t-if='o.move_raw_ids']/thead/tr/th[4]" position="replace">
+        <xpath expr="//table[@t-if='o.move_raw_ids']/thead/tr/th[last()]" position="replace"/>
+        <xpath expr="//table[@t-if='o.move_raw_ids']/thead/tr/th[last()]" position="replace">
             <th width="15%">Lots</th>
         </xpath>
-        <xpath expr="//table[@t-if='o.move_raw_ids']//tbody" position="replace">
+        <xpath expr="//table[@t-if='o.move_raw_ids']/tbody" position="replace">
             <tbody>
                 <t t-if="o.move_raw_ids">
                     <t t-foreach="o.move_raw_ids.filtered(lambda m: m.state not in ('assigned', 'done', 'cancel'))" t-as="move">

@@ -21,7 +21,7 @@ class StockQuant(models.Model):
     dci_id = fields.Many2one('product.dci', related="product_id.dci", store=True, string="D.C.I")
     categ_id = fields.Many2one('product.category', related="product_id.categ_id", store=True)
     product_tmpl_id = fields.Many2one('product.template', related="product_id.product_tmpl_id", store=True)
-    type = fields.Char('product.type_id', related="product_id.type_id", store=True)
+    type = fields.Char('Type', related="product_id.type_id", store=True)
 
     @api.multi
     @api.depends('lot_id.life_date')
