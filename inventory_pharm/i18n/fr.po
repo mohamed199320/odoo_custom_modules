@@ -1,13 +1,13 @@
 # Translation of Odoo Server.
 # This file contains the translation of the following modules:
-#	* mrp_pharm
+#	* inventory_pharm
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 12.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2018-12-25 14:52+0000\n"
-"PO-Revision-Date: 2018-12-25 14:52+0000\n"
+"POT-Creation-Date: 2018-12-30 10:59+0000\n"
+"PO-Revision-Date: 2018-12-30 10:59+0000\n"
 "Last-Translator: <>\n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -15,120 +15,17 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
 
-#. module: mrp_pharm
-#: model_terms:ir.ui.view,arch_db:mrp_pharm.mrp_production_form_view_inherit
-msgid "Ask for transfer"
-msgstr "Demander un transfert"
+#. module: inventory_pharm
+#: model:ir.model,name:inventory_pharm.model_stock_inventory_line
+msgid "Inventory Line"
+msgstr "Ligne d'inventaire"
 
-#. module: mrp_pharm
-#: model:ir.model.fields,field_description:mrp_pharm.field_mrp_production__transfer_asked_ids
-msgid "Asked transfers"
-msgstr "Transferts demandés"
+#. module: inventory_pharm
+#: model:ir.model.fields,field_description:inventory_pharm.field_stock_inventory_line__lot_life_date
+msgid "Lot life date"
+msgstr "date de péremption"
 
-#. module: mrp_pharm
-#: model:ir.model.fields,field_description:mrp_pharm.field_mrp_production__transfer_asked_count
-msgid "Asked transfers count"
-msgstr "Nombre de transfers deamndés"
-
-#. module: mrp_pharm
-#: model:ir.model,name:mrp_pharm.model_mrp_bom
-msgid "Bill of Material"
-msgstr "Nomenclature"
-
-#. module: mrp_pharm
-#: model:ir.model.fields,field_description:mrp_pharm.field_mrp_production__lot_life_date
-msgid "Life date"
-msgstr "Date de péremption"
-
-#. module: mrp_pharm
-#: model:ir.model.fields,field_description:mrp_pharm.field_mrp_production__lot_id
-msgid "Lot"
-msgstr ""
-
-#. module: mrp_pharm
-#: model:ir.model.fields,field_description:mrp_pharm.field_mrp_production__lot_name
-msgid "Lot code"
-msgstr "Code du lot"
-
-#. module: mrp_pharm
-#: model:ir.model,name:mrp_pharm.model_stock_production_lot
-msgid "Lot/Serial"
-msgstr "Lot/N° série"
-
-#. module: mrp_pharm
-#: model:ir.model.fields,field_description:mrp_pharm.field_mrp_production__need_transfer
-msgid "Need transfer"
-msgstr ""
-
-#. module: mrp_pharm
-#: model:ir.model.fields,field_description:mrp_pharm.field_mrp_production__ppa
-msgid "P.P.A"
-msgstr ""
-
-#. module: mrp_pharm
-#: code:addons/mrp_pharm/models/mrp_production.py:137
-#: code:addons/mrp_pharm/models/mrp_production.py:159
-#, python-format
-msgid "Picking"
-msgstr "Transfert"
-
-#. module: mrp_pharm
-#: model:ir.model.fields,field_description:mrp_pharm.field_mrp_bom__picking_type_id
-#: model:ir.model.fields,field_description:mrp_pharm.field_mrp_bom__transfer_type_id
-msgid "Picking Type"
-msgstr "Type de transfert"
-
-#. module: mrp_pharm
-#: model:ir.model.fields,field_description:mrp_pharm.field_stock_picking__mrp_production_id
-msgid "Production"
-msgstr "Fabrication"
-
-#. module: mrp_pharm
-#: model:ir.model,name:mrp_pharm.model_mrp_production
-msgid "Production Order"
-msgstr "Ordre de fabrication"
-
-#. module: mrp_pharm
-#: model:stock.picking.type,name:mrp_pharm.production_picking_type
-msgid "Production Picking"
-msgstr "Transfert de production"
-
-#. module: mrp_pharm
-#: model:ir.model.fields,field_description:mrp_pharm.field_mrp_production__lot_production_date
-msgid "Production date"
-msgstr "Date de production"
-
-#. module: mrp_pharm
-#: model:ir.model.fields,help:mrp_pharm.field_mrp_production__ppa
-msgid "Public price applied"
-msgstr "Prix ​​public appliqué"
-
-#. module: mrp_pharm
-#: model:ir.model.fields,field_description:mrp_pharm.field_mrp_production__move_raw_ids
-msgid "Raw Materials"
-msgstr "Matières premières"
-
-#. module: mrp_pharm
-#: model:ir.model.fields,field_description:mrp_pharm.field_stock_move__manual_selected_lot_ids
-msgid "Reserved Lots"
-msgstr "Lots réservés"
-
-#. module: mrp_pharm
-#: model:ir.model,name:mrp_pharm.model_stock_move
-msgid "Stock Move"
-msgstr "Mouvement de stock"
-
-#. module: mrp_pharm
-#: model:ir.model,name:mrp_pharm.model_stock_picking
-msgid "Transfer"
-msgstr "Transfert"
-
-#. module: mrp_pharm
-#: model_terms:ir.ui.view,arch_db:mrp_pharm.mrp_production_form_view_inherit
-msgid "Transfers"
-msgstr "Transferts"
-
-#. module: mrp_pharm
-#: model:ir.model.fields,help:mrp_pharm.field_mrp_bom__picking_type_id
-msgid "When a procurement has a ‘produce’ route with a operation type set, it will try to create a Manufacturing Order for that product using a BoM of the same operation type. That allows to define stock rules which trigger different manufacturing orders with different BoMs."
-msgstr "Quand un approvisionnement a une route \"fabriquer\" avec un type d'opération défini, le système essayera de créer un ordre de fabrication pour ce produit en utilisant une nomenclature qui a le même type d'opération. Cela permet de définir des règles de stock qui génèrent des ordres de fabrication avec différentes nomenclatures."
+#. module: inventory_pharm
+#: model:ir.model.fields,help:inventory_pharm.field_stock_inventory_line__lot_life_date
+msgid "This is the date on which the goods with this Serial Number may become dangerous and must not be consumed."
+msgstr "Ceci est la date à laquelle les marchandises avec ce numéro de série deviennent dangereux et ne doivent plus être consommées."

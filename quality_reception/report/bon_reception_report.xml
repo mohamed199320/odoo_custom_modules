@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="quality_reception_report_paper_format" model="report.paperformat">
+            <field name="name">Delivery Receipt PDF Paper Format</field>
+            <field name="format">A4</field>
+            <field name="orientation">Landscape</field>
+            <field name="header_line" eval="False"/>
+            <field name="margin_top">10</field>
+            <field name="margin_bottom">10</field>
+            <field name="margin_left">10</field>
+            <field name="margin_right">10</field>
+            <field name="dpi">90</field>
+        </record>
+
+        <report
+                id="quality_reception.bon_reception"
+                model="stock.picking"
+                string="Delivery Receipt"
+                report_type="qweb-pdf"
+                name="quality_reception.bon_reception_report"
+                file="Delivery Receipt"
+                attachment_use="True"
+                menu="True"
+        />
+
+        <record id="quality_reception.bon_reception" model="ir.actions.report">
+            <field name="paperformat_id" ref="quality_reception_report_paper_format"/>
+        </record>
+    </data>
+</odoo>
