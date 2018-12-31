@@ -23,5 +23,6 @@
         'views/analyse_sheet_views.xml',
         'views/analyse_views.xml',
         'views/menus.xml',
+        'data/sequence_data.xml',
     ],
 }

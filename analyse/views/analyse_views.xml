@@ -20,7 +20,6 @@
                                 <field name="lot_life_date"/>
                             </group>
                         </group>
-
                         <notebook>
                             <page string="Analyse parameters">
                                 <field name="analyse_sheet_item_ids">

@@ -7,12 +7,14 @@
             <field name="arch" type="xml">
                 <form>
                     <sheet>
-                        <group>
-                            <h2>
+
+                        <h2>
+                            <group>
                                 <field name="reference"/>
                                 <field name="file_number"/>
-                            </h2>
-                        </group>
+                            </group>
+                        </h2>
+
                         <notebook>
                             <page string="Analyses">
                                 <field name="analyse_ids"/>
@@ -22,13 +24,14 @@
                 </form>
             </field>
         </record>
-        <record model="ir.ui.view" id="view_analyse_type_tree">
+        <record model="ir.ui.view" id="view_analyse_file_tree">
             <field name="name">Analyse file</field>
             <field name="model">analyse.file</field>
             <field name="arch" type="xml">
                 <tree>
                     <field name="reference"/>
                     <field name="file_number"/>
+                    <field name="analyse_ids"/>
                 </tree>
             </field>
         </record>

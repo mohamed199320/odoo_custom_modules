@@ -19,7 +19,7 @@ class AnalyseSheetItems(models.Model):
         ('measure', 'Measure'),
     ],
         string="Type",
-        required=True,
+
     )
     norm_uom_id = fields.Many2one('uom.uom', "UoM")
     tolerance_min = fields.Float('Tolerance min')
