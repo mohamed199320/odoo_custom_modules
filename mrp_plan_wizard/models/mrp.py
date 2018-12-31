@@ -11,19 +11,25 @@ class MRPProduction(models.Model):
 
     def _get_bom_exploded(self, src_uom, qty, bom, properties=None):
         factor = src_uom._compute_quantity(qty, bom.product_uom_id)
-        return [line[0] for line in bom.explode(
+        res = bom.explode(
             self.product_id, factor / bom.product_qty
-        )[1]]
+        )[1]
+        return [
+            {
+              'product_id': line[0].product_id,
+              'product_uom_id': line[0].product_uom_id,
+              'product_qty': line[1]['qty'],
+            } for line in res
+        ]
 
     def _get_ingredients_recursive(self, ilist, properties=None, ingredients=None, production_list=None):
-        product_obj = self.env['product.product']
         bom_obj = self.env['mrp.bom']
 
         ingredients = ingredients or {}
         production_list = production_list or {}
         properties = properties or []
         for line in ilist:
-            product = product_obj.browse(line['product_id'].id)
+            product = line['product_id']
             bom = bom_obj.search([
                 '|',
                 ('product_tmpl_id', '=', product.product_tmpl_id.id),
@@ -54,7 +60,7 @@ class MRPProduction(models.Model):
                     )
                     if res:
                         ingredients, production_list = self._get_ingredients_recursive(
-                            res[0], ingredients=ingredients, production_list=production_list
+                            res, ingredients=ingredients, production_list=production_list
                         )
                     else:
                         _logger.info("No ingredients found!")
@@ -99,7 +105,7 @@ class MRPProduction(models.Model):
                 )
                 if res:
                     purchase_list, production_list = prod_obj._get_ingredients_recursive(
-                        res[0], ingredients=purchase_list, production_list=production_list
+                        res, ingredients=purchase_list, production_list=production_list
                     )
                 else:
                     _logger.info("No ingredients found!")
