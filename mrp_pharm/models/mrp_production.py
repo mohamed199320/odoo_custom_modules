@@ -12,6 +12,7 @@ class Production(models.Model):
         string='P.P.A',
         related="product_id.ppa",
         readonly=True,
+        store=True,
         digits=dp.get_precision('Product Price')
     )
     move_raw_ids = fields.One2many(

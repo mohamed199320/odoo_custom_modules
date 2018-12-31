@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_production_pf_graph" model="ir.ui.view">
+            <field name="name">production.pf.report.graph</field>
+            <field name="model">production.pf.report</field>
+            <field name="arch" type="xml">
+                <pivot string="Analysis">
+                    <field name="date" interval="month" type="col"/>
+                    <field name="product_id" type="row"/>
+                    <field name="product_qty" type="measure"/>
+                    <field name="product_qty2" type="measure"/>
+                </pivot>
+            </field>
+        </record>
+        <record id="view_production_pf_search" model="ir.ui.view">
+            <field name="name">production.pf.report.search</field>
+            <field name="model">production.pf.report</field>
+            <field name="arch" type="xml">
+                <search string="Analysis">
+                    <field name="date"/>
+                    <field name="user_id"/>
+                    <field name="of"/>
+                    <field name="lot_id"/>
+                    <field name="user_id"/>
+                    <field name="product_id"/>
+                    <field name="company_id"/>
+                    <field name="state"/>
+
+                    <filter name="Production" string="Terminated" domain="[('state','=','done')]"/>
+                    <filter string="This year" name="thisyear" invisible="1"
+                            domain="[('date','&lt;=', time.strftime('%%Y-12-31')),
+                        ('date','&gt;=',time.strftime('%%Y-01-01'))]"/>
+                    <separator/>
+                    <group expand="0" string="Extended Filters">
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </group>
+                    <group expand="1" string="Group By">
+                        <filter string="OF" name="Of" domain="[]" context="{'group_by':'of'}"/>
+                        <filter string="Lot" name="lot_id" domain="[]" context="{'group_by':'lot_id'}"/>
+                        <filter string="Responsible" name="user_id" domain="[]" context="{'group_by':'user_id'}"/>
+                        <filter string="Product" name="product_id" domain="[]" context="{'group_by':'product_id'}"/>
+                        <filter string="Company" name="company_id" groups="base.group_multi_company" domain="[]"
+                                context="{'group_by':'company_id'}"/>
+                        <filter string="State" context="{'group_by':'state'}" domain="[]" name="state"/>
+                        <separator/>
+                        <filter string="Month" context="{'group_by':'date:month'}"
+                                name="date"
+                                help="Ordered date of the sales order" domain="[]"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+        <record id="action_pf_all" model="ir.actions.act_window">
+            <field name="name">Production Analysis</field>
+            <field name="res_model">production.pf.report</field>
+            <field name="view_mode">pivot,graph</field>
+            <field name="search_view_id" ref="view_production_pf_search"/>
+            <field name="context">{'search_default_Production':1, 'group_by_no_leaf':1,'group_by':[], 'search_thisyear':
+                1}
+            </field>
+            <field name="help">
+                Oops ! No Data available.
+            </field>
+        </record>
+    </data>
+</odoo>
