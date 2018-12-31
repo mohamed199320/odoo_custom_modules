@@ -20,8 +20,10 @@
         'security/ir.model.access.csv',
         'data/control_point_sequence.xml',
         'data/location_data.xml',
+        'report/control_quality_report.xml',
         'views/control_point_views.xml',
         'views/control_quality_views.xml',
+        'views/configuration_view.xml',
         'views/menus.xml',
 
     ],

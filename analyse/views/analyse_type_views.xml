@@ -1,0 +1,33 @@
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="view_analyse_type_form">
+            <field name="name">Analyse type</field>
+            <field name="model">analyse.type</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group string="Analyse type">
+                            <field name="name" required="1"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="view_analyse_type_tree">
+            <field name="name">Analyse type</field>
+            <field name="model">analyse.type</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                </tree>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="action_analyse_type">
+            <field name="name">Analyse type</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">analyse.type</field>
+        </record>
+    </data>
+</odoo>

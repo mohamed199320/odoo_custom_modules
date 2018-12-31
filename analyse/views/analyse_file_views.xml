@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="view_analyse_file_form">
+            <field name="name">Analyse file</field>
+            <field name="model">analyse.file</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <h2>
+                                <field name="reference"/>
+                                <field name="file_number"/>
+                            </h2>
+                        </group>
+                        <notebook>
+                            <page string="Analyses">
+                                <field name="analyse_ids"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        <record model="ir.ui.view" id="view_analyse_type_tree">
+            <field name="name">Analyse file</field>
+            <field name="model">analyse.file</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="reference"/>
+                    <field name="file_number"/>
+                </tree>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="action_analyse_file">
+            <field name="name">Analyse file</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">analyse.file</field>
+        </record>
+    </data>
+</odoo>

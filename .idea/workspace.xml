@@ -2,14 +2,33 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="63f70291-1ac6-4c31-bb2b-85740c275d81" name="Default" comment="">
-      <change type="NEW" beforePath="" afterPath="$PROJECT_DIR$/laboratory_analysis/data/operation_type_data.xml" />
+      <change type="NEW" beforePath="" afterPath="$PROJECT_DIR$/analyse/data/sequence_data.xml" />
+      <change type="NEW" beforePath="" afterPath="$PROJECT_DIR$/analyse/models/analyse.py" />
+      <change type="NEW" beforePath="" afterPath="$PROJECT_DIR$/analyse/models/analyse_file.py" />
+      <change type="NEW" beforePath="" afterPath="$PROJECT_DIR$/analyse/models/analyse_sheet.py" />
+      <change type="NEW" beforePath="" afterPath="$PROJECT_DIR$/analyse/views/analyse_file_views.xml" />
+      <change type="NEW" beforePath="" afterPath="$PROJECT_DIR$/analyse/views/analyse_sheet_views.xml" />
+      <change type="NEW" beforePath="" afterPath="$PROJECT_DIR$/analyse/views/analyse_views.xml" />
+      <change type="NEW" beforePath="" afterPath="$PROJECT_DIR$/analyse/views/menus.xml" />
+      <change type="NEW" beforePath="" afterPath="$PROJECT_DIR$/control_quality/models/control_quality.py" />
+      <change type="NEW" beforePath="" afterPath="$PROJECT_DIR$/control_quality/models/location_configuration.py" />
+      <change type="NEW" beforePath="" afterPath="$PROJECT_DIR$/control_quality/report/control_quality_report.xml" />
+      <change type="NEW" beforePath="" afterPath="$PROJECT_DIR$/control_quality/views/configuration_view.xml" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/laboratory_analysis/data/operation_type_data.xml" afterPath="" />
+      <change type="DELETED" beforePath="$PROJECT_DIR$/laboratory_analysis/models/control_quality.py" afterPath="" />
+      <change type="MOVED" beforePath="$PROJECT_DIR$/laboratory_analysis/__init__.py" afterPath="$PROJECT_DIR$/control_quality/__init__.py" />
+      <change type="MOVED" beforePath="$PROJECT_DIR$/laboratory_analysis/__manifest__.py" afterPath="$PROJECT_DIR$/control_quality/__manifest__.py" />
+      <change type="MOVED" beforePath="$PROJECT_DIR$/laboratory_analysis/data/control_point_sequence.xml" afterPath="$PROJECT_DIR$/control_quality/data/control_point_sequence.xml" />
+      <change type="MOVED" beforePath="$PROJECT_DIR$/laboratory_analysis/data/location_data.xml" afterPath="$PROJECT_DIR$/control_quality/data/location_data.xml" />
+      <change type="MOVED" beforePath="$PROJECT_DIR$/laboratory_analysis/models/__init__.py" afterPath="$PROJECT_DIR$/control_quality/models/__init__.py" />
+      <change type="MOVED" beforePath="$PROJECT_DIR$/laboratory_analysis/models/control_point.py" afterPath="$PROJECT_DIR$/control_quality/models/control_point.py" />
+      <change type="MOVED" beforePath="$PROJECT_DIR$/laboratory_analysis/security/ir.model.access.csv" afterPath="$PROJECT_DIR$/control_quality/security/ir.model.access.csv" />
+      <change type="MOVED" beforePath="$PROJECT_DIR$/laboratory_analysis/views/control_point_views.xml" afterPath="$PROJECT_DIR$/control_quality/views/control_point_views.xml" />
+      <change type="MOVED" beforePath="$PROJECT_DIR$/laboratory_analysis/views/control_quality_views.xml" afterPath="$PROJECT_DIR$/control_quality/views/control_quality_views.xml" />
+      <change type="MOVED" beforePath="$PROJECT_DIR$/laboratory_analysis/views/menus.xml" afterPath="$PROJECT_DIR$/control_quality/views/menus.xml" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/.idea/dictionaries/crow.xml" afterPath="$PROJECT_DIR$/.idea/dictionaries/crow.xml" />
       <change type="MODIFICATION" beforePath="$PROJECT_DIR$/.idea/workspace.xml" afterPath="$PROJECT_DIR$/.idea/workspace.xml" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/laboratory_analysis/__manifest__.py" afterPath="$PROJECT_DIR$/laboratory_analysis/__manifest__.py" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/laboratory_analysis/models/control_point.py" afterPath="$PROJECT_DIR$/laboratory_analysis/models/control_point.py" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/laboratory_analysis/models/control_quality.py" afterPath="$PROJECT_DIR$/laboratory_analysis/models/control_quality.py" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/laboratory_analysis/security/ir.model.access.csv" afterPath="$PROJECT_DIR$/laboratory_analysis/security/ir.model.access.csv" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/laboratory_analysis/views/control_point_views.xml" afterPath="$PROJECT_DIR$/laboratory_analysis/views/control_point_views.xml" />
-      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/laboratory_analysis/views/control_quality_views.xml" afterPath="$PROJECT_DIR$/laboratory_analysis/views/control_quality_views.xml" />
+      <change type="MODIFICATION" beforePath="$PROJECT_DIR$/product_quality/views/menus.xml" afterPath="$PROJECT_DIR$/product_quality/views/menus.xml" />
     </list>
     <option name="EXCLUDED_CONVERTED_TO_IGNORED" value="true" />
     <option name="TRACKING_ENABLED" value="true" />
@@ -20,104 +39,101 @@
   </component>
   <component name="FileEditorManager">
     <leaf SIDE_TABS_SIZE_LIMIT_KEY="300">
-      <file leaf-file-name="control_point.py" pinned="false" current-in-tab="true">
-        <entry file="file://$PROJECT_DIR$/laboratory_analysis/models/control_point.py">
+      <file leaf-file-name="analyse.py" pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/analyse/models/analyse.py">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="306">
-              <caret line="47" column="35" lean-forward="true" selection-start-line="47" selection-start-column="35" selection-end-line="47" selection-end-column="35" />
-              <folding />
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file leaf-file-name="control_quality.py" pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/laboratory_analysis/models/control_quality.py">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="432">
-              <caret line="24" column="40" lean-forward="false" selection-start-line="24" selection-start-column="40" selection-end-line="24" selection-end-column="40" />
-              <folding />
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file leaf-file-name="control_quality_views.xml" pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/laboratory_analysis/views/control_quality_views.xml">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="342">
-              <caret line="31" column="58" lean-forward="false" selection-start-line="31" selection-start-column="58" selection-end-line="31" selection-end-column="58" />
-              <folding />
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file leaf-file-name="ir.model.access.csv" pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/laboratory_analysis/security/ir.model.access.csv">
-          <provider editor-type-id="csv-table-editor">
-            <state showInfoPanel="true" rowLines="3" />
-          </provider>
-          <provider selected="true" editor-type-id="csv-text-editor">
-            <state relative-caret-position="180">
-              <caret line="10" column="85" lean-forward="false" selection-start-line="10" selection-start-column="85" selection-end-line="10" selection-end-column="85" />
-              <folding />
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file leaf-file-name="operation_type_data.xml" pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/laboratory_analysis/data/operation_type_data.xml">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="54">
-              <caret line="3" column="0" lean-forward="false" selection-start-line="3" selection-start-column="0" selection-end-line="3" selection-end-column="0" />
-              <folding />
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file leaf-file-name="stock_move.py" pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/stock_liberation/models/stock_move.py">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="252">
-              <caret line="14" column="76" lean-forward="false" selection-start-line="14" selection-start-column="76" selection-end-line="14" selection-end-column="76" />
-              <folding />
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file leaf-file-name="stock_quant.py" pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/product_quality/models/stock_quant.py">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="258">
-              <caret line="20" column="42" lean-forward="false" selection-start-line="20" selection-start-column="42" selection-end-line="20" selection-end-column="42" />
-              <folding />
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file leaf-file-name="control_point_views.xml" pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/laboratory_analysis/views/control_point_views.xml">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="200">
-              <caret line="43" column="67" lean-forward="true" selection-start-line="43" selection-start-column="67" selection-end-line="43" selection-end-column="67" />
+            <state relative-caret-position="270">
+              <caret line="15" column="0" lean-forward="true" selection-start-line="12" selection-start-column="4" selection-end-line="15" selection-end-column="0" />
               <folding />
             </state>
           </provider>
         </entry>
       </file>
       <file leaf-file-name="__manifest__.py" pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/laboratory_analysis/__manifest__.py">
+        <entry file="file://$PROJECT_DIR$/analyse/__manifest__.py">
           <provider selected="true" editor-type-id="text-editor">
             <state relative-caret-position="270">
-              <caret line="15" column="0" lean-forward="false" selection-start-line="15" selection-start-column="0" selection-end-line="15" selection-end-column="0" />
+              <caret line="15" column="20" lean-forward="false" selection-start-line="15" selection-start-column="20" selection-end-line="15" selection-end-column="20" />
               <folding />
             </state>
           </provider>
         </entry>
       </file>
-      <file leaf-file-name="alerted_user.py" pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/product_quality/models/alerted_user.py">
+      <file leaf-file-name="analyse_views.xml" pinned="false" current-in-tab="true">
+        <entry file="file://$PROJECT_DIR$/analyse/views/analyse_views.xml">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="0">
-              <caret line="0" column="0" lean-forward="false" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
+            <state relative-caret-position="200">
+              <caret line="26" column="58" lean-forward="false" selection-start-line="26" selection-start-column="58" selection-end-line="26" selection-end-column="58" />
+              <folding />
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file leaf-file-name="analyse_file.py" pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/analyse/models/analyse_file.py">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="144">
+              <caret line="8" column="13" lean-forward="false" selection-start-line="8" selection-start-column="4" selection-end-line="8" selection-end-column="13" />
+              <folding />
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file leaf-file-name="analyse_file_views.xml" pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/analyse/views/analyse_file_views.xml">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="306">
+              <caret line="17" column="59" lean-forward="true" selection-start-line="17" selection-start-column="59" selection-end-line="17" selection-end-column="59" />
+              <folding />
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file leaf-file-name="analyse_sheet_views.xml" pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/analyse/views/analyse_sheet_views.xml">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="288">
+              <caret line="16" column="68" lean-forward="false" selection-start-line="16" selection-start-column="68" selection-end-line="16" selection-end-column="68" />
+              <folding />
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file leaf-file-name="analyse_sheet.py" pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/analyse/models/analyse_sheet.py">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="162">
+              <caret line="9" column="59" lean-forward="false" selection-start-line="9" selection-start-column="54" selection-end-line="9" selection-end-column="59" />
+              <folding />
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file leaf-file-name="menus.xml" pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/control_quality/views/menus.xml">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="450">
+              <caret line="25" column="30" lean-forward="true" selection-start-line="25" selection-start-column="30" selection-end-line="25" selection-end-column="30" />
+              <folding />
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file leaf-file-name="menus.xml" pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/analyse/views/menus.xml">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="326">
+              <caret line="21" column="29" lean-forward="false" selection-start-line="21" selection-start-column="29" selection-end-line="21" selection-end-column="29" />
+              <folding />
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file leaf-file-name="menus.xml" pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/product_quality/views/menus.xml">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="180">
+              <caret line="10" column="31" lean-forward="true" selection-start-line="10" selection-start-column="31" selection-end-line="10" selection-end-column="31" />
               <folding />
             </state>
           </provider>
@@ -134,14 +150,6 @@
   </component>
   <component name="FindInProjectRecents">
     <findStrings>
-      <find>res[</find>
-      <find>domain</find>
-      <find>categ</find>
-      <find>Articl</find>
-      <find>l10n_dz_pcg_chart_template</find>
-      <find>yml</find>
-      <find>supplier valu</find>
-      <find>'purchase'</find>
       <find>menu</find>
       <find>discount</find>
       <find>entrepôt</find>
@@ -164,6 +172,14 @@
       <find>product.uom</find>
       <find>'product.uom'</find>
       <find>uom_id</find>
+      <find>lot</find>
+      <find>produced_lot_sequence_id</find>
+      <find>control.point.conformity</find>
+      <find>conf</find>
+      <find>confor</find>
+      <find>sheet</find>
+      <find>analyse_sheet_id</find>
+      <find>widget=&quot;sta</find>
     </findStrings>
     <replaceStrings>
       <replace>action_production_stock_expired</replace>
@@ -177,6 +193,7 @@
       <replace>lot</replace>
       <replace>quant_menu_root</replace>
       <replace>quality</replace>
+      <replace>file</replace>
     </replaceStrings>
     <dirStrings>
       <dir>$PROJECT_DIR$/product_quality</dir>
@@ -190,22 +207,6 @@
   <component name="IdeDocumentHistory">
     <option name="CHANGED_PATHS">
       <list>
-        <option value="$PROJECT_DIR$/product_quality/security/ir.model.access.csv" />
-        <option value="$PROJECT_DIR$/location_state/models/stock_quant.py" />
-        <option value="$PROJECT_DIR$/location_state/views/stock_picking_views.xml" />
-        <option value="$PROJECT_DIR$/location_state/models/__init__.py" />
-        <option value="$PROJECT_DIR$/product_quality/models/stock_production_lot.py" />
-        <option value="$PROJECT_DIR$/l10n_dz/report/sale_order_report.xml" />
-        <option value="$PROJECT_DIR$/l10n_dz/__manifest__.py" />
-        <option value="$PROJECT_DIR$/l10n_dz/data/l10n_dz_chart_data.xml" />
-        <option value="$PROJECT_DIR$/location_state/i18n/fr.po" />
-        <option value="$PROJECT_DIR$/location_state/i18n/fr(1).po" />
-        <option value="$PROJECT_DIR$/purchase_tco/views/menus.xml" />
-        <option value="$PROJECT_DIR$/purchase_tco/models/valuation.py" />
-        <option value="$PROJECT_DIR$/purchase_tco/views/supplier_valuation.xml" />
-        <option value="$PROJECT_DIR$/purchase_tco/i18n/fr(1).po" />
-        <option value="$PROJECT_DIR$/purchase_tco/__manifest__.py" />
-        <option value="$PROJECT_DIR$/product_quality/__manifest__.py" />
         <option value="$PROJECT_DIR$/product_pharm/__manifest__.py" />
         <option value="$PROJECT_DIR$/warehouse_stock_restrictions/i18n/fr.po" />
         <option value="$PROJECT_DIR$/warehouse_stock_restrictions/security/ir.model.access.csv" />
@@ -217,37 +218,53 @@
         <option value="$PROJECT_DIR$/warehouse_stock_restrictions/models/__init__.py" />
         <option value="$PROJECT_DIR$/warehouse_stock_restrictions/views/users_view.xml" />
         <option value="$PROJECT_DIR$/location_state/__manifest__.py" />
-        <option value="$PROJECT_DIR$/analyse/__manifest__.py" />
-        <option value="$PROJECT_DIR$/analyse/models/models.py" />
-        <option value="$PROJECT_DIR$/analyse/models/analyse.py" />
         <option value="$PROJECT_DIR$/stock_liberation/data/operation_type_data.xml" />
         <option value="$PROJECT_DIR$/stock_liberation/__manifest__.py" />
         <option value="$PROJECT_DIR$/stock_liberation/models/stock_picking.py" />
         <option value="$PROJECT_DIR$/stock_liberation/views/stock_picking.xml" />
         <option value="$PROJECT_DIR$/stock_liberation/views/stock_picking_type.xml" />
         <option value="$PROJECT_DIR$/laboratory_analysis/models/analyse.py" />
-        <option value="$PROJECT_DIR$/product_quality/views/menus.xml" />
         <option value="$PROJECT_DIR$/laboratory_analysis/data/data.xml" />
-        <option value="$PROJECT_DIR$/laboratory_analysis/__init__.py" />
         <option value="$PROJECT_DIR$/laboratory_analysis/data/location_data.xml" />
         <option value="$PROJECT_DIR$/laboratory_analysis/views/control_point.xml" />
-        <option value="$PROJECT_DIR$/laboratory_analysis/models/__init__.py" />
-        <option value="$PROJECT_DIR$/laboratory_analysis/views/menus.xml" />
         <option value="$PROJECT_DIR$/stock_liberation/models/stock_move.py" />
         <option value="$PROJECT_DIR$/laboratory_analysis/data/operation_type_data.xml" />
-        <option value="$PROJECT_DIR$/laboratory_analysis/security/ir.model.access.csv" />
-        <option value="$PROJECT_DIR$/laboratory_analysis/models/control_quality.py" />
-        <option value="$PROJECT_DIR$/laboratory_analysis/views/control_quality_views.xml" />
+        <option value="$PROJECT_DIR$/laboratory_analysis/views/configuration_view.xml" />
+        <option value="$PROJECT_DIR$/laboratory_analysis/views/menus.xml" />
+        <option value="$PROJECT_DIR$/laboratory_analysis/models/location_configuration.py" />
+        <option value="$PROJECT_DIR$/laboratory_analysis/models/__init__.py" />
         <option value="$PROJECT_DIR$/laboratory_analysis/__manifest__.py" />
-        <option value="$PROJECT_DIR$/laboratory_analysis/views/control_point_views.xml" />
+        <option value="$PROJECT_DIR$/laboratory_analysis/__init__.py" />
+        <option value="$PROJECT_DIR$/laboratory_analysis/security/ir.model.access.csv" />
         <option value="$PROJECT_DIR$/laboratory_analysis/models/control_point.py" />
+        <option value="$PROJECT_DIR$/laboratory_analysis/views/control_point_views.xml" />
+        <option value="$PROJECT_DIR$/laboratory_analysis/views/control_quality_views.xml" />
+        <option value="$PROJECT_DIR$/laboratory_analysis/models/control_quality.py" />
+        <option value="$PROJECT_DIR$/laboratory_analysis/report/control_quality_report.xml" />
+        <option value="$PROJECT_DIR$/control_quality/models/control_quality.py" />
+        <option value="$PROJECT_DIR$/analyse/models/models.py" />
+        <option value="$PROJECT_DIR$/analyse/models/analyse_file.py" />
+        <option value="$PROJECT_DIR$/analyse/security/ir.model.access.csv" />
+        <option value="$PROJECT_DIR$/analyse/data/sequence_data.xml" />
+        <option value="$PROJECT_DIR$/analyse/__init__.py" />
+        <option value="$PROJECT_DIR$/analyse/models/analyse_type.py" />
+        <option value="$PROJECT_DIR$/analyse/models/__init__.py" />
+        <option value="$PROJECT_DIR$/analyse/views/analyse_type_views.xml" />
+        <option value="$PROJECT_DIR$/analyse/models/analyse_sheet.py" />
+        <option value="$PROJECT_DIR$/product_quality/views/menus.xml" />
+        <option value="$PROJECT_DIR$/analyse/__manifest__.py" />
+        <option value="$PROJECT_DIR$/analyse/models/analyse.py" />
+        <option value="$PROJECT_DIR$/analyse/views/analyse_file_views.xml" />
+        <option value="$PROJECT_DIR$/analyse/views/analyse_sheet_views.xml" />
+        <option value="$PROJECT_DIR$/analyse/views/menus.xml" />
+        <option value="$PROJECT_DIR$/analyse/views/analyse_views.xml" />
       </list>
     </option>
   </component>
   <component name="ProjectFrameBounds" extendedState="6">
-    <option name="x" value="63" />
+    <option name="x" value="67" />
     <option name="y" value="27" />
-    <option name="width" value="642" />
+    <option name="width" value="1289" />
     <option name="height" value="741" />
   </component>
   <component name="ProjectLevelVcsManager" settingsEditedManually="true" />
@@ -278,42 +295,93 @@
             <path>
               <item name="lsee" type="b2602c69:ProjectViewProjectNode" />
               <item name="lsee" type="462c0819:PsiDirectoryNode" />
-              <item name="laboratory_analysis" type="462c0819:PsiDirectoryNode" />
+              <item name="analyse" type="462c0819:PsiDirectoryNode" />
             </path>
             <path>
               <item name="lsee" type="b2602c69:ProjectViewProjectNode" />
               <item name="lsee" type="462c0819:PsiDirectoryNode" />
-              <item name="laboratory_analysis" type="462c0819:PsiDirectoryNode" />
+              <item name="analyse" type="462c0819:PsiDirectoryNode" />
               <item name="data" type="462c0819:PsiDirectoryNode" />
             </path>
             <path>
               <item name="lsee" type="b2602c69:ProjectViewProjectNode" />
               <item name="lsee" type="462c0819:PsiDirectoryNode" />
-              <item name="laboratory_analysis" type="462c0819:PsiDirectoryNode" />
+              <item name="analyse" type="462c0819:PsiDirectoryNode" />
               <item name="models" type="462c0819:PsiDirectoryNode" />
             </path>
             <path>
               <item name="lsee" type="b2602c69:ProjectViewProjectNode" />
               <item name="lsee" type="462c0819:PsiDirectoryNode" />
-              <item name="laboratory_analysis" type="462c0819:PsiDirectoryNode" />
+              <item name="analyse" type="462c0819:PsiDirectoryNode" />
               <item name="security" type="462c0819:PsiDirectoryNode" />
             </path>
             <path>
               <item name="lsee" type="b2602c69:ProjectViewProjectNode" />
               <item name="lsee" type="462c0819:PsiDirectoryNode" />
-              <item name="laboratory_analysis" type="462c0819:PsiDirectoryNode" />
+              <item name="analyse" type="462c0819:PsiDirectoryNode" />
               <item name="views" type="462c0819:PsiDirectoryNode" />
             </path>
             <path>
               <item name="lsee" type="b2602c69:ProjectViewProjectNode" />
               <item name="lsee" type="462c0819:PsiDirectoryNode" />
-              <item name="stock_liberation" type="462c0819:PsiDirectoryNode" />
+              <item name="control_quality" type="462c0819:PsiDirectoryNode" />
             </path>
             <path>
               <item name="lsee" type="b2602c69:ProjectViewProjectNode" />
               <item name="lsee" type="462c0819:PsiDirectoryNode" />
-              <item name="stock_liberation" type="462c0819:PsiDirectoryNode" />
+              <item name="control_quality" type="462c0819:PsiDirectoryNode" />
               <item name="data" type="462c0819:PsiDirectoryNode" />
+            </path>
+            <path>
+              <item name="lsee" type="b2602c69:ProjectViewProjectNode" />
+              <item name="lsee" type="462c0819:PsiDirectoryNode" />
+              <item name="control_quality" type="462c0819:PsiDirectoryNode" />
+              <item name="models" type="462c0819:PsiDirectoryNode" />
+            </path>
+            <path>
+              <item name="lsee" type="b2602c69:ProjectViewProjectNode" />
+              <item name="lsee" type="462c0819:PsiDirectoryNode" />
+              <item name="control_quality" type="462c0819:PsiDirectoryNode" />
+              <item name="security" type="462c0819:PsiDirectoryNode" />
+            </path>
+            <path>
+              <item name="lsee" type="b2602c69:ProjectViewProjectNode" />
+              <item name="lsee" type="462c0819:PsiDirectoryNode" />
+              <item name="control_quality" type="462c0819:PsiDirectoryNode" />
+              <item name="views" type="462c0819:PsiDirectoryNode" />
+            </path>
+            <path>
+              <item name="lsee" type="b2602c69:ProjectViewProjectNode" />
+              <item name="lsee" type="462c0819:PsiDirectoryNode" />
+              <item name="mrp_campaign" type="462c0819:PsiDirectoryNode" />
+            </path>
+            <path>
+              <item name="lsee" type="b2602c69:ProjectViewProjectNode" />
+              <item name="lsee" type="462c0819:PsiDirectoryNode" />
+              <item name="mrp_campaign" type="462c0819:PsiDirectoryNode" />
+              <item name="models" type="462c0819:PsiDirectoryNode" />
+            </path>
+            <path>
+              <item name="lsee" type="b2602c69:ProjectViewProjectNode" />
+              <item name="lsee" type="462c0819:PsiDirectoryNode" />
+              <item name="mrp_pharm" type="462c0819:PsiDirectoryNode" />
+            </path>
+            <path>
+              <item name="lsee" type="b2602c69:ProjectViewProjectNode" />
+              <item name="lsee" type="462c0819:PsiDirectoryNode" />
+              <item name="mrp_pharm" type="462c0819:PsiDirectoryNode" />
+              <item name="models" type="462c0819:PsiDirectoryNode" />
+            </path>
+            <path>
+              <item name="lsee" type="b2602c69:ProjectViewProjectNode" />
+              <item name="lsee" type="462c0819:PsiDirectoryNode" />
+              <item name="product_quality" type="462c0819:PsiDirectoryNode" />
+            </path>
+            <path>
+              <item name="lsee" type="b2602c69:ProjectViewProjectNode" />
+              <item name="lsee" type="462c0819:PsiDirectoryNode" />
+              <item name="product_quality" type="462c0819:PsiDirectoryNode" />
+              <item name="views" type="462c0819:PsiDirectoryNode" />
             </path>
           </expand>
           <select />
@@ -392,143 +460,11 @@
     <watches-manager />
   </component>
   <component name="editorHistoryManager">
-    <entry file="file://$PROJECT_DIR$/purchase_tco/__manifest__.py" />
-    <entry file="file://$PROJECT_DIR$/product_pharm/security/product_security.xml">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="0">
-          <caret line="0" column="0" lean-forward="false" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/product_quality/static/src/js/tour.js" />
-    <entry file="file://$PROJECT_DIR$/product_quality/static/description/index.html" />
-    <entry file="file://$PROJECT_DIR$/product_pharm/__manifest__.py">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="288">
-          <caret line="19" column="9" lean-forward="false" selection-start-line="19" selection-start-column="9" selection-end-line="19" selection-end-column="9" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/audit_pharm/static/src/xml/secure_edit_buttons.xml">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="0">
-          <caret line="0" column="0" lean-forward="false" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/audit_pharm/static/src/js/secure_edit_buttons.js">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="-545">
-          <caret line="23" column="45" lean-forward="false" selection-start-line="23" selection-start-column="36" selection-end-line="23" selection-end-column="45" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/warehouse_stock_restrictions/i18n/fr.po">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="697">
-          <caret line="61" column="38" lean-forward="false" selection-start-line="61" selection-start-column="38" selection-end-line="61" selection-end-column="38" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/purchase_tco/models/valuation.py">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="-1002">
-          <caret line="0" column="0" lean-forward="false" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
-          <folding />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/location_state/models/stock_quant.py">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="198">
-          <caret line="11" column="0" lean-forward="false" selection-start-line="11" selection-start-column="0" selection-end-line="11" selection-end-column="0" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/product_quantity_display/models/product_product.py">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="396">
-          <caret line="55" column="60" lean-forward="false" selection-start-line="55" selection-start-column="54" selection-end-line="55" selection-end-column="60" />
-          <folding />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/warehouse_stock_restrictions/security/ir.model.access.csv" />
-    <entry file="file://$PROJECT_DIR$/warehouse_stock_restrictions/security/security.xml" />
-    <entry file="file://$PROJECT_DIR$/warehouse_stock_restrictions/__manifest__.py">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="378">
-          <caret line="21" column="31" lean-forward="false" selection-start-line="21" selection-start-column="31" selection-end-line="21" selection-end-column="31" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/warehouse_stock_restrictions/models/__init__.py">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="54">
-          <caret line="3" column="28" lean-forward="false" selection-start-line="3" selection-start-column="28" selection-end-line="3" selection-end-column="28" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/warehouse_stock_restrictions/models/res_users.py">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="0">
-          <caret line="0" column="0" lean-forward="false" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/warehouse_stock_restrictions/models/stock_location.py">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="90">
-          <caret line="5" column="30" lean-forward="false" selection-start-line="5" selection-start-column="30" selection-end-line="5" selection-end-column="30" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/warehouse_stock_restrictions/models/stock_move.py">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="0">
-          <caret line="0" column="0" lean-forward="false" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/warehouse_stock_restrictions/models/stock_picking_type.py">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="234">
-          <caret line="13" column="0" lean-forward="false" selection-start-line="13" selection-start-column="0" selection-end-line="13" selection-end-column="0" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/warehouse_stock_restrictions/views/users_view.xml">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="486">
-          <caret line="27" column="116" lean-forward="false" selection-start-line="27" selection-start-column="116" selection-end-line="27" selection-end-column="116" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/location_state/data/operation_type_data.xml">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="0">
-          <caret line="0" column="0" lean-forward="false" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/location_state/views/stock_picking_views.xml">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="0">
-          <caret line="0" column="0" lean-forward="false" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/location_state/models/stock_location.py">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="180">
-          <caret line="10" column="0" lean-forward="false" selection-start-line="10" selection-start-column="0" selection-end-line="10" selection-end-column="0" />
-        </state>
-      </provider>
-    </entry>
     <entry file="file://$PROJECT_DIR$/location_state/models/stock_picking.py">
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="108">
           <caret line="6" column="58" lean-forward="false" selection-start-line="6" selection-start-column="58" selection-end-line="6" selection-end-column="58" />
+          <folding />
         </state>
       </provider>
     </entry>
@@ -543,6 +479,7 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="396">
           <caret line="22" column="5" lean-forward="false" selection-start-line="22" selection-start-column="5" selection-end-line="22" selection-end-column="5" />
+          <folding />
         </state>
       </provider>
     </entry>
@@ -550,6 +487,7 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="576">
           <caret line="32" column="48" lean-forward="true" selection-start-line="32" selection-start-column="48" selection-end-line="32" selection-end-column="48" />
+          <folding />
         </state>
       </provider>
     </entry>
@@ -564,27 +502,7 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="144">
           <caret line="8" column="55" lean-forward="false" selection-start-line="8" selection-start-column="55" selection-end-line="8" selection-end-column="55" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/stock_liberation/views/stock_picking.xml">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="198">
-          <caret line="11" column="119" lean-forward="false" selection-start-line="11" selection-start-column="119" selection-end-line="11" selection-end-column="119" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/stock_liberation/views/stock_picking_type.xml">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="144">
-          <caret line="8" column="70" lean-forward="false" selection-start-line="8" selection-start-column="70" selection-end-line="8" selection-end-column="70" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/product_quality/views/menus.xml">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="126">
-          <caret line="7" column="6" lean-forward="true" selection-start-line="7" selection-start-column="6" selection-end-line="12" selection-end-column="10" />
+          <folding />
         </state>
       </provider>
     </entry>
@@ -602,46 +520,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="45">
           <caret line="5" column="51" lean-forward="false" selection-start-line="5" selection-start-column="51" selection-end-line="5" selection-end-column="51" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/laboratory_analysis/__init__.py">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="54">
-          <caret line="3" column="0" lean-forward="false" selection-start-line="3" selection-start-column="0" selection-end-line="3" selection-end-column="0" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/laboratory_analysis/data/control_point_sequence.xml">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="72">
-          <caret line="4" column="31" lean-forward="false" selection-start-line="4" selection-start-column="31" selection-end-line="4" selection-end-column="44" />
-          <folding />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/laboratory_analysis/models/__init__.py">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="72">
-          <caret line="4" column="0" lean-forward="true" selection-start-line="4" selection-start-column="0" selection-end-line="4" selection-end-column="0" />
-          <folding>
-            <element signature="e#25#52#0" expanded="false" />
-          </folding>
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/laboratory_analysis/views/menus.xml">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="270">
-          <caret line="15" column="41" lean-forward="false" selection-start-line="15" selection-start-column="41" selection-end-line="15" selection-end-column="41" />
-          <folding />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/laboratory_analysis/data/location_data.xml">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="54">
-          <caret line="3" column="39" lean-forward="false" selection-start-line="3" selection-start-column="20" selection-end-line="3" selection-end-column="39" />
           <folding />
         </state>
       </provider>
@@ -664,29 +542,10 @@
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/laboratory_analysis/data/operation_type_data.xml">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="54">
-          <caret line="3" column="0" lean-forward="false" selection-start-line="3" selection-start-column="0" selection-end-line="3" selection-end-column="0" />
-          <folding />
-        </state>
-      </provider>
-    </entry>
     <entry file="file://$PROJECT_DIR$/stock_liberation/models/stock_move.py">
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="252">
           <caret line="14" column="76" lean-forward="false" selection-start-line="14" selection-start-column="76" selection-end-line="14" selection-end-column="76" />
-          <folding />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/laboratory_analysis/security/ir.model.access.csv">
-      <provider editor-type-id="csv-table-editor">
-        <state showInfoPanel="true" rowLines="3" />
-      </provider>
-      <provider selected="true" editor-type-id="csv-text-editor">
-        <state relative-caret-position="180">
-          <caret line="10" column="85" lean-forward="false" selection-start-line="10" selection-start-column="85" selection-end-line="10" selection-end-column="85" />
           <folding />
         </state>
       </provider>
@@ -703,46 +562,323 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="258">
           <caret line="20" column="42" lean-forward="false" selection-start-line="20" selection-start-column="42" selection-end-line="20" selection-end-column="42" />
-          <folding />
+          <folding>
+            <marker date="1546176562690" expanded="true" signature="98:1161" ph="..." />
+            <marker date="1546176562690" expanded="true" signature="1032:1161" ph="..." />
+          </folding>
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/laboratory_analysis/models/control_quality.py">
+    <entry file="file://$PROJECT_DIR$/stock_liberation/views/stock_picking.xml">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="432">
-          <caret line="24" column="40" lean-forward="false" selection-start-line="24" selection-start-column="40" selection-end-line="24" selection-end-column="40" />
+        <state relative-caret-position="198">
+          <caret line="11" column="119" lean-forward="false" selection-start-line="11" selection-start-column="119" selection-end-line="11" selection-end-column="119" />
           <folding />
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/laboratory_analysis/__manifest__.py">
+    <entry file="file://$PROJECT_DIR$/stock_liberation/views/stock_picking_type.xml">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="270">
-          <caret line="15" column="0" lean-forward="false" selection-start-line="15" selection-start-column="0" selection-end-line="15" selection-end-column="0" />
+        <state relative-caret-position="144">
+          <caret line="8" column="70" lean-forward="false" selection-start-line="8" selection-start-column="70" selection-end-line="8" selection-end-column="70" />
           <folding />
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/laboratory_analysis/views/control_quality_views.xml">
+    <entry file="file://$PROJECT_DIR$/laboratory_analysis/data/operation_type_data.xml">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="342">
-          <caret line="31" column="58" lean-forward="false" selection-start-line="31" selection-start-column="58" selection-end-line="31" selection-end-column="58" />
+        <state relative-caret-position="54">
+          <caret line="3" column="0" lean-forward="false" selection-start-line="3" selection-start-column="0" selection-end-line="3" selection-end-column="0" />
           <folding />
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/laboratory_analysis/views/control_point_views.xml">
+    <entry file="file://$PROJECT_DIR$/control_quality/data/location_data.xml">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="200">
-          <caret line="43" column="67" lean-forward="true" selection-start-line="43" selection-start-column="67" selection-end-line="43" selection-end-column="67" />
+        <state relative-caret-position="54">
+          <caret line="3" column="39" lean-forward="false" selection-start-line="3" selection-start-column="20" selection-end-line="3" selection-end-column="39" />
           <folding />
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/laboratory_analysis/models/control_point.py">
+    <entry file="file://$PROJECT_DIR$/product_quality/views/configuration_ext_views.xml">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="488">
+          <caret line="32" column="17" lean-forward="true" selection-start-line="3" selection-start-column="7" selection-end-line="32" selection-end-column="17" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/mrp_pharm/report/mrp_production_templates.xml">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="-156">
+          <caret line="0" column="0" lean-forward="false" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/control_quality/models/__init__.py">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="90">
+          <caret line="5" column="0" lean-forward="true" selection-start-line="5" selection-start-column="0" selection-end-line="5" selection-end-column="0" />
+          <folding>
+            <element signature="e#25#52#0" expanded="false" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/control_quality/__init__.py">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="36">
+          <caret line="2" column="20" lean-forward="false" selection-start-line="2" selection-start-column="20" selection-end-line="2" selection-end-column="20" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/control_quality/views/control_quality_views.xml">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="234">
+          <caret line="34" column="35" lean-forward="false" selection-start-line="34" selection-start-column="35" selection-end-line="34" selection-end-column="35" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/control_quality/report/control_quality_report.xml">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="290">
+          <caret line="60" column="19" lean-forward="false" selection-start-line="60" selection-start-column="19" selection-end-line="60" selection-end-column="19" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/control_quality/models/location_configuration.py">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="180">
+          <caret line="10" column="0" lean-forward="false" selection-start-line="10" selection-start-column="0" selection-end-line="10" selection-end-column="0" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/control_quality/models/control_quality.py">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="360">
+          <caret line="20" column="0" lean-forward="false" selection-start-line="20" selection-start-column="0" selection-end-line="20" selection-end-column="0" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/control_quality/views/control_point_views.xml">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="288">
+          <caret line="49" column="106" lean-forward="false" selection-start-line="49" selection-start-column="54" selection-end-line="49" selection-end-column="106" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/control_quality/views/configuration_view.xml">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="54">
+          <caret line="3" column="6" lean-forward="false" selection-start-line="3" selection-start-column="6" selection-end-line="31" selection-end-column="17" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/control_quality/models/control_point.py">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="288">
+          <caret line="28" column="3" lean-forward="false" selection-start-line="28" selection-start-column="3" selection-end-line="35" selection-end-column="0" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/control_quality/data/control_point_sequence.xml">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="18">
+          <caret line="1" column="4" lean-forward="true" selection-start-line="1" selection-start-column="4" selection-end-line="10" selection-end-column="11" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/control_quality/__manifest__.py">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="252">
+          <caret line="14" column="8" lean-forward="true" selection-start-line="14" selection-start-column="8" selection-end-line="14" selection-end-column="26" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/mrp_pharm/models/mrp_bom.py">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="0">
+          <caret line="0" column="0" lean-forward="false" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/mrp_campaign/models/mrp_production.py">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="0">
+          <caret line="0" column="0" lean-forward="false" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/mrp_pharm/models/mrp_production.py">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="398">
+          <caret line="26" column="17" lean-forward="false" selection-start-line="26" selection-start-column="4" selection-end-line="26" selection-end-column="17" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/control_quality/security/ir.model.access.csv">
+      <provider editor-type-id="csv-table-editor">
+        <state showInfoPanel="true" rowLines="3" />
+      </provider>
+      <provider selected="true" editor-type-id="csv-text-editor">
+        <state relative-caret-position="54">
+          <caret line="3" column="0" lean-forward="true" selection-start-line="1" selection-start-column="0" selection-end-line="3" selection-end-column="0" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/analyse/security/ir.model.access.csv">
+      <provider editor-type-id="csv-table-editor">
+        <state showInfoPanel="true" rowLines="3" />
+      </provider>
+      <provider selected="true" editor-type-id="csv-text-editor">
+        <state relative-caret-position="252">
+          <caret line="14" column="54" lean-forward="false" selection-start-line="14" selection-start-column="54" selection-end-line="14" selection-end-column="54" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/analyse/data/sequence_data.xml">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="324">
+          <caret line="18" column="52" lean-forward="true" selection-start-line="18" selection-start-column="52" selection-end-line="18" selection-end-column="52" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/analyse/__init__.py">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="36">
+          <caret line="2" column="0" lean-forward="false" selection-start-line="2" selection-start-column="0" selection-end-line="2" selection-end-column="0" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/analyse/models/analyse_type.py">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="126">
+          <caret line="7" column="21" lean-forward="false" selection-start-line="7" selection-start-column="21" selection-end-line="7" selection-end-column="21" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/analyse/models/__init__.py">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="90">
+          <caret line="5" column="27" lean-forward="false" selection-start-line="5" selection-start-column="27" selection-end-line="5" selection-end-column="27" />
+          <folding>
+            <element signature="e#25#51#0" expanded="false" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/purchase_tco/models/valuation.py">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="474">
+          <caret line="79" column="40" lean-forward="false" selection-start-line="79" selection-start-column="33" selection-end-line="79" selection-end-column="40" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/analyse/views/analyse_type_views.xml">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="522">
+          <caret line="29" column="34" lean-forward="false" selection-start-line="29" selection-start-column="34" selection-end-line="29" selection-end-column="34" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/control_quality/views/menus.xml">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="450">
+          <caret line="25" column="30" lean-forward="true" selection-start-line="25" selection-start-column="30" selection-end-line="25" selection-end-column="30" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/product_quality/views/menus.xml">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="180">
+          <caret line="10" column="31" lean-forward="true" selection-start-line="10" selection-start-column="31" selection-end-line="10" selection-end-column="31" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/analyse/views/analyse_file_views.xml">
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="306">
-          <caret line="47" column="35" lean-forward="true" selection-start-line="47" selection-start-column="35" selection-end-line="47" selection-end-column="35" />
+          <caret line="17" column="59" lean-forward="true" selection-start-line="17" selection-start-column="59" selection-end-line="17" selection-end-column="59" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/analyse/models/analyse_file.py">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="144">
+          <caret line="8" column="13" lean-forward="false" selection-start-line="8" selection-start-column="4" selection-end-line="8" selection-end-column="13" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/analyse/models/analyse.py">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="270">
+          <caret line="15" column="0" lean-forward="true" selection-start-line="12" selection-start-column="4" selection-end-line="15" selection-end-column="0" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/analyse/__manifest__.py">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="270">
+          <caret line="15" column="20" lean-forward="false" selection-start-line="15" selection-start-column="20" selection-end-line="15" selection-end-column="20" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/analyse/models/analyse_sheet.py">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="162">
+          <caret line="9" column="59" lean-forward="false" selection-start-line="9" selection-start-column="54" selection-end-line="9" selection-end-column="59" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/analyse/views/analyse_sheet_views.xml">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="288">
+          <caret line="16" column="68" lean-forward="false" selection-start-line="16" selection-start-column="68" selection-end-line="16" selection-end-column="68" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/analyse/views/menus.xml">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="326">
+          <caret line="21" column="29" lean-forward="false" selection-start-line="21" selection-start-column="29" selection-end-line="21" selection-end-column="29" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/analyse/views/analyse_views.xml">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="200">
+          <caret line="26" column="58" lean-forward="false" selection-start-line="26" selection-start-column="58" selection-end-line="26" selection-end-column="58" />
           <folding />
         </state>
       </provider>

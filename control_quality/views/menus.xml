@@ -18,5 +18,12 @@
                   action="action_control_quality"
                   sequence="2"
         />
+
+        <menuitem id="location_configuration_menu"
+                  action="action_location_configuration"
+                  name="Location"
+                  parent="product_quality.configuration_quality_menu"
+                  sequence="2"
+        />
     </data>
 </odoo>

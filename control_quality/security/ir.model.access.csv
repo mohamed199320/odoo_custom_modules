@@ -13,3 +13,5 @@ access_control_point_name_user,Control Point name user,model_control_point_name,
 
 access_control_quality_manager,Control quality manager,model_control_quality,product_lot_pharm.quality_assurance_manager,1,1,1,0
 access_control_quality_user,Control quality user,model_control_quality,product_lot_pharm.quality_assurance_user,1,0,0,0
+
+access_location_configuration_manager,Control quality manager,model_location_configuration,product_lot_pharm.quality_assurance_manager,1,1,1,0
