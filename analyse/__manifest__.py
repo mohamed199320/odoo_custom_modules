@@ -1,7 +1,6 @@
 # -*- coding: utf-8 -*-
 {
     'name': "Analyse",
-
     'summary': """
         Laboratory analyses""",
 
@@ -9,7 +8,7 @@
     'website': "http://www.osis.dz",
 
     'category': 'Uncategorized',
-    'version': '0.1',
+    'version': '12.0.1',
 
     'depends': [
         'product_quality',
@@ -18,11 +17,14 @@
 
     'data': [
         'security/ir.model.access.csv',
-        'views/analyse_type_views.xml',
-        'views/analyse_file_views.xml',
-        'views/analyse_sheet_views.xml',
-        'views/analyse_views.xml',
-        'views/menus.xml',
         'data/sequence_data.xml',
+	#Setting
+        'views/analyse_type_views.xml',
+        'views/analyse_sheet_views.xml',
+	#Data Entry
+        'views/analyse_document_views.xml',
+        'views/analyse_analyse_views.xml',
+	#Menus
+        'views/menus.xml',
     ],
 }

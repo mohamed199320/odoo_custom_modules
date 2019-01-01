@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
+
     <data noupdate="1">
-        <record id="sequence_analyse_file" model="ir.sequence">
-            <field name="name">Analyse file</field>
-            <field name="code">analyse.file</field>
+        <record id="sequence_analyse_folder" model="ir.sequence">
+            <field name="name">Analyse folder</field>
+            <field name="code">analyse.folder</field>
             <field name="prefix">D°</field>
             <field name="padding">5</field>
             <field name="number_next">1</field>
