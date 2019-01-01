@@ -25,7 +25,7 @@ The module for print documents in accordance laws of Belarus.
     'category': 'Localization',
     'sequence': 0,
     'depends': ['sale_management'],
-    'demo': [],
+    'data': [],
     'data': [
         'data/l10n_by_doc_data.xml',
         'views/account_invoice_view.xml',

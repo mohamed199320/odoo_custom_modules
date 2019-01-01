@@ -23,8 +23,8 @@
     'data': [
         'views/webclient_templates.xml',
     ],
-    'demo': [
-        'demo/report.xml',
+    'data': [
+        'data/report.xml',
     ],
     'installable': True,
 }

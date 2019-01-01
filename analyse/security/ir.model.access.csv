@@ -1,0 +1,15 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_analyse_type_manager,analyse type manger,model_analyse_type,product_lot_pharm.quality_assurance_manager,1,1,1,0
+access_analyse_type_user,analyse type user,model_analyse_type,product_lot_pharm.quality_assurance_user,1,0,0,0
+
+access_analyse_file_manager,analyse file manger,model_analyse_file,product_lot_pharm.quality_assurance_manager,1,1,1,0
+access_analyse_file_user,analyse file user,model_analyse_file,product_lot_pharm.quality_assurance_user,1,0,0,0
+
+access_analyse_sheet_manager,analyse sheet manger,model_analyse_sheet,product_lot_pharm.quality_assurance_manager,1,1,1,0
+access_analyse_sheet_user,analyse sheet user,model_analyse_sheet,product_lot_pharm.quality_assurance_user,1,0,0,0
+
+access_analyse_sheet_items_manager,analyse sheet items manger,model_analyse_sheet_items,product_lot_pharm.quality_assurance_manager,1,1,1,0
+access_analyse_sheet_items_user,analyse sheet items user,model_analyse_sheet_items,product_lot_pharm.quality_assurance_user,1,0,0,0
+
+access_analyse_manager,analyse manger,model_analyse_analyse,product_lot_pharm.quality_assurance_manager,1,1,1,0
+access_analyse_user,analyse user,model_analyse_analyse,product_lot_pharm.quality_assurance_user,1,0,0,0
