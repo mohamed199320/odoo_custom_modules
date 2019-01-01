@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+user_access_mrp_plan_wizard_line,mrp.plan.wizard.line,mrp_plan_wizard.model_mrp_plan_wizard_line,mrp_plan_wizard.mrp_planning_user,1,0,0,0
+user_access_mrp_need_wizard_line,mrp.need.wizard.line,mrp_plan_wizard.model_mrp_need_wizard_line,mrp_plan_wizard.mrp_planning_user,1,0,0,0
+user_access_mrp_production_plan_wizard_line,mrp.production.plan.wizard.line,mrp_plan_wizard.model_mrp_production_plan_wizard_line,mrp_plan_wizard.mrp_planning_user,1,0,0,0
+user_access_mrp_plan_wizard,mrp.plan.wizard,mrp_plan_wizard.model_mrp_plan_wizard,mrp_plan_wizard.mrp_planning_user,1,0,0,0
+
+manager_access_mrp_plan_wizard_line,mrp.plan.wizard.line,mrp_plan_wizard.model_mrp_plan_wizard_line,mrp_plan_wizard.mrp_planning_manager,1,1,1,1
+manager_access_mrp_need_wizard_line,mrp.need.wizard.line,mrp_plan_wizard.model_mrp_need_wizard_line,mrp_plan_wizard.mrp_planning_manager,1,1,1,1
+manager_access_mrp_production_plan_wizard_line,mrp.production.plan.wizard.line,mrp_plan_wizard.model_mrp_production_plan_wizard_line,mrp_plan_wizard.mrp_planning_manager,1,1,1,1
+manager_access_mrp_plan_wizard,mrp.plan.wizard,mrp_plan_wizard.model_mrp_plan_wizard,mrp_plan_wizard.mrp_planning_manager,1,1,1,1
+

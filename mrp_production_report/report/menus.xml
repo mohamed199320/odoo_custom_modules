@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <menuitem id="menu_production_analysis_stock" string="MRP Analysis"
+                  action="action_pf_all"
+                  parent="stock.menu_warehouse_report"/>
+        <menuitem action="action_pf_all" id="menu_pf_stock"
+                  string="Production Analysis"
+                  parent="menu_production_analysis_stock" sequence="1"/>
+        <menuitem action="action_mp_all" id="menu_mp_stock"
+                  string="Consumption Analysis"
+                  parent="menu_production_analysis_stock" sequence="2"/>
+
+        <menuitem id="menu_production_analysis_mrp" string="MRP Analysis"
+                  action="action_pf_all"
+                  parent="mrp.menu_mrp_reporting"/>
+        <menuitem action="action_pf_all" id="menu_pf_mrp"
+                  string="Production Analysis"
+                  parent="menu_production_analysis_mrp" sequence="1"/>
+        <menuitem action="action_mp_all" id="menu_mp_mrp"
+                  string="Consumption Analysis"
+                  parent="menu_production_analysis_mrp" sequence="2"/>
+    </data>
+</odoo>

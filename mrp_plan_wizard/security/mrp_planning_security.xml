@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record model="ir.module.category" id="mrp_planning_group_category">
+            <field name="name">MRP Planning</field>
+            <field name="description">User access level for the MRP planning system</field>
+            <field name="sequence">4</field>
+        </record>
+
+        <record id="mrp_planning_user" model="res.groups">
+            <field name="name">User</field>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+            <field name="users" eval="[(4, ref('base.user_root'))]"/>
+            <field name="category_id" ref="mrp_plan_wizard.mrp_planning_group_category"/>
+        </record>
+
+        <record id="mrp_planning_manager" model="res.groups">
+            <field name="name">Manager</field>
+            <field name="implied_ids" eval="[(4, ref('mrp_plan_wizard.mrp_planning_user'))]"/>
+            <field name="category_id" ref="mrp_plan_wizard.mrp_planning_group_category"/>
+        </record>
+    </data>
+</odoo>

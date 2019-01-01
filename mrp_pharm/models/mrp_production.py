@@ -12,6 +12,7 @@ class Production(models.Model):
         string='P.P.A',
         related="product_id.ppa",
         readonly=True,
+        store=True,
         digits=dp.get_precision('Product Price')
     )
     move_raw_ids = fields.One2many(
@@ -167,7 +168,7 @@ class Production(models.Model):
             lot_id = self.env['stock.production.lot'].create({
                 'name': sequence_id.next_by_id(),
                 'product_id': product_id.id,
-                'life_date': vals_list['lot_life_date']
+                'life_date': vals_list.get('lot_life_date')
             })
             vals_list['lot_id'] = lot_id.id
         return super(Production, self).create(vals_list)

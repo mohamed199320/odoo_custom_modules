@@ -1,0 +1,287 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+#	* mrp_production_report
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 12.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2018-12-31 20:23+0000\n"
+"PO-Revision-Date: 2018-12-31 20:23+0000\n"
+"Last-Translator: <>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: mrp_production_report
+#: model_terms:ir.ui.view,arch_db:mrp_production_report.view_production_mp_graph
+#: model_terms:ir.ui.view,arch_db:mrp_production_report.view_production_mp_search
+#: model_terms:ir.ui.view,arch_db:mrp_production_report.view_production_pf_graph
+#: model_terms:ir.ui.view,arch_db:mrp_production_report.view_production_pf_search
+msgid "Analysis"
+msgstr "Analyse"
+
+#. module: mrp_production_report
+#: selection:production.mp.report,state:0
+#: selection:production.pf.report,state:0
+msgid "Cancelled"
+msgstr "Annulé"
+
+#. module: mrp_production_report
+#: model_terms:ir.ui.view,arch_db:mrp_production_report.view_production_mp_search
+msgid "This year"
+msgstr "Cette année"
+
+#. module: mrp_production_report
+#: model:ir.model.fields,field_description:mrp_production_report.field_production_mp_report__company_id
+#: model:ir.model.fields,field_description:mrp_production_report.field_production_pf_report__company_id
+#: model_terms:ir.ui.view,arch_db:mrp_production_report.view_production_mp_search
+#: model_terms:ir.ui.view,arch_db:mrp_production_report.view_production_pf_search
+msgid "Company"
+msgstr "Société"
+
+#. module: mrp_production_report
+#: selection:production.mp.report,state:0
+#: selection:production.pf.report,state:0
+msgid "Confirmed"
+msgstr "Confirmé"
+
+#. module: mrp_production_report
+#: model:ir.model.fields,field_description:mrp_production_report.field_production_mp_report__product_qty
+msgid "Consumption"
+msgstr "Consommation"
+
+#. module: mrp_production_report
+#: model:ir.actions.act_window,name:mrp_production_report.action_mp_all
+#: model:ir.ui.menu,name:mrp_production_report.menu_mp_mrp
+#: model:ir.ui.menu,name:mrp_production_report.menu_mp_stock
+msgid "Consumption Analysis"
+msgstr "Analyse de consommation"
+
+#. module: mrp_production_report
+#: model:ir.model.fields,field_description:mrp_production_report.field_production_mp_report__date
+msgid "Date"
+msgstr "Date "
+
+#. module: mrp_production_report
+#: model:ir.model.fields,field_description:mrp_production_report.field_production_mp_report__display_name
+#: model:ir.model.fields,field_description:mrp_production_report.field_production_pf_report__display_name
+msgid "Display Name"
+msgstr "Nom affiché"
+
+#. module: mrp_production_report
+#: selection:production.mp.report,state:0
+#: selection:production.pf.report,state:0
+msgid "Done"
+msgstr "Fait"
+
+#. module: mrp_production_report
+#: model_terms:ir.ui.view,arch_db:mrp_production_report.view_production_mp_search
+#: model_terms:ir.ui.view,arch_db:mrp_production_report.view_production_pf_search
+msgid "Extended Filters"
+msgstr "Filtres étendus"
+
+#. module: mrp_production_report
+#: model_terms:ir.ui.view,arch_db:mrp_production_report.view_production_mp_search
+#: model_terms:ir.ui.view,arch_db:mrp_production_report.view_production_pf_search
+msgid "Group By"
+msgstr "Regrouper par"
+
+#. module: mrp_production_report
+#: model:ir.model.fields,field_description:mrp_production_report.field_production_mp_report__id
+#: model:ir.model.fields,field_description:mrp_production_report.field_production_pf_report__id
+msgid "ID"
+msgstr ""
+
+#. module: mrp_production_report
+#: selection:production.mp.report,state:0
+#: selection:production.pf.report,state:0
+msgid "In Progress"
+msgstr "En cours"
+
+#. module: mrp_production_report
+#: model:ir.model.fields,field_description:mrp_production_report.field_production_mp_report____last_update
+#: model:ir.model.fields,field_description:mrp_production_report.field_production_pf_report____last_update
+msgid "Last Modified on"
+msgstr "Dernière modification le"
+
+#. module: mrp_production_report
+#: model:ir.model.fields,field_description:mrp_production_report.field_production_pf_report__lot_id
+#: model_terms:ir.ui.view,arch_db:mrp_production_report.view_production_pf_search
+msgid "Lot"
+msgstr ""
+
+#. module: mrp_production_report
+#: model:ir.model.fields,field_description:mrp_production_report.field_production_mp_report__product_id
+#: model_terms:ir.ui.view,arch_db:mrp_production_report.view_production_mp_search
+msgid "MP"
+msgstr ""
+
+#. module: mrp_production_report
+#: model:ir.model,name:mrp_production_report.model_production_mp_report
+msgid "MP Production Analysis"
+msgstr "Analyse de production de MP"
+
+#. module: mrp_production_report
+#: model_terms:ir.ui.view,arch_db:mrp_production_report.view_production_mp_search
+#: model_terms:ir.ui.view,arch_db:mrp_production_report.view_production_pf_search
+msgid "Month"
+msgstr "Mois"
+
+#. module: mrp_production_report
+#: model:ir.model.fields,field_description:mrp_production_report.field_production_mp_report__of
+#: model:ir.model.fields,field_description:mrp_production_report.field_production_pf_report__of
+#: model_terms:ir.ui.view,arch_db:mrp_production_report.view_production_mp_search
+#: model_terms:ir.ui.view,arch_db:mrp_production_report.view_production_pf_search
+msgid "OF"
+msgstr ""
+
+#. module: mrp_production_report
+#: model_terms:ir.actions.act_window,help:mrp_production_report.action_mp_all
+#: model_terms:ir.actions.act_window,help:mrp_production_report.action_pf_all
+msgid "Oops ! No Data available."
+msgstr "Oops ! Pas de données disponibles."
+
+#. module: mrp_production_report
+#: model_terms:ir.ui.view,arch_db:mrp_production_report.view_production_mp_search
+#: model_terms:ir.ui.view,arch_db:mrp_production_report.view_production_pf_search
+msgid "Ordered date of the sales order"
+msgstr "Date de la commande client"
+
+#. module: mrp_production_report
+#: model:ir.model.fields,field_description:mrp_production_report.field_production_mp_report__product_pf_id
+#: model_terms:ir.ui.view,arch_db:mrp_production_report.view_production_mp_search
+msgid "PF"
+msgstr ""
+
+#. module: mrp_production_report
+#: model:ir.model.fields,field_description:mrp_production_report.field_production_mp_report__qty_lpf
+msgid "PF Launching"
+msgstr "Lancement PF"
+
+#. module: mrp_production_report
+#: model:ir.model.fields,field_description:mrp_production_report.field_production_mp_report__lot_pf
+msgid "PF Lot"
+msgstr "Lot PF"
+
+#. module: mrp_production_report
+#: model:ir.model,name:mrp_production_report.model_production_pf_report
+msgid "PF Production Analysis"
+msgstr "Analyse de production PF"
+
+#. module: mrp_production_report
+#: model:ir.model.fields,field_description:mrp_production_report.field_production_mp_report__qty_pf
+msgid "PF Realisation"
+msgstr "Réalisation PF"
+
+#. module: mrp_production_report
+#: selection:production.mp.report,state:0
+#: selection:production.pf.report,state:0
+msgid "Planned"
+msgstr "Prévu"
+
+#. module: mrp_production_report
+#: model:ir.model.fields,field_description:mrp_production_report.field_production_pf_report__product_qty
+msgid "Produced Qty"
+msgstr "Qté produite"
+
+#. module: mrp_production_report
+#: model:ir.model.fields,field_description:mrp_production_report.field_production_pf_report__product_id
+#: model_terms:ir.ui.view,arch_db:mrp_production_report.view_production_pf_search
+msgid "Product"
+msgstr "Article"
+
+#. module: mrp_production_report
+#: model:ir.model.fields,field_description:mrp_production_report.field_production_mp_report__production_id
+msgid "Production"
+msgstr "Fabrication"
+
+#. module: mrp_production_report
+#: model:ir.actions.act_window,name:mrp_production_report.action_pf_all
+#: model:ir.ui.menu,name:mrp_production_report.menu_pf_mrp
+#: model:ir.ui.menu,name:mrp_production_report.menu_pf_stock
+#: model:ir.ui.menu,name:mrp_production_report.menu_production_analysis_mrp
+#: model:ir.ui.menu,name:mrp_production_report.menu_production_analysis_stock
+msgid "Production Analysis"
+msgstr "Analyse de production"
+
+#. module: mrp_production_report
+#: model:ir.model.fields,field_description:mrp_production_report.field_production_mp_report__product_qty2
+msgid "Production Gain"
+msgstr "Gain de production"
+
+#. module: mrp_production_report
+#: model:ir.model,name:mrp_production_report.model_mrp_production
+msgid "Production Order"
+msgstr "Ordre de fabrication"
+
+#. module: mrp_production_report
+#: model:ir.model.fields,field_description:mrp_production_report.field_mrp_production__realisation
+msgid "Realisation"
+msgstr "Réalisation"
+
+#. module: mrp_production_report
+#: model:ir.model.fields,field_description:mrp_production_report.field_production_pf_report__date
+msgid "Realisation Date"
+msgstr "Date de réalisation"
+
+#. module: mrp_production_report
+#: model:ir.model.fields,field_description:mrp_production_report.field_mrp_production__rebut
+msgid "Scrap"
+msgstr "Rebut"
+
+#. module: mrp_production_report
+#: model:ir.model.fields,field_description:mrp_production_report.field_production_mp_report__user_id
+#: model:ir.model.fields,field_description:mrp_production_report.field_production_pf_report__user_id
+#: model_terms:ir.ui.view,arch_db:mrp_production_report.view_production_mp_search
+#: model_terms:ir.ui.view,arch_db:mrp_production_report.view_production_pf_search
+msgid "Responsible"
+msgstr "Responsable"
+
+#. module: mrp_production_report
+#: model:ir.model.fields,field_description:mrp_production_report.field_production_pf_report__product_qty2
+msgid "Scraped Qty"
+msgstr "Qté rebut"
+
+#. module: mrp_production_report
+#: model:ir.model.fields,field_description:mrp_production_report.field_production_mp_report__state
+#: model:ir.model.fields,field_description:mrp_production_report.field_production_pf_report__state
+#: model_terms:ir.ui.view,arch_db:mrp_production_report.view_production_mp_search
+#: model_terms:ir.ui.view,arch_db:mrp_production_report.view_production_pf_search
+msgid "State"
+msgstr "État"
+
+#. module: mrp_production_report
+#: model_terms:ir.ui.view,arch_db:mrp_production_report.view_production_pf_search
+msgid "Terminated"
+msgstr "Terminé"
+
+#. module: mrp_production_report
+#: model_terms:ir.ui.view,arch_db:mrp_production_report.view_production_mp_search
+msgid "Terminé"
+msgstr ""
+
+#. module: mrp_production_report
+#: model_terms:ir.ui.view,arch_db:mrp_production_report.view_production_pf_search
+msgid "This year"
+msgstr "Cette année"
+
+#. module: mrp_production_report
+#: model:ir.model.fields,field_description:mrp_production_report.field_mrp_production__total
+#: model:ir.model.fields,field_description:mrp_production_report.field_production_mp_report__qty
+#: model:ir.model.fields,field_description:mrp_production_report.field_production_pf_report__qty
+msgid "Total"
+msgstr ""
+
+#. module: mrp_production_report
+#: model:ir.model.fields,field_description:mrp_production_report.field_production_mp_report__uom
+msgid "UOM"
+msgstr "UDM"
+
+#. module: mrp_production_report
+#: model:ir.model.fields,field_description:mrp_production_report.field_production_mp_report__price
+msgid "Value"
+msgstr "Valeur"
+
