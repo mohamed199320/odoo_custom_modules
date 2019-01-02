@@ -8,6 +8,13 @@ from odoo.exceptions import ValidationError
 class Production(models.Model):
     _inherit = "mrp.production"
 
+    amm = fields.Float(
+        string='A.M.M',
+        related="bom_id.amm",
+        readonly=True,
+        store=True,
+        digits=dp.get_precision('Product Price')
+    )
     ppa = fields.Float(
         string='P.P.A',
         related="product_id.ppa",

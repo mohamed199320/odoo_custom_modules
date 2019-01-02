@@ -8,6 +8,7 @@
             <field name="arch" type="xml">
                 <field name="type" position="after">
                     <field name="transfer_type_id"/>
+                    <field name="amm"/>
                 </field>
             </field>
         </record>

@@ -20,6 +20,7 @@
 
                 <field name="product_id" position="after">
                     <field name="ppa"/>
+                    <field name="amm"/>
                 </field>
                 <button name="action_assign" position="after">
                     <field name="need_transfer" invisible="1"/>
@@ -28,13 +29,13 @@
                             '|', ('is_locked', '=', False), ('need_transfer', '=', False)]}"
                             string="Ask for transfer" type="object" class="oe_highlight"/>
                 </button>
-                <field name="finished_move_line_ids" position="before">
+                <xpath expr="//notebook" position="before">
                     <group colspan="4" col="6">
                         <field name="lot_id"/>
                         <field name="lot_life_date" attrs="{'readonly': [('state', '=', 'done')]}" required="1"/>
                         <field name="lot_production_date" attrs="{'readonly': [('state', '=', 'done')]}" required="1"/>
                     </group>
-                </field>
+                </xpath>
                 <xpath expr="//field[@name='move_raw_ids']/tree/field[@name='product_uom']" position="after">
                     <field name="manual_selected_lot_ids"
                            widget="many2many_tags"
