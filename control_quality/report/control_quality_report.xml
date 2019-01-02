@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <template id="control_quality.control_quality_pdf_report_template">
+            <style>
+                tr,th{
+                text-align: center;
+                }
+                .centred{
+                text-align: center;
+                }
+            </style>
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="web.internal_layout">
+                        <div class="page">
+                            <div>
+                                <h2 class="centred">
+                                    Quality control report
+                                </h2>
+
+                                <t t-esc="doc.sequence"/>
+                                <br/>
+                                <t t-esc="doc.name"/>
+
+                            </div>
+                            <div>
+                                Article :
+                                <span>
+                                    <t t-esc="doc.product_id.name"/>
+                                </span>
+                                <br/>
+                                Lot :
+                                <span>
+                                    <t t-esc="doc.lot_id.name"/>
+                                </span>
+                                <br/>
+                                Control point :
+                                <span>
+                                    <t t-esc="doc.control_point_id.name_id.name"/>
+                                </span>
+                            </div>
+                            <t t-if="doc.control_quality_measure_ids">
+                                Results
+                                <table class="table table-condensed">
+                                    <thead>
+                                        <tr>
+                                            <th>Name</th>
+                                            <th>Type</th>
+                                            <th>UoM</th>
+                                            <th>Result</th>
+                                            <th>conformity</th>
+                                            <th>Conclusion</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr t-foreach="doc.control_quality_measure_ids" t-as="line">
+                                            <td>
+                                                <t t-esc="line.name"/>
+                                            </td>
+                                            <td>
+                                                <t t-esc="line.type"/>
+                                            </td>
+                                            <td>
+                                                <t t-esc="line.norm_uom_id.name"/>
+                                            </td>
+                                            <td>
+                                                <t t-if="line.type=='measure'">
+                                                    <t t-esc="line.result"/>
+                                                </t>
+                                            </td>
+                                            <td>
+                                                <t t-if="line.type=='pass_fail'">
+                                                    <t t-if="line.is_conform_result">
+                                                        <span class="fa fa-check"/>
+                                                    </t>
+                                                    <t t-else="">
+                                                        <span class="fa fa-close"/>
+                                                    </t>
+                                                </t>
+                                            </td>
+                                            <td>
+                                                <t t-if="line.state_color=='1'">
+                                                    Consistent result
+                                                </t>
+                                                <t t-else="">
+                                                    Non-compliant result
+                                                </t>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </t>
+                            <t t-else="">
+                                <div class="centred">
+                                    No quality control done
+                                </div>
+                            </t>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+
+        <report
+                id="control_quality.control_quality_pdf_report"
+                name="control_quality.control_quality_pdf_report_template"
+                file="control_quality.control_quality_pdf_report_template"
+                model="control.quality"
+                menu="True"
+                string="Control quality report"
+                report_type="qweb-pdf"/>
+
+    </data>
+</odoo>

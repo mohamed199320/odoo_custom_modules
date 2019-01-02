@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="laboratory_location" model="stock.location">
+            <field name="name">Laboratory</field>
+            <field name="usage">internal</field>
+        </record>
+
+        <record id="laboratory_location_virtual" model="stock.location">
+            <field name="name">Laboratory</field>
+            <field name="location_id" ref="stock.stock_location_locations_virtual"/>
+            <field name="usage">internal</field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <menuitem id="control_quality_menu_root"
+                  name="Control Quality"
+                  parent="product_quality.quality_menu_root"
+                  sequence="2"
+        />
+        <menuitem id="control_point_menu"
+                  name="Control Points"
+                  parent="control_quality_menu_root"
+                  action="action_control_point"
+                  sequence="1"
+        />
+        <menuitem id="control_quality_menu"
+                  name="Control Qualities"
+                  parent="control_quality_menu_root"
+                  action="action_control_quality"
+                  sequence="2"
+        />
+
+        <menuitem id="location_configuration_menu"
+                  action="action_location_configuration"
+                  name="Location"
+                  parent="product_quality.configuration_quality_menu"
+                  sequence="2"
+        />
+        <menuitem id="laboratory_stock_menu"
+                  action="action_laboratory_stock"
+                  name="Laboratory stock"
+                  parent="product_quality.quality_menu_root"
+                  sequence="2"
+        />
+    </data>
+</odoo>
