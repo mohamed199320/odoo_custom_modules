@@ -19,7 +19,8 @@
     'data': [
         'security/mrp_planning_security.xml',
         'security/ir.model.access.csv',
-        'wizard/material_plan_wizard_view.xml',
+        'wizard/material_plan_wizard_views.xml',
+        'wizard/menus.xml',
         'report/report_mrp_plan.xml',
         'report/material_plan_list_report.xml',
         'report/report_mrp_plan.xml',

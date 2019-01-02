@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <menuitem
+                id="menu_planning_root"
+                name="Planning"/>
+        <menuitem
+                id="menu_mrp_planning"
+                name="MRP"
+                parent="menu_planning_root"
+                groups="mrp_planning_user,mrp_planning_manager"/>
+        <menuitem
+                id="menu_purchase_plan_wizard"
+                name="Material Planning Wizard"
+                parent="menu_mrp_planning"
+                action="action_purchase_plan_wizard"
+                sequence="1"/>
+    </data>
+</odoo>
