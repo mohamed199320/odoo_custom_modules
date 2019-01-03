@@ -29,6 +29,10 @@
                                 <field name="stock_uom_id" string="UoM"/>
                             </tree>
                         </field>
+                        <group class="oe_subtotal_footer oe_right">
+                            <button colspan="2" name="action_load_products"
+                                    string="Load products" type="object" class="oe_right btn-secondary"/>
+                        </group>
                     </div>
                     <div style="margin: 1em 0">
                         <div style="color:blue">Product with Bill of Material</div>

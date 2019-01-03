@@ -6,13 +6,13 @@
 			<field name="arch" type="xml">
 				<form string="Demande d'approvisionnement">
 					<header>
-						<button string="Confirmer" name="make_confirm" states="open" type="object" class="oe_highlight"/>
-						<button string="Traiter" name="make_treated" states="all_done" type="object" class="oe_highlight"/>
+						<button string="Confirm" name="make_confirm" states="open" type="object" class="oe_highlight"/>
+						<button string="Done" name="make_treated" states="all_done" type="object" class="oe_highlight"/>
 						<button groups="purchase.group_purchase_manager" string="Validation"
 								attrs="{'invisible': ['|', ('current_user_can_approve', '=', False), ('state', '!=', 'confirmed')]}"
 								name="make_done" type="object" class="oe_highlight"/>
-						<button groups="internal_proc_order.group_internal_pdg_order_manager"
-								string="Vaidation Finale" name="make_all_done" type="object"
+						<button groups="internal_proc_order.group_internal_order_manager"
+								string="Final validation" name="make_all_done" type="object"
 								attrs="{'invisible': ['|', ('is_dg', '=', False), ('state', '!=', 'done')]}"
 								class="oe_highlight"/>
 						<field name="state" widget="statusbar" statusbar_visible="open,confirmed,all_done,treated"/>
@@ -25,6 +25,7 @@
 							<field name="type_id"/>
 							<field name="date"/>
 							<field name="user_demandeur_id"/>
+							<field name="user_id"/>
 							<field name="current_user_can_approve" invisible="1"/>
 							<field name="is_dg" invisible="1"/>
 							<field name="section"/>
@@ -75,7 +76,7 @@ domain="[('purchase_ok','=',True)]" options="{'create': false, 'create_edit': fa
 		</record>
 
 		<record id="action_internal_procurement_order_view" model="ir.actions.act_window">
-			<field name="name">Demande d'approvisionnement</field>
+			<field name="name">Procurement orders</field>
 			<field name="res_model">internal.procurement.order</field>
 			<field name="view_type">form</field>
 			<field name="view_mode">tree,form</field>
@@ -83,9 +84,16 @@ domain="[('purchase_ok','=',True)]" options="{'create': false, 'create_edit': fa
 
 		<menuitem
 			id="menuitem_internal_order_proc"
-			name="Demandes d'approvisionnement"
+			name="Procurement orders"
 			sequence="-1"
 			parent="purchase.menu_procurement_management"
+			action="action_internal_procurement_order_view"
+			/>
+
+		<menuitem
+			id="menuitem_internal_order_proc_root"
+			name="Procurement orders"
+			groups="internal_proc_order.group_internal_order_user"
 			action="action_internal_procurement_order_view"
 			/>
 </odoo>

@@ -1,8 +1,8 @@
 # -*- coding:utf-8 -*-
 
-from odoo import models, fields, api
+from odoo import models, fields
 
 
 class ResUser(models.Model):
-    _inherit ="res.users"
-    responsable_user = fields.Many2one('res.users', "Responsable")
+    _inherit = "res.users"
+    responsable_user = fields.Many2one('res.users', "Responsible")

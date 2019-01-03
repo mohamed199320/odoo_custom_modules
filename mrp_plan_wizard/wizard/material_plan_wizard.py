@@ -188,6 +188,34 @@ class MaterialPlanWizard(models.TransientModel):
     )
 
     @api.multi
+    def action_load_products(self):
+        self.mapped('planned_items').unlink()
+        self.mapped('needed_items').unlink()
+        product_tmpl_ids = self.env['mrp.bom'].search([]).mapped('product_tmpl_id')
+        product_ids = self.env['product.product'].search([
+            ('product_tmpl_id', 'in', product_tmpl_ids.ids)
+        ])
+        self.write({
+            'planned_items': [
+                (0, 0, {
+                    'product_id': product.id,
+                    'product_uom_id': product.uom_id.id,
+                    'product_qty': 0.0,
+                })
+                for product in product_ids
+            ]
+        })
+        return {
+            'type': 'ir.actions.act_window',
+            'res_model': 'mrp.plan.wizard',
+            'view_type': 'form',
+            'view_mode': 'form',
+            'res_id': self.id,
+            'target': 'new',
+            'context': self._context,
+        }
+
+    @api.multi
     def report_print(self):
         """ Print the invoice and mark it as sent, so that we can see more
             easily the next step of the workflow
@@ -226,7 +254,6 @@ class MaterialPlanWizard(models.TransientModel):
             'context': self._context,
         }
 
-    # TODO: Improve code (ask for mode, etc.)
     @api.multi
     @api.onchange('planned_items')
     def recompute_planned_items(self):
