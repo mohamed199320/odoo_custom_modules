@@ -8,7 +8,7 @@
     'author': "Osis",
     'website': "http://www.osis.dz",
     'category': 'MRP',
-    'version': '12.0.1',
+    'version': '12.0.2',
 
     'depends': [
         'mrp',
