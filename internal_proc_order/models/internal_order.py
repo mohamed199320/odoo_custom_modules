@@ -2,13 +2,12 @@
 
 from datetime import datetime
 
-from odoo import models, fields, api, exceptions
+from odoo import models, fields, api, exceptions, _
 
 
 class InternalProcurementOrder(models.Model):
     _name = "internal.procurement.order"
     _inherit = ['mail.thread', 'mail.activity.mixin', 'portal.mixin']
-    _description = "Demande d'approvisionnement interne"
     _order = 'name desc'
 
     @api.model
@@ -30,30 +29,31 @@ class InternalProcurementOrder(models.Model):
         activity_env = self.env['mail.activity']
         activity_type = self.env.ref("internal_proc_order.proc_activity_type")
         model = self.env['ir.model'].search([('model', "=", self._name)], limit=1)
-        data = {
-            'res_id': res.id,
-            'res_model_id': model.id,
-            'activity_type_id': activity_type.id,
-            'summary': u"Demande d'approvisionnement Créée",
-            'note': "Demande d'approvisionnement en attente",
-            'date_deadline': datetime.now().date(),
-            'user_id': res.user_id.id,
-        }
-        activity_env.create(data)
+        if res.user_id:
+            data = {
+                'res_id': res.id,
+                'res_model_id': model.id,
+                'activity_type_id': activity_type.id,
+                'summary': u"Demande d'approvisionnement Créée",
+                'note': "Demande d'approvisionnement en attente",
+                'date_deadline': datetime.now().date(),
+                'user_id': res.user_id.id,
+            }
+            activity_env.sudo().create(data)
         return res
 
-    name = fields.Char(u'Référence', size=64, required=True, readonly=True, default=_get_default_name, copy=False)
+    name = fields.Char('Reference', size=64, required=True, readonly=True, default=_get_default_name, copy=False)
     date = fields.Date('Date', required=True, readonly=True, states={'draft': [('readonly', False)]},
                        default=_get_default_date)
-    user_demandeur_id = fields.Many2one('res.users', 'Demandeur', required=True,
+    user_demandeur_id = fields.Many2one('res.users', 'Applicant', required=True,
                                         readonly=True, states={'draft': [('readonly', False)]},
                                         default=_get_default_user)
-    user_id = fields.Many2one("res.users", "Approbateur")
+    user_id = fields.Many2one("res.users", "Approved by")
     order_line = fields.One2many("internal.procurement.order.line", "order_id", "Lines")
     section = fields.Many2one("hr.department", "Section", required=True)
     state = fields.Selection(
-        [('open', 'Ouverte'), ('confirmed', 'Confirmée'), ('done', 'Approuvée'),
-         ('all_done', 'Approuvée'), ('treated', u'Traitées')], string='Etat', default="open",
+        [('open', 'Open'), ('confirmed', 'Confirmed'), ('done', 'Approved'),
+         ('all_done', 'Approved'), ('treated', 'done')], string='Etat', default="open",
         required=True, readonly=True, index=True, track_visibility='onchange', copy=False)
     note = fields.Text('Notes')
     utilisation = fields.Text("Utilisation")
@@ -63,7 +63,7 @@ class InternalProcurementOrder(models.Model):
         required=True, index=True, copy=False)
 
     _sql_constraints = [
-        ('name_uniq', 'unique(name)', 'La référence doit être unique !'),
+        ('name_uniq', 'unique(name)', _('Reference must be unique !')),
     ]
 
     @api.depends('user_id')
@@ -75,7 +75,7 @@ class InternalProcurementOrder(models.Model):
     @api.multi
     def make_confirm(self):
         if self.env.user != self.user_demandeur_id:
-            raise exceptions.Warning("Seul le demandeur peut valider la demande")
+            raise exceptions.Warning("Only the applicant user can confirm this order")
         self.state = "confirmed"
         return True
 
@@ -115,13 +115,13 @@ class InternalProcurementOrderLine(models.Model):
 
     product_id = fields.Many2one('product.product', 'Article', required=True)
     description = fields.Text('Description', required=True)
-    qty_uom = fields.Float('Quantité', required=True)
+    qty_uom = fields.Float('Quantity', required=True)
     uom_id = fields.Many2one('uom.uom', 'Unité de mesure')
     note = fields.Text('Observations')
-    date_dispo = fields.Datetime('Date de besoin', required=True)
-    order_id = fields.Many2one('internal.procurement.order', 'Commande', required=True, ondelete='cascade')
-    initial_price = fields.Float('Prix Initial')
-    attachement = fields.Binary("Pièce Jointe")
+    date_dispo = fields.Datetime('Need at date', required=True)
+    order_id = fields.Many2one('internal.procurement.order', 'Order', required=True, ondelete='cascade')
+    initial_price = fields.Float('Initial Price')
+    attachement = fields.Binary("Attachment")
 
     @api.onchange('product_id')
     def change_product_id(self):
@@ -132,7 +132,7 @@ class InternalProcurementOrderLine(models.Model):
 
 class HrSection(models.Model):
     _name = "hr.section"
-    name = fields.Char("Nom", required=True)
+    name = fields.Char("Name", required=True)
     code = fields.Char("Code", required=True)
-    ref = fields.Char(u"Référence", required=True)
+    ref = fields.Char("Reference", required=True)
 
