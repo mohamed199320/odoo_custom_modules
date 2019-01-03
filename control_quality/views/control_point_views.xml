@@ -13,11 +13,13 @@
                                     <field name="reference" nolabel="1"/>
                                 </h2>
                             </group>
-                            <group>
-                                <h3>
-                                    <field name="date" readonly="1"/>
-                                </h3>
-                            </group>
+
+                            <h3>
+                                <group>
+                                    <field name="date"/>
+                                </group>
+                            </h3>
+
                         </group>
                         <group>
                             <group>

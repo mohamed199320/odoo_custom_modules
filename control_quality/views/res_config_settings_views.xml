@@ -8,21 +8,26 @@
             <field name="inherit_id" ref="base.res_config_settings_view_form"/>
             <field name="arch" type="xml">
                 <xpath expr="//div[hasclass('settings')]" position="inside">
-                    <div class="app_settings_block" data-string="Control quality" string="Control quality" data-key="control_quality"
+                    <div class="app_settings_block" data-string="Control quality" string="Control quality"
+                         data-key="control_quality"
                          groups="product_lot_pharm.quality_assurance_manager">
-                    <h2>Laboratory location</h2>
-                    <div class="row mt16 o_settings_container">
-                        <div class="col-12 col-lg-6 o_setting_box">
-                            <div class="o_setting_left_pane">
-                                <field name="control_quality_location_id"/>
-                            </div>
-                            <div class="o_setting_right_pane" id="control_quality_location_settings">
-                                <div class="text-muted">
-                                    Select location for Control quality operations
+                        <h2>Laboratory location</h2>
+                        <div class="row mt16 o_settings_container">
+                            <div class="col-12 col-lg-6 o_setting_box">
+                                <div>
+                                    <group>
+                                        <field name="default_location_id"/>
+
+                                    </group>
+                                    <div id="control_quality_location_settings">
+                                        <div class="text-muted">
+                                            Select location for Control quality operations
+                                        </div>
+                                    </div>
                                 </div>
+
                             </div>
                         </div>
-                    </div>
                     </div>
                 </xpath>
             </field>
@@ -37,12 +42,6 @@
             <field name="context">{'module' : 'control_quality'}</field>
         </record>
 
-        <menuitem id="menu_control_quality_config_settings"
-                  name="Location configuration"
-                  action="action_control_quality_config_settings"
-                  parent="product_quality.quality_menu_root"
-                  sequence="10"
-                  groups="product_lot_pharm.quality_assurance_manager"/>
 
     </data>
 </odoo>

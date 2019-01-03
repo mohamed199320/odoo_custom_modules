@@ -11,26 +11,31 @@ class ControlQuality(models.Model):
     _inherit = ['portal.mixin', 'mail.thread', 'mail.activity.mixin']
     _description = 'Quality control'
 
-    name = fields.Char('Name', required=True,
+    name = fields.Char(string='Name', required=True,
                        states={'draft': [('readonly', False)]},
                        copy=False)
-    sequence = fields.Char('Sequence', readonly=True)
+    sequence = fields.Char(string='Sequence', readonly=True)
     product_id = fields.Many2one('product.product', string="Article",
                                  states={'draft': [('readonly', False)]},
-                                 copy=False
+                                 copy=False, track_visibility='onchange',
+                                 required=True
                                  )
     lot_id = fields.Many2one('stock.production.lot', string="Lot",
                              states={'draft': [('readonly', False)]},
-                             copy=False
+                             copy=False, track_visibility='onchange',
+                             required=True
                              )
-    location_id = fields.Many2one('stock.location',
-                                  string='location',
-                                  default=lambda self: self.env.ref("control_quality.laboratory_location"),
-                                  readonly=True)
+
     control_point_id = fields.Many2one('control.point', string="Control point",
                                        states={'draft': [('readonly', False)]},
-                                       copy=False
+                                       copy=False, track_visibility='onchange',
+                                       required=True
                                        )
+    location_id = fields.Many2one('stock.location',
+                                  string='Location',
+                                  related="control_point_id.location_id",
+                                  readonly=True,
+                                  store=True)
     note = fields.Html(string='Note')
     control_quality_measure_ids = fields.One2many('control.quality.measure', 'control_quality_id',
                                                   string="Measures",
@@ -39,7 +44,8 @@ class ControlQuality(models.Model):
                                                   )
     source = fields.Char(string='Source',
                          states={'draft': [('readonly', False)]},
-                         copy=False
+                         copy=False, track_visibility='onchange',
+                         required=True
                          )
     state = fields.Selection([
         ('draft', 'Draft'),
@@ -85,6 +91,11 @@ class ControlQuality(models.Model):
                 measures = obj.create(vals)
         return True
 
+    _sql_constraints = [
+        ('name_ref_uniq', 'unique (name, product_id)',
+         'The combination of name and product must be unique !'),
+    ]
+
 
 class ControlQualityMeasure(models.Model):
     _name = 'control.quality.measure'
@@ -100,7 +111,9 @@ class ControlQualityMeasure(models.Model):
     control_point_measure_id = fields.Many2one('control.point.measure',
                                                string='Control point measure')
     control_point_id = fields.Many2one('control.point',
-                                       string='Control point')
+                                       string='Control point',
+                                       )
+
     tolerance_min = fields.Float(string='Tolerance min')
     tolerance_max = fields.Float(string='Tolerance max')
     is_conform = fields.Boolean(string='Conform')
@@ -122,3 +135,4 @@ class ControlQualityMeasure(models.Model):
             else:
                 if line.tolerance_min <= line.result <= line.tolerance_max:
                     line.state_color = '1'
+

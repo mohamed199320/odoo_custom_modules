@@ -14,9 +14,8 @@ class ControlPoint(models.Model):
     control_point_measure_ids = fields.One2many('control.point.measure', 'control_point_id', "Norms")
     location_id = fields.Many2one('stock.location',
                                   'location',
-                                  default=lambda self: self.env.ref("control_quality.laboratory_location"),
                                   readonly=True)
-    date = fields.Date('Date', default=fields.date.today())
+    date = fields.Datetime('Date', default=fields.Datetime.now, required=True)
     note = fields.Html('Note')
     reference = fields.Char('Reference', readonly=True)
 

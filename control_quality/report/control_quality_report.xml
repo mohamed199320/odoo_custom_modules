@@ -4,10 +4,19 @@
         <template id="control_quality.control_quality_pdf_report_template">
             <style>
                 tr,th{
-                text-align: center;
+                    text-align: center;
                 }
                 .centred{
-                text-align: center;
+                    text-align: center;
+                }
+                .green{
+                    color: green;
+                }
+                .red{
+                    color: red;
+                }
+                .underline{
+                    text-decoration: underline;
                 }
             </style>
             <t t-call="web.html_container">
@@ -39,9 +48,14 @@
                                 <span>
                                     <t t-esc="doc.control_point_id.name_id.name"/>
                                 </span>
+                                <br/>
+                                <br/>
+                                <br/>
                             </div>
                             <t t-if="doc.control_quality_measure_ids">
-                                Results
+                               <span class="underline">
+                                   Results list :
+                               </span>
                                 <table class="table table-condensed">
                                     <thead>
                                         <tr>
@@ -81,10 +95,15 @@
                                             </td>
                                             <td>
                                                 <t t-if="line.state_color=='1'">
-                                                    Consistent result
+                                                    <span class="green">
+                                                        Consistent result
+                                                    </span>
                                                 </t>
                                                 <t t-else="">
-                                                    Non-compliant result
+                                                    <span class="red">
+                                                        Non-compliant result
+                                                    </span>
+
                                                 </t>
                                             </td>
                                         </tr>

@@ -4,7 +4,7 @@
         <menuitem id="control_quality_menu_root"
                   name="Control Quality"
                   parent="product_quality.quality_menu_root"
-                  sequence="2"
+                  sequence="3"
         />
         <menuitem id="control_point_menu"
                   name="Control Points"
@@ -19,17 +19,18 @@
                   sequence="2"
         />
 
-        <menuitem id="location_configuration_menu"
-                  action="action_location_configuration"
-                  name="Location"
-                  parent="product_quality.configuration_quality_menu"
-                  sequence="2"
-        />
         <menuitem id="laboratory_stock_menu"
                   action="action_laboratory_stock"
                   name="Laboratory stock"
                   parent="product_quality.quality_menu_root"
                   sequence="2"
         />
+
+        <menuitem id="menu_control_quality_config_settings"
+                  name="Location configuration"
+                  action="action_control_quality_config_settings"
+                  parent="product_quality.configuration_quality_menu"
+                  sequence="10"
+                  groups="product_lot_pharm.quality_assurance_manager"/>
     </data>
 </odoo>
