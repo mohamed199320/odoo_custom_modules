@@ -144,9 +144,9 @@
                                     <td t-esc="'{0:,.2f}'.format(line['prevision_qty'])"/>
                                     <td t-esc="'{0:,.2f}'.format(line['productions'])"/>
                                     <td t-esc="'{0:,.2f}'.format(line['p1'])"/>
-                                    <td t-esc="'{0:,.2f}'.format(line['p1'])"/>
-                                    <td t-esc="'{0:,.2f}'.format(line['p1'])"/>
-                                    <td t-esc="'{0:,.2f}'.format(line['p1'])"/>
+                                    <td t-esc="'{0:,.2f}'.format(line['p2'])"/>
+                                    <td t-esc="'{0:,.2f}'.format(line['p3'])"/>
+                                    <td t-esc="'{0:,.2f}'.format(line['p4'])"/>
                                     <t t-foreach="warehouse_ids" t-as="warehouse">
                                         <td t-esc="'{0:,.2f}'.format(line['%s_month' % warehouse.code])"/>
                                     </t>

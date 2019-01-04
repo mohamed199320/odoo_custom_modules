@@ -18,6 +18,7 @@
         'account',
         'mrp',
         'customer_default_stock',
+        'report_xls'
     ],
     'data': [
         'security/ir.model.access.csv',

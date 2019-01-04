@@ -303,7 +303,3 @@ class TenderOrder(models.Model):
         for i in range(0, max(len(suppliers) * 2 + 5, len(factors) + 2)):
             sheet.col(i).width = 256 * 15
         return workbook
-
-
-class Fake(models.Model):
-    _name = 'report.purchase_tco.tco_report.xlsx'
