@@ -156,21 +156,21 @@
                                                 <td class="data-cell"
                                                     t-attf-class="#{'colorized' if val[str(supplier.id)] == val['best'] else ''}">
                                                     <span t-if="val[str(supplier.id)] >= 0"
-                                                          t-esc="val[str(supplier.id)]"/>
+                                                          t-esc="'%.2f'%val[str(supplier.id)]"/>
                                                     <span t-else="">/</span>
                                                 </td>
                                                 <td class="data-cell"
                                                     t-attf-class="#{'colorized' if val[str(supplier.id)] == val['best'] else ''}">
                                                     <span t-if="val[str(supplier.id)] >= 0"
-                                                          t-esc="val[str(supplier.id)] * val['qty']"/>
+                                                          t-esc="'%.2f'% (val[str(supplier.id)] * val['qty'])"/>
                                                     <span t-else="">/</span>
                                                 </td>
                                             </t>
                                             <td class="data-cell">
-                                                <span t-esc="val['best']"/>
+                                                <span t-esc="'%.2f' % val['best']"/>
                                             </td>
                                             <td class="data-cell">
-                                                <span t-esc="val['best'] * val['qty']"/>
+                                                <span t-esc="'%.2f'% (val['best'] * val['qty'])"/>
                                             </td>
                                         </tr>
                                     </t>
@@ -187,8 +187,7 @@
                                     </tr>
                                     <tr>
                                         <th class="teal" t-foreach="factors" t-as="factor">
-                                            <span
-                                                    t-field="factor.valuation_factor_id"/>
+                                            <span t-field="factor.valuation_factor_id"/>
                                         </th>
                                     </tr>
                                 </thead>

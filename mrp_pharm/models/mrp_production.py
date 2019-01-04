@@ -131,10 +131,7 @@ class Production(models.Model):
                     'mrp_production_id': production.id,
                     'origin': production.name
                 })
-                import pdb
-
                 picking_id.action_confirm()
-                pdb.set_trace()
                 picking_id.action_assign()
                 picking_ids.append(picking_id.id)
 
