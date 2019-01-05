@@ -33,7 +33,7 @@ class SalePrevision(models.Model):
     )
 
 
-class SalesPrevisionLine(models.TransientModel):
+class SalesPrevisionLine(models.Model):
     _name = "sale.prevision.line"
 
     product_template_id = fields.Many2one(
