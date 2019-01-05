@@ -31,7 +31,7 @@
             <field name="res_model">stock.picking</field>
             <field name="view_type">form</field>
             <field name="view_mode">tree,form</field>
-            <field name="context">{'liberation_pf': True }</field>
+            <field name="context">{'liberation_pf': True}</field>
             <field name="domain" eval="[('picking_type_id', '=', ref('stock_liberation.liberation_pf'))]"/>
         </record>
 

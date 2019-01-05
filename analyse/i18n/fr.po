@@ -442,7 +442,7 @@ msgstr "En retard"
 #: selection:analyse.sheet.items,type:0
 #: selection:analyse.sheet.items2,type:0
 msgid "Pass Fail"
-msgstr "Succes Echec"
+msgstr "Succes/Echec"
 
 #. module: analyse
 #: selection:analyse.analyse,activity_state:0

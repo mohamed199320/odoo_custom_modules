@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="view_control_point_form" model="ir.ui.view">
+            <field name="name">Control point</field>
+            <field name="model">control.point</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <group>
+                                <h2>
+                                    <field name="reference" nolabel="1"/>
+                                </h2>
+                            </group>
+
+                            <h3>
+                                <group>
+                                    <field name="date"/>
+                                </group>
+                            </h3>
+
+                        </group>
+                        <group>
+                            <group>
+                                <field name="name_id"/>
+                                <field name="product_id"/>
+                            </group>
+                            <group>
+                                <field name="location_id"/>
+                                <field name="responsible_id"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Notes">
+                                <field name="note" nolabel="1"/>
+                            </page>
+                            <page string="Control point parameters">
+                                <field name="control_point_measure_ids">
+                                    <tree editable="bottom">
+                                        <field name="name" required="1"/>
+                                        <field name="type" required="1"/>
+                                        <field name="norm_uom_id"
+                                               attrs="{'invisible': [('type', '!=', 'measure')], 'required': [('type', '=', 'measure')]}"/>
+                                        <field name="tolerance_min"
+                                               attrs="{'invisible': [('type', '!=', 'measure')], 'required': [('type', '=', 'measure')]}"/>
+                                        <field name="tolerance_max"
+                                               attrs="{'invisible': [('type', '!=', 'measure')], 'required': [('type', '=', 'measure')]}"/>
+                                        <field name="is_conform" widget="boolean_toggle"
+                                               attrs="{'invisible': [('type', '!=', 'pass_fail')], 'required': [('type', '=', 'measure')]}"/>
+                                        <field name="note"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="activity_ids" widget="mail_activity"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+        <record id="view_control_point_tree" model="ir.ui.view">
+            <field name="name">Control point tree</field>
+            <field name="model">control.point</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="reference"/>
+                    <field name="name_id"/>
+                    <field name="product_id"/>
+                    <field name="date"/>
+                </tree>
+            </field>
+        </record>
+        <record id="action_control_point" model="ir.actions.act_window">
+            <field name="name">Control point</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">control.point</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+    </data>
+</odoo>
