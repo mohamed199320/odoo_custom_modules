@@ -8,7 +8,7 @@
     'author': "Osis",
     'website': "http://www.osis.dz",
     'category': 'Tools',
-    'version': '1.0',
+    'version': '12.0.1',
     'depends': [
         'stock',
         'purchase',
