@@ -16,16 +16,17 @@ class AnalyseAnalyse(models.Model):
                                states={'draft': [('readonly', False)]},
                                copy=False)
     date = fields.Datetime(string='Date', required=True, readonly=True,
-                            index=True,
-                            states={'draft': [('readonly', False)]},
-                            copy=False, default=fields.Datetime.now)
+                           index=True,
+                           states={'draft': [('readonly', False)]},
+                           copy=False, default=fields.Datetime.now)
     product_sheet_id = fields.Many2one(related="sheet_id.product_id",
                                        string='Article', readonly=True,
                                        states={
                                            'draft': [('readonly', False)]},
                                        copy=False)
-    analyse_folder_id = fields.Many2one('analyse.folder', string='Document',
-                                        readonly=True, states={
+    analyse_folder_id = fields.Many2one(
+        'analyse.folder', string='Document',
+        readonly=True, states={
             'draft': [('readonly', False)]})
     analyse_sheet_item_ids = fields.One2many('analyse.sheet.items2',
                                              'analyse_id', string='Analyses',
