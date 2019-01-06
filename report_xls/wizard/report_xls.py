@@ -9,6 +9,7 @@ from odoo.exceptions import UserError
 
 class ReportXLS(models.TransientModel):
     _name = "report.xls"
+    _description = "Report xls"
 
     file_name = fields.Binary('Excel Report', readonly=True)
 
