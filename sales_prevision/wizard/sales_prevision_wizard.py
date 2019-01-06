@@ -102,6 +102,7 @@ class SalePrevisionWizard(models.TransientModel):
         for line in self.prevision_line_ids:
             production, p1, p2, p3, p4 = line.compute_production(date_from, date_to, location_ids)
             data = {
+                'product_id': line.product_template_id.id,
                 'product': line.product_template_id.name,
                 'form': line.pharmaceutical_form.name,
                 'inventory': line.compute_inventory(date_from, date_to, location_ids),
@@ -155,7 +156,12 @@ class SalePrevisionWizard(models.TransientModel):
     @api.multi
     def print_report(self):
         data = self.get_report_data()
-        return self.env.ref('sales_prevision.sales_prevision_report_html').report_action([], data=data)
+        return self.with_context({
+            'lines': [{
+              'product_id': line.get('product_id'),
+              'product_qty': line.get('must_be_produced'),
+            } for line in data.get('lines')]
+        }).env.ref('sales_prevision.sales_prevision_report_html').report_action([], data=data)
 
     @api.multi
     def print_report_xls(self):
