@@ -2,6 +2,8 @@
 
 from datetime import datetime
 
+import xlwt
+
 from odoo import models, fields, api, _
 from odoo.exceptions import UserError
 
@@ -50,7 +52,7 @@ class SalePrevisionWizard(models.TransientModel):
             locations = self.location_ids = self.env['stock.location'].search(domain).filtered(
                 lambda location: any(
                     str(location.display_name).startswith(warehouse.code) for warehouse in self.warehouse_ids
-                    )
+                )
             )
             self.location_ids = locations
             domain.append(('id', 'in', locations.ids))
@@ -100,6 +102,7 @@ class SalePrevisionWizard(models.TransientModel):
         for line in self.prevision_line_ids:
             production, p1, p2, p3, p4 = line.compute_production(date_from, date_to, location_ids)
             data = {
+                'product_id': line.product_template_id.id,
                 'product': line.product_template_id.name,
                 'form': line.pharmaceutical_form.name,
                 'inventory': line.compute_inventory(date_from, date_to, location_ids),
@@ -139,7 +142,7 @@ class SalePrevisionWizard(models.TransientModel):
         }
 
     @api.multi
-    def print_report(self):
+    def get_report_data(self):
         sale_prevision_id = self.env['sale.prevision'].search([
             ('fiscal_year_id', '=', self.fiscal_year_id.id)
         ], limit=1)
@@ -148,7 +151,110 @@ class SalePrevisionWizard(models.TransientModel):
                 _('There is no prevision data for this fiscal year !')
             )
         data = self.compute_prevision_lines()
-        return self.env.ref('sales_prevision.sales_prevision_report_html').report_action([], data=data)
+        return data
+
+    @api.multi
+    def print_report(self):
+        data = self.get_report_data()
+        return self.with_context({
+            'lines': [{
+              'product_id': line.get('product_id'),
+              'product_qty': line.get('must_be_produced'),
+            } for line in data.get('lines')]
+        }).env.ref('sales_prevision.sales_prevision_report_html').report_action([], data=data)
+
+    @api.multi
+    def print_report_xls(self):
+        workbook = self.create_workbook()
+        return self.env['report.xls'].report_action(workbook, _('Sales previsions Excel'))
+
+    def create_workbook(self):
+        data = self.get_report_data()
+        warehouse_ids = self.env['stock.warehouse'].browse(data['warehouse_ids'])
+        location_ids = self.env['stock.location'].browse(data['location_ids']),
+        workbook = xlwt.Workbook()
+        xlwt.add_palette_colour("teal", 0x21)
+        workbook.set_colour_RGB(0x21, 0, 128, 128)
+        xlwt.add_palette_colour("magenta", 0x22)
+        workbook.set_colour_RGB(0x22, 224, 17, 95)
+        style_center = xlwt.easyxf(
+            'font:height 220;align: horiz center, vert center;border: left thin,right thin,top thin,bottom thin')
+        colorized = xlwt.easyxf(
+            'font:height 220,bold True;pattern: pattern solid, fore_colour gray25;align: horiz center, vert center; '
+            'border: left thin,right thin,top thin,bottom thin')
+        teal = xlwt.easyxf(
+            'font:height 220,colour white,bold True;pattern: pattern solid, '
+            'fore_colour teal;align: horiz center, vert center; '
+            'border: left thin,right thin,top thin,bottom thin')
+        magenta = xlwt.easyxf(
+            'font:height 220,colour white,bold True;pattern: pattern solid, '
+            'fore_colour magenta;align: horiz center, vert center; '
+            'border: left thin,right thin,top thin,bottom thin')
+        sheet = workbook.add_sheet(_('Sales previsions'))
+        sheet.write(0, 0, _('PRODUCT'), magenta)
+        sheet.write(0, 1, _('FORM'), magenta)
+        sheet.write(0, 2, _('INVENTORY'), teal)
+        sheet.write(0, 3, _('PREVISION'), teal)
+        sheet.write(0, 4, _('PRODUCTION'), teal)
+        sheet.write(0, 5, _('P1'), teal)
+        sheet.write(0, 6, _('P2'), teal)
+        sheet.write(0, 7, _('P3'), teal)
+        sheet.write(0, 8, _('P4'), teal)
+        col = 9
+        for warehouse in warehouse_ids:
+            sheet.write(0, col, '%s \n (%s)' % (warehouse.name, _('MONTH SALES')), teal)
+            col += 1
+        sheet.write(0, col, '%s \n (%s)' % ('Total', _('MONTH SALES')), magenta)
+        col += 1
+        for warehouse in warehouse_ids:
+            sheet.write(0, col, '%s \n (%s)' % (warehouse.name, _('YEAR SALES')), teal)
+            col += 1
+        sheet.write(0, col, _('Total Sales'), magenta)
+        col += 1
+        sheet.write(0, col, _('Actual Stock'), teal)
+        col += 1
+        for location in location_ids:
+            sheet.write(0, col, location.display_name, teal)
+            col += 1
+        sheet.write(0, col, _('Security'), teal)
+        col += 1
+        sheet.write(0, col, _('Remains to be manufactured'), teal)
+        row = 1
+        for line in data['lines']:
+            style = colorized if line['security'] > line['total_qty'] else style_center
+            sheet.write(row, 0, line['product'], style)
+            sheet.write(row, 1, line['form'], style)
+            sheet.write(row, 2, '{0:,.2f}'.format(line['inventory']), style)
+            sheet.write(row, 3, '{0:,.2f}'.format(line['prevision_qty']), style)
+            sheet.write(row, 4, '{0:,.2f}'.format(line['productions']), style)
+            sheet.write(row, 5, '{0:,.2f}'.format(line['p1']), style)
+            sheet.write(row, 6, '{0:,.2f}'.format(line['p2']), style)
+            sheet.write(row, 7, '{0:,.2f}'.format(line['p3']), style)
+            sheet.write(row, 8, '{0:,.2f}'.format(line['p4']), style)
+
+            col = 9
+            for warehouse in warehouse_ids:
+                sheet.write(row, col, '{0:,.2f}'.format(line['%s_month' % warehouse.code]), style)
+                col += 1
+            sheet.write(row, col, '{0:,.2f}'.format(line['sales_total_month']), style)
+            col += 1
+            for warehouse in warehouse_ids:
+                sheet.write(row, col, '{0:,.2f}'.format(line['%s_year' % warehouse.code]), style)
+                col += 1
+            sheet.write(row, col, '{0:,.2f}'.format(line['sales_total_year']), style)
+            col += 1
+            sheet.write(row, col, '{0:,.2f}'.format(line['total_qty']), style)
+            col += 1
+            for location in location_ids:
+                sheet.write(row, col, '{0:,.2f}'.format(line['stock_location_%s' % location.id]), style)
+                col += 1
+            sheet.write(row, col, '{0:,.2f}'.format(line['security']), style)
+            col += 1
+            sheet.write(row, col, '{0:,.2f}'.format(line['must_be_produced']), style)
+            row += 1
+        for i in range(0, len(warehouse_ids) * 2 + len(location_ids) + 14):
+            sheet.col(i).width = 256 * 15
+        return workbook
 
 
 class SalesPrevisionLineWizard(models.TransientModel):
@@ -199,13 +305,14 @@ class SalesPrevisionLineWizard(models.TransientModel):
         year = datetime.strptime(str(date_from), '%Y-%m-%d').year
         for production_id in production_ids:
             production += production_id.qty_produced
-            if year + '-03' + '-31' >= production.date_finished >= year + '-01' + '-01':
+            date = production_id.date_finished.strftime('%Y-%m-%d')
+            if '%s-03-31' % year >= date >= '%s-01-01' % year:
                 p1 += production_id.qty_produced
-            elif year + '-06' + '-30' >= production.date_finished >= year + '-04' + '-01':
+            elif '%s-06-30' % year >= date >= '%s-04-01' % year:
                 p2 += production_id.qty_produced
-            elif year + '-09' + '-30' >= production.date_finished >= year + '-07' + '-01':
+            elif '%s-09-30' % year >= date >= '%s-07-01' % year:
                 p3 += production_id.qty_produced
-            elif year + '-12' + '-31' >= production.date_finished >= year + '-10' + '-01':
+            elif '%s-12-31' % year >= date >= '%s-10-01' % year:
                 p4 += production_id.qty_produced
         return production, p1, p2, p3, p4
 

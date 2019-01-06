@@ -9,7 +9,10 @@
     'category': 'Purchase',
     'version': '12.0.1',
 
-    'depends': ['internal_proc_order'],
+    'depends': [
+        'internal_proc_order',
+        'report_xls',
+    ],
     'data': [
         'security/ir.model.access.csv',
         'report/tco_template.xml',

@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 12.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2018-12-22 16:55+0000\n"
-"PO-Revision-Date: 2018-12-22 16:55+0000\n"
+"POT-Creation-Date: 2019-01-06 01:42+0000\n"
+"PO-Revision-Date: 2019-01-06 01:42+0000\n"
 "Last-Translator: <>\n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -33,7 +33,7 @@ msgstr ""
 #. module: product_pharm
 #: model:ir.model.fields,field_description:product_pharm.field_storage_rules_line__storage_rule_id
 msgid "Condition"
-msgstr "Condition"
+msgstr ""
 
 #. module: product_pharm
 #: model:ir.model.fields,field_description:product_pharm.field_pharmaceutical_form__create_uid
@@ -60,7 +60,7 @@ msgstr "Créé le"
 #. module: product_pharm
 #: model:ir.model.fields,field_description:product_pharm.field_product_template__dci
 msgid "D.C.I"
-msgstr "D.C.I"
+msgstr ""
 
 #. module: product_pharm
 #: model:ir.model,name:product_pharm.model_product_dci
@@ -71,6 +71,11 @@ msgstr "D.C.I"
 #: model:ir.model.fields,field_description:product_pharm.field_product_category_type__description
 msgid "Description"
 msgstr ""
+
+#. module: product_pharm
+#: model:ir.model.fields,field_description:product_pharm.field_product_template__discount
+msgid "Discount (%)"
+msgstr "Remise (%)"
 
 #. module: product_pharm
 #: model:ir.model.fields,field_description:product_pharm.field_pharmaceutical_form__display_name
@@ -87,7 +92,7 @@ msgstr "Nom affiché"
 #: model:ir.model.fields,field_description:product_pharm.field_product_product__display_name
 #: model:ir.model.fields,field_description:product_pharm.field_product_template__display_name
 msgid "Display name"
-msgstr "Nom affiché"
+msgstr ""
 
 #. module: product_pharm
 #: model:ir.model.fields,field_description:product_pharm.field_pharmaceutical_form__id
@@ -213,6 +218,12 @@ msgid "Procurement type"
 msgstr "Mode d'approvisionnement"
 
 #. module: product_pharm
+#: model:ir.model.fields,field_description:product_pharm.field_product_category__produced_lot_sequence_id
+#: model:ir.model.fields,field_description:product_pharm.field_product_template__produced_lot_sequence_id
+msgid "Produced Lot sequence"
+msgstr ""
+
+#. module: product_pharm
 #: model:ir.model,name:product_pharm.model_product_product
 #: model:ir.model.fields,field_description:product_pharm.field_storage_rules_line__product_tmpl_id
 #: model:ir.module.category,name:product_pharm.product_group_category
@@ -267,9 +278,14 @@ msgid "Public price applied"
 msgstr "Prix ​​public appliqué"
 
 #. module: product_pharm
+#: model:res.groups,name:product_pharm.product_quality_manager
+msgid "Quality Manager"
+msgstr "Responsable Qualité"
+
+#. module: product_pharm
 #: model:ir.model.fields,field_description:product_pharm.field_product_product__shp
 msgid "S.H.P"
-msgstr "S.H.P"
+msgstr ""
 
 #. module: product_pharm
 #: model:ir.model.fields,help:product_pharm.field_product_product__shp
@@ -308,7 +324,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:product_pharm.field_product_category__type_id
 #: model:ir.model.fields,field_description:product_pharm.field_product_template__type_id
 msgid "Type"
-msgstr "Type"
+msgstr ""
 
 #. module: product_pharm
 #: model:res.groups,name:product_pharm.product_user
@@ -336,9 +352,4 @@ msgstr ""
 #: model:ir.model,name:product_pharm.model_procurement_type
 msgid "procurement type"
 msgstr "Mode d'approvisionnement"
-
-#. module: product_pharm
-#: model:ir.model,name:product_pharm.model_product_edit_wizard
-msgid "product.edit.wizard"
-msgstr ""
 

@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 12.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2018-12-24 17:13+0000\n"
-"PO-Revision-Date: 2018-12-24 17:13+0000\n"
+"POT-Creation-Date: 2019-01-04 22:58+0000\n"
+"PO-Revision-Date: 2019-01-04 22:58+0000\n"
 "Last-Translator: <>\n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -67,6 +67,11 @@ msgstr "Comparer les offres"
 
 #. module: purchase_tco
 #: model_terms:ir.ui.view,arch_db:purchase_tco.view_tender_order_form
+msgid "Compare offers XLS"
+msgstr "Comparaison des offres Excel"
+
+#. module: purchase_tco
+#: model_terms:ir.ui.view,arch_db:purchase_tco.view_tender_order_form
 msgid "Confirm"
 msgstr "Confirmer"
 
@@ -76,6 +81,7 @@ msgid "Contact"
 msgstr ""
 
 #. module: purchase_tco
+#: model:ir.model.fields,field_description:purchase_tco.field_report_purchase_tco_tco_report_xlsx__create_uid
 #: model:ir.model.fields,field_description:purchase_tco.field_supplier_valuation__create_uid
 #: model:ir.model.fields,field_description:purchase_tco.field_supplier_valuation_line_wizard__create_uid
 #: model:ir.model.fields,field_description:purchase_tco.field_supplier_valuation_mark__create_uid
@@ -88,6 +94,7 @@ msgid "Created by"
 msgstr "Créé par"
 
 #. module: purchase_tco
+#: model:ir.model.fields,field_description:purchase_tco.field_report_purchase_tco_tco_report_xlsx__create_date
 #: model:ir.model.fields,field_description:purchase_tco.field_supplier_valuation__create_date
 #: model:ir.model.fields,field_description:purchase_tco.field_supplier_valuation_line_wizard__create_date
 #: model:ir.model.fields,field_description:purchase_tco.field_supplier_valuation_mark__create_date
@@ -107,6 +114,7 @@ msgstr "Date "
 
 #. module: purchase_tco
 #: model:ir.model.fields,field_description:purchase_tco.field_report_purchase_tco_purchase_tco_report__display_name
+#: model:ir.model.fields,field_description:purchase_tco.field_report_purchase_tco_tco_report_xlsx__display_name
 #: model:ir.model.fields,field_description:purchase_tco.field_supplier_valuation__display_name
 #: model:ir.model.fields,field_description:purchase_tco.field_supplier_valuation_line_wizard__display_name
 #: model:ir.model.fields,field_description:purchase_tco.field_supplier_valuation_mark__display_name
@@ -150,7 +158,9 @@ msgid "Factor valuation must be unique per tender order!"
 msgstr "La valorisation des facteurs doit être unique par ordre d’achat."
 
 #. module: purchase_tco
+#: code:addons/purchase_tco/models/tender_order.py:283
 #: model_terms:ir.ui.view,arch_db:purchase_tco.purchase_tco_report
+#, python-format
 msgid "Factors"
 msgstr "Facteurs"
 
@@ -170,12 +180,15 @@ msgid "Followers (Partners)"
 msgstr "Abonnés (Partenaires)"
 
 #. module: purchase_tco
+#: code:addons/purchase_tco/models/tender_order.py:285
 #: model_terms:ir.ui.view,arch_db:purchase_tco.purchase_tco_report
+#, python-format
 msgid "Global Mark"
 msgstr "Note globale"
 
 #. module: purchase_tco
 #: model:ir.model.fields,field_description:purchase_tco.field_report_purchase_tco_purchase_tco_report__id
+#: model:ir.model.fields,field_description:purchase_tco.field_report_purchase_tco_tco_report_xlsx__id
 #: model:ir.model.fields,field_description:purchase_tco.field_supplier_valuation__id
 #: model:ir.model.fields,field_description:purchase_tco.field_supplier_valuation_line_wizard__id
 #: model:ir.model.fields,field_description:purchase_tco.field_supplier_valuation_mark__id
@@ -188,7 +201,9 @@ msgid "ID"
 msgstr ""
 
 #. module: purchase_tco
+#: code:addons/purchase_tco/models/tender_order.py:239
 #: model_terms:ir.ui.view,arch_db:purchase_tco.purchase_tco_report
+#, python-format
 msgid "ITEM"
 msgstr "ARTICLE"
 
@@ -218,7 +233,9 @@ msgid "Is Follower"
 msgstr "Est un abonné"
 
 #. module: purchase_tco
+#: code:addons/purchase_tco/models/tender_order.py:241
 #: model_terms:ir.ui.view,arch_db:purchase_tco.purchase_tco_report
+#, python-format
 msgid "LABEL"
 msgstr "ÉTIQUETTE"
 
@@ -234,6 +251,7 @@ msgstr ""
 
 #. module: purchase_tco
 #: model:ir.model.fields,field_description:purchase_tco.field_report_purchase_tco_purchase_tco_report____last_update
+#: model:ir.model.fields,field_description:purchase_tco.field_report_purchase_tco_tco_report_xlsx____last_update
 #: model:ir.model.fields,field_description:purchase_tco.field_supplier_valuation____last_update
 #: model:ir.model.fields,field_description:purchase_tco.field_supplier_valuation_line_wizard____last_update
 #: model:ir.model.fields,field_description:purchase_tco.field_supplier_valuation_mark____last_update
@@ -246,6 +264,7 @@ msgid "Last Modified on"
 msgstr "Dernière modification le"
 
 #. module: purchase_tco
+#: model:ir.model.fields,field_description:purchase_tco.field_report_purchase_tco_tco_report_xlsx__write_uid
 #: model:ir.model.fields,field_description:purchase_tco.field_supplier_valuation__write_uid
 #: model:ir.model.fields,field_description:purchase_tco.field_supplier_valuation_line_wizard__write_uid
 #: model:ir.model.fields,field_description:purchase_tco.field_supplier_valuation_mark__write_uid
@@ -258,6 +277,7 @@ msgid "Last Updated by"
 msgstr "Dernière mise à jour par"
 
 #. module: purchase_tco
+#: model:ir.model.fields,field_description:purchase_tco.field_report_purchase_tco_tco_report_xlsx__write_date
 #: model:ir.model.fields,field_description:purchase_tco.field_supplier_valuation__write_date
 #: model:ir.model.fields,field_description:purchase_tco.field_supplier_valuation_line_wizard__write_date
 #: model:ir.model.fields,field_description:purchase_tco.field_supplier_valuation_mark__write_date
@@ -322,7 +342,7 @@ msgid "Next Activity Type"
 msgstr "Type d'Activités à Venir"
 
 #. module: purchase_tco
-#: code:addons/purchase_tco/models/tender_order.py:71
+#: code:addons/purchase_tco/models/tender_order.py:73
 #, python-format
 msgid "No price request is selected !"
 msgstr "Aucune demande de prix n'est sélectionnée !"
@@ -425,7 +445,9 @@ msgid "Purchase order"
 msgstr "Bon de commande"
 
 #. module: purchase_tco
+#: code:addons/purchase_tco/models/tender_order.py:243
 #: model_terms:ir.ui.view,arch_db:purchase_tco.purchase_tco_report
+#, python-format
 msgid "QUANTITY"
 msgstr "QUANTITÉ"
 
@@ -447,7 +469,7 @@ msgstr "Sauvegarder"
 #. module: purchase_tco
 #: model:ir.model.fields,field_description:purchase_tco.field_tender_order__state
 msgid "Status"
-msgstr "Statut"
+msgstr "État"
 
 #. module: purchase_tco
 #: model:ir.model.fields,help:purchase_tco.field_tender_order__activity_state
@@ -488,7 +510,9 @@ msgid "Supplier valuation mark"
 msgstr "Note d'évaluation du fournisseur"
 
 #. module: purchase_tco
+#: code:addons/purchase_tco/models/tender_order.py:281
 #: model_terms:ir.ui.view,arch_db:purchase_tco.purchase_tco_report
+#, python-format
 msgid "Suppliers"
 msgstr "Fournisseurs"
 
@@ -498,9 +522,12 @@ msgid "Suppliers valuation"
 msgstr "Evaluation des fournisseurs"
 
 #. module: purchase_tco
+#: code:addons/purchase_tco/models/tender_order.py:249
+#: code:addons/purchase_tco/models/tender_order.py:253
 #: model_terms:ir.ui.view,arch_db:purchase_tco.purchase_tco_report
+#, python-format
 msgid "TOTAL"
-msgstr ""
+msgstr "TOTAL"
 
 #. module: purchase_tco
 #: model:ir.actions.act_window,name:purchase_tco.action_tender_order_view
@@ -536,7 +563,10 @@ msgid "Type of Operation"
 msgstr "Type d'opération"
 
 #. module: purchase_tco
+#: code:addons/purchase_tco/models/tender_order.py:247
+#: code:addons/purchase_tco/models/tender_order.py:251
 #: model_terms:ir.ui.view,arch_db:purchase_tco.purchase_tco_report
+#, python-format
 msgid "UP"
 msgstr "PU"
 
@@ -591,8 +621,8 @@ msgstr "Assistant"
 
 #. module: purchase_tco
 #: model:ir.model.fields,field_description:purchase_tco.field_valuation_coefficient__coefficient
-msgid "Coefficient"
-msgstr "Coefficient"
+msgid "coefficient"
+msgstr ""
 
 #. module: purchase_tco
 #: model_terms:ir.ui.view,arch_db:purchase_tco.view_tender_order_tree
@@ -612,6 +642,11 @@ msgstr "ou"
 #. module: purchase_tco
 #: model:ir.model,name:purchase_tco.model_report_purchase_tco_purchase_tco_report
 msgid "report.purchase_tco.purchase_tco_report"
+msgstr ""
+
+#. module: purchase_tco
+#: model:ir.model,name:purchase_tco.model_report_purchase_tco_tco_report_xlsx
+msgid "report.purchase_tco.tco_report.xlsx"
 msgstr ""
 
 #. module: purchase_tco
@@ -653,4 +688,3 @@ msgstr ""
 #: model:ir.model,name:purchase_tco.model_valuation_value
 msgid "valuation.value"
 msgstr ""
-

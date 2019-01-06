@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 12.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2018-12-22 18:30+0000\n"
-"PO-Revision-Date: 2018-12-22 18:30+0000\n"
+"POT-Creation-Date: 2019-01-05 19:13+0000\n"
+"PO-Revision-Date: 2019-01-05 19:13+0000\n"
 "Last-Translator: <>\n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -55,7 +55,9 @@ msgstr "<span>Total</span>\n"
 "                                        <span>(VENTES MOIS)</span>"
 
 #. module: sales_prevision
+#: code:addons/sales_prevision/wizard/sales_prevision_wizard.py:214
 #: model_terms:ir.ui.view,arch_db:sales_prevision.sales_prevision_report
+#, python-format
 msgid "Actual Stock"
 msgstr "Stock Actuel"
 
@@ -105,7 +107,14 @@ msgid "Display Name"
 msgstr "Nom affiché"
 
 #. module: sales_prevision
+#: model_terms:ir.ui.view,arch_db:sales_prevision.sale_prevision_wizard_form_view
+msgid "Excel"
+msgstr ""
+
+#. module: sales_prevision
+#: code:addons/sales_prevision/wizard/sales_prevision_wizard.py:195
 #: model_terms:ir.ui.view,arch_db:sales_prevision.sales_prevision_report
+#, python-format
 msgid "FORM"
 msgstr "Form galenique"
 
@@ -130,7 +139,9 @@ msgid "ID"
 msgstr ""
 
 #. module: sales_prevision
+#: code:addons/sales_prevision/wizard/sales_prevision_wizard.py:196
 #: model_terms:ir.ui.view,arch_db:sales_prevision.sales_prevision_report
+#, python-format
 msgid "INVENTORY"
 msgstr "INVENTAIRE"
 
@@ -182,37 +193,63 @@ msgid "Locations"
 msgstr "Emplacements"
 
 #. module: sales_prevision
+#: code:addons/sales_prevision/wizard/sales_prevision_wizard.py:205
+#: code:addons/sales_prevision/wizard/sales_prevision_wizard.py:207
+#, python-format
+msgid "MONTH SALES"
+msgstr "VENTES MOIS"
+
+#. module: sales_prevision
+#: model:ir.model.fields,field_description:sales_prevision.field_mrp_plan_wizard__needed_items
+msgid "Needed Items"
+msgstr "Articles nécessaires"
+
+#. module: sales_prevision
+#: code:addons/sales_prevision/wizard/sales_prevision_wizard.py:199
 #: model_terms:ir.ui.view,arch_db:sales_prevision.sales_prevision_report
+#, python-format
 msgid "P1"
 msgstr ""
 
 #. module: sales_prevision
+#: code:addons/sales_prevision/wizard/sales_prevision_wizard.py:200
 #: model_terms:ir.ui.view,arch_db:sales_prevision.sales_prevision_report
+#, python-format
 msgid "P2"
 msgstr ""
 
 #. module: sales_prevision
+#: code:addons/sales_prevision/wizard/sales_prevision_wizard.py:201
 #: model_terms:ir.ui.view,arch_db:sales_prevision.sales_prevision_report
+#, python-format
 msgid "P3"
 msgstr ""
 
 #. module: sales_prevision
+#: code:addons/sales_prevision/wizard/sales_prevision_wizard.py:202
 #: model_terms:ir.ui.view,arch_db:sales_prevision.sales_prevision_report
+#, python-format
 msgid "P4"
 msgstr ""
 
 #. module: sales_prevision
+#: code:addons/sales_prevision/wizard/sales_prevision_wizard.py:197
 #: model_terms:ir.ui.view,arch_db:sales_prevision.sales_prevision_report
+#, python-format
 msgid "PREVISION"
 msgstr "PRÉVISION"
 
 #. module: sales_prevision
+#: code:addons/sales_prevision/wizard/sales_prevision_wizard.py:194
 #: model_terms:ir.ui.view,arch_db:sales_prevision.sales_prevision_report
+#, python-format
 msgid "PRODUCT"
 msgstr "ARTICLE"
 
 #. module: sales_prevision
+#: code:addons/sales_prevision/wizard/sales_prevision_wizard.py:198
 #: model_terms:ir.ui.view,arch_db:sales_prevision.sales_prevision_report
+#, python-format
 msgid "PRODUCTION"
 msgstr ""
 
@@ -221,6 +258,13 @@ msgstr ""
 #: model:ir.model.fields,field_description:sales_prevision.field_sale_prevision_line_wizard__pharmaceutical_form
 msgid "Pharmaceutical form"
 msgstr "Form Galénique"
+
+#. module: sales_prevision
+#. openerp-web
+#: code:addons/sales_prevision/static/src/xml/planning_button.xml:5
+#, python-format
+msgid "Planning"
+msgstr "Planification"
 
 #. module: sales_prevision
 #: model:ir.model.fields,field_description:sales_prevision.field_sale_prevision_line__prevision_qty
@@ -246,7 +290,9 @@ msgid "Product"
 msgstr "Article"
 
 #. module: sales_prevision
+#: code:addons/sales_prevision/wizard/sales_prevision_wizard.py:221
 #: model_terms:ir.ui.view,arch_db:sales_prevision.sales_prevision_report
+#, python-format
 msgid "Remains to be manufactured"
 msgstr "Reste à fabriquer"
 
@@ -259,7 +305,21 @@ msgid "Sales Prevision"
 msgstr "Prévisions de ventes"
 
 #. module: sales_prevision
+#: code:addons/sales_prevision/wizard/sales_prevision_wizard.py:193
+#, python-format
+msgid "Sales previsions"
+msgstr "Prevision de ventes"
+
+#. module: sales_prevision
+#: code:addons/sales_prevision/wizard/sales_prevision_wizard.py:169
+#, python-format
+msgid "Sales previsions Excel"
+msgstr "Prevision de ventes Excel"
+
+#. module: sales_prevision
+#: code:addons/sales_prevision/wizard/sales_prevision_wizard.py:219
 #: model_terms:ir.ui.view,arch_db:sales_prevision.sales_prevision_report
+#, python-format
 msgid "Security"
 msgstr "Sécurité"
 
@@ -274,7 +334,7 @@ msgid "Select Warehouses"
 msgstr "Sélectionner les entrepôts"
 
 #. module: sales_prevision
-#: code:addons/sales_prevision/wizard/sales_prevision_wizard.py:126
+#: code:addons/sales_prevision/wizard/sales_prevision_wizard.py:151
 #, python-format
 msgid "There is no prevision data for this fiscal year !"
 msgstr "Il n'y a pas de données prévisionnelles pour cet exercice!"
@@ -285,7 +345,9 @@ msgid "To Date"
 msgstr "Jusqu'à le"
 
 #. module: sales_prevision
+#: code:addons/sales_prevision/wizard/sales_prevision_wizard.py:212
 #: model_terms:ir.ui.view,arch_db:sales_prevision.sales_prevision_report
+#, python-format
 msgid "Total Sales"
 msgstr "Total ventes"
 
@@ -294,6 +356,17 @@ msgstr "Total ventes"
 #: model_terms:ir.ui.view,arch_db:sales_prevision.sale_prevision_wizard_form_view
 msgid "Warehouses"
 msgstr "Entrepôts"
+
+#. module: sales_prevision
+#: code:addons/sales_prevision/wizard/sales_prevision_wizard.py:210
+#, python-format
+msgid "YEAR SALES"
+msgstr "Ventes annuelles"
+
+#. module: sales_prevision
+#: model:ir.model,name:sales_prevision.model_mrp_plan_wizard
+msgid "mrp.plan.wizard"
+msgstr ""
 
 #. module: sales_prevision
 #: model_terms:ir.ui.view,arch_db:sales_prevision.sale_prevision_wizard_form_view

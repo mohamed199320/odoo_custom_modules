@@ -18,6 +18,8 @@
         'account',
         'mrp',
         'customer_default_stock',
+        'mrp_plan_wizard',
+        'report_xls'
     ],
     'data': [
         'security/ir.model.access.csv',
@@ -29,4 +31,5 @@
         'views/stock_location_views.xml',
         'views/menus.xml',
     ],
+    'qweb': ['static/src/xml/planning_button.xml'],
 }

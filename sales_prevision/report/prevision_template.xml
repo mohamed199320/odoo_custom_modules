@@ -1,5 +1,5 @@
 <odoo>
-    <template id="sales_prevision.sales_prevision_report">
+    <template id="sales_prevision.sales_prevision_report" t-name="sales_prevision.planning_action">
         <t t-call="web.html_container">
             <t t-foreach="docs" t-as="doc">
                 <t t-call="web.internal_layout">
@@ -90,8 +90,49 @@
                         {
                         padding: 8px !important;
                         }
+                        button
+                        {
+                        background-color: #e0115f;
+                        border: none;
+                        color: white;
+                        padding: 12px 16px;
+                        text-align: center;
+                        text-decoration: none;
+                        display: inline-block;
+                        font-size: 14px;
+                        margin: 4px 2px;
+                        -webkit-transition-duration: 0.4s;
+                        transition-duration: 0.4s;
+                        cursor: pointer;
+                        }
+                        .button-container
+                        {
+                        position: fixed;
+                        padding-bottom:16px;
+                        top: 16px;
+                        right: 8px;
+                        }
+                        .planning-button
+                        {
+                        background-color: white;
+                        color: black;
+                        border: 2px solid #e0115f;
+                        }
+                        .planning-button:hover
+                        {
+                        background-color: #e0115f;
+                        color: white;
+                        }
+                        tbody tr:hover
+                        {
+                        background-color: #4CAF50;
+                        color: white;
+                        }
                     </style>
                     <div class="page" style="padding-top:8px !important;">
+                        <script language="javascript" type="text/javascript">
+                            lines = [];
+                        </script>
                         <table>
                             <thead>
                                 <tr>
@@ -138,15 +179,23 @@
                             <tbody>
                                 <tr t-foreach="lines" t-as="line"
                                     t-attf-class="#{'colorized' if line['security'] > line['total_qty'] else ''}">
+                                    <script language="javascript" type="text/javascript">
+                                        var product_id = <t t-esc="line['product_id']"/>
+                                        var qty = <t t-esc="line['must_be_produced']"/>
+                                        lines.push({
+                                            'product_id': product_id,
+                                            'qty': qty
+                                        });
+                                    </script>
                                     <td t-esc="line['product']"/>
                                     <td t-esc="line['form']"/>
                                     <td t-esc="'{0:,.2f}'.format(line['inventory'])"/>
                                     <td t-esc="'{0:,.2f}'.format(line['prevision_qty'])"/>
                                     <td t-esc="'{0:,.2f}'.format(line['productions'])"/>
                                     <td t-esc="'{0:,.2f}'.format(line['p1'])"/>
-                                    <td t-esc="'{0:,.2f}'.format(line['p1'])"/>
-                                    <td t-esc="'{0:,.2f}'.format(line['p1'])"/>
-                                    <td t-esc="'{0:,.2f}'.format(line['p1'])"/>
+                                    <td t-esc="'{0:,.2f}'.format(line['p2'])"/>
+                                    <td t-esc="'{0:,.2f}'.format(line['p3'])"/>
+                                    <td t-esc="'{0:,.2f}'.format(line['p4'])"/>
                                     <t t-foreach="warehouse_ids" t-as="warehouse">
                                         <td t-esc="'{0:,.2f}'.format(line['%s_month' % warehouse.code])"/>
                                     </t>
