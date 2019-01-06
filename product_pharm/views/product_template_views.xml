@@ -7,6 +7,9 @@
             <field name="model">product.template</field>
             <field name="inherit_id" ref="product.product_template_form_view"/>
             <field name="arch" type="xml">
+                <field name="list_price" position="after">
+                  <field name="discount"/>
+                </field>
                 <field name="sale_ok" position="before">
                     <group>
                         <field name="dci"
@@ -30,12 +33,14 @@
                         <field name="message_ids" widget="mail_thread"/>
                     </div>
                 </xpath>
+
                 <xpath expr="//notebook/page[last()]" position="after">
                     <page name="storage_rules" string="Storage rules">
                         <field name="storage_rule_ids" required="1" nolabel="1">
                             <tree editable="bottom">
                                 <field name="storage_rule_id"/>
                                 <field name="value"/>
+
                             </tree>
                         </field>
                     </page>

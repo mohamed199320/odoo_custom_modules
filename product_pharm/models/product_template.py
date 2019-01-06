@@ -30,7 +30,9 @@ class ProductTemplate(models.Model):
         related="categ_id.type_id.name",
         store=True, readonly=True
     )
-
+    discount = fields.Float(
+        string='Discount (%)'
+    )
     storage_rule_ids = fields.One2many(
         'storage.rules.line',
         'product_tmpl_id',
