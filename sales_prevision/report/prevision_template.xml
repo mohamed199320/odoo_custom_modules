@@ -130,9 +130,6 @@
                         }
                     </style>
                     <div class="page" style="padding-top:8px !important;">
-                        <script language="javascript" type="text/javascript">
-                            lines = [];
-                        </script>
                         <table>
                             <thead>
                                 <tr>
@@ -179,14 +176,6 @@
                             <tbody>
                                 <tr t-foreach="lines" t-as="line"
                                     t-attf-class="#{'colorized' if line['security'] > line['total_qty'] else ''}">
-                                    <script language="javascript" type="text/javascript">
-                                        var product_id = <t t-esc="line['product_id']"/>
-                                        var qty = <t t-esc="line['must_be_produced']"/>
-                                        lines.push({
-                                            'product_id': product_id,
-                                            'qty': qty
-                                        });
-                                    </script>
                                     <td t-esc="line['product']"/>
                                     <td t-esc="line['form']"/>
                                     <td t-esc="'{0:,.2f}'.format(line['inventory'])"/>
@@ -209,7 +198,7 @@
                                         <td t-esc="'{0:,.2f}'.format(line['stock_location_%s' % location.id])"/>
                                     </t>
                                     <td t-esc="'{0:,.2f}'.format(line['security'])"/>
-                                    <td t-esc="'{0:,.2f}'.format(line['must_be_produced'])"/>
+                                    <td t-esc="'{0:,.2f}'.format(line['must_be_produced'] or 0)"/>
                                 </tr>
                             </tbody>
                         </table>
