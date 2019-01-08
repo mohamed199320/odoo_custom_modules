@@ -59,6 +59,25 @@ class ProductTemplate(models.Model):
         'ir.sequence',
         string='Produced Lot sequence'
     )
+    can_edit_dangerous = fields.Boolean(
+        string='Can edit dangerous',
+        compute='_compute_dangerous_access_rights',
+        default=lambda self: self.env.user.has_group('product_lot_pharm.quality_assurance_user')
+    )
+    can_read_dangerous = fields.Boolean(
+        string='Can read dangerous',
+        compute='_compute_dangerous_access_rights',
+        default=lambda self: self.env.user.has_group(
+            'product_lot_pharm.quality_assurance_user') or self.env.user.has_group('product_pharm.product_manager')
+    )
+
+    def _compute_dangerous_access_rights(self):
+        user = self.env.user
+        quality_access = 'product_lot_pharm.quality_assurance_user'
+        stock_access = 'product_pharm.product_manager'
+        for product in self:
+            product.can_edit_dangerous = user.has_group(quality_access)
+            product.can_read_dangerous = user.has_group(stock_access) or user.has_group(quality_access)
 
     @api.onchange('categ_id')
     def on_category_change(self):
