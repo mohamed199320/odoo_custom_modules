@@ -3,7 +3,7 @@
     <template id="account_report_pharm.report_invoice_document_inherit" inherit_id="account.report_invoice_document">
         <xpath expr="//t[@t-set='address']" position="replace">
             <div class="row" style="margin-top:16px;">
-                <span style="border: 2px solid rgb(222, 226, 230); width:45%;float:left;height:220px;padding:8px;">
+                <span style="border: 2px solid rgb(222, 226, 230); width:45%;float:left !important;height:220px;padding:8px;">
                     <address t-field="o.partner_id"
                              t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": True}'/>
                     <table>
@@ -30,7 +30,7 @@
                     </table>
                 </span>
                 <span style="width:10%;"/>
-                <span style="border: 2px solid rgb(222, 226, 230); width:45%;float:right;height:220px;padding:8px;margin-bottom:48px;">
+                <span style="border: 2px solid rgb(222, 226, 230); width:45%;float:right !important;height:220px;padding:8px;margin-bottom:48px;">
                     <div style="text-align:center;">
                         <h4>
                             <span t-if="o.type == 'out_invoice' and o.state in ('open', 'in_payment', 'paid')">Invoice
@@ -186,13 +186,13 @@
         </xpath>
         <xpath expr="//p[@name='payment_term']" position="replace">
             <div class="row" style="margin-top:16px;">
-                <span style="border: 2px solid rgb(222, 226, 230); width:45%;float:left;height:150px;padding:8px;">
+                <span style="border: 2px solid rgb(222, 226, 230); width:45%;float:left !important;height:150px;padding:8px;">
                     <h4 style="text-align:center">Payment:</h4>
                     <br/>
                     <span t-field="o.payment_term_id.name"/>
                 </span>
                 <span style="width:10%;"/>
-                <span style="border: 2px solid rgb(222, 226, 230); width:45%;float:right;height:150px;padding:8px;">
+                <span style="border: 2px solid rgb(222, 226, 230); width:45%;float:right !important;height:150px;padding:8px;">
                     <h4 style="text-align:center">Reserved for Commercial</h4>
                 </span>
             </div>
