@@ -59,6 +59,7 @@ class AccountInvoice(models.Model):
             invoice.picking_ids = invoice.mapped('sale_ids.picking_ids')
 
     @api.depends('invoice_line_ids.price_subtotal', 'tax_line_ids.amount')
+    @api.onchange('partner_id')
     def _compute_amount(self):
         extra_discount = [
             self.env.ref('stock_account_pharm.extra_discount_product'),
@@ -83,11 +84,10 @@ class AccountInvoice(models.Model):
             invoice.amount_global_discount = sum(
                 abs(line.price_unit * line.quantity) for line in invoice.invoice_line_ids.filtered(
                     lambda line: line.product_id in extra_discount))
-
-            invoice.amount_ht = invoice.amount_discount + invoice.amount_untaxed
-
             invoice.amount_untaxed = sum(
                 invoice.mapped('invoice_line_ids.price_subtotal')) + invoice.amount_global_discount
+
+            invoice.amount_ht = invoice.amount_discount + invoice.amount_untaxed
 
             invoice.amount_without_tax = invoice.amount_without_service - \
                                          invoice.amount_discount - \
