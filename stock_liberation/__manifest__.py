@@ -10,13 +10,15 @@
     'version': '0.1',
     'depends': [
         'stock',
-        'product_quality'
+        'product_quality',
+        'report_xls'
     ],
 
     'data': [
         'data/operation_type_data.xml',
         'views/stock_picking_type.xml',
         'views/stock_picking.xml',
+        'wizard/liberation_pf_wizard_views.xml',
         'views/menus.xml',
     ],
 }
