@@ -111,6 +111,11 @@ msgid "Is dangerous"
 msgstr "Dangereux"
 
 #. module: product_pharm
+#: model:ir.model.fields,field_description:product_pharm.field_product_template__is_psychotropic
+msgid "Is psychotropic"
+msgstr "Psychotrope"
+
+#. module: product_pharm
 #: model:ir.model.fields,field_description:product_pharm.field_pharmaceutical_form____last_update
 #: model:ir.model.fields,field_description:product_pharm.field_procurement_type____last_update
 #: model:ir.model.fields,field_description:product_pharm.field_product_category_type____last_update

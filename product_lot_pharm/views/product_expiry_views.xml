@@ -7,8 +7,15 @@
             <field name="model">stock.production.lot</field>
             <field name="inherit_id" ref="product_expiry.view_move_form_expiry"/>
             <field name="arch" type="xml">
+                <field name="life_date" position="before">
+                    <field name="can_edit_life_date" invisible="1"/>
+                </field>
                 <field name="life_date" position="attributes">
                     <attribute name="required">1</attribute>
+                    <attribute name="attrs">{
+                            'readonly': [('can_edit_life_date', '=', False)]
+                        }
+                    </attribute>
                 </field>
             </field>
         </record>
@@ -18,8 +25,15 @@
             <field name="model">stock.production.lot</field>
             <field name="inherit_id" ref="product_expiry.view_move_form_expiry_simple"/>
             <field name="arch" type="xml">
+                <field name="life_date" position="before">
+                    <field name="can_edit_life_date" invisible="1"/>
+                </field>
                 <field name="life_date" position="attributes">
                     <attribute name="required">1</attribute>
+                    <attribute name="attrs">{
+                            'readonly': [('can_edit_life_date', '=', False)]
+                        }
+                    </attribute>
                 </field>
             </field>
         </record>

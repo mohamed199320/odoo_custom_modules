@@ -43,6 +43,9 @@ class ProductTemplate(models.Model):
     is_dangerous = fields.Boolean(
         string='Is dangerous',
     )
+    is_psychotropic = fields.Boolean(
+        string='Is psychotropic',
+    )
     is_bonus = fields.Boolean(
         string='Bonus'
     )
