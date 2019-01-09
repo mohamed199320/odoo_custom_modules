@@ -2,77 +2,80 @@
 <odoo>
     <template id="account_report_pharm.report_invoice_document_inherit" inherit_id="account.report_invoice_document">
         <xpath expr="//t[@t-set='address']" position="replace">
-            <div class="row" style="margin-top:16px;">
-                <span style="border: 2px solid rgb(222, 226, 230); width:45%;float:left !important;height:220px;padding:8px;">
-                    <address t-field="o.partner_id"
-                             t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": True}'/>
-                    <table>
-                        <tbody>
-                            <tr t-if="o.partner_id.rc">
-                                <th style="padding-right:8px;">RC. :</th>
-                                <td>
-                                    <span t-field="o.partner_id.rc"/>
-                                </td>
-                            </tr>
-                            <tr t-if="o.partner_id.nif">
-                                <th style="padding-right:8px;">Tax identification :</th>
-                                <td>
-                                    <span t-field="o.partner_id.nif"/>
-                                </td>
-                            </tr>
-                            <tr t-if="o.partner_id.ai">
-                                <th style="padding-right:8px;">Article N° :</th>
-                                <td>
-                                    <span t-field="o.partner_id.ai"/>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </span>
-                <span style="width:10%;"/>
-                <span style="border: 2px solid rgb(222, 226, 230); width:45%;float:right !important;height:220px;padding:8px;margin-bottom:48px;">
-                    <div style="text-align:center;">
-                        <h4>
-                            <span t-if="o.type == 'out_invoice' and o.state in ('open', 'in_payment', 'paid')">Invoice
-                            </span>
-                            <span t-if="o.type == 'out_invoice' and o.state == 'draft'">Draft Invoice</span>
-                            <span t-if="o.type == 'out_invoice' and o.state == 'cancel'">Cancelled Invoice</span>
-                            <span t-if="o.type == 'out_refund'">Credit Note</span>
-                            <span t-if="o.type == 'in_refund'">Vendor Credit Note</span>
-                            <span t-if="o.type == 'in_invoice'">Vendor Bill</span>
-                            <span t-field="o.number"/>
-                        </h4>
-                    </div>
-                    <table>
-                        <tbody>
-                            <tr t-if="o.date_invoice">
-                                <th style="padding-right:8px;">Doc Date:</th>
-                                <td>
-                                    <span t-field="o.date_invoice"/>
-                                </td>
-                            </tr>
-                            <tr t-if="o.reference">
-                                <th style="padding-right:8px;">Reference:</th>
-                                <td>
-                                    <span t-field="o.reference"/>
-                                </td>
-                            </tr>
-                            <tr t-if="o.user_id">
-                                <th style="padding-right:8px;">Delegate:</th>
-                                <td>
-                                    <span t-field="o.user_id"/>
-                                </td>
-                            </tr>
-                            <tr t-if="o.get_picking_id()">
-                                <th style="padding-right:8px;">DO N°:</th>
-                                <td>
-                                    <span t-esc="o.get_picking_id()"/>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </span>
-            </div>
+            <table style="width:100% !important;margin-bottom:16px;margin-top:16px;">
+                <tr style="height:220px !important;">
+                    <td style="width:45%;border: 2px solid rgb(222, 226, 230);padding:8px;vertical-align:top;">
+                        <address t-field="o.partner_id"
+                                 t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": True}'/>
+                        <table>
+                            <tbody>
+                                <tr t-if="o.partner_id.rc">
+                                    <th style="padding-right:8px;">RC. :</th>
+                                    <td>
+                                        <span t-field="o.partner_id.rc"/>
+                                    </td>
+                                </tr>
+                                <tr t-if="o.partner_id.nif">
+                                    <th style="padding-right:8px;">Tax identification :</th>
+                                    <td>
+                                        <span t-field="o.partner_id.nif"/>
+                                    </td>
+                                </tr>
+                                <tr t-if="o.partner_id.ai">
+                                    <th style="padding-right:8px;">Article N° :</th>
+                                    <td>
+                                        <span t-field="o.partner_id.ai"/>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </td>
+                    <td style="width:10%;"/>
+                    <td style="width:45%;border: 2px solid rgb(222, 226, 230);padding:8px;vertical-align:top;">
+                        <div style="text-align:center;">
+                            <h4>
+                                <span t-if="o.type == 'out_invoice' and o.state in ('open', 'in_payment', 'paid')">
+                                    Invoice
+                                </span>
+                                <span t-if="o.type == 'out_invoice' and o.state == 'draft'">Draft Invoice</span>
+                                <span t-if="o.type == 'out_invoice' and o.state == 'cancel'">Cancelled Invoice</span>
+                                <span t-if="o.type == 'out_refund'">Credit Note</span>
+                                <span t-if="o.type == 'in_refund'">Vendor Credit Note</span>
+                                <span t-if="o.type == 'in_invoice'">Vendor Bill</span>
+                                <span t-field="o.number"/>
+                            </h4>
+                        </div>
+                        <table>
+                            <tbody>
+                                <tr t-if="o.date_invoice">
+                                    <th style="padding-right:8px;">Doc Date:</th>
+                                    <td>
+                                        <span t-field="o.date_invoice"/>
+                                    </td>
+                                </tr>
+                                <tr t-if="o.reference">
+                                    <th style="padding-right:8px;">Reference:</th>
+                                    <td>
+                                        <span t-field="o.reference"/>
+                                    </td>
+                                </tr>
+                                <tr t-if="o.user_id">
+                                    <th style="padding-right:8px;">Delegate:</th>
+                                    <td>
+                                        <span t-field="o.user_id"/>
+                                    </td>
+                                </tr>
+                                <tr t-if="o.get_picking_id()">
+                                    <th style="padding-right:8px;">DO N°:</th>
+                                    <td>
+                                        <span t-esc="o.get_picking_id()"/>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+            </table>
         </xpath>
 
         <xpath expr="//h2" position="replace"/>
@@ -185,17 +188,19 @@
             </p>
         </xpath>
         <xpath expr="//p[@name='payment_term']" position="replace">
-            <div class="row" style="margin-top:16px;">
-                <span style="border: 2px solid rgb(222, 226, 230); width:45%;float:left !important;height:150px;padding:8px;">
-                    <h4 style="text-align:center">Payment:</h4>
-                    <br/>
-                    <span t-field="o.payment_term_id.name"/>
-                </span>
-                <span style="width:10%;"/>
-                <span style="border: 2px solid rgb(222, 226, 230); width:45%;float:right !important;height:150px;padding:8px;">
-                    <h4 style="text-align:center">Reserved for Commercial</h4>
-                </span>
-            </div>
+            <table style="width:100% !important;">
+                <tr style="height:150px !important;">
+                    <td style="width:45%;border: 2px solid rgb(222, 226, 230);padding:8px;vertical-align:top;">
+                        <h4 style="text-align:center">Payment:</h4>
+                        <br/>
+                        <span t-field="o.payment_term_id.name"/>
+                    </td>
+                    <td style="width:10%;"/>
+                    <td style="width:45%;border: 2px solid rgb(222, 226, 230);padding:8px;vertical-align:top;">
+                        <h4 style="text-align:center">Reserved for Commercial</h4>
+                    </td>
+                </tr>
+            </table>
         </xpath>
 
         <xpath expr="//div[@id='total']/div/table" position="replace">
