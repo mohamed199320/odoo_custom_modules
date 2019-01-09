@@ -10,19 +10,19 @@
                         <table>
                             <tbody>
                                 <tr t-if="o.partner_id.rc">
-                                    <th style="padding-right:8px;">RC. :</th>
+                                    <th style="padding-right:8px;">RC.</th>
                                     <td>
                                         <span t-field="o.partner_id.rc"/>
                                     </td>
                                 </tr>
                                 <tr t-if="o.partner_id.nif">
-                                    <th style="padding-right:8px;">Tax identification :</th>
+                                    <th style="padding-right:8px;">Tax identification</th>
                                     <td>
                                         <span t-field="o.partner_id.nif"/>
                                     </td>
                                 </tr>
                                 <tr t-if="o.partner_id.ai">
-                                    <th style="padding-right:8px;">Article N° :</th>
+                                    <th style="padding-right:8px;">Article N°</th>
                                     <td>
                                         <span t-field="o.partner_id.ai"/>
                                     </td>
@@ -48,25 +48,25 @@
                         <table>
                             <tbody>
                                 <tr t-if="o.date_invoice">
-                                    <th style="padding-right:8px;">Doc Date:</th>
+                                    <th style="padding-right:8px;">Doc Date</th>
                                     <td>
                                         <span t-field="o.date_invoice"/>
                                     </td>
                                 </tr>
                                 <tr t-if="o.reference">
-                                    <th style="padding-right:8px;">Reference:</th>
+                                    <th style="padding-right:8px;">Reference</th>
                                     <td>
                                         <span t-field="o.reference"/>
                                     </td>
                                 </tr>
                                 <tr t-if="o.user_id">
-                                    <th style="padding-right:8px;">Delegate:</th>
+                                    <th style="padding-right:8px;">Delegate</th>
                                     <td>
                                         <span t-field="o.user_id"/>
                                     </td>
                                 </tr>
                                 <tr t-if="o.get_picking_id()">
-                                    <th style="padding-right:8px;">DO N°:</th>
+                                    <th style="padding-right:8px;">DO N°</th>
                                     <td>
                                         <span t-esc="o.get_picking_id()"/>
                                     </td>

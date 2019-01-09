@@ -122,8 +122,8 @@ msgstr "<strong>Total HT</strong>"
 
 #. module: account_report_pharm
 #: model_terms:ir.ui.view,arch_db:account_report_pharm.report_invoice_document_inherit
-msgid "Article N° :"
-msgstr ""
+msgid "Article N°"
+msgstr "N° Article"
 
 #. module: account_report_pharm
 #: model_terms:ir.ui.view,arch_db:account_report_pharm.report_invoice_document_inherit
@@ -137,17 +137,17 @@ msgstr "Avoir"
 
 #. module: account_report_pharm
 #: model_terms:ir.ui.view,arch_db:account_report_pharm.report_invoice_document_inherit
-msgid "DO N°:"
-msgstr "BL N° :"
+msgid "DO N°"
+msgstr "BL N°"
 
 #. module: account_report_pharm
 #: model_terms:ir.ui.view,arch_db:account_report_pharm.report_invoice_document_inherit
-msgid "Delegate:"
+msgid "Delegate"
 msgstr "Délégué"
 
 #. module: account_report_pharm
 #: model_terms:ir.ui.view,arch_db:account_report_pharm.report_invoice_document_inherit
-msgid "Doc Date:"
+msgid "Doc Date"
 msgstr "Date Doc"
 
 #. module: account_report_pharm
@@ -167,13 +167,13 @@ msgstr "Paiement"
 
 #. module: account_report_pharm
 #: model_terms:ir.ui.view,arch_db:account_report_pharm.report_invoice_document_inherit
-msgid "RC. :"
+msgid "RC."
 msgstr ""
 
 #. module: account_report_pharm
 #: model_terms:ir.ui.view,arch_db:account_report_pharm.report_invoice_document_inherit
-msgid "Reference:"
-msgstr "Référence :"
+msgid "Reference"
+msgstr "Référence"
 
 #. module: account_report_pharm
 #: model_terms:ir.ui.view,arch_db:account_report_pharm.report_invoice_document_inherit
@@ -182,8 +182,8 @@ msgstr "Résérvé au Commercial"
 
 #. module: account_report_pharm
 #: model_terms:ir.ui.view,arch_db:account_report_pharm.report_invoice_document_inherit
-msgid "Tax identification :"
-msgstr "Identification fiscale :"
+msgid "Tax identification"
+msgstr "Identification fiscale"
 
 #. module: account_report_pharm
 #: model_terms:ir.ui.view,arch_db:account_report_pharm.report_invoice_document_inherit
