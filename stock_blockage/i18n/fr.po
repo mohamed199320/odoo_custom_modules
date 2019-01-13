@@ -1,0 +1,60 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+#	* stock_blockage
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 12.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2019-01-10 09:42+0000\n"
+"PO-Revision-Date: 2019-01-10 09:42+0000\n"
+"Last-Translator: <>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: stock_blockage
+#: model:ir.ui.menu,name:stock_blockage.operation_menu
+msgid "Operation"
+msgstr "Opération"
+
+#. module: stock_blockage
+#: model:ir.model.fields,field_description:stock_blockage.field_stock_picking__picking_type_id
+msgid "Operation Type"
+msgstr "Type d'opération"
+
+#. module: stock_blockage
+#: model:ir.model.fields,field_description:stock_blockage.field_stock_picking__location_id
+msgid "Source Location"
+msgstr "Emplacement d'origine"
+
+#. module: stock_blockage
+#: model:ir.actions.act_window,name:stock_blockage.action_stock_no_conform
+#: model:ir.ui.menu,name:stock_blockage.stock_blockage_menu
+#: model:stock.picking.type,name:stock_blockage.blocked_stock
+msgid "Stock blockage"
+msgstr "Bloquer stock"
+
+#. module: stock_blockage
+#: model:ir.ui.menu,name:stock_blockage.stock_no_conform_menu
+msgid "Stock conformity"
+msgstr "Stock conformité"
+
+#. module: stock_blockage
+#: model:ir.actions.act_window,name:stock_blockage.action_stock_no_conform_liberation
+#: model:ir.ui.menu,name:stock_blockage.stock_release_menu
+msgid "Stock release"
+msgstr "Libération d'un stock"
+
+#. module: stock_blockage
+#: model:ir.model,name:stock_blockage.model_stock_picking
+msgid "Transfer"
+msgstr "Transfert"
+
+#. module: stock_blockage
+#: model:stock.picking.type,name:stock_blockage.blocked_stock_liberation
+msgid "blocked stock liberation"
+msgstr "Libération stock bloqueé"
+

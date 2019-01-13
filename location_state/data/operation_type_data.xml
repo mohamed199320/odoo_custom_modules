@@ -15,9 +15,10 @@
             <field name="name">Stock no conform</field>
             <field name="location_id" ref="stock.stock_location_locations_virtual"/>
             <field name="usage">internal</field>
+            <field name="type">no_conform</field>
         </record>
 
-        <record id="no_conform_data" model="stock.picking.type">
+        <record id="no_conform" model="stock.picking.type">
             <field name="name">No conform</field>
             <field name="sequence_id" ref="sequence_no_conform"/>
             <field name="code">internal</field>

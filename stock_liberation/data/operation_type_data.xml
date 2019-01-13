@@ -34,6 +34,7 @@
             <field name="name">Quarantine</field>
             <field name="location_id" ref="stock.stock_location_locations_virtual"/>
             <field name="usage">internal</field>
+            <field name="type">quarantine</field>
         </record>
 
         <record id="quarantine" model="stock.picking.type">
@@ -48,13 +49,14 @@
         </record>
 
         <record id="liberation_pf_location" model="stock.location">
-            <field name="name">Liberation PF</field>
+            <field name="name">PF</field>
             <field name="location_id" ref="stock.stock_location_locations_virtual"/>
             <field name="usage">internal</field>
+            <field name="type">free</field>
         </record>
 
         <record id="liberation_pf" model="stock.picking.type">
-            <field name="name">Liberation PF</field>
+            <field name="name">PF</field>
             <field name="sequence_id" ref="sequence_liberation_pf"/>
             <field name="code">internal</field>
             <field name="return_picking_type_id"/>
@@ -66,9 +68,10 @@
         </record>
 
         <record id="liberation_mp_location" model="stock.location">
-            <field name="name">Liberation MP</field>
+            <field name="name">MP</field>
             <field name="location_id" ref="stock.stock_location_locations_virtual"/>
             <field name="usage">internal</field>
+            <field name="type">free</field>
         </record>
 
         <record id="liberation_mp" model="stock.picking.type">

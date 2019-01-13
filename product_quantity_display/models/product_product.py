@@ -40,7 +40,6 @@ class Product(models.Model):
         results = super(Product, self)._search(
             args=args,
             offset=offset,
-            limit=limit,
             order=order,
             count=count,
             access_rights_uid=access_rights_uid
@@ -56,6 +55,7 @@ class Product(models.Model):
                 product = self.env['product.product'].browse(res)[0]
                 if category_type_id == product.categ_id.type_id or product.type == 'service':
                     quantity = self.get_available_qty_in_warehouse(product.id, warehouse)
+
                     if quantity > 0 or product.type == 'service':
                         filtered_results.append(product.id)
             return filtered_results

@@ -64,17 +64,42 @@ class StockProductionLot(models.Model):
 
     def _body_mail_template(self):
         now = fields.Datetime.now()
-        lots = self.env['stock.production.lot'].search([('life_date', '<', now)])
-        template_body = "{3}<br>" \
-                        "{4} <br>" \
-                        "<b>Lots : {0} , {1} : {2} <br></b> {5}<br> " \
-                        "<b><i>{6}</i></b>".format(', '.join(lots.mapped("name")),
-                                                   _("Product"),
-                                                   ', '.join(lots.mapped("product_id.name")),
-                                                   _('Dear user,'),
-                                                   _('We would like to inform you that the'
-                                                     ' following lots have expired'),
-                                                   _('Cordially.'),
-                                                   _('Osis Team')
-                                                   )
-        return template_body
+        expired_lots = self.env['stock.production.lot'].search([('life_date', '<', now)])
+        alert_expiry_lots = self.env['stock.production.lot'].search([('alert_date', '<=', now)])
+        if expired_lots:
+            template_body = "{0}<br>" \
+                            "{1} <br>" \
+                            "<b>Lots : {2} , {3} : {4} <br>" \
+                            "</b> {5}<br> " \
+                            "<b><i>{6}</i></b>".format(_('Dear user,'),
+                                                       _('We would like to inform you that the'
+                                                         ' following lots have expired'),
+                                                       ', '.join(expired_lots.mapped("name")),
+                                                       _("Product"),
+                                                       ', '.join(expired_lots.mapped("product_id.name")),
+
+                                                       _('Cordially.'),
+                                                       _('Osis Team')
+                                                       )
+            return template_body
+
+        elif alert_expiry_lots and expired_lots:
+            template_body2 = "{0}<br>" \
+                             "{1} <br>" \
+                             "<b>Lots : {2} , {3} : {4} <br>" \
+                             "{5}" \
+                             "Lots: {6} Products: {7}" \
+                             "</b>{8}<br> " \
+                             "<b><i>{9}</i></b>".format(_('Dear user,'),
+                                                        _('We would like to inform you that: <br/>'
+                                                          '-the following lots have expired'),
+                                                        ', '.join(expired_lots.mapped("name")),
+                                                        _("Product"),
+                                                        ', '.join(expired_lots.mapped("product_id.name")),
+                                                        _("And that the following lots will expire soon:"),
+                                                        ', '.join(alert_expiry_lots.mapped("name")),
+                                                        ', '.join(alert_expiry_lots.mapped("product_id.name")),
+                                                        _('Cordially.'),
+                                                        _('Osis Team')
+                                                        )
+            return template_body2

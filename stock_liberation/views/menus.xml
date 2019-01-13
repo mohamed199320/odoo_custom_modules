@@ -4,7 +4,7 @@
         <menuitem
                 name="Liberation Lot"
                 id="liberation_lot_menu"
-                parent="product_quality.quality_menu_root"
+                parent="stock_blockage.operation_menu"
                 sequence="2"
         />
 
