@@ -2,17 +2,17 @@
 <odoo>
     <data noupdate="1">
         <record id="sequence_stock_blocked" model="ir.sequence">
-            <field name="name">Stock blocked</field>
+            <field name="name">Stock Lock</field>
             <field name="code">stock.picking.type</field>
-            <field name="prefix">BLOCK/</field>
+            <field name="prefix">LOCK/</field>
             <field name="padding">5</field>
             <field name="number_next">1</field>
             <field name="number_increment">1</field>
         </record>
         <record id="sequence_stock_blocked_liberation" model="ir.sequence">
-            <field name="name">Stock blocked liberation</field>
+            <field name="name">Stock Unlock</field>
             <field name="code">stock.picking.type</field>
-            <field name="prefix">SBL/</field>
+            <field name="prefix">UNLOCK/</field>
             <field name="padding">5</field>
             <field name="number_next">1</field>
             <field name="number_increment">1</field>
@@ -21,13 +21,13 @@
 
     <data>
          <record id="stock_blocked_location" model="stock.location">
-            <field name="name">Stock blocked</field>
+            <field name="name">Stock Locked</field>
             <field name="location_id" ref="stock.stock_location_locations_virtual"/>
             <field name="usage">internal</field>
             <field name="type">no_conform</field>
         </record>
         <record id="blocked_stock_liberation" model="stock.picking.type">
-            <field name="name">blocked stock liberation</field>
+            <field name="name">Stock Unlock</field>
             <field name="sequence_id" ref="sequence_stock_blocked_liberation"/>
             <field name="code">internal</field>
             <field name="use_create_lots" eval="False"/>
@@ -38,7 +38,7 @@
 
         </record>
         <record id="blocked_stock" model="stock.picking.type">
-            <field name="name">Stock blockage</field>
+            <field name="name">Stock Lock</field>
             <field name="sequence_id" ref="sequence_stock_blocked"/>
             <field name="code">internal</field>
             <field name="return_picking_type_id" ref="blocked_stock_liberation"/>

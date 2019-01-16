@@ -1,28 +1,24 @@
-from odoo import fields, api, _, models
+from odoo import fields, api, models
 
 
 class StockPicking(models.Model):
     _inherit = 'stock.picking'
-
-    location_id = fields.Many2one(
-        'stock.location', "Source Location",
-        default=lambda self: self.env['stock.picking.type'].browse(self._context.get('default_picking_type_id')).default_location_src_id,
-        readonly=True, required=True,
-        states={'draft': [('readonly', False)]})
-
-    def get_default_picking_type(self):
-        if self._context.get("blocked"):
-            return self.env.ref("stock_blockage.blocked_stock")
-        if self._context.get("block_release"):
-            return self.env.ref("stock_blockage.blocked_stock_liberation")
 
     picking_type_id = fields.Many2one(
         'stock.picking.type', 'Operation Type',
         required=True,
         readonly=True,
         states={'draft': [('readonly', False)]},
-        default=get_default_picking_type
     )
+    picking_type_id_ref = fields.Char(
+        'Picking type ref',
+        readonly=True
+    )
+
+    @api.onchange('picking_type_id_ref')
+    def on_picking_type_id_ref_change(self):
+        if self.picking_type_id_ref:
+            self.picking_type_id = self.env.ref(self.picking_type_id_ref)
 
     @api.onchange('picking_type_id', 'partner_id')
     def onchange_picking_type(self):

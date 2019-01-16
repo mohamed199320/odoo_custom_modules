@@ -11,7 +11,7 @@
     'depends': [
         'stock',
         'product_quality',
-        'report_xls'
+        'report_xls',
     ],
 
     'data': [

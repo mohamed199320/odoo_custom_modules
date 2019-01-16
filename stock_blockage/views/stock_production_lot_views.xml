@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="view_production_lot_form_inherit">
+            <field name="model">stock.production.lot</field>
+            <field name="inherit_id" ref="stock.view_production_lot_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//sheet" position="before">
+                    <header>
+                        <field name="id" invisible="1"/>
+                        <button name="action_lock" string="Lock"
+                                class="oe_highlight" type="object"
+                                attrs="{'invisible': ['|', ('available_quantity', '&lt;', 0), '|', ('available_quantity', '=', 0), ('id', '=', False)]}"
+                                groups="product_lot_pharm.quality_assurance_user"
+                                context="{'lot_view_id': 'stock.view_production_lot_form'}"
+                        />
+                        <button name="action_unlock" string="Unlock"
+                                class="oe_highlight" type="object"
+                                attrs="{'invisible': ['|', ('blocked_quantity', '&lt;', 0), '|', ('blocked_quantity', '=', 0), ('id', '=', False)]}"
+                                groups="product_lot_pharm.quality_assurance_user"
+                                context="{'lot_view_id': 'stock.view_production_lot_form'}"
+                        />
+                    </header>
+                </xpath>
+                <field name="ref" position="before">
+                    <label for="blocked_quantity"/>
+                    <div class="o_row">
+                        <field name="blocked_quantity"/>
+                        <field name="product_uom_id" readonly="1" groups="uom.group_uom"/>
+                    </div>
+                    <label for="available_quantity"/>
+                    <div class="o_row">
+                        <field name="available_quantity"/>
+                        <field name="product_uom_id" readonly="1" groups="uom.group_uom"/>
+                    </div>
+                </field>
+            </field>
+        </record>
+        <record model="ir.ui.view" id="view_production_lot_form_simple_inherit">
+            <field name="model">stock.production.lot</field>
+            <field name="inherit_id" ref="stock.view_production_lot_form_simple"/>
+            <field name="arch" type="xml">
+                <xpath expr="//sheet" position="before">
+                    <header>
+                        <field name="id" invisible="1"/>
+                        <field name="available_quantity" invisible="1"/>
+                        <field name="blocked_quantity" invisible="1"/>
+                        <button name="action_lock" string="Lock"
+                                class="oe_highlight" type="object"
+                                attrs="{'invisible': ['|', ('available_quantity', '&lt;', 0), '|', ('available_quantity', '=', 0), ('id', '=', False)]}"
+                                groups="product_lot_pharm.quality_assurance_user"
+                                context="{'lot_view_id': 'stock.view_production_lot_form_simple'}"
+                        />
+                        <button name="action_unlock" string="Unlock"
+                                class="oe_highlight" type="object"
+                                attrs="{'invisible': ['|', ('blocked_quantity', '&lt;', 0), '|', ('blocked_quantity', '=', 0), ('id', '=', False)]}"
+                                groups="product_lot_pharm.quality_assurance_user"
+                                context="{'lot_view_id': 'stock.view_production_lot_form_simple'}"
+                        />
+                    </header>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

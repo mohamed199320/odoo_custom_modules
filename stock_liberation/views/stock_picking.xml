@@ -23,6 +23,10 @@
                         'readonly': [('is_liberation_operation', '=', True)]}
                     </attribute>
                 </field>
+                 <xpath expr="//notebook/page[2]/field[@name='move_ids_without_package']/tree/field[@name='product_id']"
+                       position="attributes">
+                    <attribute name="context">{'searched_location': location_id}</attribute>
+                </xpath>
             </field>
         </record>
         <record id="action_liberation_pf" model="ir.actions.act_window">
