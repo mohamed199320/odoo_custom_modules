@@ -170,8 +170,8 @@ class SalePrevisionWizard(models.TransientModel):
 
     def create_workbook(self):
         data = self.get_report_data()
-        warehouse_ids = self.env['stock.warehouse'].browse(data['warehouse_ids'])
-        location_ids = self.env['stock.location'].browse(data['location_ids']),
+        warehouse_ids = self.env['stock.warehouse'].search([('id', 'in', data['warehouse_ids'])])
+        location_ids = self.env['stock.location'].search([('id', 'in', data['location_ids'])])
         workbook = xlwt.Workbook()
         xlwt.add_palette_colour("teal", 0x21)
         workbook.set_colour_RGB(0x21, 0, 128, 128)

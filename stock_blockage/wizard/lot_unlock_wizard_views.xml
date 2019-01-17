@@ -1,0 +1,30 @@
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="lot_unlock_wizard_form_view">
+            <field name="name">Lot Unlock</field>
+            <field name="model">lot.unlock.wizard</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <group string="Lot">
+                                <field name="lot_id" readonly="1"/>
+                                <field name="product_id"/>
+                                <field name="locked_quantity" readonly="1"/>
+                            </group>
+                            <group string="Unlock">
+                                <field name="location_id"/>
+                                <field name="quantity"/>
+                            </group>
+                        </group>
+                        <footer>
+                            <button name="action_unlock" string="Unlock" type="object" class="oe_highlight"/>
+                            or
+                            <button string="Cancel" class="oe_link" special="cancel"/>
+                        </footer>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

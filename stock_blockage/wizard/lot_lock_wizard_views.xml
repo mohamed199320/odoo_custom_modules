@@ -1,0 +1,44 @@
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="lot_lock_wizard_form_view">
+            <field name="name">Lot blockage</field>
+            <field name="model">lot.lock.wizard</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <group string="Lot">
+                                <field name="lot_id" readonly="1"/>
+                                <field name="product_id"/>
+                                <field name="description" placeholder="Please write here why do want to lock this LOT"/>
+                                <field name="available_quantity" readonly="1"/>
+                            </group>
+                            <group string="Lock">
+                                <field name="blockage_type" widget="radio" options="{'horizontal': True}"/>
+                                <field name="location_id"
+                                       attrs="{'invisible': [('blockage_type', '=', 'total')],'required': [('blockage_type', '=', 'partial')]}"/>
+                                <field name="warehouse_id"
+                                       attrs="{'required': [('blockage_type', '=', 'total')], 'invisible': [('blockage_type', '!=', 'total')]}"/>
+                                <field name="quantity"
+                                       attrs="{'invisible': [('blockage_type', '=', 'total')],'required': [('blockage_type', '=', 'partial')]}"/>
+                            </group>
+                        </group>
+                        <group string="Reserved quantities (By others operations)">
+                            <field name="reserved_line_ids" nolabel="1">
+                                <tree create="0">
+                                    <field name="name" string="Origin"/>
+                                    <field name="quantity"/>
+                                </tree>
+                            </field>
+                        </group>
+                        <footer>
+                            <button name="action_lock" string="Lock" type="object" class="oe_highlight"/>
+                            or
+                            <button string="Cancel" class="oe_link" special="cancel"/>
+                        </footer>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

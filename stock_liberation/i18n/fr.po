@@ -105,7 +105,7 @@ msgstr "Dernière mise à jour le"
 #. module: stock_liberation
 #: model:ir.ui.menu,name:stock_liberation.liberation_pf_report_menu
 msgid "Lib PF report"
-msgstr "Raport de libération PF"
+msgstr "Rapport de libération PF"
 
 #. module: stock_liberation
 #: model:ir.ui.menu,name:stock_liberation.liberation_lot_menu
@@ -204,6 +204,11 @@ msgstr "list des produits finis"
 
 #. module: stock_liberation
 #: model:stock.picking.type,name:stock_liberation.quarantine
+msgid "Quarantine"
+msgstr "Quarantaine"
+
+#. module: stock_liberation
+#: model:stock.location,name:stock_liberation.quarantine_location
 msgid "Quarantine"
 msgstr "Quarantaine"
 

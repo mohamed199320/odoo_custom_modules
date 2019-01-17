@@ -108,18 +108,19 @@ class Production(models.Model):
             for move in production.move_raw_ids:
                 qty = move.product_uom_qty - move.reserved_availability
                 if qty > 0 and not any(
-                        move.product_id == m.product_id for m in
-                        production.transfer_asked_ids.mapped('move_ids_without_package')):
+                                move.product_id == m.product_id for m in
+                                production.transfer_asked_ids.mapped('move_ids_without_package')):
                     move_id = move_object.create({
                         'name': '/',
+                        'state': 'waiting',
                         'company_id': self.env.user.company_id.id,
                         'product_id': move.product_id.id,
                         'product_uom_qty': qty,
                         'product_uom': move.product_id.uom_id.id,
                         'date': fields.datetime.now(),
                         'date_expected': production.date_planned_start,
-                        'location_dest_id': production.bom_id.transfer_type_id.default_location_src_id.id,
-                        'location_id': production.bom_id.transfer_type_id.default_location_dest_id.id,
+                        'location_dest_id': production.bom_id.transfer_type_id.default_location_dest_id.id,
+                        'location_id': production.bom_id.transfer_type_id.default_location_src_id.id,
                     })
                     move_ids.append(move_id)
             if move_ids:
@@ -131,12 +132,13 @@ class Production(models.Model):
                     'mrp_production_id': production.id,
                     'origin': production.name
                 })
-                picking_id.action_confirm()
-                picking_id.action_assign()
-                picking_ids.append(picking_id.id)
 
                 for move in move_ids:
                     move.picking_id = picking_id
+
+                picking_id.action_confirm()
+                picking_id.action_assign()
+                picking_ids.append(picking_id.id)
 
     @api.onchange('lot_life_date')
     def on_lot_life_date(self):

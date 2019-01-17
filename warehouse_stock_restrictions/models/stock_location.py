@@ -18,5 +18,4 @@ class PickingType(models.Model):
             limit=limit,
             order=order,
             count=count,
-            access_rights_uid=access_rights_uid
         )
