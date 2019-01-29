@@ -14,9 +14,14 @@ class LotUnlockWizard(models.TransientModel):
     location_id = fields.Many2one(
         'stock.location',
         'Destination Location',
-        required=True, domain=lambda self: [('id', 'in', [self.env.ref("stock_liberation.liberation_pf_location").id,
-                                                          self.env.ref("stock_liberation.liberation_mp_location").id])]
+        required=True
     )
+    # location_id = fields.Many2one(
+    #     'stock.location',
+    #     'Destination Location',
+    #     required=True, domain=lambda self: [('id', 'in', [self.env.ref("stock_liberation.liberation_pf_location").id,
+    #                                                       self.env.ref("stock_liberation.liberation_mp_location").id])]
+    # )
     product_id = fields.Many2one(
         'product.product',
         'Product',
