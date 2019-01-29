@@ -16,5 +16,6 @@
 
     'data': [
         'security/ir.model.access.csv',
+        'views/quant_views.xml',
     ],
 }
