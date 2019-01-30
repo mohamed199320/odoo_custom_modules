@@ -9,3 +9,5 @@ manager_access_mrp_need_wizard_line,mrp.need.wizard.line,mrp_plan_wizard.model_m
 manager_access_mrp_production_plan_wizard_line,mrp.production.plan.wizard.line,mrp_plan_wizard.model_mrp_production_plan_wizard_line,mrp_plan_wizard.mrp_planning_manager,1,1,1,1
 manager_access_mrp_plan_wizard,mrp.plan.wizard,mrp_plan_wizard.model_mrp_plan_wizard,mrp_plan_wizard.mrp_planning_manager,1,1,1,1
 
+user_access_fiscal_year,account.fiscal.year,account.model_account_fiscal_year,mrp_plan_wizard.mrp_planning_user,1,0,0,0
+manager_access_fiscal_year,account.fiscal.year,account.model_account_fiscal_year,mrp_plan_wizard.mrp_planning_manager,1,0,0,0
