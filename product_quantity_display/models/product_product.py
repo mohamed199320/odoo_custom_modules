@@ -18,13 +18,17 @@ class Product(models.Model):
     @api.multi
     def name_get(self):
         context = self.env.context
+        stock_quant = self.env['stock.quant']
         if self._context.get('display_qty_on_name'):
             results = []
             for product in self:
                 warehouse = self.env['stock.warehouse'].browse(context.get('warehouse_id'))
                 if warehouse:
                     warehouse = warehouse[0]
-                available_qty = self.get_available_qty_in_warehouse(product.id, warehouse)
+                available_qty = stock_quant._get_available_quantity(
+                    product_id=product,
+                    location_id=warehouse.view_location_id
+                )
                 name = '%s | %s %s' % (
                     product.display_name,
                     # '{:,}'.format(available_qty).replace(',', ' '),
@@ -51,10 +55,15 @@ class Product(models.Model):
             if warehouse:
                 warehouse = warehouse[0]
             category_type_id = self.env.ref('product_pharm.product_category_type_pf')
+            stock_quant = self.env['stock.quant']
             for res in results:
                 product = self.env['product.product'].browse(res)[0]
+
                 if category_type_id == product.categ_id.type_id or product.type == 'service':
-                    quantity = self.get_available_qty_in_warehouse(product.id, warehouse)
+                    quantity = stock_quant._get_available_quantity(
+                        product_id=product,
+                        location_id=warehouse.view_location_id
+                    )
 
                     if quantity > 0 or product.type == 'service':
                         filtered_results.append(product.id)
