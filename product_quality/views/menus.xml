@@ -51,5 +51,53 @@
                   name="Best before expiry stock"
                   parent="quant_menu_root"
                   sequence="5"/>
+
+
+        <menuitem
+                name="Basic data"
+                id="basic_data_menu_root"
+                parent="quality_menu_root"
+                sequence="3"
+        />
+        <menuitem
+                name="Article"
+                id="article_menu"
+                parent="basic_data_menu_root"
+                sequence="1"
+        />
+        <menuitem
+                name="All article"
+                    id="all_article_menu"
+                parent="article_menu"
+                action="action_all_article"
+                sequence="1"
+        />
+        <menuitem
+                name="Deactivated article"
+                id="deactivated_article_menu"
+                parent="article_menu"
+                action="action_deactivated_article"
+                sequence="2"
+        />
+        <menuitem
+                name="Nomenclature"
+                id="nomenclature_menu"
+                parent="basic_data_menu_root"
+                sequence="3"
+        />
+        <menuitem
+                name="All nomenclature"
+                id="all_nomenclature_menu"
+                parent="nomenclature_menu"
+                action="action_all_nomenclature"
+                sequence="1"
+        />
+        <menuitem
+                name="Deactivated nomenclature"
+                id="deactivated_nomenclature_menu"
+                parent="nomenclature_menu"
+                action="action_deactivated_nomenclature"
+                sequence="2"
+        />
     </data>
 </odoo>

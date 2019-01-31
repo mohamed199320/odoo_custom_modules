@@ -37,5 +37,12 @@
                 action="liberation_pf_wizard_action"
                 sequence="3"
         />
+         <menuitem
+                name="Quarantine stock"
+                id="quarantine_stock_menu"
+                parent="product_quality.quant_menu_root"
+                action="action_quarantine_stock"
+                sequence="1"
+        />
     </data>
 </odoo>

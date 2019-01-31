@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 12.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2018-12-23 16:22+0000\n"
-"PO-Revision-Date: 2018-12-23 16:22+0000\n"
+"POT-Creation-Date: 2019-01-31 18:38+0000\n"
+"PO-Revision-Date: 2019-01-31 18:38+0000\n"
 "Last-Translator: <>\n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -47,14 +47,39 @@ msgid "Alert expiry stock"
 msgstr "Stock en alerte d'expiration"
 
 #. module: product_quality
+#: model:ir.ui.menu,name:product_quality.configuration_user_menu
 #: model_terms:ir.ui.view,arch_db:product_quality.stock_alert_configuration_id
 msgid "Alerted users"
 msgstr "Utilisateurs avertis"
 
 #. module: product_quality
+#: model:ir.actions.act_window,name:product_quality.action_all_article
+#: model:ir.ui.menu,name:product_quality.all_article_menu
+msgid "All article"
+msgstr "Tous les articles"
+
+#. module: product_quality
+#: model:ir.actions.act_window,name:product_quality.action_all_nomenclature
+#: model:ir.ui.menu,name:product_quality.all_nomenclature_menu
+msgid "All nomenclature"
+msgstr "Toutes les nomenclatures"
+
+#. module: product_quality
+#: code:addons/product_quality/models/stock_production_lot.py:99
+#, python-format
+msgid "And that the following lots will expire soon:"
+msgstr "Et que les lots suivants vont bientôt expirer:"
+
+#. module: product_quality
+#: model:ir.ui.menu,name:product_quality.article_menu
 #: model_terms:ir.ui.view,arch_db:product_quality.view_stock_quant_search_ext
 msgid "Article"
-msgstr "Article"
+msgstr ""
+
+#. module: product_quality
+#: model:ir.ui.menu,name:product_quality.basic_data_menu_root
+msgid "Basic data"
+msgstr "Données de base"
 
 #. module: product_quality
 #: model:ir.actions.act_window,name:product_quality.action_production_best_before_expiry_stock
@@ -67,6 +92,11 @@ msgid "Best before expiry stock"
 msgstr "Meilleur avant la date d'expiration"
 
 #. module: product_quality
+#: model:ir.model,name:product_quality.model_mrp_bom
+msgid "Bill of Material"
+msgstr "Nomenclature"
+
+#. module: product_quality
 #: model_terms:ir.ui.view,arch_db:product_quality.view_stock_quant_search_ext
 msgid "Category"
 msgstr "Catégorie"
@@ -74,10 +104,11 @@ msgstr "Catégorie"
 #. module: product_quality
 #: model:ir.ui.menu,name:product_quality.configuration_quality_menu
 msgid "Configuration"
-msgstr "Configuration"
+msgstr ""
 
 #. module: product_quality
-#: code:addons/product_quality/models/stock_production_lot.py:77
+#: code:addons/product_quality/models/stock_production_lot.py:81
+#: code:addons/product_quality/models/stock_production_lot.py:102
 #, python-format
 msgid "Cordially."
 msgstr "Cordialement"
@@ -93,17 +124,30 @@ msgid "Created on"
 msgstr "Créé le"
 
 #. module: product_quality
-#: model_terms:ir.ui.view,arch_db:product_quality.view_stock_quant_search_ext
-msgid "DCI"
-msgstr "DCI"
+#: model:ir.model.fields,field_description:product_quality.field_stock_quant__dci_id
+msgid "D.C.I"
+msgstr ""
 
 #. module: product_quality
-#: model:ir.model.fields,field_description:product_quality.field_stock_quant__dci_id
-msgid "Dci"
-msgstr "Dci"
+#: model_terms:ir.ui.view,arch_db:product_quality.view_stock_quant_search_ext
+msgid "DCI"
+msgstr ""
+
+#. module: product_quality
+#: model:ir.actions.act_window,name:product_quality.action_deactivated_article
+#: model:ir.ui.menu,name:product_quality.deactivated_article_menu
+msgid "Deactivated article"
+msgstr "Articles désactivés"
+
+#. module: product_quality
+#: model:ir.actions.act_window,name:product_quality.action_deactivated_nomenclature
+#: model:ir.ui.menu,name:product_quality.deactivated_nomenclature_menu
+msgid "Deactivated nomenclature"
+msgstr "Nomenclatures désactivées"
 
 #. module: product_quality
 #: code:addons/product_quality/models/stock_production_lot.py:74
+#: code:addons/product_quality/models/stock_production_lot.py:93
 #, python-format
 msgid "Dear user,"
 msgstr "Cher utilisateur,"
@@ -162,11 +206,6 @@ msgid "Last Updated on"
 msgstr "Dernière mise à jour le"
 
 #. module: product_quality
-#: model:ir.model.fields,field_description:product_quality.field_stock_quant__usage
-msgid "Location Type"
-msgstr "Type d'emplacement"
-
-#. module: product_quality
 #: model:ir.model,name:product_quality.model_stock_production_lot
 msgid "Lot/Serial"
 msgstr "Lot/N° série"
@@ -175,6 +214,11 @@ msgstr "Lot/N° série"
 #: model:ir.model.fields,field_description:product_quality.field_alerted_user__name
 msgid "Name"
 msgstr "Nom"
+
+#. module: product_quality
+#: model:ir.ui.menu,name:product_quality.nomenclature_menu
+msgid "Nomenclature"
+msgstr "Nomenclature"
 
 #. module: product_quality
 #: selection:stock.production.lot,expiry_state:0
@@ -189,13 +233,15 @@ msgid "Normal stock"
 msgstr ""
 
 #. module: product_quality
-#: code:addons/product_quality/models/stock_production_lot.py:78
+#: code:addons/product_quality/models/stock_production_lot.py:82
+#: code:addons/product_quality/models/stock_production_lot.py:103
 #, python-format
 msgid "Osis Team"
 msgstr "Équipe Osis"
 
 #. module: product_quality
-#: code:addons/product_quality/models/stock_production_lot.py:72
+#: code:addons/product_quality/models/stock_production_lot.py:78
+#: code:addons/product_quality/models/stock_production_lot.py:97
 #, python-format
 msgid "Product"
 msgstr "Produit"
@@ -221,12 +267,18 @@ msgid "Quants"
 msgstr ""
 
 #. module: product_quality
+#: model:ir.actions.act_window,name:product_quality.action_quarantine_stock
+#: model:ir.ui.menu,name:product_quality.quarantine_stock_menu
+msgid "Quarantine stock"
+msgstr "Stock en quarantaine"
+
+#. module: product_quality
 #: model:ir.model.fields,help:product_quality.field_stock_quant__categ_id
 msgid "Select category for the current product"
 msgstr "Sélectionnez la catégorie de l'article actuel"
 
 #. module: product_quality
-#: model:ir.ui.menu,name:product_quality.lot_menu_root
+#: model:ir.ui.menu,name:product_quality.quant_menu_root
 msgid "Stock"
 msgstr ""
 
@@ -248,6 +300,16 @@ msgid "To remove"
 msgstr "à enlever"
 
 #. module: product_quality
+#: model:ir.model.fields,field_description:product_quality.field_stock_quant__type
+msgid "Type"
+msgstr ""
+
+#. module: product_quality
+#: model:ir.model.fields,field_description:product_quality.field_stock_quant__usage
+msgid "Usage"
+msgstr ""
+
+#. module: product_quality
 #: model:ir.model.fields,field_description:product_quality.field_alerted_user__users_ids
 msgid "Users"
 msgstr "Utilisateurs"
@@ -259,11 +321,17 @@ msgid "We would like to inform you that the following lots have expired"
 msgstr "Nous tenons à vous informer que les lots suivants ont expiré"
 
 #. module: product_quality
+#: code:addons/product_quality/models/stock_production_lot.py:94
+#, python-format
+msgid "We would like to inform you that: <br/>-the following lots have expired"
+msgstr "Nous tenons à vous informer que <br/> - les lots suivants ont expiré"
+
+#. module: product_quality
 #: model:ir.actions.server,name:product_quality.ir_cron_scheduler_mail_alert_ir_actions_server
 #: model:ir.cron,cron_name:product_quality.ir_cron_scheduler_mail_alert
 #: model:ir.cron,name:product_quality.ir_cron_scheduler_mail_alert
 msgid "alert mail scheduler"
-msgstr ""
+msgstr "planificateur d'alerte mail"
 
 #. module: product_quality
 #: model:ir.model,name:product_quality.model_alerted_user
