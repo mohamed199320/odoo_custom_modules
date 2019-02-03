@@ -116,7 +116,8 @@
                                     <span t-field="move.product_id.packing"/>
                                 </td>
                                 <td>
-                                    <span t-esc="'%s C %s U' % (move_line.qty_done // move.product_id.packing, move_line.qty_done % move.product_id.packing)"/>
+                                    <t t-set="packing" t-value="move.product_id.packing if move.product_id.packing != 0 else 1"/>
+                                    <span t-esc="'%s C %s U' % (move_line.qty_done // packing, move_line.qty_done % packing)"/>
                                 </td>
                             </tr>
                         </t>
