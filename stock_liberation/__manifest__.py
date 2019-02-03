@@ -19,6 +19,7 @@
         'views/stock_picking_type.xml',
         'views/stock_picking.xml',
         'views/stock_quant_views.xml',
+        'views/stock_move_operation_views.xml',
         'wizard/liberation_pf_wizard_views.xml',
         'views/menus.xml',
     ],
