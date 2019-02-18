@@ -45,7 +45,7 @@
                         <tree editable="bottom">
                             <field name="location_id"/>
                             <field name="location_dest_id"/>
-                            <field name="lot_id" context="{'location_id': location_id,'mrp': True}"/>
+                            <field name="lot_id" context="{'production_location_id': location_id,'mrp': True}"/>
                             <field name="product_uom_qty"/>
                         </tree>
                     </field>
