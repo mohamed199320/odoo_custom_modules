@@ -43,6 +43,7 @@
                                 <field name="date_from"/>
                                 <field name="date_to"/>
                                 <field name="display_only_summary"/>
+                                <field name="dangerous_only"/>
                             </group>
                         </group>
                         <group string="Select categories">

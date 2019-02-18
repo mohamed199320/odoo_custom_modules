@@ -1,10 +1,11 @@
 # -*- coding: utf-8 -*-
 
-from odoo import models, fields, api, _
+from odoo import models, fields
 
 
 class AuditLog(models.Model):
     _name = 'audit.log'
+    _rec_name = 'record_model'
 
     user_id = fields.Many2one(
         'res.users', string='User'

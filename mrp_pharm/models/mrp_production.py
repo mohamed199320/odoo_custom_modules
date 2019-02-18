@@ -2,7 +2,7 @@
 
 from odoo import models, fields, api, _
 from odoo.addons import decimal_precision as dp
-from odoo.exceptions import ValidationError
+from odoo.tools.float_utils import float_is_zero
 
 
 class Production(models.Model):
@@ -32,8 +32,17 @@ class Production(models.Model):
         store=True,
         readonly=True
     )
+    lot_name = fields.Char('Produced Lot')
     lot_life_date = fields.Datetime(
         'Life date',
+    )
+    real_produced_qty = fields.Float(
+        'Produced quantity',
+        digits=dp.get_precision('Product Unit of Measure'),
+        default=1.0,
+        readonly=False,
+        track_visibility='onchange',
+        states={'done': [('readonly', True)]}
     )
     lot_production_date = fields.Datetime(
         'Production date',
@@ -51,6 +60,10 @@ class Production(models.Model):
         'Need transfer',
         compute="compute_need_transfer"
     )
+
+    @api.onchange('product_qty')
+    def on_product_qty_change(self):
+        self.real_produced_qty = self.product_qty
 
     @api.depends('transfer_asked_ids')
     def compute_asked_transfers(self):
@@ -70,30 +83,20 @@ class Production(models.Model):
 
     @api.multi
     def action_assign(self):
-        move_line_object = self.env['stock.move.line']
         for production in self:
             for move in production.move_raw_ids.filtered(lambda m: m.state not in ('assigned', 'done', 'cancel')):
-                product_uom_qty = move.product_uom_qty
-                if move.manual_selected_lot_ids:
-                    for lot in move.manual_selected_lot_ids:
-                        move_line_object.create({
-                            'date': fields.datetime.now(),
-                            'move_id': move.id,
-                            'lot_id': lot.id,
-                            'product_id': move.product_id.id,
-                            'location_dest_id': production.picking_type_id.default_location_dest_id.id,
-                            'location_id': production.picking_type_id.default_location_src_id.id,
-                            'production_id': move.raw_material_production_id.id,
-                            'workorder_id': move.workorder_id.id,
-                            'product_uom_id': move.product_uom.id,
-                            'product_uom_qty': product_uom_qty if lot.product_qty > product_uom_qty else lot.product_qty,
-                        })
-                        product_uom_qty -= lot.product_qty
-                        if product_uom_qty <= 0:
-                            move.state = 'assigned'
-                            break
-                    if 0 < product_uom_qty < move.product_uom_qty:
-                        move.state = 'partially_available'
+                if move.manual_move_line_ids:
+                    move.state = 'assigned'
+                    for line in move.manual_move_line_ids:
+                        taken_quantity = line.product_uom_qty
+                        if not float_is_zero(taken_quantity, precision_rounding=self.product_id.uom_id.rounding):
+                            self.env['stock.quant']._update_reserved_quantity(
+                                move.product_id,
+                                line.location_id,
+                                taken_quantity,
+                                lot_id=line.lot_id,
+                                strict=True
+                            )
                 else:
                     move._action_assign()
         return True
@@ -108,8 +111,8 @@ class Production(models.Model):
             for move in production.move_raw_ids:
                 qty = move.product_uom_qty - move.reserved_availability
                 if qty > 0 and not any(
-                                move.product_id == m.product_id for m in
-                                production.transfer_asked_ids.mapped('move_ids_without_package')):
+                        move.product_id == m.product_id for m in
+                        production.transfer_asked_ids.mapped('move_ids_without_package')):
                     move_id = move_object.create({
                         'name': '/',
                         'state': 'waiting',
@@ -166,17 +169,14 @@ class Production(models.Model):
     def create(self, vals_list):
         product_id = self.env['product.product'].browse(vals_list['product_id'])
         if product_id.tracking == 'lot':
-            sequence_id = product_id.produced_lot_sequence_id or product_id.categ_id.produced_lot_sequence_id
-            if not sequence_id:
-                raise ValidationError(
-                    _('You must setup the produced lot sequence on the product (%s) form.') % product_id.name
-                )
-            lot_id = self.env['stock.production.lot'].create({
-                'name': sequence_id.next_by_id(),
-                'product_id': product_id.id,
-                'life_date': vals_list.get('lot_life_date')
-            })
-            vals_list['lot_id'] = lot_id.id
+            lot_name = vals_list.get('lot_life_date')
+            if lot_name:
+                lot_id = self.env['stock.production.lot'].create({
+                    'name': vals_list.get('lot_name'),
+                    'product_id': product_id.id,
+                    'life_date': lot_name
+                })
+                vals_list['lot_id'] = lot_id.id
         return super(Production, self).create(vals_list)
 
     @api.multi
@@ -187,3 +187,12 @@ class Production(models.Model):
                 'final_lot_id': self.lot_id.id
             })
         return workorders
+
+    @api.multi
+    def post_inventory(self):
+        for order in self:
+            moves_to_finish = order.move_finished_ids.filtered(lambda x: x.state not in ('done', 'cancel'))
+            moves_to_finish.mapped('move_line_ids').filtered(lambda line: line.lot_id == order.lot_id).update({
+                'qty_done': order.real_produced_qty
+            })
+        return super(Production, self).post_inventory()

@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 
 from datetime import datetime, date
+
 from dateutil.relativedelta import *
 
 from odoo import models, fields, api
@@ -15,6 +16,7 @@ class StockValuationAbstract(models.TransientModel):
     date_from = fields.Date("From Date", required=True, default=date.today().replace(day=1))
     date_to = fields.Date("To Date", required=True, default=date.today().replace(day=1) + relativedelta(day=31))
     display_only_summary = fields.Boolean("Display Only Summary?")
+    dangerous_only = fields.Boolean("Display Only dangerous?")
 
     category_ids = fields.Many2many("product.category", string="Categories")
 
@@ -71,9 +73,12 @@ class StockValuationAbstract(models.TransientModel):
             move_domain.append('|')
             move_domain.append(('location_id', 'in', location_ids))
             move_domain.append(('location_dest_id', 'in', location_ids))
-        product_ids = self.env['product.product'] \
-            .search([('type', '!=', 'service'), ('categ_id', 'in', self.category_ids.ids)] if self.category_ids else [
-            ('type', '!=', 'service')])
+        product_domain = [('type', '!=', 'service'),
+                          ('categ_id', 'in', self.category_ids.ids)] if self.category_ids \
+            else [('type', '!=', 'service')]
+        if self.dangerous_only:
+            product_domain.append(('is_dangerous', '=', True))
+        product_ids = self.env['product.product'].search(product_domain)
         lines = []
         stock_move_ids = self.env['stock.move'].search(move_domain)
         for product in product_ids:

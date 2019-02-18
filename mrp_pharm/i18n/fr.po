@@ -47,8 +47,8 @@ msgstr ""
 
 #. module: mrp_pharm
 #: model:ir.model.fields,field_description:mrp_pharm.field_mrp_production__lot_name
-msgid "Lot code"
-msgstr "Code du lot"
+msgid "Produced Lot"
+msgstr "Lot à produire"
 
 #. module: mrp_pharm
 #: model:ir.model,name:mrp_pharm.model_stock_production_lot

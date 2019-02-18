@@ -34,17 +34,6 @@ class ProductProduct(models.Model):
         index=True
     )
 
-    @api.model
-    def create(self, values):
-        record = super(ProductProduct, self).create(
-            values
-        )
-        if record.type_id not in ['MG', 'PR']:
-            record.update({
-                'active': False
-            })
-        return record
-
     @api.depends('attribute_value_ids', 'default_code')
     def compute_display_name(self):
         price_attribute_id = self.env.ref('prodcut_auto_variant.product_attribute_price')

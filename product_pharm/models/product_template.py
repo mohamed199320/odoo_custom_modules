@@ -107,4 +107,18 @@ class ProductTemplate(models.Model):
         record = super(ProductTemplate, self).create(
             values
         )
+        if record.type_id not in ['MG', 'PR']:
+            record.update({
+                'active': False
+            })
+            record.mapped('product_variant_id').update({
+                'active': False
+            })
         return record
+
+    def write(self, vals):
+        super(ProductTemplate, self).write(vals)
+        if vals.get('active'):
+            self.mapped('product_variant_id').update({
+                'active': True
+            })

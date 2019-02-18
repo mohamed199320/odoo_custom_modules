@@ -21,6 +21,7 @@
                 <field name="product_id" position="after">
                     <field name="ppa"/>
                     <field name="amm"/>
+                    <field name="id" invisible="1"/>
                 </field>
                 <button name="action_assign" position="after">
                     <field name="need_transfer" invisible="1"/>
@@ -30,19 +31,16 @@
                             string="Ask for transfer" type="object" class="oe_highlight"/>
                 </button>
                 <xpath expr="//notebook" position="before">
-                    <group colspan="4" col="6">
-                        <field name="lot_id"/>
+                    <group colspan="4" col="6" attrs="{'invisible': [('id', '!=', False)]}">
+                        <field name="lot_name" required="1"/>
+                        <field name="lot_production_date" required="1"/>
                         <field name="lot_life_date" attrs="{'readonly': [('state', '=', 'done')]}" required="1"/>
-                        <field name="lot_production_date" attrs="{'readonly': [('state', '=', 'done')]}" required="1"/>
                     </group>
-                </xpath>
-                <xpath expr="//field[@name='move_raw_ids']/tree/field[@name='product_uom']" position="after">
-                    <field name="manual_selected_lot_ids"
-                           widget="many2many_tags"
-                           context="{'production': True,
-                            'production_product_id': product_id,
-                            'production_location_id': location_id}"
-                    />
+                    <group colspan="4" col="6" attrs="{'invisible': [('id', '=', False)]}">
+                        <field name="lot_id"/>
+                        <field name="lot_production_date" attrs="{'readonly': [('state', '=', 'done')]}" required="1"/>
+                        <field name="lot_life_date" attrs="{'readonly': [('state', '=', 'done')]}" required="1"/>
+                    </group>
                 </xpath>
                 <xpath expr="//field[@name='move_raw_ids']/tree" position="attributes">
                     <attribute name="editable">bottom</attribute>
@@ -60,6 +58,20 @@
                 <xpath expr="//field[@name='move_raw_ids']/tree/field[@name='quantity_done']" position="attributes">
                     <attribute name="readonly">1</attribute>
                 </xpath>
+                <xpath expr="//field[@name='move_raw_ids']/tree/*[last()]" position="after">
+                    <button name="action_show_details" string="Register lots, packs, location"
+                            type="object" icon="fa-list" options='{"warn": true}'
+                            context="{'view_id': 'mrp_pharm.view_stock_move_manual_operations'}"/>
+                </xpath>
+                <field name="bom_id" position="before">
+                    <label for="real_produced_qty" attrs="{'invisible': [('state', 'not in', ['progress', 'done'])]}"/>
+                    <div class="o_row" attrs="{'invisible': [('state', 'not in', ['progress', 'done'])]}">
+                        <field name="real_produced_qty"/>
+                        <field name="product_uom_id" options="{'no_open':True,'no_create':True}"
+                               groups="uom.group_uom"/>
+                        <field name="real_produced_qty" invisible="1"/>
+                    </div>
+                </field>
             </field>
         </record>
     </data>

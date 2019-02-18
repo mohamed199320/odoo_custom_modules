@@ -24,6 +24,7 @@
         'views/stock_production_lot_views.xml',
         'views/stock_quant_views.xml',
         'views/menus.xml',
+        'views/product_template_views.xml',
         'data/mail_alert_cron.xml',
     ],
 }
