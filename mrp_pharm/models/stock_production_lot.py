@@ -9,7 +9,7 @@ class StockProductionLot(models.Model):
     @api.multi
     def name_get(self):
         context = self.env.context
-        if context.get('production'):
+        if context.get('production') or context.get('mrp'):
             results = []
             location_id = self.env['stock.location'].browse(context.get('production_location_id'))
             quant_object = self.env['stock.quant']
