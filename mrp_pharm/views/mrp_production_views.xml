@@ -63,6 +63,12 @@
                             type="object" icon="fa-list" options='{"warn": true}'
                             context="{'view_id': 'mrp_pharm.view_stock_move_manual_operations'}"/>
                 </xpath>
+                <xpath expr="//field[@name='move_raw_ids']/tree/field[@name='product_id']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+                <xpath expr="//field[@name='move_raw_ids']/tree/field[@name='product_id']" position="before">
+                    <field name="product_display_name"/>
+                </xpath>
                 <field name="bom_id" position="before">
                     <label for="real_produced_qty" attrs="{'invisible': [('state', 'not in', ['progress', 'done'])]}"/>
                     <div class="o_row" attrs="{'invisible': [('state', 'not in', ['progress', 'done'])]}">

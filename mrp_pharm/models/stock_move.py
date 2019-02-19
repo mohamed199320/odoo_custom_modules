@@ -18,6 +18,24 @@ class StockMove(models.Model):
         'move_id'
     )
 
+    product_display_name = fields.Char(
+        string='Product',
+        compute="compute_product_display_name",
+        readonly=True,
+    )
+
+    @api.depends('product_id')
+    def compute_product_display_name(self):
+        for move in self:
+            if move.product_id:
+                move.product_display_name = '%s %s %s' % (
+                    '[%s]' % move.product_id.default_code if move.product_id.default_code else '',
+                    move.product_id.name,
+                    ('(%s)' % move.product_id.attribute_value_ids[0].name) if move.product_id.attribute_value_ids else '',
+                )
+            else:
+                move.product_display_name = False
+
     @api.onchange('active_move_line_ids')
     @api.depends('active_move_line_ids')
     def compute_selected_lot_ids(self):
@@ -43,7 +61,7 @@ class StockMove(models.Model):
                 'context': dict(
                     self.env.context,
                     show_lots_m2o=self.has_tracking != 'none' and (
-                                self.picking_type_id.use_existing_lots or self.state == 'done' or self.origin_returned_move_id.id),
+                            self.picking_type_id.use_existing_lots or self.state == 'done' or self.origin_returned_move_id.id),
                     # able to create lots, whatever the value of ` use_create_lots`.
                     show_lots_text=self.has_tracking != 'none' and self.picking_type_id.use_create_lots and not self.picking_type_id.use_existing_lots and self.state != 'done' and not self.origin_returned_move_id.id,
                     show_source_location=self.location_id.child_ids and self.picking_type_id.code != 'incoming',

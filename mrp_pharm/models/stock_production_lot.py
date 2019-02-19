@@ -30,15 +30,15 @@ class StockProductionLot(models.Model):
     @api.model
     def _search(self, args, offset=0, limit=None, order=None, count=False, access_rights_uid=None):
         context = self.env.context
-        if context.get('production'):
+        if context.get('production') or context.get('mrp'):
             results = super(StockProductionLot, self)._search(args=args)
             quant_object = self.env['stock.quant']
             product_id = self.env['product.product'].browse(context.get('production_product_id'))
             location_id = self.env['stock.location'].browse(context.get('production_location_id'))
-            lot_ids = self.env['stock.production.lot'].browse(results)
+            lot_ids = self.env['stock.production.lot'].with_context({}).browse(results)
             return lot_ids.filtered(
                 lambda lot: lot.expiry_state not in ['expired', 'to_remove'] and quant_object._get_available_quantity(
-                    product_id=product_id,
+                    product_id=product_id or lot.product_id,
                     location_id=location_id,
                     lot_id=lot) > 0
             ).ids
