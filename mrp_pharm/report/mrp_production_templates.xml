@@ -8,7 +8,7 @@
         <xpath expr="//table[@t-if='o.move_raw_ids']/tbody" position="replace">
             <tbody>
                 <t t-if="o.move_raw_ids">
-                    <t t-foreach="o.move_raw_ids.filtered(lambda m: m.state not in ('assigned', 'cancel')).mapped('active_move_line_ids')"
+                    <t t-foreach="o.move_raw_ids.filtered(lambda m: m.state not in ('assigned', 'cancel')).mapped('manual_move_line_ids')"
                        t-as="move">
                         <tr>
                             <td>
