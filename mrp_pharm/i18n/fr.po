@@ -6,14 +6,20 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 12.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2018-12-25 14:52+0000\n"
-"PO-Revision-Date: 2018-12-25 14:52+0000\n"
+"POT-Creation-Date: 2019-02-19 13:33+0000\n"
+"PO-Revision-Date: 2019-02-19 13:33+0000\n"
 "Last-Translator: <>\n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
+
+#. module: mrp_pharm
+#: model:ir.model.fields,field_description:mrp_pharm.field_mrp_bom__amm
+#: model:ir.model.fields,field_description:mrp_pharm.field_mrp_production__amm
+msgid "A.M.M"
+msgstr ""
 
 #. module: mrp_pharm
 #: model_terms:ir.ui.view,arch_db:mrp_pharm.mrp_production_form_view_inherit
@@ -36,19 +42,20 @@ msgid "Bill of Material"
 msgstr "Nomenclature"
 
 #. module: mrp_pharm
+#: code:addons/mrp_pharm/models/stock_move.py:52
+#, python-format
+msgid "Detailed Operations"
+msgstr "Opérations détaillées"
+
+#. module: mrp_pharm
+#: model:ir.model.fields,field_description:mrp_pharm.field_mrp_workcenter_productivity__duration
+msgid "Duration"
+msgstr "Durée"
+
+#. module: mrp_pharm
 #: model:ir.model.fields,field_description:mrp_pharm.field_mrp_production__lot_life_date
 msgid "Life date"
 msgstr "Date de péremption"
-
-#. module: mrp_pharm
-#: model:ir.model.fields,field_description:mrp_pharm.field_mrp_production__lot_id
-msgid "Lot"
-msgstr ""
-
-#. module: mrp_pharm
-#: model:ir.model.fields,field_description:mrp_pharm.field_mrp_production__lot_name
-msgid "Produced Lot"
-msgstr "Lot à produire"
 
 #. module: mrp_pharm
 #: model:ir.model,name:mrp_pharm.model_stock_production_lot
@@ -56,9 +63,19 @@ msgid "Lot/Serial"
 msgstr "Lot/N° série"
 
 #. module: mrp_pharm
+#: model_terms:ir.ui.view,arch_db:mrp_pharm.report_mrporder_inherit
+msgid "Lots"
+msgstr ""
+
+#. module: mrp_pharm
+#: model:ir.model.fields,field_description:mrp_pharm.field_stock_move__manual_move_line_ids
+msgid "Manual Move Line"
+msgstr "Movement par lots manuel"
+
+#. module: mrp_pharm
 #: model:ir.model.fields,field_description:mrp_pharm.field_mrp_production__need_transfer
 msgid "Need transfer"
-msgstr ""
+msgstr "Besoin de transfert"
 
 #. module: mrp_pharm
 #: model:ir.model.fields,field_description:mrp_pharm.field_mrp_production__ppa
@@ -66,32 +83,53 @@ msgid "P.P.A"
 msgstr ""
 
 #. module: mrp_pharm
-#: code:addons/mrp_pharm/models/mrp_production.py:137
-#: code:addons/mrp_pharm/models/mrp_production.py:159
+#: code:addons/mrp_pharm/models/mrp_production.py:156
 #, python-format
 msgid "Picking"
 msgstr "Transfert"
 
 #. module: mrp_pharm
-#: model:ir.model.fields,field_description:mrp_pharm.field_mrp_bom__picking_type_id
 #: model:ir.model.fields,field_description:mrp_pharm.field_mrp_bom__transfer_type_id
 msgid "Picking Type"
 msgstr "Type de transfert"
 
 #. module: mrp_pharm
+#: model:ir.model.fields,field_description:mrp_pharm.field_mrp_production__lot_id
+#: model:ir.model.fields,field_description:mrp_pharm.field_mrp_production__lot_name
+msgid "Produced Lot"
+msgstr "Lot à produire"
+
+#. module: mrp_pharm
+#: model:ir.model.fields,field_description:mrp_pharm.field_mrp_production__real_produced_qty
+msgid "Produced quantity"
+msgstr "Quantité produite"
+
+#. module: mrp_pharm
+#: model:ir.model,name:mrp_pharm.model_product_product
+#: model:ir.model.fields,field_description:mrp_pharm.field_stock_move__product_display_name
+msgid "Product"
+msgstr "Article"
+
+#. module: mrp_pharm
+#: model:ir.model,name:mrp_pharm.model_stock_move_line
+msgid "Product Moves (Stock Move Line)"
+msgstr "Mouvements d'articles (Ligne de mouvement de stock)"
+
+#. module: mrp_pharm
+#: model:ir.model,name:mrp_pharm.model_mrp_production
 #: model:ir.model.fields,field_description:mrp_pharm.field_stock_picking__mrp_production_id
 msgid "Production"
 msgstr "Fabrication"
 
 #. module: mrp_pharm
-#: model:ir.model,name:mrp_pharm.model_mrp_production
-msgid "Production Order"
-msgstr "Ordre de fabrication"
-
-#. module: mrp_pharm
 #: model:stock.picking.type,name:mrp_pharm.production_picking_type
 msgid "Production Picking"
 msgstr "Transfert de production"
+
+#. module: mrp_pharm
+#: model:stock.picking.type,name:mrp_pharm.production_return_picking_type
+msgid "Production Return Picking"
+msgstr "Retour de production"
 
 #. module: mrp_pharm
 #: model:ir.model.fields,field_description:mrp_pharm.field_mrp_production__lot_production_date
@@ -107,6 +145,11 @@ msgstr "Prix ​​public appliqué"
 #: model:ir.model.fields,field_description:mrp_pharm.field_mrp_production__move_raw_ids
 msgid "Raw Materials"
 msgstr "Matières premières"
+
+#. module: mrp_pharm
+#: model_terms:ir.ui.view,arch_db:mrp_pharm.mrp_production_form_view_inherit
+msgid "Register lots, packs, location"
+msgstr "Enregistrer des lots, emballages, emplacements"
 
 #. module: mrp_pharm
 #: model:ir.model.fields,field_description:mrp_pharm.field_stock_move__manual_selected_lot_ids
@@ -129,6 +172,21 @@ msgid "Transfers"
 msgstr "Transferts"
 
 #. module: mrp_pharm
-#: model:ir.model.fields,help:mrp_pharm.field_mrp_bom__picking_type_id
-msgid "When a procurement has a ‘produce’ route with a operation type set, it will try to create a Manufacturing Order for that product using a BoM of the same operation type. That allows to define stock rules which trigger different manufacturing orders with different BoMs."
-msgstr "Quand un approvisionnement a une route \"fabriquer\" avec un type d'opération défini, le système essayera de créer un ordre de fabrication pour ce produit en utilisant une nomenclature qui a le même type d'opération. Cela permet de définir des règles de stock qui génèrent des ordres de fabrication avec différentes nomenclatures."
+#: model_terms:ir.ui.view,arch_db:mrp_pharm.view_stock_move_line_manual_operation_tree
+msgid "Unit of Measure"
+msgstr "Unité de mesure"
+
+#. module: mrp_pharm
+#: model:ir.model,name:mrp_pharm.model_mrp_workorder
+msgid "Work Order"
+msgstr "Ordre de travail"
+
+#. module: mrp_pharm
+#: model:ir.model,name:mrp_pharm.model_mrp_workcenter_productivity
+msgid "Workcenter Productivity Log"
+msgstr "Registre de productivité du poste de travail"
+
+#. module: mrp_pharm
+#: model_terms:ir.ui.view,arch_db:mrp_pharm.workorder_form_view_inherit
+msgid "minutes"
+msgstr ""
