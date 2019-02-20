@@ -8,24 +8,28 @@
         <xpath expr="//table[@t-if='o.move_raw_ids']/tbody" position="replace">
             <tbody>
                 <t t-if="o.move_raw_ids">
-                    <t t-foreach="o.move_raw_ids.filtered(lambda m: m.state not in ('assigned', 'cancel')).mapped('manual_move_line_ids')"
-                       t-as="move">
+                    <t t-set="move_lines"
+                       t-value="o.move_raw_ids.filtered(lambda m: m.state not in ('assigned', 'cancel')).mapped('manual_move_line_ids')"/>
+                    <t t-set="lot_ids" t-value="move_lines.mapped('lot_id')"/>
+                    <t t-foreach="lot_ids"
+                       t-as="lot">
+                        <t t-set="lot_move_lines"
+                           t-as="move_lines.filtered(lambda m: m.lot_id == lot)"/>
                         <tr>
                             <td>
-                                <span t-field="move.product_id"/>
+                                <span t-field="lot.product_id"/>
                             </td>
                             <td>
-                                <span t-esc="move.product_uom_qty" t-if="move.state !='done'"/>
-                                <span t-esc="move.qty_done" t-if="move.state =='done'"/>
-                                <span t-field="move.product_uom_id" groups="uom.group_uom"/>
+                                <span t-esc="'%.2f' % sum(move_lines.filtered(lambda m: m.lot_id.id == lot.id).mapped('qty_done'))"/>
+                                <span t-field="lot.product_id.uom_id" groups="uom.group_uom"/>
                             </td>
                             <td>
                                 <span t-if="has_location">
-                                    <span t-field="move.location_id"/>
+                                    <span t-esc="move_lines.mapped('location_id')[0].display_name"/>
                                 </span>
                             </td>
                             <td>
-                                <span t-field="move.lot_id"/>
+                                <span t-esc="lot.name"/>
                             </td>
                         </tr>
                     </t>

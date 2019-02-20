@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 12.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2018-12-24 07:45+0000\n"
-"PO-Revision-Date: 2018-12-24 07:45+0000\n"
+"POT-Creation-Date: 2019-02-20 09:59+0000\n"
+"PO-Revision-Date: 2019-02-20 09:59+0000\n"
 "Last-Translator: <>\n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -23,6 +23,7 @@ msgstr "Calendrier"
 #. module: mrp_campaign
 #: model:ir.model.fields,field_description:mrp_campaign.field_mrp_production__campaign_id
 #: model:ir.ui.menu,name:mrp_campaign.mrp_campaign_menu
+#: model_terms:ir.ui.view,arch_db:mrp_campaign.mrp_campaign_template
 msgid "Campaign"
 msgstr "Campagne"
 
@@ -52,6 +53,11 @@ msgid "Display Name"
 msgstr "Nom affiché"
 
 #. module: mrp_campaign
+#: model_terms:ir.ui.view,arch_db:mrp_campaign.mrp_campaign_template
+msgid "From"
+msgstr "De"
+
+#. module: mrp_campaign
 #: code:addons/mrp_campaign/models/mrp_campaign.py:53
 #, python-format
 msgid "From Week %s to %s"
@@ -60,6 +66,16 @@ msgstr "À partir de la semaine %s jusqu'à %s"
 #. module: mrp_campaign
 #: model:ir.model.fields,field_description:mrp_campaign.field_mrp_campaign__id
 msgid "ID"
+msgstr ""
+
+#. module: mrp_campaign
+#: model_terms:ir.ui.view,arch_db:mrp_campaign.mrp_campaign_template
+msgid "LIFE DATE"
+msgstr "PÉREMPTION"
+
+#. module: mrp_campaign
+#: model_terms:ir.ui.view,arch_db:mrp_campaign.mrp_campaign_template
+msgid "LOT"
 msgstr ""
 
 #. module: mrp_campaign
@@ -79,6 +95,7 @@ msgstr "Dernière mise à jour le"
 
 #. module: mrp_campaign
 #: model:ir.actions.act_window,name:mrp_campaign.mrp_campaign_action
+#: model:ir.actions.report,name:mrp_campaign.mrp_campaign_report
 msgid "MRP Campaign"
 msgstr "Campagne MRP"
 
@@ -88,14 +105,45 @@ msgid "Name"
 msgstr "Nom"
 
 #. module: mrp_campaign
+#: model_terms:ir.ui.view,arch_db:mrp_campaign.mrp_campaign_template
+msgid "OF"
+msgstr "DE"
+
+#. module: mrp_campaign
+#: model_terms:ir.ui.view,arch_db:mrp_campaign.mrp_campaign_template
+msgid "PLANNED QUANTITY"
+msgstr "QUANTITÉ PLANNIFÉE"
+
+#. module: mrp_campaign
+#: model_terms:ir.ui.view,arch_db:mrp_campaign.mrp_campaign_template
+msgid "PPA"
+msgstr ""
+
+#. module: mrp_campaign
+#: model_terms:ir.ui.view,arch_db:mrp_campaign.mrp_campaign_template
+msgid "PRODUCED QUANTITY"
+msgstr "QUANTITÉ PRODUITE"
+
+#. module: mrp_campaign
+#: model_terms:ir.ui.view,arch_db:mrp_campaign.mrp_campaign_template
+msgid "PRODUCT"
+msgstr "ARTICLE"
+
+#. module: mrp_campaign
+#: model_terms:ir.ui.view,arch_db:mrp_campaign.mrp_campaign_template
+msgid "PRODUCTION"
+msgstr "FABRICATION"
+
+#. module: mrp_campaign
+#: model:ir.model,name:mrp_campaign.model_mrp_production
 #: model_terms:ir.ui.view,arch_db:mrp_campaign.mrp_campaign_form_view
 msgid "Production"
 msgstr "Fabrication"
 
 #. module: mrp_campaign
-#: model:ir.model,name:mrp_campaign.model_mrp_production
-msgid "Production Order"
-msgstr "Ordre de fabrication"
+#: model_terms:ir.ui.view,arch_db:mrp_campaign.mrp_campaign_template
+msgid "Production Campaign"
+msgstr "Campagne de production"
 
 #. module: mrp_campaign
 #: model:ir.model.fields,field_description:mrp_campaign.field_mrp_campaign__mrp_production_ids
@@ -106,6 +154,21 @@ msgstr "Fabrications"
 #: model:ir.model.fields,field_description:mrp_campaign.field_mrp_campaign__reference
 msgid "Reference"
 msgstr "Référence"
+
+#. module: mrp_campaign
+#: model_terms:ir.ui.view,arch_db:mrp_campaign.mrp_campaign_template
+msgid "Stamp and signature"
+msgstr "Cachet et Signature"
+
+#. module: mrp_campaign
+#: model_terms:ir.ui.view,arch_db:mrp_campaign.mrp_campaign_template
+msgid "To"
+msgstr "Vers"
+
+#. module: mrp_campaign
+#: model_terms:ir.ui.view,arch_db:mrp_campaign.mrp_campaign_template
+msgid "Totals"
+msgstr "Totaux"
 
 #. module: mrp_campaign
 #: code:addons/mrp_campaign/models/mrp_campaign.py:51

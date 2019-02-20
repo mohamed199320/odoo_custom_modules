@@ -18,6 +18,8 @@
         'data/mrp_campaign_sequence.xml',
         'views/mrp_campaign_views.xml',
         'views/mrp_production_views.xml',
+        'report/mrp_campaign_template.xml',
+        'report/mrp_campaign_report.xml',
         'views/menus.xml',
     ],
 }
