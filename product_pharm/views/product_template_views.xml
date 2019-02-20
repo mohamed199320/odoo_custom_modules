@@ -8,7 +8,7 @@
             <field name="inherit_id" ref="product.product_template_form_view"/>
             <field name="arch" type="xml">
                 <field name="list_price" position="after">
-                  <field name="discount"/>
+                    <field name="discount"/>
                 </field>
                 <field name="sale_ok" position="before">
                     <group>
@@ -53,6 +53,14 @@
                             </tree>
                         </field>
                     </page>
+                </xpath>
+
+                <xpath expr="//notebook/page[1]/*[last()]" position="before">
+                    <group string="Quality assurance information" attrs="{
+                            'invisible': [('is_dangerous', '=', False)]}">
+                        <field name="technical_description" attrs="{'required': [('is_dangerous', '=', True)]}"/>
+                        <field name="onu_number" attrs="{'required': [('is_dangerous', '=', True)]}"/>
+                    </group>
                 </xpath>
                 <field name="tracking" position="after">
                     <field name="produced_lot_sequence_id" attrs="{'invisible': [('tracking', '!=', 'lot')]}"/>

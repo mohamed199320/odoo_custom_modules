@@ -28,7 +28,7 @@ msgstr ""
 #. module: product_pharm
 #: model_terms:ir.actions.act_window,help:product_pharm.product_normal_action_puchased_mg
 msgid "Click to define a new product."
-msgstr ""
+msgstr "Cliquez pour définir un nouveau article."
 
 #. module: product_pharm
 #: model:ir.model.fields,field_description:product_pharm.field_storage_rules_line__storage_rule_id
@@ -92,7 +92,7 @@ msgstr "Nom affiché"
 #: model:ir.model.fields,field_description:product_pharm.field_product_product__display_name
 #: model:ir.model.fields,field_description:product_pharm.field_product_template__display_name
 msgid "Display name"
-msgstr ""
+msgstr "Nom affiché"
 
 #. module: product_pharm
 #: model:ir.model.fields,field_description:product_pharm.field_pharmaceutical_form__id
@@ -226,7 +226,7 @@ msgstr "Mode d'approvisionnement"
 #: model:ir.model.fields,field_description:product_pharm.field_product_category__produced_lot_sequence_id
 #: model:ir.model.fields,field_description:product_pharm.field_product_template__produced_lot_sequence_id
 msgid "Produced Lot sequence"
-msgstr ""
+msgstr "Séquence de production de lot"
 
 #. module: product_pharm
 #: model:ir.model,name:product_pharm.model_product_product
@@ -264,7 +264,7 @@ msgstr "Fabricant de produits"
 #. module: product_pharm
 #: model:ir.model,name:product_pharm.model_storage_rules
 msgid "Product storage rule"
-msgstr ""
+msgstr "Condition de stockage de l'article"
 
 #. module: product_pharm
 #: model:ir.model,name:product_pharm.model_storage_rules_line

@@ -28,6 +28,7 @@
         'data/product_category_type_data.xml',
         'data/product_storage_rules_data.xml',
         'data/product_procurement_type_data.xml',
+        'data/product_activity_type.xml',
     ],
 
     'installable': True,

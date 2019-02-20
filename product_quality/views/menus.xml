@@ -17,39 +17,67 @@
                   sequence="1"
         />
 
+        <!--************************************************************************-->
+
+        <menuitem id="data_root"
+                  name="Basic data"
+                  parent="quality_menu_root"
+                  sequence="-1"/>
+        <menuitem id="product_template_menu"
+                  action="stock.product_template_action_product"
+                  name="Articles"
+                  parent="data_root"
+                  sequence="1"/>
+        <menuitem id="product_product_menu"
+                  action="stock.stock_product_normal_action"
+                  name="Variantes d'article"
+                  parent="data_root"
+                  sequence="2"/>
+        <menuitem id="lot_menu"
+                  action="stock.action_production_lot_form"
+                  name="Numéros de lots/séries"
+                  parent="data_root"
+                  sequence="3"/>
+<!--************************************************************************-->
         <menuitem id="quant_menu_root"
                   name="Stock"
                   parent="quality_menu_root"
+                  sequence="-2"/>
+
+        <menuitem id="all_stock_menu"
+                  action="action_production_all_stock"
+                  name="All stock"
+                  parent="quant_menu_root"
                   sequence="1"/>
 
         <menuitem id="normal_stock_menu"
                   action="action_production_normal_stock"
                   name="Normal stock"
                   parent="quant_menu_root"
-                  sequence="1"/>
+                  sequence="2"/>
 
         <menuitem id="expired_stock_menu"
                   action="action_production_stock_expired"
                   name="Expired stock"
                   parent="quant_menu_root"
-                  sequence="2"/>
+                  sequence="3"/>
 
         <menuitem id="alert_expiry_stock_menu"
                   action="action_production_alert_expiry_stock"
                   name="Alert expiry stock"
                   parent="quant_menu_root"
-                  sequence="3"/>
+                  sequence="4"/>
 
         <menuitem id="remove_stock_menu"
                   action="action_production_stock_to_remove"
                   name="Stock to remove"
                   parent="quant_menu_root"
-                  sequence="4"/>
+                  sequence="5"/>
 
         <menuitem id="best_before_stock_menu"
                   action="action_production_best_before_expiry_stock"
                   name="Best before expiry stock"
                   parent="quant_menu_root"
-                  sequence="5"/>
+                  sequence="6"/>
     </data>
 </odoo>
