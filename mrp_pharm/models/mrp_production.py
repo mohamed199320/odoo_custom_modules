@@ -2,6 +2,7 @@
 
 from odoo import models, fields, api, _
 from odoo.addons import decimal_precision as dp
+from odoo.exceptions import ValidationError
 from odoo.tools.float_utils import float_is_zero
 
 
@@ -113,6 +114,12 @@ class Production(models.Model):
                 if qty > 0 and not any(
                         move.product_id == m.product_id for m in
                         production.transfer_asked_ids.mapped('move_ids_without_package')):
+                    transfer = production.bom_id.transfer_type_id
+                    if not (transfer.default_location_dest_id and transfer.default_location_dest_id):
+                        raise ValidationError(_(
+                            'Please setup the transfer type on the bill of material (%s) configuration then try again.'
+                            % (production.bom_id.code or production.bom_id.product_id.name)
+                        ))
                     move_id = move_object.create({
                         'name': '/',
                         'state': 'waiting',
