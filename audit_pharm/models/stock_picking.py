@@ -15,6 +15,7 @@ class StockPicking(models.Model):
             'record_id': record.id,
             'note': str(self._context.get('note')),
             'new_values': _('Create'),
+            'type': 'transfer'
         })
         return record
 
@@ -31,5 +32,6 @@ class StockPicking(models.Model):
                 'note': str(self._context.get('note')),
                 'old_values': str(old_values),
                 'new_values': str(vals),
+                'type': 'transfer'
             })
         super(StockPicking, self).write(vals)

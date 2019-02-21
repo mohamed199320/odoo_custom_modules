@@ -32,5 +32,6 @@ class ProductProduct(models.Model):
                     'note': str(self._context.get('note')),
                     'old_values': str(old_values),
                     'new_values': str(vals),
+                    'type': 'product'
                 })
         super(ProductProduct, self).write(vals)

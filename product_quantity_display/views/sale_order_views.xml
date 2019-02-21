@@ -24,7 +24,8 @@
                     <attribute name="context">
                         {
                         'display_qty_on_name': True,
-                        'warehouse_id': warehouse_id
+                        'warehouse_id': warehouse_id,
+                        'categ_ref': 'product_pharm.product_category_type_pf'
                         }
                     </attribute>
                 </xpath>
@@ -32,7 +33,8 @@
                     <attribute name="context">
                         {
                         'display_qty_on_name': True,
-                        'warehouse_id': warehouse_id
+                        'warehouse_id': warehouse_id,
+                        'categ_ref': 'product_pharm.product_category_type_pf'
                         }
                     </attribute>
                 </xpath>

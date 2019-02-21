@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
-    <data>
+    <data noupdate="1">
         <record id="production_picking_type_sequence" model="ir.sequence">
             <field name="name">Production picking</field>
             <field name="code">production.picking.type</field>

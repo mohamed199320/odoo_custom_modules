@@ -62,5 +62,6 @@ class ResPartner(models.Model):
                     'note': str(self._context.get('note')),
                     'old_values': str(old_values),
                     'new_values': str(vals),
+                    'type': 'partner'
                 })
         super(ResPartner, self).write(vals)

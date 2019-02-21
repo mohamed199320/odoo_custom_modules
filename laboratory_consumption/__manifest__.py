@@ -15,7 +15,7 @@
         'control_quality'
     ],
     'data': [
-        'views/stock_picking.xml',
+        # 'views/stock_picking.xml',
         'data/operation_type_data.xml',
     ],
 }

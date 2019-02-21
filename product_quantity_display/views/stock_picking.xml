@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="stock_picking_ext_form">
+            <field name="model">stock.picking</field>
+            <field name="inherit_id" ref="stock.view_picking_form"/>
+            <field name="arch" type="xml">
+                <field name="move_ids_without_package" position="attributes">
+                    <attribute name="context">
+                        {'default_picking_id': id, 'default_location_id': location_id, 'default_location_dest_id': location_dest_id}
+                    </attribute>
+                </field>
+                <xpath expr="//notebook/page[2]/field[@name='move_ids_without_package']/tree/field[@name='product_id']"
+                       position="attributes">
+                    <attribute name="context">{'display_qty_on_name': True, 'location_id': location_id}</attribute>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>
