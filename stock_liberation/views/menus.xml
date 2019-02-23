@@ -30,13 +30,6 @@
                 action="action_liberation_mp"
                 sequence="2"
         />
-        <menuitem
-                name="Lib PF report"
-                id="liberation_pf_report_menu"
-                parent="liberation_lot_menu"
-                action="liberation_pf_wizard_action"
-                sequence="3"
-        />
          <menuitem
                 name="Quarantine stock"
                 id="quarantine_stock_menu"

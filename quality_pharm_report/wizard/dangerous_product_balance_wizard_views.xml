@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="dangerous_product_wizard_form_view" model="ir.ui.view">
+            <field name="name">dangerous.product.wizard.form</field>
+            <field name="model">dangerous.product.wizard</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="date_from"/>
+                            </group>
+                            <group>
+                                <field name="date_to"/>
+                            </group>
+                        </group>
+
+                        <group string="Products list">
+                            <field name="product_ids" nolabel="1">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="technical_description"/>
+                                    <field name="onu_number"/>
+                                    <field name="is_dangerous"/>
+                                    <field name="is_psychotropic"/>
+                                </tree>
+                            </field>
+                        </group>
+                    </sheet>
+                    <footer>
+                        <button name="print_report_xls" string="Print Excel" type="object" class="oe_highlight"/>
+                        or
+                        <button string="Cancel" class="oe_link" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="dangerous_report_wizard_action">
+            <field name="name">Dangerous product report</field>
+            <field name="res_model">dangerous.product.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+    </data>
+</odoo>
