@@ -25,17 +25,17 @@
                   sequence="-1"/>
         <menuitem id="product_template_menu"
                   action="stock.product_template_action_product"
-                  name="Articles"
+                  name="Products"
                   parent="data_root"
                   sequence="1"/>
         <menuitem id="product_product_menu"
                   action="stock.stock_product_normal_action"
-                  name="Variantes d'article"
+                  name="Products variantes"
                   parent="data_root"
                   sequence="2"/>
         <menuitem id="lot_menu"
                   action="stock.action_production_lot_form"
-                  name="Numéros de lots/séries"
+                  name="Lot/Serial"
                   parent="data_root"
                   sequence="3"/>
 <!--************************************************************************-->

@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 12.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2019-02-20 10:37+0000\n"
-"PO-Revision-Date: 2019-02-20 10:37+0000\n"
+"POT-Creation-Date: 2019-02-23 10:48+0000\n"
+"PO-Revision-Date: 2019-02-23 10:48+0000\n"
 "Last-Translator: <>\n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -39,6 +39,11 @@ msgstr "Nombre de transfers deamndés"
 #. module: mrp_pharm
 #: model:ir.model,name:mrp_pharm.model_mrp_bom
 msgid "Bill of Material"
+msgstr "Nomenclature"
+
+#. module: mrp_pharm
+#: model:mail.activity.type,name:mrp_pharm.bom_activity_type
+msgid "Bill of material"
 msgstr "Nomenclature"
 
 #. module: mrp_pharm
@@ -76,6 +81,23 @@ msgstr "Movement par lots manuel"
 #: model:ir.model.fields,field_description:mrp_pharm.field_mrp_production__need_transfer
 msgid "Need transfer"
 msgstr "Besoin de transfert"
+
+#. module: mrp_pharm
+#: code:addons/mrp_pharm/models/mrp_bom.py:35
+#, python-format
+msgid "New BOM %s was created by %s. Please check this BOM then enable it"
+msgstr "La nouvelle nomenclature %s a été créée par %s. Veuillez vérifier cette nomenclature puis l'activer"
+
+#. module: mrp_pharm
+#: code:addons/mrp_pharm/models/mrp_bom.py:37
+#, python-format
+msgid "New BOM was created"
+msgstr "Une nouvelle nomenclature a été créée"
+
+#. module: mrp_pharm
+#: model:mail.activity.type,summary:mrp_pharm.bom_activity_type
+msgid "New bom was created"
+msgstr "Une nouvelle nomenclature a été créée"
 
 #. module: mrp_pharm
 #: model:ir.model.fields,field_description:mrp_pharm.field_mrp_production__ppa
