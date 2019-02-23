@@ -16,5 +16,7 @@
     ],
     'data': [
         'views/stock_inventory_views.xml',
+        'views/stock_picking_views.xml',
+        'report/account_invoice_report.xml',
     ],
 }

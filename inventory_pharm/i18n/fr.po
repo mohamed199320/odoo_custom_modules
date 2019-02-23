@@ -6,14 +6,29 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 12.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2018-12-30 10:59+0000\n"
-"PO-Revision-Date: 2018-12-30 10:59+0000\n"
+"POT-Creation-Date: 2019-02-23 15:21+0000\n"
+"PO-Revision-Date: 2019-02-23 15:21+0000\n"
 "Last-Translator: <>\n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
+
+#. module: inventory_pharm
+#: model_terms:ir.ui.view,arch_db:inventory_pharm.report_inventory_inherit
+msgid "<strong>Difference</strong>"
+msgstr "<strong>Différence</strong>"
+
+#. module: inventory_pharm
+#: model_terms:ir.ui.view,arch_db:inventory_pharm.report_inventory_inherit
+msgid "<strong>Real Quantity</strong>"
+msgstr "<strong>Quantité réelle</strong>"
+
+#. module: inventory_pharm
+#: model_terms:ir.ui.view,arch_db:inventory_pharm.report_inventory_inherit
+msgid "<strong>Theoretical Quantity</strong>"
+msgstr "<strong>Quantité théorique</strong>"
 
 #. module: inventory_pharm
 #: model:ir.model,name:inventory_pharm.model_stock_inventory_line

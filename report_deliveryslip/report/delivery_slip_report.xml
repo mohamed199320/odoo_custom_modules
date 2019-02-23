@@ -55,7 +55,19 @@
         </xpath>
         <xpath expr="//div[@class='page']/table[2]" position="replace">
             <br/>
-            <br/>
+            <table class="table table-sm">
+                <tr>
+                    <th>Source location</th>
+                    <td>
+                        <span t-field="o.location_id"/>
+                    </td>
+                    <th>Destination location</th>
+                    <td>
+                        <span t-field="o.location_dest_id"/>
+                    </td>
+                </tr>
+            </table>
+            <br/><br/>
             <table class="table table-sm">
                 <thead>
                     <tr>
@@ -116,7 +128,8 @@
                                     <span t-field="move.product_id.packing"/>
                                 </td>
                                 <td>
-                                    <t t-set="packing" t-value="move.product_id.packing if move.product_id.packing != 0 else 1"/>
+                                    <t t-set="packing"
+                                       t-value="move.product_id.packing if move.product_id.packing != 0 else 1"/>
                                     <span t-esc="'%s C %s U' % (move_line.qty_done // packing, move_line.qty_done % packing)"/>
                                 </td>
                             </tr>
@@ -152,7 +165,7 @@
             </table>
         </xpath>
 
-        <xpath expr="//div[@class='page']/table[3]" position="replace">
+        <xpath expr="//div[@class='page']/table[4]" position="replace">
             <br/>
             <br/>
             <table class="table table-sm">
