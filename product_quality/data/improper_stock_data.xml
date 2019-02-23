@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data noupdate="1">
+        <record id="improper_location" model="stock.location">
+            <field name="name">NCONF</field>
+            <field name="location_id" ref="stock.stock_location_locations_virtual"/>
+            <field name="usage">view</field>
+            <field name="type">no_conform</field>
+        </record>
+
+        <record id="improper_pf_location" model="stock.location">
+            <field name="name">NCPF</field>
+            <field name="location_id" ref="product_quality.improper_location"/>
+            <field name="usage">transit</field>
+            <field name="type">no_conform</field>
+        </record>
+
+        <record id="improper_mp_location" model="stock.location">
+            <field name="name">NCMP</field>
+            <field name="location_id" ref="product_quality.improper_location"/>
+            <field name="usage">transit</field>
+            <field name="type">no_conform</field>
+        </record>
+    </data>
+</odoo>

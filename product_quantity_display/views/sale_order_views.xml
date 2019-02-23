@@ -25,7 +25,8 @@
                         {
                         'display_qty_on_name': True,
                         'warehouse_id': warehouse_id,
-                        'categ_ref': 'product_pharm.product_category_type_pf'
+                        'categ_ref': 'product_pharm.product_category_type_pf',
+                        'dont_display_allowance': True
                         }
                     </attribute>
                 </xpath>
@@ -34,7 +35,8 @@
                         {
                         'display_qty_on_name': True,
                         'warehouse_id': warehouse_id,
-                        'categ_ref': 'product_pharm.product_category_type_pf'
+                        'categ_ref': 'product_pharm.product_category_type_pf',
+                        'dont_display_allowance': True
                         }
                     </attribute>
                 </xpath>

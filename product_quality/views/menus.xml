@@ -16,28 +16,6 @@
                   parent="configuration_quality_menu"
                   sequence="1"
         />
-
-        <!--************************************************************************-->
-
-        <menuitem id="data_root"
-                  name="Basic data"
-                  parent="quality_menu_root"
-                  sequence="-1"/>
-        <menuitem id="product_template_menu"
-                  action="stock.product_template_action_product"
-                  name="Products"
-                  parent="data_root"
-                  sequence="1"/>
-        <menuitem id="product_product_menu"
-                  action="stock.stock_product_normal_action"
-                  name="Products variantes"
-                  parent="data_root"
-                  sequence="2"/>
-        <menuitem id="lot_menu"
-                  action="stock.action_production_lot_form"
-                  name="Lot/Serial"
-                  parent="data_root"
-                  sequence="3"/>
 <!--************************************************************************-->
         <menuitem id="quant_menu_root"
                   name="Stock"
@@ -67,5 +45,82 @@
                   name="Alert expiry stock"
                   parent="quant_menu_root"
                   sequence="4"/>
+
+        <menuitem id="improper_stock_menu"
+                  name="Improper stock"
+                  parent="quant_menu_root"
+                  sequence="5"/>
+
+        <menuitem id="improper_mp_stock_menu"
+                  action="action_improper_mp_stock"
+                  name="Improper MP"
+                  parent="improper_stock_menu"
+                  sequence="1"/>
+
+        <menuitem id="improper_pf_stock_menu"
+                  action="action_improper_pf_stock"
+                  name="Improper PF"
+                  parent="improper_stock_menu"
+                  sequence="2"/>
+
+<!--************************************************************************-->
+
+        <menuitem
+                name="Basic data"
+                id="basic_data_menu_root"
+                parent="quality_menu_root"
+                sequence="-1"
+        />
+        <menuitem
+                name="Article / Lots"
+                id="article_menu"
+                parent="basic_data_menu_root"
+                sequence="1"
+        />
+        <menuitem
+                name="All article"
+                    id="all_article_menu"
+                parent="article_menu"
+                action="action_all_article"
+                sequence="1"
+        />
+        <menuitem
+                name="Deactivated article"
+                id="deactivated_article_menu"
+                parent="article_menu"
+                action="action_deactivated_article"
+                sequence="2"
+        />
+        <menuitem id="product_product_menu"
+                  action="stock.stock_product_normal_action"
+                  name="Products variants"
+                  parent="article_menu"
+                  sequence="3"/>
+
+        <menuitem id="lot_menu"
+                  action="stock.action_production_lot_form"
+                  name="Lot/Serial"
+                  parent="article_menu"
+                  sequence="4"/>
+        <menuitem
+                name="Nomenclature"
+                id="nomenclature_menu"
+                parent="basic_data_menu_root"
+                sequence="3"
+        />
+        <menuitem
+                name="All nomenclature"
+                id="all_nomenclature_menu"
+                parent="nomenclature_menu"
+                action="action_all_nomenclature"
+                sequence="1"
+        />
+        <menuitem
+                name="Deactivated nomenclature"
+                id="deactivated_nomenclature_menu"
+                parent="nomenclature_menu"
+                action="action_deactivated_nomenclature"
+                sequence="2"
+        />
     </data>
 </odoo>

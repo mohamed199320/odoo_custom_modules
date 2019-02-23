@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 12.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2019-01-06 01:42+0000\n"
-"PO-Revision-Date: 2019-01-06 01:42+0000\n"
+"POT-Creation-Date: 2019-02-23 14:57+0000\n"
+"PO-Revision-Date: 2019-02-23 14:57+0000\n"
 "Last-Translator: <>\n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -21,9 +21,22 @@ msgid "Address"
 msgstr "Adresse"
 
 #. module: product_pharm
+#: model:ir.model.fields,field_description:product_pharm.field_product_product__is_bonus
 #: model:ir.model.fields,field_description:product_pharm.field_product_template__is_bonus
 msgid "Bonus"
-msgstr ""
+msgstr "Bonus"
+
+#. module: product_pharm
+#: model:ir.model.fields,field_description:product_pharm.field_product_product__can_edit_dangerous
+#: model:ir.model.fields,field_description:product_pharm.field_product_template__can_edit_dangerous
+msgid "Can edit dangerous"
+msgstr "Peut modifier le champs dangereux"
+
+#. module: product_pharm
+#: model:ir.model.fields,field_description:product_pharm.field_product_product__can_read_dangerous
+#: model:ir.model.fields,field_description:product_pharm.field_product_template__can_read_dangerous
+msgid "Can read dangerous"
+msgstr "Peut voir le champs dangereux"
 
 #. module: product_pharm
 #: model_terms:ir.actions.act_window,help:product_pharm.product_normal_action_puchased_mg
@@ -33,7 +46,7 @@ msgstr "Cliquez pour définir un nouveau article."
 #. module: product_pharm
 #: model:ir.model.fields,field_description:product_pharm.field_storage_rules_line__storage_rule_id
 msgid "Condition"
-msgstr ""
+msgstr "Condition"
 
 #. module: product_pharm
 #: model:ir.model.fields,field_description:product_pharm.field_pharmaceutical_form__create_uid
@@ -58,6 +71,7 @@ msgid "Created on"
 msgstr "Créé le"
 
 #. module: product_pharm
+#: model:ir.model.fields,field_description:product_pharm.field_product_product__dci
 #: model:ir.model.fields,field_description:product_pharm.field_product_template__dci
 msgid "D.C.I"
 msgstr ""
@@ -73,6 +87,7 @@ msgid "Description"
 msgstr ""
 
 #. module: product_pharm
+#: model:ir.model.fields,field_description:product_pharm.field_product_product__discount
 #: model:ir.model.fields,field_description:product_pharm.field_product_template__discount
 msgid "Discount (%)"
 msgstr "Remise (%)"
@@ -92,7 +107,7 @@ msgstr "Nom affiché"
 #: model:ir.model.fields,field_description:product_pharm.field_product_product__display_name
 #: model:ir.model.fields,field_description:product_pharm.field_product_template__display_name
 msgid "Display name"
-msgstr "Nom affiché"
+msgstr "Nom à afficher"
 
 #. module: product_pharm
 #: model:ir.model.fields,field_description:product_pharm.field_pharmaceutical_form__id
@@ -106,11 +121,19 @@ msgid "ID"
 msgstr ""
 
 #. module: product_pharm
+#: model:ir.model.fields,field_description:product_pharm.field_product_product__is_allowance
+#: model:ir.model.fields,field_description:product_pharm.field_product_template__is_allowance
+msgid "Is allowance product"
+msgstr "Article de prestation"
+
+#. module: product_pharm
+#: model:ir.model.fields,field_description:product_pharm.field_product_product__is_dangerous
 #: model:ir.model.fields,field_description:product_pharm.field_product_template__is_dangerous
 msgid "Is dangerous"
 msgstr "Dangereux"
 
 #. module: product_pharm
+#: model:ir.model.fields,field_description:product_pharm.field_product_product__is_psychotropic
 #: model:ir.model.fields,field_description:product_pharm.field_product_template__is_psychotropic
 msgid "Is psychotropic"
 msgstr "Psychotrope"
@@ -149,6 +172,7 @@ msgid "Last Updated on"
 msgstr "Dernière mise à jour le"
 
 #. module: product_pharm
+#: model:ir.model.fields,field_description:product_pharm.field_product_product__maker_ids
 #: model:ir.model.fields,field_description:product_pharm.field_product_template__maker_ids
 msgid "Maker"
 msgstr "Fabricant"
@@ -177,6 +201,19 @@ msgid "Name must be unique !"
 msgstr "Le doit être unique !. module: product_phar: model:ir.model.fields,field_description:product_pharm.field_product_edit_wizard__notsgid \"Notesgstr \"Note"
 
 #. module: product_pharm
+#: code:addons/product_pharm/models/product_template.py:139
+#: model:mail.activity.type,summary:product_pharm.product_activity_type
+#, python-format
+msgid "New product was created"
+msgstr "Un nouveau article est créé"
+
+#. module: product_pharm
+#: model:ir.model.fields,field_description:product_pharm.field_product_product__onu_number
+#: model:ir.model.fields,field_description:product_pharm.field_product_template__onu_number
+msgid "ONU N°"
+msgstr "N° ONU"
+
+#. module: product_pharm
 #: model_terms:ir.ui.view,arch_db:product_pharm.product_normal_form_pharm_view
 msgid "Order points"
 msgstr "Règles de réapprovisionnement"
@@ -203,6 +240,7 @@ msgstr "Palettisation"
 
 #. module: product_pharm
 #: model:ir.model,name:product_pharm.model_pharmaceutical_form
+#: model:ir.model.fields,field_description:product_pharm.field_product_product__pharmaceutical_form
 #: model:ir.model.fields,field_description:product_pharm.field_product_template__pharmaceutical_form
 msgid "Pharmaceutical form"
 msgstr "Form Galénique"
@@ -224,6 +262,7 @@ msgstr "Mode d'approvisionnement"
 
 #. module: product_pharm
 #: model:ir.model.fields,field_description:product_pharm.field_product_category__produced_lot_sequence_id
+#: model:ir.model.fields,field_description:product_pharm.field_product_product__produced_lot_sequence_id
 #: model:ir.model.fields,field_description:product_pharm.field_product_template__produced_lot_sequence_id
 msgid "Produced Lot sequence"
 msgstr "Séquence de production de lot"
@@ -232,6 +271,7 @@ msgstr "Séquence de production de lot"
 #: model:ir.model,name:product_pharm.model_product_product
 #: model:ir.model.fields,field_description:product_pharm.field_storage_rules_line__product_tmpl_id
 #: model:ir.module.category,name:product_pharm.product_group_category
+#: model:mail.activity.type,name:product_pharm.product_activity_type
 msgid "Product"
 msgstr "Article"
 
@@ -252,6 +292,7 @@ msgid "Product category type"
 msgstr "Type de catégorie de l'article"
 
 #. module: product_pharm
+#: model:ir.model.fields,field_description:product_pharm.field_product_product__product_code
 #: model:ir.model.fields,field_description:product_pharm.field_product_template__product_code
 msgid "Product code"
 msgstr "Code d'article"
@@ -264,7 +305,7 @@ msgstr "Fabricant de produits"
 #. module: product_pharm
 #: model:ir.model,name:product_pharm.model_storage_rules
 msgid "Product storage rule"
-msgstr "Condition de stockage de l'article"
+msgstr "Condition de stockage"
 
 #. module: product_pharm
 #: model:ir.model,name:product_pharm.model_storage_rules_line
@@ -288,6 +329,11 @@ msgid "Quality Manager"
 msgstr "Responsable Qualité"
 
 #. module: product_pharm
+#: model_terms:ir.ui.view,arch_db:product_pharm.product_template_form_pharm_view
+msgid "Quality assurance information"
+msgstr "Informations liées à l'assurance qualité"
+
+#. module: product_pharm
 #: model:ir.model.fields,field_description:product_pharm.field_product_product__shp
 msgid "S.H.P"
 msgstr ""
@@ -308,6 +354,7 @@ msgid "Storage condition value must be unique per product!"
 msgstr "La valeur de la condition de stockage doit être unique par produit!"
 
 #. module: product_pharm
+#: model:ir.model.fields,field_description:product_pharm.field_product_product__storage_rule_ids
 #: model:ir.model.fields,field_description:product_pharm.field_product_template__storage_rule_ids
 #: model_terms:ir.ui.view,arch_db:product_pharm.product_template_form_pharm_view
 msgid "Storage rules"
@@ -319,6 +366,18 @@ msgid "Supplier Pricelist"
 msgstr "Liste de prix du fournisseur"
 
 #. module: product_pharm
+#: model:ir.model.fields,field_description:product_pharm.field_product_product__technical_description
+#: model:ir.model.fields,field_description:product_pharm.field_product_template__technical_description
+msgid "Technical description"
+msgstr "Description technique"
+
+#. module: product_pharm
+#: code:addons/product_pharm/models/product_template.py:137
+#, python-format
+msgid "The product %s was created by %s. Please check this product then enable it"
+msgstr "Le produit %s a été créé par %s. Veuillez vérifier ce produit puis l'activer"
+
+#. module: product_pharm
 #: model_terms:ir.actions.act_window,help:product_pharm.product_normal_action_puchased_mg
 msgid "The product form contains detailed information to improve the\n"
 "		    purchase process: prices, procurement logistics, accounting data,\n"
@@ -327,6 +386,7 @@ msgstr ""
 
 #. module: product_pharm
 #: model:ir.model.fields,field_description:product_pharm.field_product_category__type_id
+#: model:ir.model.fields,field_description:product_pharm.field_product_product__type_id
 #: model:ir.model.fields,field_description:product_pharm.field_product_template__type_id
 msgid "Type"
 msgstr ""
@@ -358,3 +418,7 @@ msgstr ""
 msgid "procurement type"
 msgstr "Mode d'approvisionnement"
 
+#. module: product_pharm
+#: model:ir.model,name:product_pharm.model_product_edit_wizard
+msgid "product.edit.wizard"
+msgstr ""

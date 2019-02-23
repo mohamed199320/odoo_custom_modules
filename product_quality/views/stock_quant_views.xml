@@ -76,8 +76,6 @@
             <field name="view_mode">tree,form</field>
         </record>
         <!--****************************alert***********************************-->
-
-
         <record id="action_production_alert_expiry_stock" model="ir.actions.act_window">
             <field name="name">Alert expiry stock</field>
             <field name="type">ir.actions.act_window</field>
@@ -87,6 +85,23 @@
             <field name="view_type">form</field>
             <field name="view_mode">tree,form</field>
         </record>
-
+        <!--****************************Improper MP***********************************-->
+        <record id="action_improper_mp_stock" model="ir.actions.act_window">
+            <field name="name">Improper MP</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">stock.quant</field>
+            <field name="context">{'filter_by_location': 'product_quality.improper_mp_location' }</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+        <!--****************************Improper PF***********************************-->
+        <record id="action_improper_pf_stock" model="ir.actions.act_window">
+            <field name="name">Improper PF</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">stock.quant</field>
+            <field name="context">{'filter_by_location': 'product_quality.improper_pf_location' }</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+        </record>
     </data>
 </odoo>

@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 12.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2019-01-08 09:29+0000\n"
-"PO-Revision-Date: 2019-01-08 09:29+0000\n"
+"POT-Creation-Date: 2019-01-31 18:36+0000\n"
+"PO-Revision-Date: 2019-01-31 18:36+0000\n"
 "Last-Translator: <>\n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -16,13 +16,13 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: stock_liberation
-#: code:addons/stock_liberation/wizard/liberation_pf_wizard.py:72
+#: code:addons/stock_liberation/wizard/liberation_pf_wizard.py:75
 #, python-format
 msgid "APRIL"
 msgstr "AVRIL"
 
 #. module: stock_liberation
-#: code:addons/stock_liberation/wizard/liberation_pf_wizard.py:76
+#: code:addons/stock_liberation/wizard/liberation_pf_wizard.py:79
 #, python-format
 msgid "AUGUST"
 msgstr "AOUT"
@@ -43,7 +43,7 @@ msgid "Created on"
 msgstr "Créé le"
 
 #. module: stock_liberation
-#: code:addons/stock_liberation/wizard/liberation_pf_wizard.py:80
+#: code:addons/stock_liberation/wizard/liberation_pf_wizard.py:83
 #, python-format
 msgid "DECEMBER"
 msgstr "DECEMBRE"
@@ -54,7 +54,7 @@ msgid "Display Name"
 msgstr "Nom affiché"
 
 #. module: stock_liberation
-#: code:addons/stock_liberation/wizard/liberation_pf_wizard.py:70
+#: code:addons/stock_liberation/wizard/liberation_pf_wizard.py:73
 #, python-format
 msgid "FEBRUARY"
 msgstr "FEVRIER"
@@ -70,19 +70,19 @@ msgid "ID"
 msgstr ""
 
 #. module: stock_liberation
-#: code:addons/stock_liberation/wizard/liberation_pf_wizard.py:69
+#: code:addons/stock_liberation/wizard/liberation_pf_wizard.py:72
 #, python-format
 msgid "JANUARY"
 msgstr "JANVIER"
 
 #. module: stock_liberation
-#: code:addons/stock_liberation/wizard/liberation_pf_wizard.py:75
+#: code:addons/stock_liberation/wizard/liberation_pf_wizard.py:78
 #, python-format
 msgid "JULY"
 msgstr "JUILLET"
 
 #. module: stock_liberation
-#: code:addons/stock_liberation/wizard/liberation_pf_wizard.py:74
+#: code:addons/stock_liberation/wizard/liberation_pf_wizard.py:77
 #, python-format
 msgid "JUNE"
 msgstr "JUIN"
@@ -128,15 +128,14 @@ msgid "Liberation MP"
 msgstr "Libération MP"
 
 #. module: stock_liberation
-#: code:addons/stock_liberation/wizard/liberation_pf_wizard.py:103
+#: code:addons/stock_liberation/wizard/liberation_pf_wizard.py:111
 #: model:ir.actions.act_window,name:stock_liberation.liberation_pf_wizard_action
-#: model:stock.picking.type,name:stock_liberation.liberation_pf
 #, python-format
 msgid "Liberation PF"
 msgstr "Libération PF"
 
 #. module: stock_liberation
-#: code:addons/stock_liberation/wizard/liberation_pf_wizard.py:25
+#: code:addons/stock_liberation/wizard/liberation_pf_wizard.py:26
 #, python-format
 msgid "Liberation PF Excel"
 msgstr "Libération PF Excel"
@@ -152,28 +151,33 @@ msgid "Liberation lot PF"
 msgstr "Libération lot PF"
 
 #. module: stock_liberation
-#: code:addons/stock_liberation/wizard/liberation_pf_wizard.py:71
+#: code:addons/stock_liberation/wizard/liberation_pf_wizard.py:74
 #, python-format
 msgid "MARCH"
 msgstr "MARS"
 
 #. module: stock_liberation
-#: code:addons/stock_liberation/wizard/liberation_pf_wizard.py:73
+#: code:addons/stock_liberation/wizard/liberation_pf_wizard.py:76
 #, python-format
 msgid "MAY"
 msgstr "MAI"
 
 #. module: stock_liberation
-#: code:addons/stock_liberation/wizard/liberation_pf_wizard.py:79
+#: code:addons/stock_liberation/wizard/liberation_pf_wizard.py:82
 #, python-format
 msgid "NOVEMBER"
-msgstr "NOVEMBER"
+msgstr "NOVEMBRE"
 
 #. module: stock_liberation
-#: code:addons/stock_liberation/wizard/liberation_pf_wizard.py:78
+#: code:addons/stock_liberation/wizard/liberation_pf_wizard.py:81
 #, python-format
 msgid "OCTOBER"
 msgstr "OCTOBRE"
+
+#. module: stock_liberation
+#: model:ir.ui.menu,name:stock_liberation.operation_menu
+msgid "Operation"
+msgstr "Opérations"
 
 #. module: stock_liberation
 #: model:ir.model.fields,field_description:stock_liberation.field_stock_picking__picking_type_id
@@ -181,7 +185,12 @@ msgid "Operation Type"
 msgstr "Type d'opération"
 
 #. module: stock_liberation
-#: code:addons/stock_liberation/wizard/liberation_pf_wizard.py:141
+#: model:stock.picking.type,name:stock_liberation.liberation_pf
+msgid "PF"
+msgstr ""
+
+#. module: stock_liberation
+#: code:addons/stock_liberation/wizard/liberation_pf_wizard.py:149
 #, python-format
 msgid "PRODUCT"
 msgstr "PRODUIT"
@@ -197,6 +206,16 @@ msgid "Print Excel"
 msgstr "Impimer Excel"
 
 #. module: stock_liberation
+#: model:ir.model,name:stock_liberation.model_product_product
+msgid "Product"
+msgstr "Article"
+
+#. module: stock_liberation
+#: model:ir.model,name:stock_liberation.model_stock_move_line
+msgid "Product Moves (Stock Move Line)"
+msgstr "Mouvements d'articles (Ligne de mouvement de stock)"
+
+#. module: stock_liberation
 #: model:ir.model.fields,field_description:stock_liberation.field_liberation_pf_wizard__product_template_ids
 #: model_terms:ir.ui.view,arch_db:stock_liberation.liberation_pf_wizard_form_view
 msgid "Products list"
@@ -208,29 +227,25 @@ msgid "Quarantine"
 msgstr "Quarantaine"
 
 #. module: stock_liberation
-#: model:stock.location,name:stock_liberation.quarantine_location
-msgid "Quarantine"
-msgstr "Quarantaine"
+#: model:ir.actions.act_window,name:stock_liberation.action_quarantine_stock
+#: model:ir.ui.menu,name:stock_liberation.quarantine_stock_menu
+msgid "Quarantine stock"
+msgstr "Stock en quarantaine"
 
 #. module: stock_liberation
-#: code:addons/stock_liberation/wizard/liberation_pf_wizard.py:77
+#: code:addons/stock_liberation/wizard/liberation_pf_wizard.py:80
 #, python-format
 msgid "SEPTEMBER"
 msgstr "SEPTEMBRE"
 
 #. module: stock_liberation
-#: model:ir.model,name:stock_liberation.model_stock_move
-msgid "Stock Move"
-msgstr "Mouvement de stock"
-
-#. module: stock_liberation
-#: code:addons/stock_liberation/wizard/liberation_pf_wizard.py:147
+#: code:addons/stock_liberation/wizard/liberation_pf_wizard.py:155
 #, python-format
 msgid "TOTAL/MONTH"
 msgstr "TOTAL/MOIS"
 
 #. module: stock_liberation
-#: code:addons/stock_liberation/wizard/liberation_pf_wizard.py:115
+#: code:addons/stock_liberation/wizard/liberation_pf_wizard.py:123
 #, python-format
 msgid "TOTAL/PRODUCT"
 msgstr "TOTAL/PRODUIT"

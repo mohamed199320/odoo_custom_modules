@@ -36,6 +36,15 @@ class Product(models.Model):
 
     @api.model
     def _search(self, args, offset=0, limit=None, order=None, count=False, access_rights_uid=None):
+        context = self.env.context
+        categ_ref = context.get('categ_ref')
+        category_type_id = False
+        if categ_ref:
+            category_type_id = self.env.ref(categ_ref)
+        if context.get('dont_display_allowance'):
+            args.append(('is_allowance', '=', False))
+        if category_type_id:
+            args.append(('categ_id', '=', category_type_id.id))
         results = super(Product, self)._search(
             args=args,
             offset=offset,
@@ -43,7 +52,6 @@ class Product(models.Model):
             count=count,
             access_rights_uid=access_rights_uid
         )
-        context = self.env.context
         if context.get('display_qty_on_name'):
             filtered_results = []
             warehouse = context.get('warehouse_id')
@@ -52,22 +60,20 @@ class Product(models.Model):
             if warehouse or location:
                 location_id = self.env['stock.location'].browse(location) if location else \
                     self.env['stock.warehouse'].browse(warehouse).view_location_id
-            categ_ref = context.get('categ_ref')
-            category_type_id = False
-            if categ_ref:
-                category_type_id = self.env.ref(categ_ref)
             stock_quant = self.env['stock.quant']
-            if categ_ref:
-                for res in results:
-                    product = self.env['product.product'].browse(res)[0]
-                    if category_type_id == product.categ_id.type_id or product.type == 'service':
-                        quantity = product.qty_available or 0
-                        if location_id:
-                            quantity = stock_quant._get_available_quantity(
-                                product_id=product,
-                                location_id=location_id
-                            )
-                        if quantity > 0 or product.type == 'service':
+            for res in results:
+                product = self.env['product.product'].browse(res)[0]
+                if product.type == 'service':
+                    filtered_results.append(product.id)
+                else:
+                    if location_id:
+                        quantity = stock_quant._get_available_quantity(
+                            product_id=product,
+                            location_id=location_id
+                        )
+                        if quantity > 0:
                             filtered_results.append(product.id)
-                return filtered_results
+                    elif product.qty_available > 0:
+                        filtered_results.append(product.id)
+            return filtered_results
         return results

@@ -34,6 +34,7 @@
                             'readonly': [('can_edit_dangerous', '=', False)]
                         }"/>
                         <field name="is_bonus" groups="sales_team.group_sale_manager"/>
+                        <field name="is_allowance"/>
                     </group>
                 </field>
                 <xpath expr="//sheet" position="after">

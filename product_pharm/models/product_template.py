@@ -81,6 +81,9 @@ class ProductTemplate(models.Model):
         default=lambda self: self.env.user.has_group(
             'product_lot_pharm.quality_assurance_user') or self.env.user.has_group('product_pharm.product_manager')
     )
+    is_allowance = fields.Boolean(
+        string='Is allowance product',
+    )
 
     def _compute_dangerous_access_rights(self):
         user = self.env.user

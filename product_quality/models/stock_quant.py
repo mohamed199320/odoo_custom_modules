@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 
-from odoo import models, fields, api, _
+from odoo import models, fields, api
 
 
 class StockQuant(models.Model):
@@ -26,3 +26,18 @@ class StockQuant(models.Model):
     def get_lot_state(self):
         for quant in self:
             quant.expiry_state = self.env['stock.production.lot']._get_status(quant.mapped('lot_id'))
+
+    def _search(self, args, offset=0, limit=None, order=None, count=False, access_rights_uid=None):
+        location_ref = self.env.context.get('filter_by_location')
+        if location_ref:
+            location_id = self.env.ref(location_ref)
+            args.append(('location_id', '=', location_id.id))
+            args.append(('quantity', '!=', 0))
+        return super(StockQuant, self)._search(
+            args,
+            offset=offset,
+            limit=limit,
+            order=order,
+            count=count,
+            access_rights_uid=access_rights_uid
+        )
