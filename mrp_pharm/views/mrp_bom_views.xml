@@ -10,6 +10,9 @@
                     <field name="transfer_type_id"/>
                     <field name="amm"/>
                 </field>
+                <button name="toggle_active" position="attributes">
+                    <attribute name="groups">product_pharm.product_quality_manager</attribute>
+                </button>
             </field>
         </record>
     </data>

@@ -24,8 +24,8 @@ class StockProductionLot(models.Model):
     def on_life_date_change(self):
         if self.life_date and self.product_id:
             self.use_date = self.life_date - timedelta(
-                days=self.product_id.use_time)
+                days=self.product_id.use_time or 0)
             self.removal_date = self.life_date - timedelta(
-                days=self.product_id.removal_time)
+                days=self.product_id.removal_time or 0)
             self.alert_date = self.life_date - timedelta(
-                days=self.product_id.alert_time)
+                days=self.product_id.alert_time or 0)

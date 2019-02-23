@@ -17,10 +17,8 @@
                     <field name="expiry_state"/>
                 </field>
                 <xpath expr="//tree" position="attributes">
-                    <attribute name="decoration-muted">expiry_state == 'best_before'</attribute>
                     <attribute name="decoration-danger">expiry_state == 'expired'</attribute>
                     <attribute name="decoration-info">expiry_state == 'normal'</attribute>
-                    <attribute name="decoration-primary">expiry_state == 'to_remove'</attribute>
                     <attribute name="decoration-warning">expiry_state == 'alert'</attribute>
                 </xpath>
             </field>
@@ -85,29 +83,6 @@
             <field name="type">ir.actions.act_window</field>
             <field name="res_model">stock.quant</field>
             <field name="domain">[('expiry_state','=','alert'), ('usage', '=', 'internal')]</field>
-            <field name="context">{}</field>
-            <field name="view_type">form</field>
-            <field name="view_mode">tree,form</field>
-        </record>
-        <!--*******************************to remove ******************************-->
-
-        <record id="action_production_stock_to_remove" model="ir.actions.act_window">
-            <field name="name">Stock to remove</field>
-            <field name="type">ir.actions.act_window</field>
-            <field name="res_model">stock.quant</field>
-            <field name="domain">[('expiry_state','=','to_remove'), ('usage', '=', 'internal')]</field>
-            <field name="context">{}</field>
-            <field name="view_type">form</field>
-            <field name="view_mode">tree,form</field>
-        </record>
-        <!--***************************best before*******************-->
-
-
-        <record id="action_production_best_before_expiry_stock" model="ir.actions.act_window">
-            <field name="name">Best before expiry</field>
-            <field name="type">ir.actions.act_window</field>
-            <field name="res_model">stock.quant</field>
-            <field name="domain">[('expiry_state','=','best_before'), ('usage', '=', 'internal')]</field>
             <field name="context">{}</field>
             <field name="view_type">form</field>
             <field name="view_mode">tree,form</field>

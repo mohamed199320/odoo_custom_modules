@@ -67,17 +67,5 @@
                   name="Alert expiry stock"
                   parent="quant_menu_root"
                   sequence="4"/>
-
-        <menuitem id="remove_stock_menu"
-                  action="action_production_stock_to_remove"
-                  name="Stock to remove"
-                  parent="quant_menu_root"
-                  sequence="5"/>
-
-        <menuitem id="best_before_stock_menu"
-                  action="action_production_best_before_expiry_stock"
-                  name="Best before expiry stock"
-                  parent="quant_menu_root"
-                  sequence="6"/>
     </data>
 </odoo>

@@ -13,10 +13,12 @@
                 <field name="life_date" position="attributes">
                     <attribute name="required">1</attribute>
                     <attribute name="attrs">{
-                            'readonly': [('can_edit_life_date', '=', False)]
+                        'readonly': [('can_edit_life_date', '=', False)]
                         }
                     </attribute>
                 </field>
+                <field name="use_date" position="replace"/>
+                <field name="removal_date" position="replace"/>
             </field>
         </record>
 
@@ -31,10 +33,12 @@
                 <field name="life_date" position="attributes">
                     <attribute name="required">1</attribute>
                     <attribute name="attrs">{
-                            'readonly': [('can_edit_life_date', '=', False)]
+                        'readonly': [('can_edit_life_date', '=', False)]
                         }
                     </attribute>
                 </field>
+                <field name="use_date" position="replace"/>
+                <field name="removal_date" position="replace"/>
             </field>
         </record>
 

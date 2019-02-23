@@ -37,7 +37,7 @@ class StockProductionLot(models.Model):
             location_id = self.env['stock.location'].browse(context.get('production_location_id'))
             lot_ids = self.env['stock.production.lot'].with_context({}).browse(results)
             return lot_ids.filtered(
-                lambda lot: lot.expiry_state not in ['expired', 'to_remove'] and quant_object._get_available_quantity(
+                lambda lot: lot.expiry_state not in ['expired'] and quant_object._get_available_quantity(
                     product_id=product_id or lot.product_id,
                     location_id=location_id,
                     lot_id=lot) > 0

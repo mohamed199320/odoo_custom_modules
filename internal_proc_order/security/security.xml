@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<openerp>
-    <data>
+<odoo>
+    <data noupdate="1">
         <record model="ir.module.category" id="procurement_group_category">
             <field name="name">Procurement order</field>
             <field name="description">User access level for the procurement orders</field>
@@ -45,4 +45,4 @@
             <field name="domain_force">[(1, '=', 1)]</field>
         </record>
     </data>
-</openerp>
+</odoo>

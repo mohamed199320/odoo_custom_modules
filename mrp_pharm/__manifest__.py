@@ -18,6 +18,7 @@
     'data': [
         'data/picking_type_data.xml',
         'data/production_lot_sequence.xml',
+        'data/bom_activity_type.xml',
         'views/mrp_production_views.xml',
         'views/mrp_bom_views.xml',
         'views/stock_move_views.xml',

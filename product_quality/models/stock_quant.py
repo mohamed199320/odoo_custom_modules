@@ -9,9 +9,7 @@ class StockQuant(models.Model):
     expiry_state = fields.Selection(
         selection=[('expired', 'Expired'),
                    ('alert', 'In alert'),
-                   ('normal', 'Normal'),
-                   ('to_remove', 'To remove'),
-                   ('best_before', 'After the best before')],
+                   ('normal', 'Normal')],
         string="Expiry State",
         compute="get_lot_state",
         store=True,

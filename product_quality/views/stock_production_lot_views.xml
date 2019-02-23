@@ -11,10 +11,8 @@
                     <field name="expiry_state"/>
                 </field>
                 <xpath expr="//tree" position="attributes">
-                    <attribute name="decoration-muted">expiry_state == 'best_before'</attribute>
                     <attribute name="decoration-danger">expiry_state == 'expired'</attribute>
                     <attribute name="decoration-info">expiry_state == 'normal'</attribute>
-                    <attribute name="decoration-primary">expiry_state == 'to_remove'</attribute>
                     <attribute name="decoration-warning">expiry_state == 'alert'</attribute>
                 </xpath>
             </field>

@@ -8,9 +8,7 @@ class StockProductionLot(models.Model):
     expiry_state = fields.Selection(compute="_get_product_state",
                                     selection=[('expired', 'Expired'),
                                                ('alert', 'In alert'),
-                                               ('normal', 'Normal'),
-                                               ('to_remove', 'To remove'),
-                                               ('best_before', 'After the best before')],
+                                               ('normal', 'Normal')],
                                     string='Expiry state')
 
     @api.multi
@@ -18,32 +16,18 @@ class StockProductionLot(models.Model):
         now = fields.Datetime.now()
         for lot in self:
             lot.expiry_state = 'normal'
-            if lot.alert_date and lot.life_date < now:
+            if lot.life_date < now:
                 lot.expiry_state = 'expired'
-            elif (lot.alert_date and lot.removal_date and
-                              lot.removal_date >= now > lot.alert_date):
+            elif lot.alert_date < now:
                 lot.expiry_state = 'alert'
-            elif (lot.removal_date and lot.use_date and
-                              lot.use_date >= now > lot.removal_date):
-                lot.expiry_state = 'to_remove'
-            elif (lot.use_date and lot.life_date and
-                              lot.life_date >= now > lot.use_date):
-                lot.expiry_state = 'best_before'
 
     @api.model
     def _get_status(self, lot):
         now = fields.date.today()
-        if str(lot.alert_date) and str(lot.life_date) < str(now):
+        if str(lot.life_date) < str(now):
             return 'expired'
-        elif (str(lot.alert_date) and str(lot.removal_date) and
-                          str(lot.removal_date) >= str(now) > str(lot.alert_date)):
+        elif str(lot.alert_date) < str(now):
             return 'alert'
-        elif (str(lot.removal_date) and str(lot.use_date) and
-                          str(lot.use_date) >= str(now) > str(lot.removal_date)):
-            return 'to_remove'
-        elif (str(lot.use_date) and str(lot.life_date) and
-                          str(lot.life_date) >= str(now) > str(lot.use_date)):
-            return 'best_before'
         return 'normal'
 
     def _alert_stock_mail(self):
