@@ -136,8 +136,8 @@ class Production(models.Model):
             if move_ids:
                 picking_id = picking_object.create({
                     'company_id': self.env.user.company_id.id,
-                    'location_dest_id': production.bom_id.transfer_type_id.default_location_src_id.id,
-                    'location_id': production.bom_id.transfer_type_id.default_location_dest_id.id,
+                    'location_dest_id': production.bom_id.transfer_type_id.default_location_dest_id.id,
+                    'location_id': production.bom_id.transfer_type_id.default_location_src_id.id,
                     'picking_type_id': production.bom_id.transfer_type_id.id,
                     'mrp_production_id': production.id,
                     'origin': production.name

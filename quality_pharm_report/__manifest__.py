@@ -12,6 +12,7 @@
         'stock',
         'product_pharm',
         'product_quality',
+        'stock_liberation',
         'report_xls',
     ],
 
