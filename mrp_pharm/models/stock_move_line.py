@@ -24,4 +24,4 @@ class StockPicking(models.Model):
                 vals_list['location_id'] = picking_type_id.default_location_src_id.id
                 if not vals_list.get('location_dest_id'):
                     vals_list['location_dest_id'] = picking_type_id.default_location_dest_id.id
-        return super(StockMoveLine, self).create(vals_list)
+        return super(StockPicking, self).create(vals_list)
