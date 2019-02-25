@@ -76,5 +76,5 @@ class StockMoveLine(models.Model):
     def unlink(self):
         return super(StockMoveLine, self.with_context(self._get_quant_tracking_context())).unlink()
 
-    def _action_done(self):
-        return super(StockMoveLine, self.with_context(self._get_quant_tracking_context()))._action_done()
+    # def _action_done(self):
+    #     return super(StockMoveLine, self.with_context(self._get_quant_tracking_context()))._action_done()

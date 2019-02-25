@@ -63,7 +63,7 @@
                     <filter string="Others" name="filter_others" domain="[('type','=','others')]"/>
                     <separator/>
                     <group expand="0" string="Group By">
-                        <filter string="Type" name="group_state" domain="[]" context="{'group_by':'type'}"/>
+                        <filter string="Type" name="group_type" domain="[]" context="{'group_by':'type'}"/>
                         <filter string="Product" name="group_product" domain="[]" context="{'group_by':'product_id'}"/>
                         <filter string="Lot" name="group_lot" domain="[]" context="{'group_by':'lot_id'}"/>
                         <filter string="User" name="group_user" domain="[]" context="{'group_by':'user_id'}"/>
@@ -80,7 +80,7 @@
             <field name="view_mode">tree,form</field>
             <field name="filter" eval="True"/>
             <field name="auto_search" eval="True"/>
-            <field name="context">{'search_default_group_state': True}</field>
+            <field name="context">{'search_default_group_type': True}</field>
         </record>
 
         <menuitem id="audit_log_menu_root" name="Audit" action="audit_log_action"/>
