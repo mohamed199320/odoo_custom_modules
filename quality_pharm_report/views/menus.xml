@@ -5,7 +5,7 @@
                 name="Report"
                 id="report_menu"
                 parent="product_quality.quality_menu_root"
-                sequence="0"
+                sequence="1"
         />
         <menuitem
                 name="Dangerous product balance report"

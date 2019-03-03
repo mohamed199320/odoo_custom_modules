@@ -132,6 +132,13 @@
         />
 
         <menuitem
+                id="menu_mrp_production_action"
+                parent="production_menu_root"
+                action="mrp.mrp_production_action"
+                sequence="1"
+        />
+
+        <menuitem
                 id="production_analysis_menu"
                 parent="production_menu_root"
                 action="mrp_production_report.action_pf_all"

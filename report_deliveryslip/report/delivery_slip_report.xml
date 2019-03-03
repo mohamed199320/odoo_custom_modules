@@ -19,16 +19,16 @@
                 </div>
             </t>
         </xpath>
-        <xpath expr="//t[@name='partner_header'][2]" position="replace">
-            <t t-if="not (o.move_lines and o.move_lines[0].partner_id) and o.partner_id" name="partner_header">
-                <div class="spaced">
-                    <b>Customer address:</b>
-                    <div t-field="o.partner_id"
-                         t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": True}'
-                    />
-                </div>
-            </t>
-        </xpath>
+        <!--<xpath expr="//t[@name='partner_header'][2]" position="replace">-->
+            <!--<t t-if="not (o.move_lines and o.move_lines[0].partner_id) and o.partner_id" name="partner_header">-->
+                <!--<div class="spaced">-->
+                    <!--<b>Customer address:</b>-->
+                    <!--<div t-field="o.partner_id"-->
+                         <!--t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": True}'-->
+                    <!--/>-->
+                <!--</div>-->
+            <!--</t>-->
+        <!--</xpath>-->
 
         <xpath expr="//div[@class='page']/h2" position="replace"/>
         <xpath expr="//div[@class='page']/table[1]" position="replace">

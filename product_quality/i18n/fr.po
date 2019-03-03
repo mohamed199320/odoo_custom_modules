@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 12.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2019-02-23 15:01+0000\n"
-"PO-Revision-Date: 2019-02-23 15:01+0000\n"
+"POT-Creation-Date: 2019-03-03 11:21+0000\n"
+"PO-Revision-Date: 2019-03-03 11:21+0000\n"
 "Last-Translator: <>\n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -105,7 +105,7 @@ msgstr ""
 #: code:addons/product_quality/models/stock_production_lot.py:86
 #, python-format
 msgid "Cordially."
-msgstr "Cordialement."
+msgstr ""
 
 #. module: product_quality
 #: model:ir.model.fields,field_description:product_quality.field_alerted_user__create_uid
@@ -144,7 +144,7 @@ msgstr "Nomenclatures désactivées"
 #: code:addons/product_quality/models/stock_production_lot.py:77
 #, python-format
 msgid "Dear user,"
-msgstr "Cher utilisateur,"
+msgstr "Cher(e) utilisateur(e)"
 
 #. module: product_quality
 #: model:ir.model.fields,field_description:product_quality.field_alerted_user__display_name
@@ -156,6 +156,15 @@ msgstr "Nom affiché"
 #: selection:stock.quant,expiry_state:0
 msgid "Expired"
 msgstr "Expiré"
+
+#. module: product_quality
+#: code:addons/product_quality/models/stock_production_lot.py:170
+#: model:ir.actions.server,name:product_quality.ir_cron_scheduler_expired_lot_transfer_ir_actions_server
+#: model:ir.cron,cron_name:product_quality.ir_cron_scheduler_expired_lot_transfer
+#: model:ir.cron,name:product_quality.ir_cron_scheduler_expired_lot_transfer
+#, python-format
+msgid "Expired lots transfer"
+msgstr "Transfert des lots expirés"
 
 #. module: product_quality
 #: model:ir.actions.act_window,name:product_quality.action_production_stock_expired
@@ -196,6 +205,12 @@ msgid "Improper stock"
 msgstr "Stock non confrome"
 
 #. module: product_quality
+#: model:mail.activity.type,name:product_quality.improper_stock_activity_type
+#: model:mail.activity.type,summary:product_quality.improper_stock_activity_type
+msgid "Improper stock picking"
+msgstr "Transfert vers le non-confrome"
+
+#. module: product_quality
 #: selection:stock.production.lot,expiry_state:0
 #: selection:stock.quant,expiry_state:0
 msgid "In alert"
@@ -221,6 +236,11 @@ msgstr "Dernière mise à jour le"
 #: model:ir.ui.menu,name:product_quality.lot_menu
 msgid "Lot/Serial"
 msgstr "Lot/N° série"
+
+#. module: product_quality
+#: model:ir.ui.menu,name:product_quality.menu_mrp_production_action
+msgid "Manufacturing Orders"
+msgstr "Ordres de fabrication"
 
 #. module: product_quality
 #: model:ir.model.fields,field_description:product_quality.field_alerted_user__name
@@ -249,7 +269,7 @@ msgstr "Stock normal"
 #: code:addons/product_quality/models/stock_production_lot.py:87
 #, python-format
 msgid "Osis Team"
-msgstr ""
+msgstr "Equipe osis"
 
 #. module: product_quality
 #: code:addons/product_quality/models/stock_production_lot.py:62
@@ -269,9 +289,19 @@ msgid "Product Template"
 msgstr "Modèle d'article"
 
 #. module: product_quality
+#: model:ir.ui.menu,name:product_quality.production_menu_root
+msgid "Production"
+msgstr ""
+
+#. module: product_quality
+#: model:ir.ui.menu,name:product_quality.production_analysis_menu
+msgid "Production Analysis"
+msgstr "Analyse de production"
+
+#. module: product_quality
 #: model:ir.ui.menu,name:product_quality.product_product_menu
 msgid "Products variants"
-msgstr "Variantes d'articles"
+msgstr "Varaintes d'article"
 
 #. module: product_quality
 #: model:ir.ui.menu,name:product_quality.quality_menu_root
@@ -281,7 +311,12 @@ msgstr "Qualité"
 #. module: product_quality
 #: model:ir.model,name:product_quality.model_stock_quant
 msgid "Quants"
-msgstr ""
+msgstr "Quantités"
+
+#. module: product_quality
+#: model:ir.ui.menu,name:product_quality.sales_prevision_menu
+msgid "Sales Prevision"
+msgstr "Prévisions de ventes"
 
 #. module: product_quality
 #: model:ir.model.fields,help:product_quality.field_stock_quant__categ_id
@@ -291,12 +326,17 @@ msgstr "Sélectionnez la catégorie de l'article actuel"
 #. module: product_quality
 #: model:ir.ui.menu,name:product_quality.quant_menu_root
 msgid "Stock"
-msgstr ""
+msgstr "Stock"
 
 #. module: product_quality
 #: model:ir.actions.act_window,name:product_quality.action_list_alerted_users
 msgid "Stock Expiry Alerted users"
-msgstr "Utilisateurs avertis par le stock expiré"
+msgstr "Utilisateur avertis par le stock expiré"
+
+#. module: product_quality
+#: model:stock.picking.type,name:product_quality.improper_stock_transfer_picking_type
+msgid "Transfert NCONF"
+msgstr ""
 
 #. module: product_quality
 #: model:ir.model.fields,field_description:product_quality.field_stock_quant__type
@@ -306,7 +346,7 @@ msgstr ""
 #. module: product_quality
 #: model:ir.model.fields,field_description:product_quality.field_stock_quant__usage
 msgid "Usage"
-msgstr "Utilisation"
+msgstr ""
 
 #. module: product_quality
 #: model:ir.model.fields,field_description:product_quality.field_alerted_user__users_ids
@@ -330,7 +370,7 @@ msgstr "Nous tenons à vous informer que: <br/> - les lots suivants ont expiré"
 #: model:ir.cron,cron_name:product_quality.ir_cron_scheduler_mail_alert
 #: model:ir.cron,name:product_quality.ir_cron_scheduler_mail_alert
 msgid "alert mail scheduler"
-msgstr "planificateur d'alerte mail"
+msgstr ""
 
 #. module: product_quality
 #: model:ir.model,name:product_quality.model_alerted_user
@@ -341,3 +381,10 @@ msgstr ""
 #: model:ir.model.fields,field_description:product_quality.field_alerted_user__email
 msgid "email"
 msgstr ""
+
+#. module: product_quality
+#: code:addons/product_quality/models/stock_production_lot.py:167
+#, python-format
+msgid "odoo has prepared a transfer of expired lots, noted below, to improper stock please check the transfer then validate it.\n"
+" Expired lots: %s"
+msgstr "odoo a préparé un transfert des lots arrivés à expiration (voir ci-dessous) au stock non-conform. Veuillez vérifier le transfert puis le valider. \ n Lots expirés:% s"
