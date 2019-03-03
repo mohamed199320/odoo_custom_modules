@@ -1,8 +1,10 @@
 # -*- coding:utf-8 -*-
 
+from datetime import timedelta
+
 from odoo import models, fields, api, _
 from odoo.addons import decimal_precision as dp
-from datetime import datetime, timedelta
+
 
 class BOM(models.Model):
     _inherit = "mrp.bom"
@@ -13,7 +15,11 @@ class BOM(models.Model):
         default=lambda self: self.env.ref('mrp_pharm.production_picking_type')
     )
     amm = fields.Float(
-        string='A.M.M', digits=dp.get_precision('Product Price'))
+        string='Lot size', digits=dp.get_precision('Product Price'))
+
+    product_qty = fields.Float(
+        'Base unit', default=1.0,
+        digits=dp.get_precision('Unit of Measure'), required=True)
 
     @api.model
     def create(self, values):
@@ -33,7 +39,7 @@ class BOM(models.Model):
                 'res_model_id': model.id,
                 'activity_type_id': activity_type.id,
                 'note': _('New BOM %s was created by %s. Please check this BOM then enable it')
-                           % ('(%s)' % record.display_name if record.display_name else '', self.env.user.name),
+                        % ('(%s)' % record.display_name if record.display_name else '', self.env.user.name),
                 'summary': _('New BOM was created'),
                 'user_id': user.id,
                 'date_deadline': fields.datetime.today() + timedelta(days=10)

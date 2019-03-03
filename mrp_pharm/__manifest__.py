@@ -23,6 +23,7 @@
         'views/mrp_bom_views.xml',
         'views/stock_move_views.xml',
         'views/mrp_workorder_views.xml',
+        'views/menus.xml',
         'report/mrp_production_templates.xml',
     ],
 }

@@ -6,20 +6,14 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 12.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2019-02-23 10:48+0000\n"
-"PO-Revision-Date: 2019-02-23 10:48+0000\n"
+"POT-Creation-Date: 2019-03-02 15:00+0000\n"
+"PO-Revision-Date: 2019-03-02 15:00+0000\n"
 "Last-Translator: <>\n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
-
-#. module: mrp_pharm
-#: model:ir.model.fields,field_description:mrp_pharm.field_mrp_bom__amm
-#: model:ir.model.fields,field_description:mrp_pharm.field_mrp_production__amm
-msgid "A.M.M"
-msgstr ""
 
 #. module: mrp_pharm
 #: model_terms:ir.ui.view,arch_db:mrp_pharm.mrp_production_form_view_inherit
@@ -35,6 +29,11 @@ msgstr "Transferts demandés"
 #: model:ir.model.fields,field_description:mrp_pharm.field_mrp_production__transfer_asked_count
 msgid "Asked transfers count"
 msgstr "Nombre de transfers deamndés"
+
+#. module: mrp_pharm
+#: model:ir.model.fields,field_description:mrp_pharm.field_mrp_bom__product_qty
+msgid "Base unit"
+msgstr "Unité de base"
 
 #. module: mrp_pharm
 #: model:ir.model,name:mrp_pharm.model_mrp_bom
@@ -63,6 +62,12 @@ msgid "Life date"
 msgstr "Date de péremption"
 
 #. module: mrp_pharm
+#: model:ir.model.fields,field_description:mrp_pharm.field_mrp_bom__amm
+#: model:ir.model.fields,field_description:mrp_pharm.field_mrp_production__amm
+msgid "Lot size"
+msgstr "Taille de lots"
+
+#. module: mrp_pharm
 #: model:ir.model,name:mrp_pharm.model_stock_production_lot
 msgid "Lot/Serial"
 msgstr "Lot/N° série"
@@ -83,13 +88,13 @@ msgid "Need transfer"
 msgstr "Besoin de transfert"
 
 #. module: mrp_pharm
-#: code:addons/mrp_pharm/models/mrp_bom.py:35
+#: code:addons/mrp_pharm/models/mrp_bom.py:41
 #, python-format
 msgid "New BOM %s was created by %s. Please check this BOM then enable it"
 msgstr "La nouvelle nomenclature %s a été créée par %s. Veuillez vérifier cette nomenclature puis l'activer"
 
 #. module: mrp_pharm
-#: code:addons/mrp_pharm/models/mrp_bom.py:37
+#: code:addons/mrp_pharm/models/mrp_bom.py:43
 #, python-format
 msgid "New BOM was created"
 msgstr "Une nouvelle nomenclature a été créée"
@@ -217,3 +222,12 @@ msgstr "Registre de productivité du poste de travail"
 #: model_terms:ir.ui.view,arch_db:mrp_pharm.workorder_form_view_inherit
 msgid "minutes"
 msgstr ""
+
+#. module: mrp
+#: model:ir.actions.act_window,name:mrp.mrp_routing_action
+#: model:ir.model,name:mrp.model_mrp_routing
+#: model:ir.ui.menu,name:mrp.menu_mrp_routing_action
+#: model_terms:ir.ui.view,arch_db:mrp.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:mrp.view_mrp_bom_filter
+msgid "Routings"
+msgstr "Gamme opératoire"

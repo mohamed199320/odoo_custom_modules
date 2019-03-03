@@ -9,11 +9,7 @@
     'website': "www.osis.dz",
     'version': '12.0.1',
     'depends': [
-        'stock',
-        'product_pharm',
-        'product_quality',
         'stock_liberation',
-        'report_xls',
     ],
 
     'data': [

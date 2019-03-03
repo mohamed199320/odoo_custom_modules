@@ -38,13 +38,13 @@ class ProductProduct(models.Model):
     def compute_display_name(self):
         price_attribute_id = self.env.ref('prodcut_auto_variant.product_attribute_price')
         for product in self:
-            if product.product_code:
+            if product.default_code:
                 price_attribute_value = product.attribute_value_ids.filtered(
                     lambda value: value.attribute_id == price_attribute_id
                 )
                 if price_attribute_value:
                     display_name = "[{0}] {1} ({2})".format(
-                        product.product_code,
+                        product.default_code,
                         product.name,
                         price_attribute_value.name
                     )

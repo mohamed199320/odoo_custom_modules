@@ -20,6 +20,7 @@
                 <field name="pph"/>
                 <field name="ppa"/>
                 <field name="shp"/>
+                <field name="life_date"/>
             </xpath>
 
 	   <xpath expr="//field[@name='order_line']/form//field[@name='tax_id']" position="attributes">

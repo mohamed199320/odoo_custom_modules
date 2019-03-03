@@ -14,13 +14,11 @@
     'category': 'Quality',
     'version': '12.0.1',
 
-    'depends': ['base',
-                'stock',
-                'product_expiry',
+    'depends': [
                 'mail',
                 'product_lot_pharm',
-                'product_pharm',
-                'mrp'
+                'sales_prevision',
+                # 'mrp_production_report',
                 ],
     'data': [
         'security/ir.model.access.csv',
@@ -29,9 +27,11 @@
         'views/stock_quant_views.xml',
         'views/mrp_bom_views.xml',
         'views/product_product_views.xml',
+        'views/stock_move_views.xml',
         'views/menus.xml',
         'views/product_template_views.xml',
         'data/mail_alert_cron.xml',
         'data/improper_stock_data.xml',
+        'data/improper_stock_activity_type.xml',
     ],
 }

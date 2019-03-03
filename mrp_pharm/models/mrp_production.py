@@ -10,7 +10,7 @@ class Production(models.Model):
     _inherit = "mrp.production"
 
     amm = fields.Float(
-        string='A.M.M',
+        string='Lot size',
         related="bom_id.amm",
         readonly=True,
         store=True,

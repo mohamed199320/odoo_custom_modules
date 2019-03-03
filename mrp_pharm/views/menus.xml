@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="mrp.mrp_routing_action" model="ir.actions.act_window">
+            <field name="name">Operating Routings</field>
+        </record>
+        <menuitem id="mrp.menu_mrp_routing_action"
+                  name="Operating routings"
+                  action="mrp.mrp_routing_action"
+                  parent="mrp.menu_mrp_bom"
+                  groups="mrp.group_mrp_routings"
+                  sequence="50"/>
+    </data>
+</odoo>

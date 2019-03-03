@@ -9,7 +9,6 @@
     'website': "www.osis.dz",
     'version': '0.1',
     'depends': [
-        'stock',
         'product_quality',
         'report_xls',
     ],

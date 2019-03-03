@@ -98,12 +98,12 @@ class ProductTemplate(models.Model):
         if self.categ_id.produced_lot_sequence_id:
             self.produced_lot_sequence_id = self.categ_id.produced_lot_sequence_id
 
-    @api.depends('product_code')
+    @api.depends('default_code')
     def compute_display_name(self):
         for product in self:
-            if product.product_code:
+            if product.default_code:
                 display_name = "[{0}] {1}".format(
-                    product.product_code,
+                    product.default_code,
                     product.name,
                 )
                 product.display_name = display_name

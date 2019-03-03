@@ -9,7 +9,6 @@
         'product',
         'sale',
         'purchase',
-        'product_lot_pharm',
         'purchase_stock',
         'account'
     ],

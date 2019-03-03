@@ -122,5 +122,27 @@
                 action="action_deactivated_nomenclature"
                 sequence="2"
         />
+        <!--************************************************************************-->
+
+        <menuitem
+                name="Production"
+                id="production_menu_root"
+                parent="quality_menu_root"
+                sequence="0"
+        />
+
+        <menuitem
+                id="production_analysis_menu"
+                parent="production_menu_root"
+                action="mrp_production_report.action_pf_all"
+                sequence="2"
+        />
+
+        <menuitem
+                id="sales_prevision_menu"
+                parent="production_menu_root"
+                action="sales_prevision.sale_prevision_wizard_action"
+                sequence="3"
+        />
     </data>
 </odoo>

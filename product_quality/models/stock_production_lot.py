@@ -87,3 +87,88 @@ class StockProductionLot(models.Model):
                                                         _('Osis Team')
                                                         )
             return template_body2
+
+    @api.model
+    def _transfer_expired_lot(self):
+        location_src_id = self.env['stock.location'].search([('name', '=', 'EE')])
+        location_dest_id = self.env.ref('product_quality.improper_location')
+        location_mp_id = self.env.ref('product_quality.improper_mp_location')
+        location_pf_id = self.env.ref('product_quality.improper_pf_location')
+        mp_categ = self.env.ref('product_pharm.product_category_type_mp')
+        pf_categ = self.env.ref('product_pharm.product_category_type_pf')
+
+        quant_object = self.env['stock.quant']
+
+        lot_ids = self.env['stock.production.lot'].search([
+            ('life_date', '<=', str(fields.date.today())),
+        ]).filtered(
+            lambda lot: lot.product_id.categ_id.type_id in (mp_categ, pf_categ) and quant_object._get_available_quantity(
+                product_id=lot.product_id,
+                lot_id=lot,
+                location_id=location_src_id) > 0)
+        if lot_ids:
+            picking_id = self.env['stock.picking'].create({
+                'picking_type_id': self.env.ref('product_quality.improper_stock_transfer_picking_type').id,
+                'company_id': self.env.user.company_id.id,
+                'location_dest_id': location_dest_id.id,
+                'location_id': location_src_id.id,
+                'origin': 'NCONF',
+            })
+            product_ids = lot_ids.mapped('product_id')
+            for product in product_ids:
+                lots = lot_ids.filtered(lambda lot: lot.product_id == product)
+                move_id = self.env['stock.move'].create({
+                    'name': '/',
+                    'state': 'waiting',
+                    'company_id': self.env.user.company_id.id,
+                    'product_id': product.id,
+                    'product_uom_qty': sum(lots.mapped('product_qty')),
+                    'product_uom': product.uom_id.id,
+                    'date': fields.datetime.now(),
+                    'date_expected': fields.datetime.now(),
+                    'location_dest_id': location_dest_id.id,
+                    'location_id': location_src_id.id,
+                    'picking_id': picking_id.id,
+                })
+                for lot in lots:
+                    quants = quant_object._gather(
+                        product_id=lot.product_id,
+                        location_id=location_src_id,
+                        lot_id=lot,
+                    ).filtered(lambda quant: quant.quantity > 0)
+                    for quant in quants:
+                        self.env['stock.move.line'].create({
+                            'location_dest_id': location_mp_id.id if lot.product_id.categ_id.type_id == mp_categ else location_pf_id.id,
+                            'location_id': quant.location_id.id,
+                            'lot_id': lot.id,
+                            'move_id': move_id.id,
+                            'product_id': product.id,
+                            'product_uom_id': product.uom_id.id,
+                            'product_uom_qty': quant.quantity,
+                            'qty_done': quant.quantity,
+                            'picking_id': picking_id.id,
+                        })
+                        quant_object._update_reserved_quantity(product, quant.location_id, quant.quantity, lot)
+            picking_id.action_confirm()
+            picking_id.action_assign()
+            self._notify_users(picking_id, lot_ids)
+
+    @api.model
+    def _notify_users(self, picking_id, lot_ids):
+        activity_env = self.env['mail.activity']
+        activity_type = self.env.ref("product_quality.improper_stock_activity_type")
+        model = self.env['ir.model'].search([('model', "=", "stock.picking")], limit=1)
+        for user in self.env['res.users'].search([]).filtered(
+                lambda u: u.has_group('stock.group_stock_manager')):
+            data = {
+                'res_id': picking_id.id,
+                'res_model_id': model.id,
+                'activity_type_id': activity_type.id,
+                'note': _('odoo has prepared a transfer of expired lots, noted below, '
+                          'to improper stock please check the transfer then validate it.'
+                          '\n Expired lots: %s') % ' ,'.join(lot_ids.mapped('name')),
+                'summary': _('Expired lots transfer'),
+                'user_id': user.id,
+                'date_deadline': fields.datetime.today()
+            }
+            activity_env.sudo().create(data)
