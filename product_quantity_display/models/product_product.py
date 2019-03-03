@@ -10,9 +10,11 @@ class Product(models.Model):
     def name_get(self):
         context = self.env.context
         stock_quant = self.env['stock.quant']
+        product_names = super(Product, self).name_get()
         if self._context.get('display_qty_on_name'):
             results = []
-            for product in self:
+            for product_name in product_names:
+                product = self.env['product.product'].browse(product_name[0])
                 warehouse = context.get('warehouse_id')
                 location = context.get('location_id')
                 location_id = False
@@ -25,14 +27,17 @@ class Product(models.Model):
                         product_id=product,
                         location_id=location_id
                     )
-                name = '%s | %s %s' % (
-                    product.display_name,
-                    '{0:,.2f}'.format(available_qty),
-                    product.uom_id.name if product.uom_id else ''
-                ) if product.type == 'product' else product.display_name
+                if product.type == 'product':
+                    name = '%s | %s %s' % (
+                        product_name[1],
+                        '{0:,.2f}'.format(available_qty),
+                        product.uom_id.name if product.uom_id else ''
+                    )
+                else:
+                    name = product_name[1]
                 results.append((product.id, name))
             return results
-        return super(Product, self).name_get()
+        return product_names
 
     @api.model
     def _search(self, args, offset=0, limit=None, order=None, count=False, access_rights_uid=None):

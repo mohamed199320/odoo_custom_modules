@@ -20,7 +20,7 @@
                 <field name="pph"/>
                 <field name="ppa"/>
                 <field name="shp"/>
-                <field name="life_date"/>
+                <field name="life_date" force_save="1"/>
             </xpath>
 
 	   <xpath expr="//field[@name='order_line']/form//field[@name='tax_id']" position="attributes">
