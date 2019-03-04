@@ -1,13 +1,13 @@
 # Translation of Odoo Server.
 # This file contains the translation of the following modules:
-#	* lsa_sale
+#	* sale_pharm
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 8.0\n"
+"Project-Id-Version: Odoo Server 12.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2015-10-27 10:59+0000\n"
-"PO-Revision-Date: 2015-10-27 10:59+0000\n"
+"POT-Creation-Date: 2019-03-03 17:17+0000\n"
+"PO-Revision-Date: 2019-03-03 17:17+0000\n"
 "Last-Translator: <>\n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -15,235 +15,54 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
 
-#. module: lsa_sale
-#: report:preparation:0
-msgid "Date Ordered"
-msgstr "Date Ordered"
+#. module: sale_pharm
+#: model_terms:ir.ui.view,arch_db:sale_pharm.report_saleorder_document_inherit
+msgid "<br/>\n"
+"                        <span style=\"font-size: 12px; color:#0e1717;\">\n"
+"                            <b>Life date:</b>\n"
+"                        </span>"
+msgstr "<br/>\n"
+"                        <span style=\"font-size: 12px; color:#0e1717;\">\n"
+"                            <b>Date d'expération:</b>\n"
+"                        </span>"
 
-#. module: lsa_sale
-#: view:website:lsa_sale.report_saleorder_document
-msgid "Date Ordered:"
-msgstr "Date de commande :"
+#. module: sale_pharm
+#: model:ir.model.fields,field_description:sale_pharm.field_sale_order_line__discount
+msgid "Discount"
+msgstr "Remise"
 
-#. module: lsa_sale
-#: report:preparation:0
-#: view:website:lsa_sale.report_saleorder_document
-msgid "Description"
-msgstr "Description"
+#. module: sale_pharm
+#: model:ir.model.fields,field_description:sale_pharm.field_sale_order_line__life_date
+msgid "Life Date"
+msgstr "Date d'expération"
 
-#. module: lsa_sale
-#: report:preparation:0
-#: view:website:lsa_sale.report_saleorder_document
-msgid "Disc.(%)"
-msgstr "Rem.(%)"
-
-#. module: lsa_sale
-#: report:preparation:0
-msgid "Fax :"
-msgstr "Fax :"
-
-#. module: lsa_sale
-#: report:preparation:0
-msgid "Invoice address :"
-msgstr "Invoice address :"
-
-#. module: lsa_sale
-#: view:website:lsa_sale.report_saleorder_document
-msgid "Invoice address:"
-msgstr "Adresse de facturation :"
-
-#. module: lsa_sale
-#: view:website:lsa_sale.report_saleorder_document
-msgid "Invoice and shipping address:"
-msgstr "Adresse de facturation et livraison"
-
-#. module: lsa_sale
-#: field:sale.order.line,lot_id:0
-msgid "Lots    "
-msgstr "Lots    "
-
-#. module: lsa_sale
-#: report:preparation:0
-msgid "Net Total :"
-msgstr "Net Total :"
-
-#. module: lsa_sale
-#: report:preparation:0
-#: view:website:lsa_sale.report_saleorder_document
-msgid "Order N°"
-msgstr "N° de commande"
-
-#. module: lsa_sale
-#: field:sale.order.line,pph:0
+#. module: sale_pharm
+#: model:ir.model.fields,field_description:sale_pharm.field_sale_order_line__pph
 msgid "P.PH"
-msgstr "P.PH"
+msgstr ""
 
-#. module: lsa_sale
-#: field:sale.order.line,ppa:0
+#. module: sale_pharm
+#: model:ir.model.fields,field_description:sale_pharm.field_sale_order_line__ppa
 msgid "PPA"
-msgstr "PPA"
+msgstr ""
 
-#. module: lsa_sale
-#: report:preparation:0
-msgid "Payment Term"
-msgstr "Payment Term"
+#. module: sale_pharm
+#: model:ir.model.fields,help:sale_pharm.field_sale_order_line__pph
+msgid "Pharmacist price"
+msgstr "Prix ​​du pharmacien"
 
-#. module: lsa_sale
-#: view:website:lsa_sale.report_saleorder_document
-msgid "Payment Term:"
-msgstr "Conditions de règlement:"
+#. module: sale_pharm
+#: model:ir.model.fields,help:sale_pharm.field_sale_order_line__ppa
+msgid "Public price applied"
+msgstr "Prix ​​public appliqué"
 
-#. module: lsa_sale
-#: report:preparation:0
-#: view:website:lsa_sale.report_saleorder_document
-msgid "Price"
-msgstr "Prix"
-
-#. module: lsa_sale
-#: model:ir.model,name:lsa_sale.model_product_product
-msgid "Product"
-msgstr "Produit"
-
-#. module: lsa_sale
-#: model:ir.actions.report.xml,name:lsa_sale.preparation
-msgid "Proforma"
-msgstr "Proforma"
-
-#. module: lsa_sale
-#: model:ir.actions.report.xml,name:lsa_sale.report_sale_order2
-msgid "Proforma2"
-msgstr "Proforma2"
-
-#. module: lsa_sale
-#: report:preparation:0
-#: view:website:lsa_sale.report_saleorder_document
-msgid "Quantity"
-msgstr "Quantité"
-
-#. module: lsa_sale
-#: report:preparation:0
-msgid "Quotation Date"
-msgstr "Quotation Date"
-
-#. module: lsa_sale
-#: view:website:lsa_sale.report_saleorder_document
-msgid "Quotation Date:"
-msgstr "Date du devis:"
-
-#. module: lsa_sale
-#: report:preparation:0
-#: view:website:lsa_sale.report_saleorder_document
-msgid "Quotation N°"
-msgstr "Devis N°"
-
-#. module: lsa_sale
-#: field:sale.order.line,shp:0
+#. module: sale_pharm
+#: model:ir.model.fields,field_description:sale_pharm.field_sale_order_line__shp
+#: model:ir.model.fields,help:sale_pharm.field_sale_order_line__shp
 msgid "SHP"
-msgstr "SHP"
+msgstr "S.H.P"
 
-#. module: lsa_sale
-#: model:ir.model,name:lsa_sale.model_sale_order
-msgid "Sales Order"
-msgstr "Bon de commande"
-
-#. module: lsa_sale
-#: model:ir.model,name:lsa_sale.model_sale_order_line
+#. module: sale_pharm
+#: model:ir.model,name:sale_pharm.model_sale_order_line
 msgid "Sales Order Line"
-msgstr "Ligne de commandes de vente"
-
-#. module: lsa_sale
-#: report:preparation:0
-msgid "Salesperson"
-msgstr "Salesperson"
-
-#. module: lsa_sale
-#: view:website:lsa_sale.report_saleorder_document
-msgid "Salesperson:"
-msgstr "Vendeur:"
-
-#. module: lsa_sale
-#: report:preparation:0
-msgid "Shipping address :"
-msgstr "Shipping address :"
-
-#. module: lsa_sale
-#: view:website:lsa_sale.report_saleorder_document
-msgid "Shipping address:"
-msgstr "Shipping address:"
-
-#. module: lsa_sale
-#: report:preparation:0
-msgid "TVA :"
-msgstr "TVA :"
-
-#. module: lsa_sale
-#: report:preparation:0
-msgid "Tax"
-msgstr "Tax"
-
-#. module: lsa_sale
-#: view:website:lsa_sale.report_saleorder_document
-msgid "Taxes"
-msgstr "Taxes"
-
-#. module: lsa_sale
-#: report:preparation:0
-msgid "Taxes :"
-msgstr "Taxes :"
-
-#. module: lsa_sale
-#: report:preparation:0
-msgid "Tel. :"
-msgstr "Tel. :"
-
-#. module: lsa_sale
-#: view:website:lsa_sale.report_saleorder_document
-msgid "Total"
-msgstr "Total"
-
-#. module: lsa_sale
-#: report:preparation:0
-msgid "Total :"
-msgstr "Total :"
-
-#. module: lsa_sale
-#: view:website:lsa_sale.report_saleorder_document
-msgid "Total Without Taxes"
-msgstr "Total HT"
-
-#. module: lsa_sale
-#: view:sale.order:lsa_sale.sale_order_lsa_form
-msgid "True"
-msgstr "True"
-
-#. module: lsa_sale
-#: report:preparation:0
-#: view:website:lsa_sale.report_saleorder_document
-msgid "Unit Price"
-msgstr "Prix unitaire"
-
-#. module: lsa_sale
-#: report:preparation:0
-msgid "VAT"
-msgstr "VAT"
-
-#. module: lsa_sale
-#: view:website:lsa_sale.report_saleorder_document
-msgid "VAT:"
-msgstr "TVA:"
-
-#. module: lsa_sale
-#: report:preparation:0
-msgid "Your Reference"
-msgstr "Your Reference"
-
-#. module: lsa_sale
-#: view:website:lsa_sale.report_saleorder_document
-msgid "Your Reference:"
-msgstr "Votre Référence:"
-
-#. module: lsa_sale
-#: view:sale.order:lsa_sale.view_order_form_inherit_lsa
-msgid "{'default_sourceloc_id':warehouse_id}"
-msgstr "{'default_sourceloc_id':warehouse_id}"
-
+msgstr "Ligne de bons de commande"
