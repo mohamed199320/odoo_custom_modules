@@ -253,7 +253,7 @@ msgstr "STOCK AU %s"
 #: code:addons/quality_pharm_report/wizard/dangerous_product_balance_wizard.py:88
 #, python-format
 msgid "TECHNICAL DESCRIPTION"
-msgstr "DESCRIPTION TECHNIQUE"
+msgstr "DESIGNATION TECHNIQUE"
 
 #. module: quality_pharm_report
 #: code:addons/quality_pharm_report/wizard/liberation_pf_wizard.py:155

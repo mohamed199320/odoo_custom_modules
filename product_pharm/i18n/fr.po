@@ -211,7 +211,7 @@ msgstr "Un nouveau article est créé"
 #: model:ir.model.fields,field_description:product_pharm.field_product_product__onu_number
 #: model:ir.model.fields,field_description:product_pharm.field_product_template__onu_number
 msgid "ONU N°"
-msgstr "N° ONU"
+msgstr "N° ONU-CAS-CEE-EINCS"
 
 #. module: product_pharm
 #: model_terms:ir.ui.view,arch_db:product_pharm.product_normal_form_pharm_view
@@ -369,7 +369,7 @@ msgstr "Liste de prix du fournisseur"
 #: model:ir.model.fields,field_description:product_pharm.field_product_product__technical_description
 #: model:ir.model.fields,field_description:product_pharm.field_product_template__technical_description
 msgid "Technical description"
-msgstr "Description technique"
+msgstr "Designation technique"
 
 #. module: product_pharm
 #: code:addons/product_pharm/models/product_template.py:137
