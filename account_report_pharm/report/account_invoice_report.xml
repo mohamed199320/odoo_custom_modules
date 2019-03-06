@@ -135,7 +135,7 @@
         </xpath>
         <xpath expr="//t[@t-foreach='o.invoice_line_ids']/tr/t[1]/td[4]" position="after">
             <td class="text-right">
-                <span t-field="line.quantity"/>
+                <span t-esc="'%.2f' % line.quantity"/>
                 <span t-field="line.uom_id" groups="uom.group_uom"/>
             </td>
         </xpath>
@@ -156,7 +156,7 @@
                     Lot:
                     <span t-field="move_line_id.lot_id.name"/>,
                     Qty:
-                    <span t-field="move_line_id.qty_done"/>
+                    <span t-esc="'%.2f' % move_line_id.qty_done"/>
                     <t t-if="move_line_id.lot_id.life_date">
                         , Expiry:
                         <span t-esc="move_line_id.lot_id.life_date.strftime('%d/%m/%Y')"/>
