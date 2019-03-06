@@ -94,22 +94,22 @@ class MRPProduction(models.Model):
                     purchase_list[product] = qty
                 _logger.debug(
                     "More than one Bill of Material found, so we do not care about it by now and count it as a needed ingredient!")
-            else:
-                if bom.type == 'normal':
-                    if product in production_list:
-                        production_list[product] += qty
-                    else:
-                        production_list[product] = qty
-
-                res = prod_obj._get_bom_exploded(
-                    uom_id, product_qty, bom
-                )
-                if res:
-                    purchase_list, production_list = prod_obj._get_ingredients_recursive(
-                        res, ingredients=purchase_list, production_list=production_list
-                    )
+                bom = bom[0]
+            if bom.type == 'normal':
+                if product in production_list:
+                    production_list[product] += qty
                 else:
-                    _logger.info("No ingredients found!")
+                    production_list[product] = qty
+
+            res = prod_obj._get_bom_exploded(
+                uom_id, product_qty, bom
+            )
+            if res:
+                purchase_list, production_list = prod_obj._get_ingredients_recursive(
+                    res, ingredients=purchase_list, production_list=production_list
+                )
+            else:
+                _logger.info("No ingredients found!")
         else:
             if product in purchase_list:
                 purchase_list[product] += qty
