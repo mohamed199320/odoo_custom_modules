@@ -9,7 +9,7 @@
                     <tree editable="bottom">
                         <field name="location_id"/>
                         <field name="location_dest_id"/>
-                        <field name="lot_id"/>
+                        <field name="lot_id" context="{'searched_location': location_id}"/>
                         <field name="lot_life_date"/>
                         <field name="product_uom_qty"/>
                         <field name="qty_done"/>

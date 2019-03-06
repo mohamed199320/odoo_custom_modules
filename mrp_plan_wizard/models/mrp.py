@@ -24,6 +24,7 @@ class MRPProduction(models.Model):
 
     def _get_ingredients_recursive(self, ilist, properties=None, ingredients=None, production_list=None):
         bom_obj = self.env['mrp.bom']
+        uom_obj = self.env['uom.uom']
 
         ingredients = ingredients or {}
         production_list = production_list or {}
@@ -53,7 +54,7 @@ class MRPProduction(models.Model):
                             production_list[product] = qty
 
                     res = self._get_bom_exploded(
-                        bom_obj.browse(line['product_uom_id'].id),
+                        uom_obj.browse(line['product_uom_id'].id),
                         line['product_qty'],
                         bom,
                         properties=properties

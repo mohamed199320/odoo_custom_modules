@@ -13,7 +13,12 @@ _logger = logging.getLogger(__name__)
 class MaterialPlanWizardLine(models.TransientModel):
     _name = 'mrp.plan.wizard.line'
 
-    product_id = fields.Many2one('product.product', string='Product', required=True)
+    product_id = fields.Many2one(
+        'product.product',
+        string='Product',
+        required=True,
+        domain=lambda self: [('type_id', '=', 'PF')]
+    )
     product_qty = fields.Float(string='Planned Quantity', digits_compute=dp.get_precision('Product Unit of Measure'),
                                required=True)
     product_uom_id = fields.Many2one('uom.uom', 'UoM', required=True)
@@ -61,7 +66,8 @@ class MaterialNeedWizardLine(models.TransientModel):
 
     product_id = fields.Many2one(
         'product.product',
-        string='Product', readonly=True
+        string='Product',
+        readonly=True,
     )
     product_qty = fields.Float(
         string='Needed Quantity',
