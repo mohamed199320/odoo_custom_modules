@@ -1,7 +1,6 @@
 # -*- coding: utf-8 -*-
 
 import base64
-from io import StringIO
 
 from odoo import models, fields, api, _
 from odoo.exceptions import UserError
@@ -11,7 +10,9 @@ class ReportXLS(models.TransientModel):
     _name = "report.xls"
     _description = "Report xls"
 
-    file_name = fields.Binary('Excel Report', readonly=True)
+    file_name = fields.Binary('Excel Report', readonly=True, attachment=True)
+    data = fields.Binary('File', readonly=True)
+    name = fields.Char('Filename', readonly=True)
 
     @api.model
     def report_action(self, workbook, filename=_("XLS REPORT")):
@@ -20,9 +21,11 @@ class ReportXLS(models.TransientModel):
             workbook.save(filename)
             file = open(filename, "rb")
             file_data = file.read()
-            out = base64.encodestring(file_data)
+            out = base64.encodebytes(file_data)
             record = self.env['report.xls'].create({
-                'file_name': out
+                'file_name': out,
+                'data': out,
+                'name': filename
             })
             return {
                 'type': 'ir.actions.act_window',
