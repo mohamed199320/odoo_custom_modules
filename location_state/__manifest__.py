@@ -16,7 +16,7 @@
     ],
 
     'data': [
-        'data/operation_type_data.xml',
+        # 'data/operation_type_data.xml',
         'views/stock_location_views.xml',
         'views/stock_picking_views.xml',
         'views/stock_quant_views.xml',
