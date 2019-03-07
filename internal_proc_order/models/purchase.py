@@ -28,7 +28,7 @@ class PurchaseOrder(models.Model):
 
     proc_order_id = fields.Many2many("internal.procurement.order",
                                      string="Demande d'approvisionnement",
-                                     domain=[('state', '=', 'all_done')])
+                                     domain=[('state', '=', 'done')])
     product_quality = fields.Integer(u"Qualité du produit")
     payment_mode = fields.Integer(u"Mode de paiement")
     price = fields.Integer(u"Prix")
