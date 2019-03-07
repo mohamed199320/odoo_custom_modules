@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <data>
+    <data noupdate="1">
         <record id="product_activity_type" model="mail.activity.type">
             <field name="name">Product</field>
             <field name="summary">New product was created</field>

@@ -17,9 +17,7 @@
             <field name="number_next">1</field>
             <field name="number_increment">1</field>
         </record>
-    </data>
 
-    <data>
          <record id="stock_blocked_location" model="stock.location">
             <field name="name">Stock Locked</field>
             <field name="location_id" ref="stock.stock_location_locations_virtual"/>
@@ -35,8 +33,8 @@
             <field name="is_no_conformity_operation" eval="True"/>
             <field name="default_location_src_id" ref="stock_blockage.stock_blocked_location"/>
             <field name="default_location_dest_id"/>
-
         </record>
+
         <record id="blocked_stock" model="stock.picking.type">
             <field name="name">Stock Lock</field>
             <field name="sequence_id" ref="sequence_stock_blocked"/>

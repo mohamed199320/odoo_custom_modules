@@ -18,9 +18,7 @@
             <field name="number_next">1</field>
             <field name="number_increment">1</field>
         </record>
-    </data>
 
-    <data>
         <record id="laboratory_consumption" model="stock.picking.type">
             <field name="name">Laboratory consumption</field>
             <field name="sequence_id" ref="sequence_laboratory"/>
@@ -31,7 +29,6 @@
             <field name="default_location_src_id" ref="control_quality.laboratory_location"/>
             <field name="default_location_dest_id" ref="stock_liberation.liberation_mp"/>
         </record>
-
         <record id="laboratory" model="stock.picking.type">
             <field name="name">consommation LABO</field>
             <field name="sequence_id" ref="sequence_laboratory"/>
@@ -42,6 +39,5 @@
             <field name="default_location_src_id" ref="control_quality.laboratory_location"/>
             <field name="default_location_dest_id"  ref="control_quality.laboratory_location_virtual"/>
         </record>
-
     </data>
 </odoo>

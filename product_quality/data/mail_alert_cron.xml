@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <odoo>
-    <data>
+    <data noupdate="1">
         <record forcecreate="True" id="ir_cron_scheduler_mail_alert" model="ir.cron">
             <field name="name">alert mail scheduler</field>
             <field name="model_id" ref="model_stock_production_lot"/>

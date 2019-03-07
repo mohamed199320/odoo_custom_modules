@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <data>
+    <data noupdate="1">
         <record id="prodcut_auto_variant.product_attribute_price" model="product.attribute">
             <field name="name">Price</field>
         </record>
