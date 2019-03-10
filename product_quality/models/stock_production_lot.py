@@ -14,13 +14,8 @@ class StockProductionLot(models.Model):
 
     @api.multi
     def _get_product_state(self):
-        now = fields.Datetime.now()
         for lot in self:
-            lot.expiry_state = 'normal'
-            if lot.life_date < now:
-                lot.expiry_state = 'expired'
-            elif lot.alert_date < now:
-                lot.expiry_state = 'alert'
+            lot.expiry_state = self._get_status(lot)
 
     @api.model
     def _get_status(self, lot):
