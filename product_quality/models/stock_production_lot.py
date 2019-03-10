@@ -24,7 +24,7 @@ class StockProductionLot(models.Model):
 
     @api.model
     def _get_status(self, lot):
-        now = fields.date.today()
+        now = fields.datetime.today()
         if str(lot.life_date) <= str(now):
             return 'expired'
         elif str(lot.alert_date) <= str(now):
