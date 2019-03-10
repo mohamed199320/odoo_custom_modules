@@ -16,11 +16,11 @@ class SaleOrderLine(models.Model):
     ppa = fields.Float(related='product_id.ppa', string='PPA')
     shp = fields.Float(related='product_id.shp', string='SHP')
     discount = fields.Float(string='Discount')
-    life_date = fields.Datetime('Life Date', store=True)
+    lot_id = fields.Many2one('stock.production.lot', 'Lot', store=True)
+    life_date = fields.Datetime('Life Date', store=True, related='lot_id.life_date')
 
     @api.onchange('product_id')
     def _compute_life_date(self):
         location_id = self.env['stock.warehouse'].browse(self._context.get('default_warehouse_id')).view_location_id
-        for line in self:
-            quants = self.env['stock.quant']._gather(line.product_id, location_id)
-            line.life_date = quants[len(quants) - 1].lot_id.life_date if quants else False
+        quants = self.env['stock.quant']._gather(self.product_id, location_id)
+        self.lot_id = quants[len(quants) - 1].lot_id if quants else False

@@ -20,6 +20,7 @@
                 <field name="pph"/>
                 <field name="ppa"/>
                 <field name="shp"/>
+                <field name="lot_id" force_save="1"/>
                 <field name="life_date" force_save="1"/>
             </xpath>
 

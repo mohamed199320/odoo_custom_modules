@@ -8,36 +8,36 @@
             <xpath expr="//table[1]/tbody/t[2]/tr/t[1]/td[1]" position="replace">
                 <td>
                     <span t-field="line.product_id.name"/>
-                    <t t-if="line.life_date">
+                    <t t-if="line.lot_id.life_date">
                         <br/>
                         <span style="font-size: 12px; color:#0e1717;">
                             <b>Life date:</b>
                         </span>
-                        <span t-esc="line.life_date.strftime('%d/%m/%Y')" style="font-size: 12px; color:#0e1717;"/>
+                        <span t-esc="line.lot_id.life_date.strftime('%m/%Y')" style="font-size: 12px; color:#0e1717;"/>
                     </t>
                 </td>
             </xpath>
             <xpath expr="//table[1]/tbody/t[2]/tr/t[2]/td" position="replace">
                 <td>
                     <span t-field="line.product_id.name"/>
-                    <t t-if="line.life_date">
+                    <t t-if="line.lot_id.life_date">
                         <br/>
                         <span style="font-size: 12px; color:#0e1717;">
                             <b>Life date:</b>
                         </span>
-                        <span t-esc="line.life_date.strftime('%d/%m/%Y')" style="font-size: 12px; color:#0e1717;"/>
+                        <span t-esc="line.lot_id.life_date.strftime('%m/%Y')" style="font-size: 12px; color:#0e1717;"/>
                     </t>
                 </td>
             </xpath>
             <xpath expr="//table[1]/tbody/t[2]/tr/t[3]/td" position="replace">
                 <td>
                     <span t-field="line.product_id.name"/>
-                    <t t-if="line.life_date">
+                    <t t-if="line.lot_id.life_date">
                         <br/>
                         <span style="font-size: 12px; color:#0e1717;">
                             <b>Life date:</b>
                         </span>
-                        <span t-esc="line.life_date.strftime('%d/%m/%Y')" style="font-size: 12px; color:#0e1717;"/>
+                        <span t-esc="line.lot_id.life_date.strftime('%m/%Y')" style="font-size: 12px; color:#0e1717;"/>
                     </t>
                 </td>
             </xpath>
