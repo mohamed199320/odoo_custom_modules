@@ -120,12 +120,20 @@ class StockProductionLot(models.Model):
             for product in product_ids:
                 lots = lot_ids.filtered(lambda lot: lot.product_id == product)
                 try:
+                    quantity = sum([
+                            float_round(
+                                qty,
+                                precision_rounding=product.uom_id.rounding,
+                                rounding_method='HALF-UP'
+                            )
+                            for qty in lots.mapped('product_qty')
+                        ])
                     move_id = self.env['stock.move'].create({
                         'name': '/',
                         'state': 'waiting',
                         'company_id': self.env.user.company_id.id,
                         'product_id': product.id,
-                        'product_uom_qty': sum(lots.mapped('product_qty')),
+                        'product_uom_qty': quantity,
                         'product_uom': product.uom_id.id,
                         'date': fields.datetime.now(),
                         'date_expected': fields.datetime.now(),
@@ -142,7 +150,7 @@ class StockProductionLot(models.Model):
                         for quant in quants:
                             uom_qty = float_round(
                                 quant.quantity,
-                                precision_rounding=product.uom_id.id.rounding,
+                                precision_rounding=product.uom_id.rounding,
                                 rounding_method='HALF-UP'
                             ) if product.uom_id.rounding == 1 else quant.quantity
                             self.env['stock.move.line'].create({
@@ -152,13 +160,16 @@ class StockProductionLot(models.Model):
                                 'move_id': move_id.id,
                                 'product_id': product.id,
                                 'product_uom_id': product.uom_id.id,
-                                # 'product_uom_qty': quant.quantity,
-                                # 'qty_done': quant.quantity,
                                 'product_uom_qty': uom_qty,
                                 'qty_done': uom_qty,
                                 'picking_id': picking_id.id,
                             })
-                            quant_object._update_reserved_quantity(product, quant.location_id, quant.quantity, lot)
+                            quant_object._update_reserved_quantity(
+                                product,
+                                quant.location_id,
+                                uom_qty,
+                                lot
+                            )
                 except:
                     pass
             picking_id.action_confirm()
