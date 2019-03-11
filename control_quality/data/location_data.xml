@@ -11,8 +11,6 @@
             <field name="location_id" ref="stock.stock_location_locations_virtual"/>
             <field name="usage">internal</field>
         </record>
-    </data>
-    <data>
 
         <record id="development_location" model="stock.location">
             <field name="name">DEVELOPMENT</field>
