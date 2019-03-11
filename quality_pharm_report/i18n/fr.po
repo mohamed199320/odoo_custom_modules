@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 12.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2019-02-23 17:17+0000\n"
-"PO-Revision-Date: 2019-02-23 17:17+0000\n"
+"POT-Creation-Date: 2019-03-11 13:38+0000\n"
+"PO-Revision-Date: 2019-03-11 13:38+0000\n"
 "Last-Translator: <>\n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -83,7 +83,7 @@ msgstr "Nom affiché"
 #: code:addons/quality_pharm_report/wizard/dangerous_product_balance_wizard.py:91
 #, python-format
 msgid "ENTERED"
-msgstr "ENTRÉES"
+msgstr "ENTRÉ"
 
 #. module: quality_pharm_report
 #: code:addons/quality_pharm_report/wizard/liberation_pf_wizard.py:73
@@ -162,7 +162,7 @@ msgstr "Libération PF"
 #: code:addons/quality_pharm_report/wizard/liberation_pf_wizard.py:26
 #, python-format
 msgid "Liberation PF Excel"
-msgstr ""
+msgstr "Libération PF Excel"
 
 #. module: quality_pharm_report
 #: code:addons/quality_pharm_report/wizard/liberation_pf_wizard.py:74
@@ -230,7 +230,7 @@ msgstr "list des produits finis"
 #: code:addons/quality_pharm_report/wizard/dangerous_product_balance_wizard.py:92
 #, python-format
 msgid "QUANTITY USED"
-msgstr "QUANTITÉS UTILISÉES"
+msgstr "QUANTITÉ UTILISÉE"
 
 #. module: quality_pharm_report
 #: model:ir.ui.menu,name:quality_pharm_report.report_menu
@@ -253,7 +253,7 @@ msgstr "STOCK AU %s"
 #: code:addons/quality_pharm_report/wizard/dangerous_product_balance_wizard.py:88
 #, python-format
 msgid "TECHNICAL DESCRIPTION"
-msgstr "DESIGNATION TECHNIQUE"
+msgstr "DÉSIGNATION TECHNIQUE"
 
 #. module: quality_pharm_report
 #: code:addons/quality_pharm_report/wizard/liberation_pf_wizard.py:155
@@ -265,7 +265,7 @@ msgstr "TOTAL/MOIS"
 #: code:addons/quality_pharm_report/wizard/liberation_pf_wizard.py:123
 #, python-format
 msgid "TOTAL/PRODUCT"
-msgstr "TOTAL/PRODUCT"
+msgstr "TOTAL/ARTICLE"
 
 #. module: quality_pharm_report
 #: model:ir.model.fields,field_description:quality_pharm_report.field_dangerous_product_wizard__date_to
