@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 12.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2019-01-03 14:57+0000\n"
-"PO-Revision-Date: 2019-01-03 14:57+0000\n"
+"POT-Creation-Date: 2019-03-10 14:33+0000\n"
+"PO-Revision-Date: 2019-03-10 14:33+0000\n"
 "Last-Translator: <>\n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -26,8 +26,7 @@ msgstr "<br/>\n"
 #: model_terms:ir.ui.view,arch_db:control_quality.control_quality_pdf_report_template
 msgid "<br/>\n"
 "                                Lot :"
-msgstr "<br/>\n"
-"                                Lot :"
+msgstr ""
 
 #. module: control_quality
 #: model_terms:ir.ui.view,arch_db:control_quality.control_quality_pdf_report_template
@@ -84,12 +83,12 @@ msgstr "Status de l'Activité"
 #: model:ir.model.fields,field_description:control_quality.field_control_point__product_id
 #: model:ir.model.fields,field_description:control_quality.field_control_quality__product_id
 msgid "Article"
-msgstr "Article"
+msgstr ""
 
 #. module: control_quality
 #: model_terms:ir.ui.view,arch_db:control_quality.control_quality_pdf_report_template
 msgid "Article :"
-msgstr "Article :"
+msgstr ""
 
 #. module: control_quality
 #: model:ir.model.fields,field_description:control_quality.field_control_point__message_attachment_count
@@ -110,7 +109,7 @@ msgstr "Annulé"
 #. module: control_quality
 #: model_terms:ir.ui.view,arch_db:control_quality.control_quality_pdf_report_template
 msgid "Conclusion"
-msgstr "Conclusion"
+msgstr ""
 
 #. module: control_quality
 #: model:ir.model,name:control_quality.model_res_config_settings
@@ -199,7 +198,6 @@ msgstr "Rapport de contrôle qualité"
 #: model:ir.model.fields,field_description:control_quality.field_control_point_name__create_uid
 #: model:ir.model.fields,field_description:control_quality.field_control_quality__create_uid
 #: model:ir.model.fields,field_description:control_quality.field_control_quality_measure__create_uid
-#: model:ir.model.fields,field_description:control_quality.field_location_configuration__create_uid
 msgid "Created by"
 msgstr "Créé par"
 
@@ -209,7 +207,6 @@ msgstr "Créé par"
 #: model:ir.model.fields,field_description:control_quality.field_control_point_name__create_date
 #: model:ir.model.fields,field_description:control_quality.field_control_quality__create_date
 #: model:ir.model.fields,field_description:control_quality.field_control_quality_measure__create_date
-#: model:ir.model.fields,field_description:control_quality.field_location_configuration__create_date
 msgid "Created on"
 msgstr "Créé le"
 
@@ -217,7 +214,7 @@ msgstr "Créé le"
 #: model:ir.model.fields,help:control_quality.field_control_point__access_url
 #: model:ir.model.fields,help:control_quality.field_control_quality__access_url
 msgid "Customer Portal URL"
-msgstr "URL du portail client"
+msgstr "URl du portail client"
 
 #. module: control_quality
 #: model:ir.model.fields,field_description:control_quality.field_control_point__date
@@ -225,12 +222,28 @@ msgid "Date"
 msgstr "Date "
 
 #. module: control_quality
+#: model:ir.ui.menu,name:control_quality.development_root_menu
+msgid "Development"
+msgstr "Développement"
+
+#. module: control_quality
+#: model:ir.actions.act_window,name:control_quality.action_development_consumption_stock
+#: model:ir.ui.menu,name:control_quality.development_consumption_menu
+msgid "Development consumption"
+msgstr "Consommation de développement"
+
+#. module: control_quality
+#: model:ir.actions.act_window,name:control_quality.action_development_stock
+#: model:ir.ui.menu,name:control_quality.development_stock_menu
+msgid "Development stock"
+msgstr "Stock de développement"
+
+#. module: control_quality
 #: model:ir.model.fields,field_description:control_quality.field_control_point__display_name
 #: model:ir.model.fields,field_description:control_quality.field_control_point_measure__display_name
 #: model:ir.model.fields,field_description:control_quality.field_control_point_name__display_name
 #: model:ir.model.fields,field_description:control_quality.field_control_quality__display_name
 #: model:ir.model.fields,field_description:control_quality.field_control_quality_measure__display_name
-#: model:ir.model.fields,field_description:control_quality.field_location_configuration__display_name
 msgid "Display Name"
 msgstr "Nom affiché"
 
@@ -268,7 +281,6 @@ msgstr "Abonnés (Partenaires)"
 #: model:ir.model.fields,field_description:control_quality.field_control_point_name__id
 #: model:ir.model.fields,field_description:control_quality.field_control_quality__id
 #: model:ir.model.fields,field_description:control_quality.field_control_quality_measure__id
-#: model:ir.model.fields,field_description:control_quality.field_location_configuration__id
 msgid "ID"
 msgstr ""
 
@@ -302,6 +314,17 @@ msgid "Is Follower"
 msgstr "Est un abonné"
 
 #. module: control_quality
+#: model:ir.ui.menu,name:control_quality.laboratory_root_menu
+msgid "Laboratory"
+msgstr "Laboratoire"
+
+#. module: control_quality
+#: model:ir.actions.act_window,name:control_quality.action_laboratory_consumption_stock
+#: model:ir.ui.menu,name:control_quality.laboratory_consumption_menu
+msgid "Laboratory consumption"
+msgstr "Consommation de laboratoire"
+
+#. module: control_quality
 #: model_terms:ir.ui.view,arch_db:control_quality.res_config_settings_view_form
 msgid "Laboratory location"
 msgstr "Emplacement laboratoire"
@@ -318,7 +341,6 @@ msgstr "Stock laboratoire"
 #: model:ir.model.fields,field_description:control_quality.field_control_point_name____last_update
 #: model:ir.model.fields,field_description:control_quality.field_control_quality____last_update
 #: model:ir.model.fields,field_description:control_quality.field_control_quality_measure____last_update
-#: model:ir.model.fields,field_description:control_quality.field_location_configuration____last_update
 msgid "Last Modified on"
 msgstr "Dernière modification le"
 
@@ -328,7 +350,6 @@ msgstr "Dernière modification le"
 #: model:ir.model.fields,field_description:control_quality.field_control_point_name__write_uid
 #: model:ir.model.fields,field_description:control_quality.field_control_quality__write_uid
 #: model:ir.model.fields,field_description:control_quality.field_control_quality_measure__write_uid
-#: model:ir.model.fields,field_description:control_quality.field_location_configuration__write_uid
 msgid "Last Updated by"
 msgstr "Dernière mise à jour par"
 
@@ -338,11 +359,11 @@ msgstr "Dernière mise à jour par"
 #: model:ir.model.fields,field_description:control_quality.field_control_point_name__write_date
 #: model:ir.model.fields,field_description:control_quality.field_control_quality__write_date
 #: model:ir.model.fields,field_description:control_quality.field_control_quality_measure__write_date
-#: model:ir.model.fields,field_description:control_quality.field_location_configuration__write_date
 msgid "Last Updated on"
 msgstr "Dernière mise à jour le"
 
 #. module: control_quality
+#: model:ir.model.fields,field_description:control_quality.field_control_quality__location_id
 #: model:ir.model.fields,field_description:control_quality.field_res_config_settings__default_location_id
 msgid "Location"
 msgstr "Lieu"
@@ -355,7 +376,7 @@ msgstr "Configuration de l'emplacement"
 #. module: control_quality
 #: model:ir.model.fields,field_description:control_quality.field_control_quality__lot_id
 msgid "Lot"
-msgstr "Lot"
+msgstr ""
 
 #. module: control_quality
 #: model:ir.model.fields,field_description:control_quality.field_control_point__message_main_attachment_id
@@ -384,7 +405,7 @@ msgstr "Erreur d'envoi du message"
 #: model:ir.model.fields,field_description:control_quality.field_control_point__message_ids
 #: model:ir.model.fields,field_description:control_quality.field_control_quality__message_ids
 msgid "Messages"
-msgstr "Messages"
+msgstr ""
 
 #. module: control_quality
 #: selection:control.quality.measure,state_color:0
@@ -434,13 +455,13 @@ msgstr "Normes"
 #: model:ir.model.fields,field_description:control_quality.field_control_point_measure__note
 #: model:ir.model.fields,field_description:control_quality.field_control_quality__note
 msgid "Note"
-msgstr "Note"
+msgstr ""
 
 #. module: control_quality
 #: model_terms:ir.ui.view,arch_db:control_quality.view_control_point_form
 #: model_terms:ir.ui.view,arch_db:control_quality.view_control_quality_form
 msgid "Notes"
-msgstr "Notes"
+msgstr ""
 
 #. module: control_quality
 #: model:ir.model.fields,field_description:control_quality.field_control_point__message_needaction_counter
@@ -475,7 +496,7 @@ msgstr "Nombre de messages non lus"
 #. module: control_quality
 #: selection:control.quality.measure,state_color:0
 msgid "OK"
-msgstr "OK"
+msgstr ""
 
 #. module: control_quality
 #: selection:control.point,activity_state:0
@@ -499,7 +520,7 @@ msgstr "Prévu(e)"
 #: model:ir.model.fields,field_description:control_quality.field_control_point__access_url
 #: model:ir.model.fields,field_description:control_quality.field_control_quality__access_url
 msgid "Portal Access URL"
-msgstr "URL d'accès au portail"
+msgstr "URl d'accès au portail"
 
 #. module: control_quality
 #: model:ir.model,name:control_quality.model_control_quality
@@ -564,7 +585,7 @@ msgstr "Configuration"
 #. module: control_quality
 #: model:ir.model.fields,field_description:control_quality.field_control_quality__source
 msgid "Source"
-msgstr "Source"
+msgstr ""
 
 #. module: control_quality
 #: model_terms:ir.ui.view,arch_db:control_quality.view_control_quality_form
@@ -621,7 +642,7 @@ msgstr "Tolérance min"
 #: model:ir.model.fields,field_description:control_quality.field_control_quality_measure__type
 #: model_terms:ir.ui.view,arch_db:control_quality.control_quality_pdf_report_template
 msgid "Type"
-msgstr "Type"
+msgstr ""
 
 #. module: control_quality
 #: model:ir.model.fields,field_description:control_quality.field_control_point__message_unread
@@ -671,12 +692,5 @@ msgstr ""
 
 #. module: control_quality
 #: model:ir.model.fields,field_description:control_quality.field_control_point__location_id
-#: model:ir.model.fields,field_description:control_quality.field_control_quality__location_id
 msgid "location"
 msgstr "Emplacement"
-
-#. module: control_quality
-#: model:ir.model,name:control_quality.model_location_configuration
-msgid "location.configuration"
-msgstr ""
-

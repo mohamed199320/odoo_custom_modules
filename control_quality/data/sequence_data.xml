@@ -18,4 +18,22 @@
             <field name="number_increment">1</field>
         </record>
     </data>
+    <data>
+        <record id="sequence_development_consumption" model="ir.sequence">
+            <field name="name">Development Consumption</field>
+            <field name="code">development.consumption</field>
+            <field name="prefix">CONS/DEV/</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+        <record id="sequence_laboratory_consumption" model="ir.sequence">
+            <field name="name">Laboratory Consumption</field>
+            <field name="code">development.laboratory</field>
+            <field name="prefix">CONS/LAB/</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+    </data>
 </odoo>

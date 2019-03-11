@@ -92,8 +92,8 @@
                 sequence="2"
         />
         <menuitem id="product_product_menu"
-                  action="stock.stock_product_normal_action"
                   name="Products variants"
+                  action="stock.stock_product_normal_action"
                   parent="article_menu"
                   sequence="3"/>
 

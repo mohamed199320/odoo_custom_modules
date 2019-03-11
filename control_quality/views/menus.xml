@@ -4,7 +4,7 @@
         <menuitem id="control_quality_menu_root"
                   name="Control Quality"
                   parent="product_quality.quality_menu_root"
-                  sequence="3"
+                  sequence="4"
         />
         <menuitem id="control_point_menu"
                   name="Control Points"
@@ -19,10 +19,39 @@
                   sequence="2"
         />
 
+        <menuitem id="laboratory_root_menu"
+                  name="Laboratory"
+                  parent="product_quality.quality_menu_root"
+                  sequence="2"
+        />
         <menuitem id="laboratory_stock_menu"
                   action="action_laboratory_stock"
                   name="Laboratory stock"
+                  parent="laboratory_root_menu"
+                  sequence="1"
+        />
+        <menuitem id="laboratory_consumption_menu"
+                  action="action_laboratory_consumption_stock"
+                  name="Laboratory consumption"
+                  parent="laboratory_root_menu"
+                  sequence="2"
+        />
+
+        <menuitem id="development_root_menu"
+                  name="Development"
                   parent="product_quality.quality_menu_root"
+                  sequence="3"
+        />
+        <menuitem id="development_stock_menu"
+                  action="action_development_stock"
+                  name="Development stock"
+                  parent="development_root_menu"
+                  sequence="1"
+        />
+        <menuitem id="development_consumption_menu"
+                  action="action_development_consumption_stock"
+                  name="Development consumption"
+                  parent="development_root_menu"
                   sequence="2"
         />
 
