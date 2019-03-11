@@ -83,7 +83,7 @@ msgstr "Nom affiché"
 #: code:addons/quality_pharm_report/wizard/dangerous_product_balance_wizard.py:91
 #, python-format
 msgid "ENTERED"
-msgstr "ENTRÉ"
+msgstr "ENTRÉES"
 
 #. module: quality_pharm_report
 #: code:addons/quality_pharm_report/wizard/liberation_pf_wizard.py:73
@@ -230,7 +230,7 @@ msgstr "list des produits finis"
 #: code:addons/quality_pharm_report/wizard/dangerous_product_balance_wizard.py:92
 #, python-format
 msgid "QUANTITY USED"
-msgstr "QUANTITÉ UTILISÉE"
+msgstr "QUANTITÉS UTILISÉES"
 
 #. module: quality_pharm_report
 #: model:ir.ui.menu,name:quality_pharm_report.report_menu
