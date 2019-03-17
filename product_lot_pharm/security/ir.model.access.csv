@@ -3,3 +3,5 @@ user_access_production_lot,stock.production.lot,stock.model_stock_production_lot
 manager_access_production_lot,stock.production.lot,stock.model_stock_production_lot,product_lot_pharm.quality_assurance_manager,1,1,1,0
 user_access_stock_picking,stock.picking,stock.model_stock_picking,product_lot_pharm.quality_assurance_user,1,1,1,1
 manager_access_stock_picking,stock.picking,stock.model_stock_picking,product_lot_pharm.quality_assurance_manager,1,1,1,1
+user_access_fiscal_year,account.fiscal.year,account.model_account_fiscal_year,product_lot_pharm.quality_assurance_user,1,1,1,1
+user_access_mrp_bom,mrp.bom,mrp.model_mrp_bom,product_lot_pharm.quality_assurance_user,1,1,1,1
