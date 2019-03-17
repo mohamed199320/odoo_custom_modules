@@ -11,8 +11,8 @@
             <td/>
         </xpath>
         <xpath expr="//table[last()]/tbody/t/tr[last()]/td[last()]" position="after">
-            <td class="text-right"><span t-field="line.theoretical_qty"/> <span t-field="line.product_uom_id" groups="uom.group_uom"/></td>
             <td class="text-right"><span t-esc="line.theoretical_qty - line.product_qty"/> <span t-field="line.product_uom_id" groups="uom.group_uom"/></td>
+            <td class="text-right"><span t-field="line.theoretical_qty"/> <span t-field="line.product_uom_id" groups="uom.group_uom"/></td>
         </xpath>
     </template>
 </odoo>
