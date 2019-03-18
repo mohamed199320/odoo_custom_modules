@@ -23,3 +23,10 @@ manager_access_sale_prevision_wizard,sale.prevision.wizard,sales_prevision.model
 
 user_access_sale_prevision_line_wizard,sale.prevision.line.wizard,sales_prevision.model_sale_prevision_line_wizard,mrp_plan_wizard.mrp_planning_user,1,0,0,0
 manager_access_sale_prevision_line_wizard,sale.prevision.line.wizard,sales_prevision.model_sale_prevision_line_wizard,mrp_plan_wizard.mrp_planning_manager,1,1,1,1
+
+
+
+user_access_sale_prevision_line_wizard,sale.prevision.line.wizard,sales_prevision.model_sale_prevision_line_wizard,base.group_user,1,0,0,0
+user_access_sale_prevision_wizard,sale.prevision.wizard,sales_prevision.model_sale_prevision_wizard,base.group_user,1,0,0,0
+user_access_sale_prevision_line,sale.prevision.line,sales_prevision.model_sale_prevision_line,base.group_user,1,0,0,0
+user_access_sale_prevision,sale.prevision,sales_prevision.model_sale_prevision,base.group_user,1,0,0,0
