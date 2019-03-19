@@ -20,6 +20,7 @@ class SaleOrderLine(models.Model):
     life_date = fields.Datetime('Life Date', store=True, related='lot_id.life_date')
 
     @api.onchange('product_id')
+    @api.depends('product_id')
     def _compute_life_date(self):
         location_id = self.env['stock.warehouse'].browse(self._context.get('default_warehouse_id')).view_location_id
         quants = self.env['stock.quant']._gather(self.product_id, location_id)
