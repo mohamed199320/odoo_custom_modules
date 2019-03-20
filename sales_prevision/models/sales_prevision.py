@@ -26,8 +26,9 @@ class SalePrevision(models.Model):
         required=True
     )
 
-    prevision_line_ids = fields.Many2many(
+    prevision_line_ids = fields.One2many(
         'sale.prevision.line',
+        'prevision_id',
         string='Lines',
         default=get_default_prevision_lines
     )
@@ -50,4 +51,7 @@ class SalesPrevisionLine(models.Model):
     prevision_qty = fields.Integer(
         'Prevision',
         required=True
+    )
+    prevision_id = fields.Many2one(
+        'sale.prevision'
     )
