@@ -98,7 +98,12 @@ class AccountInvoice(models.Model):
     @api.multi
     def get_total_amount_text(self, lang='fr'):
         self.ensure_one()
-        return num2words.num2words(self.amount_total, lang=lang)
+        dinars = int(self.amount_total)
+        centimes = int((self.amount_total - dinars) * 100)
+        return '%s dinars%s.' % (
+                num2words.num2words(dinars, lang=lang),
+                (' et %s centimes' % num2words.num2words(centimes, lang=lang)) if centimes > 0 else ''
+        )
 
     @api.multi
     def get_picking_id(self):
