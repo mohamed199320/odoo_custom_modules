@@ -84,4 +84,3 @@ class AccountInvoiceLine(models.Model):
                     lambda rml: rml.lot_id == ml.lot_id
                 ).mapped('qty_done')) < ml.qty_done
             )
-
