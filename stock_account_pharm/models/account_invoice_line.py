@@ -10,10 +10,13 @@ class AccountInvoiceLine(models.Model):
     move_id = fields.Many2one('stock.move',
                               'Stock move',
                               compute='compute_moves')
-    lot_ids = fields.Many2many('stock.production.lot',
-                               string='Lots',
-                               compute='compute_moves')
-
+    lot_ids = fields.Many2many(
+        'stock.production.lot',
+        'invoice_line_lot_rel',
+        string='Lots',
+        compute='compute_moves',
+        store=True
+    )
 
     ppa = fields.Float(
         string='P.P.A',
