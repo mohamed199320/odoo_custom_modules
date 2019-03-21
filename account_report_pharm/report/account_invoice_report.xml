@@ -137,8 +137,6 @@
                 <div t-if="report_type == 'pdf'" style="margin-top:2px;">
                     Page:
                     <span class="page"/>
-                    /
-                    <span class="topage"/>
                 </div>
             </div>
         </div>
@@ -202,7 +200,7 @@
                             </th>
                         </tr>
                     </thead>
-                    <tbody class="invoice_tbody">
+                    <tbody>
                         <t t-set="current_subtotal" t-value="0"/>
                         <t t-set="sublist" t-value="o.invoice_line_ids[count*14:count*14+14]"/>
                         <t t-foreach="sublist" t-as="line">
@@ -230,7 +228,7 @@
                                         </t>
                                     </p>
                                 </td>
-                                <td t-attf-class="text-right {{ 'd-none d-md-table-cell' if report_type == 'html' else '' }}">
+                                <td class="text-right">
                                     <span t-field="line.price_unit"
                                           t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
                                 </td>
@@ -244,14 +242,13 @@
                                     <span t-field="line.total_included"
                                           groups="account.group_show_line_subtotals_tax_included"/>
                                 </td>
-                                <td class="text-left">
-                                    <td t-if="display_discount"
-                                        t-attf-class="text-right {{ 'd-none d-md-table-cell' if report_type == 'html' else '' }}">
-                                        <span t-field="line.discount"/>
-                                    </td>
-                                </td>
                                 <td t-if="display_discount"
-                                    t-attf-class="text-right {{ 'd-none d-md-table-cell' if report_type == 'html' else '' }}">
+                                    class="text-right">
+                                    <span t-field="line.discount"/>
+                                </td>
+
+                                <td t-if="display_discount"
+                                    t-attf-class="text-right">
                                     <span t-esc="line.discount_amount"/>
                                 </td>
                                 <td class="text-right">
@@ -284,18 +281,18 @@
                 </t>
                 <t t-else="">
                     <t t-if="len(sublist) + 6 > 9">
-                    <br/>
-                    <br/>
-                    <br/>
-                    <br/>
-                    <br/>
-                    <br/>
-                    <br/>
-                    <br/>
-                    <br/>
-                    <br/>
-                    <br/>
-                    <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
                         <br t-foreach="range(0,abs(9-len(sublist))+1)" t-as="v"/>
                     </t>
                 </t>
@@ -415,7 +412,7 @@
         <!--</xpath>-->
         <xpath expr="//div[@class='page']/p[1]" position="replace"/>
         <xpath expr="//p[@name='payment_term']" position="replace">
-            <table style="width:100% !important;">
+            <table style="width:100% !important;margin-top:12px;">
                 <tr style="height:150px !important;">
                     <td style="width:45%;border: 2px solid rgb(222, 226, 230);padding:8px;vertical-align:top;">
                         <h4 style="text-align:center">Payment:</h4>
