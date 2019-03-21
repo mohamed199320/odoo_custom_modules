@@ -280,7 +280,9 @@
                     <br t-foreach="range(0,abs(14-len(sublist))+1)" t-as="v"/>
                 </t>
                 <t t-else="">
-                    <t t-if="len(sublist) + 6 > 9">
+                    <t t-if="9 < len(sublist) + 6 < 14">
+                    </t>
+                    <t t-else="">
                         <br/>
                         <br/>
                         <br/>
