@@ -7,9 +7,16 @@ from odoo.addons import decimal_precision as dp
 class AccountInvoiceLine(models.Model):
     _inherit = 'account.invoice.line'
 
-    move_id = fields.Many2one('stock.move',
-                              'Stock move',
-                              compute='compute_moves')
+    move_id = fields.Many2one(
+        'stock.move',
+        'Stock move',
+        compute='compute_moves'
+    )
+    move_line_ids = fields.Many2many(
+        'stock.move.line',
+        'Stock move lines',
+        compute='compute_moves'
+    )
     lot_ids = fields.Many2many(
         'stock.production.lot',
         'invoice_line_lot_rel',
@@ -72,4 +79,9 @@ class AccountInvoiceLine(models.Model):
                 .mapped('sale_line_ids.move_ids') \
                 .filtered(lambda move: move.product_id == invoice_line.product_id)
             invoice_line.move_id = move_id[0] if move_id and len(move_id) > 0 else move_id
+            invoice_line.move_line_ids = move_id.move_line_ids.filtered(
+                lambda ml:  sum(move_id.returned_move_ids.move_line_ids.filtered(
+                    lambda rml: rml.lot_id == ml.lot_id
+                ).mapped('qty_done')) < ml.qty_done
+            )
 

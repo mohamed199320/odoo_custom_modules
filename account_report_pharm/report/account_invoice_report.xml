@@ -215,7 +215,7 @@
                                     <span t-field="line.name"/>
                                     <p style="font-size:12px;line-height: normal;padding-bottom:2px !important;margin-bottom:2px !important;">
                                         <span t-field="line.product_id.dci"/>
-                                        <t t-foreach="line.move_id.move_line_ids.filtered(lambda ml:ml.lot_id.id in line.lot_ids.ids)" t-as="move_line_id">
+                                        <t t-foreach="line.move_id.move_line_ids" t-as="move_line_id">
                                             <br/>
                                             Lot:
                                             <span t-field="move_line_id.lot_id.name"/>,
