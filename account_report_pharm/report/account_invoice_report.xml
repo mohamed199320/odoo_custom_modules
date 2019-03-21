@@ -220,7 +220,7 @@
                                             Lot:
                                             <span t-field="lot_id.name"/>,
                                             Qty:
-                                            <span t-esc="'%.2f' % sum(move_id.move_line_ids.filtered(lambda ml: ml.lot_id == lot_id).mapped('qty_done'))"/>
+                                            <span t-esc="'%.2f' % sum(line.move_id.move_line_ids.filtered(lambda ml: ml.lot_id == lot_id).mapped('qty_done'))"/>
                                             <t t-if="lot_id.life_date">
                                                 , Expiry:
                                                 <span t-esc="lot_id.life_date.strftime('%d/%m/%Y')"/>
