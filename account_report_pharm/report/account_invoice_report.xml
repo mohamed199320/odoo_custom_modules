@@ -215,12 +215,12 @@
                                     <span t-field="line.name"/>
                                     <p style="font-size:12px;line-height: normal;padding-bottom:2px !important;margin-bottom:2px !important;">
                                         <span t-field="line.product_id.dci"/>
-                                        <t t-foreach="line.move_id.move_line_ids" t-as="move_line_id">
+                                        <t t-foreach="line.move_line_ids" t-as="move_line_id">
                                             <br/>
                                             Lot:
                                             <span t-field="move_line_id.lot_id.name"/>,
                                             Qty:
-                                            <span t-esc="'%.2f' % move_line_id.qty_done"/>
+                                            <span t-esc="'%.2f' % move_line_id.qty_done - sum(line.move_id.returned_move_ids.move_line_ids.filtered(lambda rml: rml.lot_id == move_line_id.lot_id).mapped('qty_done'))"/>
                                             <t t-if="move_line_id.lot_id.life_date">
                                                 , Expiry:
                                                 <span t-esc="move_line_id.lot_id.life_date.strftime('%d/%m/%Y')"/>
