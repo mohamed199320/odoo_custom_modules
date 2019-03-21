@@ -215,7 +215,7 @@
                                     <span t-field="line.name"/>
                                     <p style="font-size:12px;line-height: normal;padding-bottom:2px !important;margin-bottom:2px !important;">
                                         <span t-field="line.product_id.dci"/><br/>
-                                        <span t-field="len(line.lot_ids)"/>
+                                        <span t-esc="len(line.lot_ids)"/>
                                         <t t-foreach="line.lot_ids" t-as="lot_id">
                                             <br/>
                                             Lot:
