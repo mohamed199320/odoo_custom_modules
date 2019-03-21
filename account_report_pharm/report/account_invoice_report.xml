@@ -63,13 +63,13 @@
                                     </td>
                                 </tr>
                                 <tr t-if="o.partner_id.nif">
-                                    <th style="padding-right:8px;">Tax identification</th>
+                                    <th style="padding-right:8px;">NIF</th>
                                     <td>
                                         <span t-field="o.partner_id.nif"/>
                                     </td>
                                 </tr>
                                 <tr t-if="o.partner_id.ai">
-                                    <th style="padding-right:8px;">Article N°</th>
+                                    <th style="padding-right:8px;">AI</th>
                                     <td>
                                         <span t-field="o.partner_id.ai"/>
                                     </td>
@@ -151,7 +151,7 @@
             </style>
         </xpath>
         <xpath expr="//t[@t-set='address']" position="replace">
-
+            <t t-set="print_empty_space" t-value="0"/>
         </xpath>
 
         <xpath expr="//h2" position="replace"/>
@@ -264,7 +264,7 @@
                         </t>
                     </tbody>
                 </table>
-                <t t-if="len(sublist) + 6 >= 14">
+                <t t-if="len(sublist) >= 14 or len(sublist)+6 > 14">
                     <br/>
                     <br/>
                     <br/>
@@ -277,25 +277,12 @@
                     <br/>
                     <br/>
                     <br/>
-                    <br t-foreach="range(0,abs(14-len(sublist))+1)" t-as="v"/>
+                    <br/>
+                    <br t-foreach="range(0, 14-len(sublist)+1)" t-as="space"/>
                 </t>
                 <t t-else="">
-                    <t t-if="9 < len(sublist) + 6 < 14">
-                    </t>
-                    <t t-else="">
-                        <br/>
-                        <br/>
-                        <br/>
-                        <br/>
-                        <br/>
-                        <br/>
-                        <br/>
-                        <br/>
-                        <br/>
-                        <br/>
-                        <br/>
-                        <br/>
-                        <br t-foreach="range(0,abs(9-len(sublist))+1)" t-as="v"/>
+                    <t t-if="len(sublist) + 6 > 10">
+                        <t t-set="print_empty_space" t-value="abs(14-len(sublist))"/>
                     </t>
                 </t>
             </t>
@@ -414,6 +401,20 @@
         <!--</xpath>-->
         <xpath expr="//div[@class='page']/p[1]" position="replace"/>
         <xpath expr="//p[@name='payment_term']" position="replace">
+            <t t-if="print_empty_space > 0">
+                <br/>
+                <br/>
+                <br/>
+                <br/>
+                <br/>
+                <br/>
+                <br/>
+                <br/>
+                <br/>
+                <br/>
+                <br/>
+                <br t-foreach="range(0, print_empty_space)" t-as="space"/>
+            </t>
             <table style="width:100% !important;margin-top:12px;">
                 <tr style="height:150px !important;">
                     <td style="width:45%;border: 2px solid rgb(222, 226, 230);padding:8px;vertical-align:top;">
