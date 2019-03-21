@@ -2,7 +2,8 @@
 
 from datetime import timedelta
 
-from odoo import models, api, fields
+from odoo import models, api, fields, _
+from odoo.exceptions import ValidationError
 
 
 class StockProductionLot(models.Model):
@@ -13,6 +14,29 @@ class StockProductionLot(models.Model):
         compute='_compute_life_date_access_rights',
         default=lambda self: self.env.user.has_group('product_lot_pharm.quality_assurance_user')
     )
+    ref = fields.Char(
+        'Supplier Reference',
+        help="Internal reference number in case it differs from the manufacturer's lot/serial number"
+    )
+    _sql_constraints = [
+        (
+            'code_uniq',
+            'unique(name)',
+            _('Lot Number must be unique !')
+        ),
+    ]
+
+    @api.constrains('name')
+    def _check_lot_name(self):
+        for lot in self:
+            lot_id = self.env['stock.production.lot'].search([('name', '=', lot.name)], limit=1)
+            if lot_id:
+                raise ValidationError(
+                    _('Lot code %s is already used by product %s') % (
+                        lot.name,
+                        lot_id.product_id.display_name
+                    )
+                )
 
     def _compute_life_date_access_rights(self):
         user = self.env.user

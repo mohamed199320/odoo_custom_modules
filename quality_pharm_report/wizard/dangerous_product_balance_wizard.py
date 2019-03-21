@@ -85,7 +85,7 @@ class LiberationPfWizard(models.TransientModel):
         sheet.write_merge(1, 1, 0, 6, _('Monthly Declaration of Dangerous Raw Materials'), magenta)
         sheet.write_merge(2, 2, 0, 6, _('FROM %s TO %s') % (str(date_from), str(date_to)), teal)
         sheet.write(3, 0, _('NAME'), colorized)
-        sheet.write(3, 1, _('TECHNICAL DESCRIPTION'), colorized)
+        sheet.write(3, 1, _('DÉSIGNATION TECHNIQUE'), colorized)
         sheet.write(3, 2, _('N° ONU-CAS-CEE-EINCS'), colorized)
         sheet.write(3, 3, _('STOCK AT %s') % str(self.date_from - timedelta(days=1)), colorized)
         sheet.write(3, 4, _('ENTERED'), colorized)

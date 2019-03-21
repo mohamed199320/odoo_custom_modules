@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <data>
-
         <record id="view_move_form_expiry_pharm" model="ir.ui.view">
             <field name="name">stock.production.lot.inherit.form.pharm</field>
             <field name="model">stock.production.lot</field>
@@ -19,6 +18,9 @@
                 </field>
                 <field name="use_date" position="replace"/>
                 <field name="removal_date" position="replace"/>
+                <field name="ref" position="replace">
+                    <field name="ref" string="N° Lot Fabricant"/>
+                </field>
             </field>
         </record>
 
@@ -39,8 +41,12 @@
                 </field>
                 <field name="use_date" position="replace"/>
                 <field name="removal_date" position="replace"/>
+                <field name="ref" position="replace">
+                    <field name="ref" string="N° Lot Fabricant"/>
+                </field>
             </field>
         </record>
+
 
     </data>
 </odoo>
