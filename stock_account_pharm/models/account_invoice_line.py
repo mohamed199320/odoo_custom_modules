@@ -78,9 +78,11 @@ class AccountInvoiceLine(models.Model):
             move_id = invoice_line \
                 .mapped('sale_line_ids.move_ids') \
                 .filtered(lambda move: move.product_id == invoice_line.product_id)
+            if move_id:
+                move_id.filtered(lambda m: m.id == min(move_id.ids))
             invoice_line.move_id = move_id[0] if move_id and len(move_id) > 0 else move_id
             invoice_line.move_line_ids = invoice_line.move_id.move_line_ids.filtered(
-                lambda ml:  sum(invoice_line.move_id.returned_move_ids.mapped('move_line_ids').filtered(
+                lambda ml: sum(invoice_line.move_id.returned_move_ids.mapped('move_line_ids').filtered(
                     lambda rml: rml.lot_id == ml.lot_id
                 ).mapped('qty_done')) < ml.qty_done
             )
