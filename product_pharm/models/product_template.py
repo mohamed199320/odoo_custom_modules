@@ -46,7 +46,7 @@ class ProductTemplate(models.Model):
         string='Is dangerous',
     )
     technical_description = fields.Char(
-        string='Technical description',
+        string='Désignation Technical',
     )
     onu_number = fields.Char(
         string='ONU N°',

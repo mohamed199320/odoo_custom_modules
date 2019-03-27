@@ -59,7 +59,7 @@
                 <xpath expr="//notebook/page[1]/*[last()]" position="before">
                     <group string="Quality assurance information" attrs="{
                             'invisible': [('is_dangerous', '=', False)]}">
-                        <field name="technical_description" attrs="{'required': [('is_dangerous', '=', True)]}"/>
+                        <field name="technical_description" attrs="{'required': [('is_dangerous', '=', True)]}" string="Désignation technique"/>
                         <field name="onu_number" attrs="{'required': [('is_dangerous', '=', True)]}"/>
                     </group>
                 </xpath>
