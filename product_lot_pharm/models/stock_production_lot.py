@@ -26,17 +26,19 @@ class StockProductionLot(models.Model):
         ),
     ]
 
-    @api.constrains('name')
-    def _check_lot_name(self):
-        for lot in self:
-            lot_id = self.env['stock.production.lot'].search([('name', '=', lot.name)], limit=1)
+    @api.model
+    def create(self, vals):
+        name = vals.get('name')
+        if name:
+            lot_id = self.env['stock.production.lot'].search([('name', '=', name)], limit=1)
             if lot_id:
                 raise ValidationError(
                     _('Lot code %s is already used by product %s') % (
-                        lot.name,
+                        name,
                         lot_id.product_id.display_name
                     )
                 )
+        return super(StockProductionLot, self).create(vals)
 
     def _compute_life_date_access_rights(self):
         user = self.env.user
