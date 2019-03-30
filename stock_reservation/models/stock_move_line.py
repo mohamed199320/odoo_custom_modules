@@ -10,6 +10,8 @@ class StockMoveLine(models.Model):
     def create(self, vals_list):
         mls = super(StockMoveLine, self).create(vals_list)
         if not self.env.context.get('dont_reserve_at_create'):
+            import pdb
+            pdb.set_trace()
             for move in mls.filtered(lambda m: m.move_id.state not in ["draft", "cancel", "done"]):
                 if move.product_uom_qty:
                     self.env['stock.quant']._update_reserved_quantity(
