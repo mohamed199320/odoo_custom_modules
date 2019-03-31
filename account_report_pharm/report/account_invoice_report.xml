@@ -216,7 +216,7 @@
                                     <span t-field="line.product_id.display_name"/>
                                     <p style="font-size:12px;line-height: normal;padding-bottom:2px !important;margin-bottom:2px !important;">
                                         <span t-field="line.product_id.dci"/>
-                                        <t t-set="additional_count" t-value="additional_count + (len(line.move_line_ids) if len(line.move_line_ids) > 1 else 0)"/>
+                                        <t t-set="additional_count" t-value="additional_count + (len(line.move_line_ids)-1 if len(line.move_line_ids) > 1 else 0)"/>
                                         <t t-foreach="line.move_line_ids" t-as="move_line_id">
                                             <br/>
                                             Lot:
@@ -269,7 +269,6 @@
                 <t t-if="len(sublist) + additional_count > 13 or len(sublist)+6+additional_count > 13">
                     <br/>
                     <br/>
-                    <h3 t-esc="additional_count"></h3>
                     <br/>
                     <br/>
                     <br/>
