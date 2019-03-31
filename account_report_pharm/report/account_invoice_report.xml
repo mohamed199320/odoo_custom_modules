@@ -266,12 +266,10 @@
                         </t>
                     </tbody>
                 </table>
-                <h1 t-esc="len(sublist) + additional_count"/>
                 <t t-if="len(sublist) + additional_count >= 14 or len(sublist)+6+additional_count > 14">
                     <br/>
                     <br/>
                     <br/>
-
                     <br/>
                     <br/>
                     <br/>
@@ -282,8 +280,7 @@
                     <br/>
                     <br/>
                     <br/>
-                    <h1 t-esc="additional_count"/>
-                    <br t-foreach="range(0, 14+additional_count-len(sublist)+1)" t-as="space"/>
+                    <br t-foreach="range(0, abs(14-(len(sublist)+1+additional_count)))" t-as="space"/>
                 </t>
                 <t t-else="">
                     <t t-if="len(sublist) + 6 > 10">
