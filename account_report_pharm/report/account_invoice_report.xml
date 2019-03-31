@@ -269,6 +269,7 @@
                 <t t-if="len(sublist) + additional_count > 13 or len(sublist)+6+additional_count > 13">
                     <br/>
                     <br/>
+                    <h3 t-esc="len(sublist) + additional_count"></h3>
                     <br/>
                     <br/>
                     <br/>
