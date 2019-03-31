@@ -268,14 +268,6 @@
                     </tbody>
                 </table>
 
-                <t t-if="len(sublist) + additional_count == 13 or len(sublist)+6+additional_count == 13">
-                    <br/>
-                    <br/>
-                    <br/>
-                    <br/>
-                    <br/>
-                </t>
-                <t t-else="">
                     <t t-if="len(sublist) + additional_count >= 13 or len(sublist)+6+additional_count > 13">
                         <br/>
                         <br/>
@@ -285,11 +277,11 @@
                         <br/>
                         <br/>
                         <br/>
-                        <br/>
-                        <br/>
-                        <br/>
-                        <br/>
-                        <br/>
+                        <!--<br/>-->
+                        <!--<br/>-->
+                        <!--<br/>-->
+                        <!--<br/>-->
+                        <!--<br/>-->
                         <br t-foreach="range(0, abs(13-(len(sublist)+1+additional_count)))" t-as="space"/>
                     </t>
                     <t t-else="">
@@ -298,7 +290,7 @@
                         </t>
                     </t>
                 </t>
-            </t>
+
         </xpath>
 
 
