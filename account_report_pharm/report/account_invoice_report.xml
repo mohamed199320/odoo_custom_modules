@@ -266,7 +266,7 @@
                         </t>
                     </tbody>
                 </table>
-                <t t-if="len(sublist) + additional_count >= 13 or len(sublist)+6+additional_count > 13">
+                <t t-if="len(sublist) + additional_count > 13 or len(sublist)+6+additional_count > 13">
                     <br/>
                     <br/>
                     <br/>
