@@ -216,7 +216,8 @@
                                     <span t-field="line.product_id.display_name"/>
                                     <p style="font-size:12px;line-height: normal;padding-bottom:2px !important;margin-bottom:2px !important;">
                                         <span t-field="line.product_id.dci"/>
-                                        <t t-set="additional_count" t-value="additional_count + (len(line.move_line_ids)-1 if len(line.move_line_ids) > 1 else 0)"/>
+                                        <t t-set="additional_count"
+                                           t-value="additional_count + (len(line.move_line_ids)-1 if len(line.move_line_ids) > 1 else 0)"/>
                                         <t t-foreach="line.move_line_ids" t-as="move_line_id">
                                             <br/>
                                             Lot:
@@ -266,25 +267,35 @@
                         </t>
                     </tbody>
                 </table>
-                <t t-if="len(sublist) + additional_count >= 13 or len(sublist)+6+additional_count > 13">
+
+                <t t-if="len(sublist) + additional_count == 13 or len(sublist)+6+additional_count == 13">
                     <br/>
                     <br/>
                     <br/>
                     <br/>
                     <br/>
-                    <br/>
-                    <br/>
-                    <br/>
-                    <br/>
-                    <br/>
-                    <br/>
-                    <br/>
-                    <br/>
-                    <br t-foreach="range(0, abs(13-(len(sublist)+1+additional_count)))" t-as="space"/>
                 </t>
                 <t t-else="">
-                    <t t-if="len(sublist) + 6 > 10">
-                        <t t-set="print_empty_space" t-value="abs(13-len(sublist)) + additional_count"/>
+                    <t t-if="len(sublist) + additional_count >= 13 or len(sublist)+6+additional_count > 13">
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br/>
+                        <br t-foreach="range(0, abs(13-(len(sublist)+1+additional_count)))" t-as="space"/>
+                    </t>
+                    <t t-else="">
+                        <t t-if="len(sublist) + 6 > 10">
+                            <t t-set="print_empty_space" t-value="abs(13-(len(sublist)+additional_count))"/>
+                        </t>
                     </t>
                 </t>
             </t>
