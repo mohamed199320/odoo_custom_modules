@@ -286,7 +286,7 @@
                         <br t-foreach="range(0, abs(13-(len(sublist)+1+additional_count)))" t-as="space"/>
                     </t>
                     <t t-else="">
-                        <br t-foreach="range(0, abs(13-(len(sublist)+6+additional_count)))" t-as="space"/>
+                        <br t-foreach="range(0, abs(13-(len(sublist)+additional_count)))" t-as="space"/>
                     </t>
                 </t>
                 <t t-else="">
