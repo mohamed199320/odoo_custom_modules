@@ -164,7 +164,7 @@
         <!--************************************************-->
 
         <xpath expr="//table[@name='invoice_line_table']" position="replace">
-            <t t-foreach="range(0,len(o.invoice_line_ids) // 14 +(1 if len(o.invoice_line_ids) % 14 > 0 else 0))"
+            <t t-foreach="range(0,len(o.invoice_line_ids) // 13 +(1 if len(o.invoice_line_ids) % 13 > 0 else 0))"
                t-as="count">
                 <t t-set="sublist" t-value="[]"/>
                 <table class="table table-sm" style="font-size:12px;">
@@ -202,7 +202,7 @@
                     </thead>
                     <tbody>
                         <t t-set="current_subtotal" t-value="0"/>
-                        <t t-set="sublist" t-value="o.invoice_line_ids[count*14:count*14+14]"/>
+                        <t t-set="sublist" t-value="o.invoice_line_ids[count*13:count*13+13]"/>
                         <t t-set="additional_count" t-value="0"/>
                         <t t-foreach="sublist" t-as="line">
 
@@ -266,7 +266,7 @@
                         </t>
                     </tbody>
                 </table>
-                <t t-if="len(sublist) + additional_count >= 14 or len(sublist)+6+additional_count > 14">
+                <t t-if="len(sublist) + additional_count >= 13 or len(sublist)+6+additional_count > 13">
                     <br/>
                     <br/>
                     <br/>
@@ -280,11 +280,11 @@
                     <br/>
                     <br/>
                     <br/>
-                    <br t-foreach="range(0, 14-len(sublist)+1)" t-as="space"/>
+                    <br t-foreach="range(0, 13-len(sublist)+1)" t-as="space"/>
                 </t>
                 <t t-else="">
                     <t t-if="len(sublist) + 6 > 10">
-                        <t t-set="print_empty_space" t-value="abs(14-len(sublist)) + additional_count"/>
+                        <t t-set="print_empty_space" t-value="abs(13-len(sublist)) + additional_count"/>
                     </t>
                 </t>
             </t>
