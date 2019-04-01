@@ -18,13 +18,6 @@ class StockProductionLot(models.Model):
         'Supplier Reference',
         help="Internal reference number in case it differs from the manufacturer's lot/serial number"
     )
-    _sql_constraints = [
-        (
-            'code_uniq',
-            'unique(name)',
-            _('Lot Number must be unique !')
-        ),
-    ]
 
     @api.model
     def create(self, vals):

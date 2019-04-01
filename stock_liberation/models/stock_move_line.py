@@ -9,3 +9,8 @@ class StockMoveLine(models.Model):
         related="lot_id.life_date",
         readonly=True
     )
+    lot_ref = fields.Char(
+        'N° Lot Fabricant',
+        related="lot_id.ref",
+        readonly=True
+    )
