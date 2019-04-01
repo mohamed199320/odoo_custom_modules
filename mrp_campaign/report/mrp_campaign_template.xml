@@ -86,8 +86,8 @@
                                         <th>OF</th>
                                         <th>PRODUCT</th>
                                         <th>LOT</th>
-                                        <th>LIFE DATE</th>
                                         <th>PRODUCTION</th>
+                                        <th>LIFE DATE</th>
                                         <th>PLANNED QUANTITY</th>
                                         <th>PRODUCED QUANTITY</th>
                                         <th>PPA</th>
@@ -112,10 +112,10 @@
                                             <span t-field="production.lot_id"/>
                                         </td>
                                         <td>
-                                            <span t-esc="production.lot_life_date.strftime('%d/%m/%Y')"/>
+                                            <span t-esc="production.lot_production_date.strftime('%d/%m/%Y')"/>
                                         </td>
                                         <td>
-                                            <span t-esc="production.lot_production_date.strftime('%d/%m/%Y')"/>
+                                            <span t-esc="production.lot_life_date.strftime('%d/%m/%Y')"/>
                                         </td>
                                         <td class="right">
                                             <span t-esc="'%.2f' % production.product_qty"/>
