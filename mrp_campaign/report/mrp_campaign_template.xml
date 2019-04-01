@@ -132,13 +132,13 @@
                                             <span t-field="production.ppa"/>
                                         </td>
                                     </tr>
-                                    <tr style="margin-top:8px;border:none;">
-                                        <td colspan="3" class="unbordered"/>
-                                        <th colspan="2" style="border: solid 1px black;">Totals</th>
-                                        <td t-esc="total_planned_qty" class="colorized right"/>
-                                        <td t-esc="total_real_qty" class="colorized right"/>
-                                        <td t-esc="total_ppa" class="colorized right"/>
-                                    </tr>
+                                    <!--<tr style="margin-top:8px;border:none;">-->
+                                        <!--<td colspan="3" class="unbordered"/>-->
+                                        <!--<th colspan="2" style="border: solid 1px black;">Totals</th>-->
+                                        <!--<td t-esc="total_planned_qty" class="colorized right"/>-->
+                                        <!--<td t-esc="total_real_qty" class="colorized right"/>-->
+                                        <!--<td t-esc="total_ppa" class="colorized right"/>-->
+                                    <!--</tr>-->
                                 </tbody>
                             </table>
                             <h3 class="centred">Stamp and signature</h3>
