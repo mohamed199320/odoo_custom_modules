@@ -96,8 +96,10 @@
                                 <tbody>
                                     <t t-set="total_real_qty" t-value="0"/>
                                     <t t-set="total_planned_qty" t-value="0"/>
+                                    <t t-set="total_ppa" t-value="0"/>
                                     <tr t-foreach="doc.get_ordered_productions()" t-as="production">
                                         <t t-set="total_real_qty" t-value="total_real_qty + production.product_qty"/>
+                                        <t t-set="total_ppa" t-value="total_ppa + production.ppa"/>
                                         <t t-set="total_planned_qty"
                                            t-value="total_planned_qty + production.real_produced_qty"/>
                                         <td>
@@ -131,10 +133,11 @@
                                         </td>
                                     </tr>
                                     <tr style="margin-top:8px;border:none;">
-                                        <td colspan="4" class="unbordered"/>
+                                        <td colspan="3" class="unbordered"/>
                                         <th colspan="2" style="border: solid 1px black;">Totals</th>
-                                        <td t-esc="total_real_qty" class="colorized right"/>
                                         <td t-esc="total_planned_qty" class="colorized right"/>
+                                        <td t-esc="total_real_qty" class="colorized right"/>
+                                        <td t-esc="total_ppa" class="colorized right"/>
                                     </tr>
                                 </tbody>
                             </table>
