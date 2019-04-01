@@ -107,7 +107,7 @@ msgstr "Nom"
 #. module: mrp_campaign
 #: model_terms:ir.ui.view,arch_db:mrp_campaign.mrp_campaign_template
 msgid "OF"
-msgstr "DE"
+msgstr "OF"
 
 #. module: mrp_campaign
 #: model_terms:ir.ui.view,arch_db:mrp_campaign.mrp_campaign_template

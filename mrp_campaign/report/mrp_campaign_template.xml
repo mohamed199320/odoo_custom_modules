@@ -8,6 +8,7 @@
                             td, th
                             {
                             padding: 4px;
+                            white-space: nowrap;
                             }
                             table, tr, td, th
                             {
@@ -79,7 +80,7 @@
                                     </tr>
                                 </tbody>
                             </table>
-                            <table style="border:none;">
+                            <table style="border:none;font-size:8px;">
                                 <thead>
                                     <tr>
                                         <th>OF</th>
@@ -87,15 +88,15 @@
                                         <th>LOT</th>
                                         <th>LIFE DATE</th>
                                         <th>PRODUCTION</th>
-                                        <th>PPA</th>
                                         <th>PLANNED QUANTITY</th>
                                         <th>PRODUCED QUANTITY</th>
+                                        <th>PPA</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <t t-set="total_real_qty" t-value="0"/>
                                     <t t-set="total_planned_qty" t-value="0"/>
-                                    <tr t-foreach="doc.mrp_production_ids" t-as="production">
+                                    <tr t-foreach="doc.get_ordered_productions()" t-as="production">
                                         <t t-set="total_real_qty" t-value="total_real_qty + production.product_qty"/>
                                         <t t-set="total_planned_qty"
                                            t-value="total_planned_qty + production.real_produced_qty"/>
@@ -115,18 +116,18 @@
                                             <span t-esc="production.lot_production_date.strftime('%d/%m/%Y')"/>
                                         </td>
                                         <td class="right">
-                                            <span t-field="production.ppa"/>
-                                        </td>
-                                        <td class="right">
                                             <span t-esc="'%.2f' % production.product_qty"/>
                                             <span t-field="production.product_id.uom_id"/>
                                         </td>
-                                        <td class="right" t-if="production.real_produced_qty">
+                                        <td class="right" t-if="production.state == 'done'">
                                             <span t-esc="'%.2f' % production.real_produced_qty"/>
                                             <span t-field="production.product_id.uom_id"/>
                                         </td>
-                                        <td t-if="not production.real_produced_qty">
+                                        <td t-if="production.state != 'done'">
                                             /
+                                        </td>
+                                        <td class="right">
+                                            <span t-field="production.ppa"/>
                                         </td>
                                     </tr>
                                     <tr style="margin-top:8px;border:none;">

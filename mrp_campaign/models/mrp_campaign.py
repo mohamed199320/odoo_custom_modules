@@ -56,3 +56,6 @@ class Campaign(models.Model):
     def create(self, vals_list):
         vals_list['reference'] = self.env['ir.sequence'].next_by_code('mrp.campaign') or '/'
         return super(Campaign, self).create(vals_list)
+
+    def get_ordered_productions(self):
+        return self.env['mrp.production'].search([('campaign_id', 'in', self.ids)], order="create_date asc")
