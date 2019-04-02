@@ -6,5 +6,11 @@
                   action="mrp_campaign_action"
                   sequence="0"
                   parent="mrp.menu_mrp_manufacturing"/>
+
+        <menuitem name="Campaign"
+                  id="mrp_campaign_menu"
+                  action="mrp_campaign_action"
+                  sequence="0"
+                  parent="product_quality.production_menu_root"/>
     </data>
 </odoo>

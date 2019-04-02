@@ -12,6 +12,7 @@
 
     'depends': [
         'mrp',
+        'product_quality'
     ],
     'data': [
         'security/ir.model.access.csv',

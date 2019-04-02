@@ -44,6 +44,18 @@
             </field>
         </record>
 
+        <record id="mrp_campaign_view_search" model="ir.ui.view">
+            <field name="name">mrp.campaign.search</field>
+            <field name="model">mrp.campaign</field>
+            <field name="arch" type="xml">
+                <search string="Stock Moves">
+                    <field name="reference"/>
+                    <field name="name"/>
+                    <field name="mrp_production_ids"/>
+                </search>
+            </field>
+        </record>
+
         <record model="ir.actions.act_window" id="mrp_campaign_action">
             <field name="name">MRP Campaign</field>
             <field name="res_model">mrp.campaign</field>

@@ -5,6 +5,7 @@ from odoo import models, fields, api, _
 
 class Campaign(models.Model):
     _name = "mrp.campaign"
+    _rec_name = "name"
 
     reference = fields.Char(
         'Reference',

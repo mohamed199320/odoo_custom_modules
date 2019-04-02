@@ -1,5 +1,5 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-
+user_access_mrp_campaign_user,mrp.campaign,mrp_campaign.model_mrp_campaign,base.group_user,1,0,0,0
 user_access_mrp_campaign,mrp.campaign,mrp_campaign.model_mrp_campaign,mrp.group_mrp_user,1,0,0,0
 manager_access_mrp_campaign,mrp.campaign,mrp_campaign.model_mrp_campaign,mrp.group_mrp_manager,1,1,1,1
 
