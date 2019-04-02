@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 12.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2019-03-10 14:33+0000\n"
-"PO-Revision-Date: 2019-03-10 14:33+0000\n"
+"POT-Creation-Date: 2019-04-02 13:14+0000\n"
+"PO-Revision-Date: 2019-04-02 13:14+0000\n"
 "Last-Translator: <>\n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -133,6 +133,16 @@ msgid "Conformity"
 msgstr "Coformité"
 
 #. module: control_quality
+#: model:stock.picking.type,name:control_quality.development_consumption_picking
+msgid "Consommation Développement"
+msgstr ""
+
+#. module: control_quality
+#: model:stock.picking.type,name:control_quality.laboratory_consumption_picking
+msgid "Consommation Laboratoire"
+msgstr ""
+
+#. module: control_quality
 #: model:ir.model.fields,field_description:control_quality.field_control_point_measure__control_point_id
 msgid "Control Point"
 msgstr "Point de contrôle"
@@ -222,6 +232,11 @@ msgid "Date"
 msgstr "Date "
 
 #. module: control_quality
+#: model:ir.model.fields,field_description:control_quality.field_stock_picking__location_dest_id
+msgid "Destination Location"
+msgstr "Emplacement de destination"
+
+#. module: control_quality
 #: model:ir.ui.menu,name:control_quality.development_root_menu
 msgid "Development"
 msgstr "Développement"
@@ -237,6 +252,13 @@ msgstr "Consommation de développement"
 #: model:ir.ui.menu,name:control_quality.development_stock_menu
 msgid "Development stock"
 msgstr "Stock de développement"
+
+#. module: control_quality
+#: model:ir.actions.act_window,name:control_quality.action_development_transfer_stock
+#: model:ir.ui.menu,name:control_quality.development_transfer_menu
+#: model:stock.picking.type,name:control_quality.development_transfer_picking
+msgid "Development transfer"
+msgstr "Transfert développement"
 
 #. module: control_quality
 #: model:ir.model.fields,field_description:control_quality.field_control_point__display_name
@@ -334,6 +356,13 @@ msgstr "Emplacement laboratoire"
 #: model:ir.ui.menu,name:control_quality.laboratory_stock_menu
 msgid "Laboratory stock"
 msgstr "Stock laboratoire"
+
+#. module: control_quality
+#: model:ir.actions.act_window,name:control_quality.action_laboratory_transfer_stock
+#: model:ir.ui.menu,name:control_quality.laboratory_transfer_menu
+#: model:stock.picking.type,name:control_quality.laboratory_transfer_picking
+msgid "Laboratory transfer"
+msgstr "Transfert laboratoire"
 
 #. module: control_quality
 #: model:ir.model.fields,field_description:control_quality.field_control_point____last_update
@@ -499,6 +528,11 @@ msgid "OK"
 msgstr ""
 
 #. module: control_quality
+#: model:ir.model.fields,field_description:control_quality.field_stock_picking__picking_type_id
+msgid "Operation Type"
+msgstr "Type d'opération"
+
+#. module: control_quality
 #: selection:control.point,activity_state:0
 #: selection:control.quality,activity_state:0
 msgid "Overdue"
@@ -636,6 +670,11 @@ msgstr "Tolérance max"
 #: model:ir.model.fields,field_description:control_quality.field_control_quality_measure__tolerance_min
 msgid "Tolerance min"
 msgstr "Tolérance min"
+
+#. module: control_quality
+#: model:ir.model,name:control_quality.model_stock_picking
+msgid "Transfer"
+msgstr "Transfert"
 
 #. module: control_quality
 #: model:ir.model.fields,field_description:control_quality.field_control_point_measure__type

@@ -41,5 +41,27 @@
             <field name="view_type">form</field>
             <field name="view_mode">tree,form</field>
         </record>
+
+        <record id="action_development_transfer_stock" model="ir.actions.act_window">
+            <field name="name">Development transfer</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">stock.picking</field>
+            <field name="domain"
+                   eval="[('picking_type_id', '=', ref('control_quality.development_transfer_picking'))]"/>
+            <field name="context">{'development_transfer': True}</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <record id="action_laboratory_transfer_stock" model="ir.actions.act_window">
+            <field name="name">Laboratory transfer</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">stock.picking</field>
+            <field name="domain"
+                   eval="[('picking_type_id', '=', ref('control_quality.laboratory_transfer_picking'))]"/>
+            <field name="context">{'laboratory_transfer': True}</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+        </record>
     </data>
 </odoo>

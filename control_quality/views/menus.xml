@@ -19,6 +19,7 @@
                   sequence="2"
         />
 
+        <!--********** Laboratoire **********-->
         <menuitem id="laboratory_root_menu"
                   name="Laboratory"
                   parent="product_quality.quality_menu_root"
@@ -36,7 +37,14 @@
                   parent="laboratory_root_menu"
                   sequence="2"
         />
+        <menuitem id="laboratory_transfer_menu"
+                  action="action_laboratory_transfer_stock"
+                  name="Laboratory transfer"
+                  parent="laboratory_root_menu"
+                  sequence="3"
+        />
 
+        <!--********** Dévelopment **********-->
         <menuitem id="development_root_menu"
                   name="Development"
                   parent="product_quality.quality_menu_root"
@@ -54,6 +62,14 @@
                   parent="development_root_menu"
                   sequence="2"
         />
+        <menuitem id="development_transfer_menu"
+                  action="action_development_transfer_stock"
+                  name="Development transfer"
+                  parent="development_root_menu"
+                  sequence="3"
+        />
+
+        <!--********** Settings **********-->
 
         <menuitem id="menu_control_quality_config_settings"
                   name="Location configuration"

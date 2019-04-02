@@ -35,4 +35,24 @@
             <field name="number_increment">1</field>
         </record>
     </data>
+    <data>
+        <record id="sequence_development_transfer" model="ir.sequence">
+            <field name="name">Development Transfer</field>
+            <field name="code">development.transfer</field>
+            <field name="prefix">DEV/%(y)s/</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="use_date_range" eval="True"/>
+        </record>
+        <record id="sequence_laboratory_transfer" model="ir.sequence">
+            <field name="name">Laboratory Transfer</field>
+            <field name="code">development.transfer</field>
+            <field name="prefix">LAB/%(y)s/</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="use_date_range" eval="True"/>
+        </record>
+    </data>
 </odoo>

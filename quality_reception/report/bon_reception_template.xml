@@ -124,7 +124,7 @@
                                             <tr>
                                                 <td>OF:</td>
                                                 <td class="colorized">
-                                                    <span t-field="doc.scheduled_date"/>
+                                                    <span t-esc="doc.scheduled_date"/>
                                                 </td>
                                             </tr>
                                             <tr>
@@ -158,7 +158,7 @@
                                             <tr>
                                                 <td>RECEIVED AT:</td>
                                                 <td>
-                                                    <span t-field="doc.date_done"/>
+                                                    <span t-esc="doc.date_done"/>
                                                 </td>
                                             </tr>
                                             <tr>
@@ -225,7 +225,7 @@
                                                     <span t-field="line.lot_id"/>
                                                 </td>
                                                 <td>
-                                                    <span t-field="line.lot_id.life_date"/>
+                                                    <span t-esc="line.lot_id.life_date"/>
                                                 </td>
                                                 <td>
 

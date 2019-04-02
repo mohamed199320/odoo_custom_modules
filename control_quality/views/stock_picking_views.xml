@@ -8,18 +8,18 @@
             <field name="arch" type="xml">
                 <field name="partner_id" position="attributes">
                     <attribute name="invisible">
-                        context.get('development_consumption', False) or context.get('laboratory_consumption', False)
+                        context.get('development_consumption', False) or context.get('development_transfer', False) or context.get('laboratory_transfer', False)
                     </attribute>
                 </field>
                 <field name="picking_type_id" position="attributes">
                     <attribute name="readonly">
-                        context.get('development_consumption', False) or context.get('laboratory_consumption', False)
+                        context.get('development_consumption', False) or context.get('laboratory_consumption', False) or context.get('development_transfer', False) or context.get('laboratory_transfer', False)
                     </attribute>
                     <attribute name="force_save">1</attribute>
                 </field>
                 <field name="location_id" position="attributes">
                     <attribute name="readonly">
-                        context.get('development_consumption', False) or context.get('laboratory_consumption', False)
+                        context.get('development_consumption', False) or context.get('laboratory_consumption', False) or context.get('development_transfer', False)
                     </attribute>
                     <attribute name="force_save">1</attribute>
                 </field>
@@ -27,6 +27,10 @@
                     <attribute name="readonly">
                         context.get('development_consumption', False) or context.get('laboratory_consumption', False)
                     </attribute>
+                    <attribute name="force_save">1</attribute>
+                </field>
+                <field name="date_done" position="attributes">
+                    <attribute name="readonly">0</attribute>
                     <attribute name="force_save">1</attribute>
                 </field>
             </field>
