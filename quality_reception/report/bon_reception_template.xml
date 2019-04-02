@@ -124,7 +124,7 @@
                                             <tr>
                                                 <td>OF:</td>
                                                 <td class="colorized">
-                                                    <t t-esc="doc.purchase_id.date_order"/>
+                                                    <span t-field="doc.purchase_id.scheduled_date"/>
                                                 </td>
                                             </tr>
                                             <tr>
@@ -158,12 +158,14 @@
                                             <tr>
                                                 <td>RECEIVED AT:</td>
                                                 <td>
-                                                    <t t-esc="doc.scheduled_date"/>
+                                                    <span t-field="doc.date_done"/>
                                                 </td>
                                             </tr>
                                             <tr>
                                                 <td>BILL N°:</td>
-                                                <td class="colorized"></td>
+                                                <td class="colorized">
+                                                    <span t-field="doc.invoice_id"/>
+                                                </td>
                                             </tr>
                                             <tr>
                                                 <td>OF:</td>
