@@ -43,7 +43,7 @@
             <field name="default_location_dest_id" ref="control_quality.laboratory_location_virtual"/>
         </record>
     </data>
-    <data>
+    <data noupdate="1">
         <record id="development_transfer_picking" model="stock.picking.type">
             <field name="name">Development transfer</field>
             <field name="sequence_id" ref="sequence_development_transfer"/>
