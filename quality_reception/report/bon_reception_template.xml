@@ -85,224 +85,231 @@
                             }
                         </style>
                         <div class="page">
-                                <div style="margin-bottom:20px !important;">
-                                    <div style="max-height:200px;" class="left">
-                                        <span t-field="res_company.logo"
-                                              t-options="{'widget': 'image'}"
-                                              t-att-alt="'Logo of %s' % res_company.name"
-                                              t-att-title="res_company.name"
-                                        />
-                                    </div>
-                                    <div style="height:100px;" class="right">
-                                        <table>
-                                            <tbody>
-                                                <tr style="height:40%;">
-                                                    <td colspan="3" class="big-title">RECEIPT PROCEDURE OF GOODS</td>
-                                                </tr>
-                                                <tr style="height:40%;">
-                                                    <td colspan="3" class="big-title">ANNEXE 3 : DELIVERY RECEIPT</td>
-                                                </tr>
-                                                <tr style="height:20%;">
-                                                    <td>
-                                                        Identification N°
-                                                    </td>
-                                                    <td>
-                                                        LOG-PG-006
-                                                    </td>
-                                                    <td>
-                                                        Version : 02
-                                                    </td>
-                                                </tr>
-                                            </tbody>
-                                        </table>
-                                    </div>
+                            <div style="margin-bottom:20px !important;">
+                                <div style="max-height:200px;" class="left">
+                                    <span t-field="res_company.logo"
+                                          t-options="{'widget': 'image'}"
+                                          t-att-alt="'Logo of %s' % res_company.name"
+                                          t-att-title="res_company.name"
+                                    />
                                 </div>
-                                <div style="width:100%;text-align:center;margin-top:20px !important;margin-bottom:20px !important;">
-                                    <div style="float:right;display:inline-block;width:80%;">
-                                        <div style="float:right;display:inline-block;width:50%;padding-left:50px;">
-                                            <table class="no-border-table">
-                                                <tr>
-                                                    <td>OF:</td>
-                                                    <td class="colorized">
-                                                        <t t-esc="doc.purchase_id.date_order"/>
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td><br/></td>
-                                                    <td><br/></td>
-                                                </tr>
-                                                <tr>
-                                                    <td>SUPPLIER:</td>
-                                                    <td class="colorized">
-                                                        <t t-esc="doc.partner_id.name"/>
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td></td>
-                                                    <td></td>
-                                                </tr>
-                                            </table>
-                                        </div>
-                                        <div style="float:left;display:inline-block;margin:0 auto;width:50%;">
-                                            <table class="no-border-table">
-                                                <tr>
-                                                    <td>DELIVERY RECEIPT:</td>
-                                                    <td class="colorized">
-                                                        <t t-esc="doc.name"/>
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td>RECEIVED AT:</td>
-                                                    <td>
-                                                        <t t-esc="doc.scheduled_date"/>
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td>BILL N°:</td>
-                                                    <td class="colorized"></td>
-                                                </tr>
-                                                <tr>
-                                                    <td>OF:</td>
-                                                    <td class="colorized"></td>
-                                                </tr>
-                                            </table>
-                                        </div>
-                                    </div>
-                                    <div style="float:left;display:inline-block;width:20%;height:100px;">
-                                    </div>
-                                </div>
-                                <div style="padding-top:200px !important;">
-                                    <table style="margin-top:48px;">
-                                        <thead class="colorized bold centred">
-                                            <td>ORD NUM</td>
-                                            <td>PRODUCT CODE</td>
-                                            <td>PRODUCT LABEL</td>
-                                            <td>QUANTITY</td>
-                                            <td>Collis Nbr</td>
-                                            <td>QUANT. VRAC</td>
-                                            <td>SUPPLIER LOT NUM</td>
-                                            <td>INTERNAL LOT NUM</td>
-                                            <td>EXPIRATION DATE</td>
-                                            <td>C.O.A.</td>
-                                            <td>MAKER</td>
-                                        </thead>
-                                        <t t-set="i" t-value="0"/>
-                                        <t t-foreach="doc.move_lines" t-as="move">
-                                            <t t-foreach="move.move_line_ids" t-as="line">
-                                                <t t-set="i" t-value="i + 1"/>
-                                                <tr class="centred">
-                                                    <td>
-                                                        <t t-esc="i"/>
-                                                    </td>
-                                                    <td>
-                                                        <t t-esc="move.product_id.default_code"/>
-                                                    </td>
-                                                    <td>
-                                                        <t t-esc="move.product_id.name"/>
-                                                    </td>
-                                                    <td>
-                                                        <t t-esc="line.qty_done"/>
-                                                    </td>
-                                                    <td>
-                                                        <!--<t t-esc="i"/>-->
-                                                    </td>
-                                                    <td>
-                                                        <!--<t t-esc=""/>-->
-                                                    </td>
-                                                    <td>
-                                                        <!--<t t-esc=""/>-->
-                                                    </td>
-                                                    <td>
-                                                        <t t-esc="line.lot_id.name"/>
-                                                    </td>
-                                                    <td>
-                                                        <!--<t t-esc=""/>-->
-                                                    </td>
-                                                    <td>
-                                                        <!--<t t-esc=""/>-->
-                                                    </td>
-                                                    <td>
-                                                        <!--<t t-esc="move.product_id.product_tmpl_id.fabriquant_id.name"/>-->
-                                                    </td>
-                                                </tr>
-                                            </t>
-                                        </t>
-                                        <tr class="underlined bold centred">
-                                            <td colspan="2">State of the Goods</td>
-                                            <td>State of Seals</td>
-                                            <td>Presence of Sensor</td>
-                                            <td></td>
-                                            <td colspan="3">Observation</td>
-                                            <td colspan="3">Storekeeper's name and signature</td>
-                                        </tr>
-
-                                        <tr class="no-border-cell" style="text-align:left;">
-                                            <td colspan="2">
-                                                <div class="fa fa-square-o">
-                                                    Conform
-                                                </div>
-                                                <br/>
-                                                <div class="fa fa-square-o">
-                                                    Not Conform
-                                                </div>
-                                                <br/>
-                                                <div class="fa fa-square-o">
-                                                    Taking Pictures
-                                                </div>
-                                            </td>
-                                            <td colspan="1">
-                                                <div class="fa fa-square-o">
-                                                    Conform
-                                                </div>
-                                                <br/>
-                                                <div class="fa fa-square-o">
-                                                    Not Conform
-                                                </div>
-                                                <br/>
-                                                <div class="fa fa-square-o">
-                                                    Taking Pictures
-                                                </div>
-                                            </td>
-                                            <td colspan="1">
-                                                <div class="fa fa-square-o">
-                                                    Yes
-                                                </div>
-                                                <br/>
-                                                <div class="fa fa-square-o">
-                                                    No
-                                                </div>
-                                                <br/>
-                                                <div class="fa fa-square-o">
-                                                    Capt stop
-                                                </div>
-                                            </td>
-                                            <td></td>
-                                            <td colspan="3">
-
-                                            </td>
-                                            <td colspan="3">
-
-                                            </td>
-                                        </tr>
-                                    </table>
-                                    <table style="margin-top:48px;">
+                                <div style="height:100px;" class="right">
+                                    <table>
                                         <tbody>
-                                            <tr class="centred bold">
-                                                <td>Stock manager</td>
-                                                <td>Quality assurance</td>
-                                                <td>Quality Control</td>
-                                                <td>Logistics and Purchasing</td>
+                                            <tr style="height:40%;">
+                                                <td colspan="3" class="big-title">RECEIPT PROCEDURE OF GOODS</td>
                                             </tr>
-                                            <tr style="height:72px;">
-                                                <td></td>
-                                                <td></td>
-                                                <td></td>
-                                                <td></td>
+                                            <tr style="height:40%;">
+                                                <td colspan="3" class="big-title">ANNEXE 3 : DELIVERY RECEIPT</td>
+                                            </tr>
+                                            <tr style="height:20%;">
+                                                <td>
+                                                    Identification N°
+                                                </td>
+                                                <td>
+                                                    LOG-PG-006
+                                                </td>
+                                                <td>
+                                                    Version : 02
+                                                </td>
                                             </tr>
                                         </tbody>
                                     </table>
                                 </div>
                             </div>
+                            <div style="width:100%;text-align:center;margin-top:20px !important;margin-bottom:20px !important;">
+                                <div style="float:right;display:inline-block;width:80%;">
+                                    <div style="float:right;display:inline-block;width:50%;padding-left:50px;">
+                                        <table class="no-border-table">
+                                            <tr>
+                                                <td>OF:</td>
+                                                <td class="colorized">
+                                                    <t t-esc="doc.purchase_id.date_order"/>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <br/>
+                                                </td>
+                                                <td>
+                                                    <br/>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>SUPPLIER:</td>
+                                                <td class="colorized">
+                                                    <t t-esc="doc.partner_id.name"/>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td></td>
+                                                <td></td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                    <div style="float:left;display:inline-block;margin:0 auto;width:50%;">
+                                        <table class="no-border-table">
+                                            <tr>
+                                                <td>DELIVERY RECEIPT:</td>
+                                                <td class="colorized">
+                                                    <t t-esc="doc.name"/>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>RECEIVED AT:</td>
+                                                <td>
+                                                    <t t-esc="doc.scheduled_date"/>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>BILL N°:</td>
+                                                <td class="colorized"></td>
+                                            </tr>
+                                            <tr>
+                                                <td>OF:</td>
+                                                <td class="colorized"></td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                </div>
+                                <div style="float:left;display:inline-block;width:20%;height:100px;">
+                                </div>
+                            </div>
+                            <div style="padding-top:200px !important;">
+                                <table style="margin-top:48px;">
+                                    <thead class="colorized bold centred">
+                                        <td>ORD NUM</td>
+                                        <td>PRODUCT CODE</td>
+                                        <td>PRODUCT LABEL</td>
+                                        <td>QUANTITY</td>
+                                        <td>Collis Nbr</td>
+                                        <td>QUANT. VRAC</td>
+                                        <td>SUPPLIER LOT NUM</td>
+                                        <td>INTERNAL LOT NUM</td>
+                                        <td>EXPIRATION DATE</td>
+                                        <td>C.O.A.</td>
+                                        <td>MAKER</td>
+                                    </thead>
+                                    <t t-set="i" t-value="0"/>
+                                    <t t-foreach="doc.move_lines" t-as="move">
+                                        <t t-foreach="move.move_line_ids" t-as="line">
+                                            <t t-set="i" t-value="i + 1"/>
+                                            <tr class="centred">
+                                                <t t-set="packing"
+                                                   t-value="move.product_id.packing if move.product_id.packing != 0 else 1"/>
+                                                <td>
+                                                    <t t-esc="i"/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="move.product_id.default_code"/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="move.product_id.name"/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="line.qty_done"/>
+                                                    <span t-field="line.product_uom_id" groups="uom.group_uom"/>
+                                                </td>
+                                                <td>
+                                                    <span t-esc="line.qty_done // packing"/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="line.qty_done % packing"/>
+                                                </td>
+                                                <td>
+                                                    <span t-field="line.lot_id.ref"/>
+                                                </td>
+                                                <td>
+                                                    <span t-field="line.lot_id"/>
+                                                </td>
+                                                <td>
+                                                    <span t-field="line.lot_id.life_date"/>
+                                                </td>
+                                                <td>
+
+                                                </td>
+                                                <td>
+                                                    <span t-field="move.product_id.product_tmpl_id.maker_ids"/>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </t>
+                                    <tr class="underlined bold centred">
+                                        <td colspan="2">State of the Goods</td>
+                                        <td>State of Seals</td>
+                                        <td>Presence of Sensor</td>
+                                        <td></td>
+                                        <td colspan="3">Observation</td>
+                                        <td colspan="3">Storekeeper's name and signature</td>
+                                    </tr>
+
+                                    <tr class="no-border-cell" style="text-align:left;">
+                                        <td colspan="2">
+                                            <div class="fa fa-square-o">
+                                                Conform
+                                            </div>
+                                            <br/>
+                                            <div class="fa fa-square-o">
+                                                Not Conform
+                                            </div>
+                                            <br/>
+                                            <div class="fa fa-square-o">
+                                                Taking Pictures
+                                            </div>
+                                        </td>
+                                        <td colspan="1">
+                                            <div class="fa fa-square-o">
+                                                Conform
+                                            </div>
+                                            <br/>
+                                            <div class="fa fa-square-o">
+                                                Not Conform
+                                            </div>
+                                            <br/>
+                                            <div class="fa fa-square-o">
+                                                Taking Pictures
+                                            </div>
+                                        </td>
+                                        <td colspan="1">
+                                            <div class="fa fa-square-o">
+                                                Yes
+                                            </div>
+                                            <br/>
+                                            <div class="fa fa-square-o">
+                                                No
+                                            </div>
+                                            <br/>
+                                            <div class="fa fa-square-o">
+                                                Capt stop
+                                            </div>
+                                        </td>
+                                        <td></td>
+                                        <td colspan="3">
+
+                                        </td>
+                                        <td colspan="3">
+
+                                        </td>
+                                    </tr>
+                                </table>
+                                <table style="margin-top:48px;">
+                                    <tbody>
+                                        <tr class="centred bold">
+                                            <td>Stock manager</td>
+                                            <td>Quality assurance</td>
+                                            <td>Quality Control</td>
+                                            <td>Logistics and Purchasing</td>
+                                        </tr>
+                                        <tr style="height:72px;">
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
                     </t>
                 </t>
             </t>
