@@ -10,6 +10,7 @@
         <menuitem name="Campaign"
                   id="mrp_campaign_menu"
                   action="mrp_campaign_action"
+                  groups="product_lot_pharm.quality_assurance_user"
                   sequence="0"
                   parent="product_quality.production_menu_root"/>
     </data>
