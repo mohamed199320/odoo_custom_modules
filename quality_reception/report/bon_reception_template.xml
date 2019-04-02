@@ -124,7 +124,7 @@
                                             <tr>
                                                 <td>OF:</td>
                                                 <td class="colorized">
-                                                    <span t-field="doc.purchase_id.scheduled_date"/>
+                                                    <span t-field="doc.scheduled_date"/>
                                                 </td>
                                             </tr>
                                             <tr>
