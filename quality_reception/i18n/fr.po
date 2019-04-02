@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 12.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2018-12-30 11:47+0000\n"
-"PO-Revision-Date: 2018-12-30 11:47+0000\n"
+"POT-Creation-Date: 2019-04-02 09:10+0000\n"
+"PO-Revision-Date: 2019-04-02 09:10+0000\n"
 "Last-Translator: <>\n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -48,7 +48,7 @@ msgstr "Conforme"
 #. module: quality_reception
 #: model_terms:ir.ui.view,arch_db:quality_reception.bon_reception_report
 msgid "DELIVERY RECEIPT:"
-msgstr ""
+msgstr "BON DE RECEPTION"
 
 #. module: quality_reception
 #: model:ir.actions.report,name:quality_reception.bon_reception
