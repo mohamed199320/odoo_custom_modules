@@ -422,7 +422,6 @@
         </xpath>
     </template>
 
-
     <record id="paperformat_invoice_pharm" model="report.paperformat">
         <field name="name">Invoice Pharm</field>
         <field name="default" eval="True"/>
@@ -436,8 +435,4 @@
         <field name="header_spacing">200</field>
         <field name="dpi">90</field>
     </record>
-
-    <!--<record id="account.report_invoice_with_payments" model="ir.actions.report">-->
-    <!--<field name="paperformat_id" ref="account_report_pharm.paperformat_invoice_pharm"/>-->
-    <!--</record>-->
 </odoo>
