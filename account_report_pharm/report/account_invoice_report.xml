@@ -20,7 +20,6 @@
             <br/>
             <br/>
             <br/>
-            <br/>
             <t t-raw="0"/>
         </t>
     </template>
@@ -164,9 +163,7 @@
         <!--************************************************-->
 
         <xpath expr="//table[@name='invoice_line_table']" position="replace">
-            <t t-foreach="range(0,len(o.invoice_line_ids) // 13 +(1 if len(o.invoice_line_ids) % 13 > 0 else 0))"
-               t-as="count">
-                <t t-set="sublist" t-value="[]"/>
+            <t t-foreach="o.get_invoice_lines_sublists()" t-as="sublist">
                 <table class="table table-sm" style="font-size:12px;">
                     <thead style="background:#A2D9DB;text-align:center;">
                         <tr>
@@ -202,7 +199,6 @@
                     </thead>
                     <tbody>
                         <t t-set="current_subtotal" t-value="0"/>
-                        <t t-set="sublist" t-value="o.invoice_line_ids[count*13:count*13+13]"/>
                         <t t-set="additional_count" t-value="0"/>
                         <t t-foreach="sublist" t-as="line">
 
@@ -267,169 +263,21 @@
                         </t>
                     </tbody>
                 </table>
-
-                <t t-if="len(sublist) + additional_count >= 13 or len(sublist)+6+additional_count > 13">
-                    <br/>
-                    <br/>
-                    <br/>
-                    <br/>
-                    <br/>
-                    <br/>
-                    <!--<br/>-->
-                    <!--<br/>-->
-                    <!--<br/>-->
-                    <!--<br/>-->
-                    <!--<br/>-->
-                    <!--<br/>-->
-                    <t t-if="len(sublist) + additional_count >= 13">
-                        <br t-foreach="range(0, abs(13-(len(sublist)+1+additional_count)))" t-as="space"/>
-                    </t>
-                    <t t-else="">
-                        <br t-foreach="range(0, abs(14-(len(sublist)+additional_count)))" t-as="space"/>
+                <t t-if="len(sublist) > 9">
+                    <p style="page-break-before:always;">
                         <br/>
                         <br/>
                         <br/>
                         <br/>
                         <br/>
                         <br/>
-                    </t>
-                </t>
-                <t t-else="">
-                    <t t-if="len(sublist) + 6 > 10">
-                        <t t-set="print_empty_space" t-value="abs(13-(len(sublist)+additional_count))"/>
-                    </t>
+                    </p>
                 </t>
             </t>
-
         </xpath>
 
-
-        <!--************************************************-->
-        <!--<xpath expr="//table[@name='invoice_line_table']" position="attributes">-->
-        <!--<attribute name="style">-->
-        <!--font-size:12px;-->
-        <!--</attribute>-->
-        <!--</xpath>-->
-        <!--<xpath expr="//table[@name='invoice_line_table']/thead" position="attributes">-->
-        <!--<attribute name="style">-->
-        <!--background:#A2D9DB;text-align:center;-->
-        <!--</attribute>-->
-        <!--</xpath>-->
-        <!--<xpath expr="//table[@name='invoice_line_table']/thead/tr" position="replace">-->
-        <!--<t t-set="colspan" t-value="6"/>-->
-        <!--<th class="text-left">-->
-        <!--<span>Description</span>-->
-        <!--</th>-->
-        <!--<th class="d-none text-left">-->
-        <!--<span>Source Document</span>-->
-        <!--</th>-->
-        <!--<th t-attf-class="text-right {{ 'd-none d-md-table-cell' if report_type == 'html' else '' }}">-->
-        <!--<span>Unit Price</span>-->
-        <!--</th>-->
-        <!--<th class="text-right">-->
-        <!--<span>Quantity</span>-->
-        <!--</th>-->
-        <!--<th class="text-right">-->
-        <!--<span groups="account.group_show_line_subtotals_tax_excluded">Amount Brut</span>-->
-        <!--<span groups="account.group_show_line_subtotals_tax_included">Total Price</span>-->
-        <!--</th>-->
-        <!--<th t-if="display_discount"-->
-        <!--t-attf-class="text-right {{ 'd-none d-md-table-cell' if report_type == 'html' else '' }}">-->
-        <!--<span>Disc.(%)</span>-->
-        <!--<t t-set="colspan" t-value="colspan+1"/>-->
-        <!--</th>-->
-        <!--<th t-if="display_discount" class="text-right">-->
-        <!--<span>Disc.V</span>-->
-        <!--</th>-->
-        <!--<th class="text-right">-->
-        <!--<span>Pharm.P</span>-->
-        <!--</th>-->
-        <!--<th class="text-right">-->
-        <!--<span>PPA</span>-->
-        <!--</th>-->
-        <!--<th class="text-right">-->
-        <!--<span>SHP</span>-->
-        <!--</th>-->
-        <!--</xpath>-->
-        <!--<xpath expr="//t[@t-foreach='o.invoice_line_ids']/tr" position="attributes">-->
-        <!--<attribute name="style">-->
-        <!--padding-bottom:2px !important;margin-bottom:2px !important;-->
-        <!--</attribute>-->
-        <!--</xpath>-->
-        <!--<xpath expr="//t[@t-foreach='o.invoice_line_ids']/tr/t[1]/td[7]" position="replace">-->
-        <!--<td class="text-right">-->
-        <!--<span t-field="line.price_subtotal_brut" groups="account.group_show_line_subtotals_tax_excluded"/>-->
-        <!--<span t-field="line.total_included" groups="account.group_show_line_subtotals_tax_included"/>-->
-        <!--</td>-->
-        <!--</xpath>-->
-        <!--<xpath expr="//t[@t-foreach='o.invoice_line_ids']/tr/t[1]/td[6]" position="replace"/>-->
-        <!--<xpath expr="//t[@t-foreach='o.invoice_line_ids']/tr/t[1]/td[4]" position="replace">-->
-        <!--<td t-attf-class="text-right {{ 'd-none d-md-table-cell' if report_type == 'html' else '' }}">-->
-        <!--<span t-field="line.price_unit" t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>-->
-        <!--</td>-->
-        <!--</xpath>-->
-        <!--<xpath expr="//t[@t-foreach='o.invoice_line_ids']/tr/t[1]/td[4]" position="after">-->
-        <!--<td class="text-right">-->
-        <!--<span t-esc="'%.2f' % line.quantity"/>-->
-        <!--<span t-field="line.uom_id" groups="uom.group_uom"/>-->
-        <!--</td>-->
-        <!--</xpath>-->
-        <!--<xpath expr="//t[@t-foreach='o.invoice_line_ids']/tr/t[1]/td[3]" position="replace"/>-->
-        <!--<xpath expr="//t[@t-foreach='o.invoice_line_ids']/tr/t[1]/td[5]" position="replace"/>-->
-        <!--<xpath expr="//t[@t-foreach='o.invoice_line_ids']/tr/t[1]/td[last()]" position="after">-->
-        <!--<td t-if="display_discount"-->
-        <!--t-attf-class="text-right {{ 'd-none d-md-table-cell' if report_type == 'html' else '' }}">-->
-        <!--<span t-field="line.discount"/>-->
-        <!--</td>-->
-        <!--</xpath>-->
-
-        <!--<xpath expr="//td[@name='account_invoice_line_name']" position="inside">-->
-        <!--<p style="font-size:12px;line-height: normal;padding-bottom:2px !important;margin-bottom:2px !important;">-->
-        <!--<span t-field="line.product_id.dci"/>-->
-        <!--<t t-foreach="line.move_id.move_line_ids" t-as="move_line_id">-->
-        <!--<br/>-->
-        <!--Lot:-->
-        <!--<span t-field="move_line_id.lot_id.name"/>,-->
-        <!--Qty:-->
-        <!--<span t-esc="'%.2f' % move_line_id.qty_done"/>-->
-        <!--<t t-if="move_line_id.lot_id.life_date">-->
-        <!--, Expiry:-->
-        <!--<span t-esc="move_line_id.lot_id.life_date.strftime('%d/%m/%Y')"/>-->
-        <!--</t>-->
-        <!--</t>-->
-        <!--</p>-->
-        <!--</xpath>-->
-        <!--<xpath expr="//t[@t-foreach='o.invoice_line_ids']/tr" position="inside">-->
-        <!--<td t-if="display_discount"-->
-        <!--t-attf-class="text-right {{ 'd-none d-md-table-cell' if report_type == 'html' else '' }}">-->
-        <!--<span t-esc="line.discount_amount"/>-->
-        <!--</td>-->
-        <!--<td class="text-right">-->
-        <!--<span t-field="line.product_id.pph"/>-->
-        <!--</td>-->
-        <!--<td class="text-right">-->
-        <!--<span t-field="line.product_id.ppa"/>-->
-        <!--</td>-->
-        <!--<td class="text-right">-->
-        <!--<span t-field="line.product_id.shp"/>-->
-        <!--</td>-->
-        <!--</xpath>-->
         <xpath expr="//div[@class='page']/p[1]" position="replace"/>
         <xpath expr="//p[@name='payment_term']" position="replace">
-            <t t-if="print_empty_space > 0">
-                <br/>
-                <br/>
-                <br/>
-                <br/>
-                <br/>
-                <br/>
-                <br/>
-                <br/>
-                <br/>
-                <br/>
-                <br/>
-                <br t-foreach="range(0, print_empty_space)" t-as="space"/>
-            </t>
             <table style="width:100% !important;margin-top:12px;">
                 <tr style="height:150px !important;">
                     <td style="width:45%;border: 2px solid rgb(222, 226, 230);padding:8px;vertical-align:top;">
