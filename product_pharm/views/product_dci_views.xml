@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="product_dci_form_view_inherit" model="ir.ui.view">
+            <field name="name">product.dci.form</field>
+            <field name="model">product.dci</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                        </group>
+                        <group string="Products">
+                            <field name="product_templates_ids" nolabel="1"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="product_dci_tree_view_inherit" model="ir.ui.view">
+            <field name="name">product.dci.tree</field>
+            <field name="model">product.dci</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                    <field name="products_count"/>
+                </tree>
+            </field>
+        </record>
+        <act_window id="product_dci_action"
+                    name="Products dci"
+                    res_model="product.dci"
+                    view_mode="tree,form"/>
+    </data>
+</odoo>

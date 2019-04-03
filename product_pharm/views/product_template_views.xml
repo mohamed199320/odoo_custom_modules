@@ -20,7 +20,7 @@
                                'required': [('sale_ok', '!=', False)]}"/>
                         <field name="pharmaceutical_form"
                                attrs="{'invisible': [('sale_ok', '=', False)], 'required': [('sale_ok', '!=', False)]}"/>
-                        <field name="maker_ids" widget="many2many_tags"
+                        <field name="maker_id"
                                attrs="{'invisible': [('purchase_ok', '=', False)], 'required': [('purchase_ok', '!=', False)]}"/>
                         <field name="type_id" invisible="1"/>
                         <field name="can_read_dangerous" invisible="1"/>

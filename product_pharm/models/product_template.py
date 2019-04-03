@@ -21,7 +21,7 @@ class ProductTemplate(models.Model):
         copy=False
 
     )
-    maker_ids = fields.Many2many(
+    maker_id = fields.Many2one(
         'product.maker',
         string='Maker',
         track_visibility='always',
