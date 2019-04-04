@@ -112,10 +112,10 @@
                                             <span t-field="production.lot_id"/>
                                         </td>
                                         <td>
-                                            <span t-esc="production.lot_production_date.strftime('%d/%m/%Y')"/>
+                                            <span t-esc="production.get_lot_production_date()"/>
                                         </td>
                                         <td>
-                                            <span t-esc="production.lot_life_date.strftime('%d/%m/%Y')"/>
+                                            <span t-esc="production.get_lot_life_date()"/>
                                         </td>
                                         <td class="right">
                                             <span t-esc="'%.2f' % production.product_qty"/>

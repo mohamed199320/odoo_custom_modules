@@ -2,9 +2,10 @@
 
 from datetime import datetime, date
 
+import xlwt
 from dateutil.relativedelta import *
 
-from odoo import models, fields, api
+from odoo import models, fields, api, _
 
 
 class StockValuationAbstract(models.TransientModel):
@@ -147,3 +148,76 @@ class StockValuationAbstract(models.TransientModel):
     @api.multi
     def generate_pdf_report(self):
         return self.env.ref('stock_valuation.stock_valuation_pdf_report').report_action([], data=self.get_data())
+
+    @api.multi
+    def generate_xls_report(self):
+        workbook = self.create_workbook()
+        return self.env['report.xls'].report_action(workbook, _('Stock Balance Excel'))
+
+    def create_workbook(self):
+        data = self.get_data()
+        lines = data.get('lines')
+
+        date_from = self.date_from
+        date_to = self.date_to
+
+        workbook = xlwt.Workbook()
+        xlwt.add_palette_colour("teal", 0x21)
+        workbook.set_colour_RGB(0x21, 0, 128, 128)
+        xlwt.add_palette_colour("magenta", 0x22)
+        workbook.set_colour_RGB(0x22, 224, 17, 95)
+        xlwt.add_palette_colour("light_grey", 0x23)
+        workbook.set_colour_RGB(0x23, 222, 222, 222)
+
+        colorized = xlwt.easyxf(
+            'font:height 220,bold True;pattern: pattern solid, fore_colour light_grey;align: horiz center, vert center; '
+            'border: left thin,right thin,top thin,bottom thin')
+        value = xlwt.easyxf(
+            'font:height 220;align: horiz center, vert center;border: left thin,right thin,top thin,bottom thin')
+        teal = xlwt.easyxf(
+            'font:height 220,colour white,bold True;pattern: pattern solid, '
+            'fore_colour teal;align: horiz center, vert center; '
+            'border: left thin,right thin,top thin,bottom thin')
+        magenta = xlwt.easyxf(
+            'font:height 220,colour white,bold True;pattern: pattern solid, '
+            'fore_colour magenta;align: horiz center, vert center; '
+            'border: left thin,right thin,top thin,bottom thin')
+        sheet = workbook.add_sheet(_('Stock Balance'))
+
+        # ***************** HEADER ***************** #
+
+        sheet.write(0, 0, _('Product'), teal)
+        sheet.write(0, 1, _('Start'), teal)
+        sheet.write(0, 2, _('Received'), teal)
+        sheet.write(0, 3, _('Sales'), teal)
+        sheet.write(0, 4, _('Internal'), teal)
+        sheet.write(0, 5, _('Adjustment'), teal)
+        sheet.write(0, 6, _('Final'), teal)
+        sheet.write(0, 7, _('Cost'), teal)
+        sheet.write(0, 8, _('Total Value'), teal)
+
+        # ***************** Lines ***************** #
+        l = 1
+        for line in lines:
+            sheet.write(l, 0, self.env['product.product'].browse(line.get('product_id')).display_name)
+            sheet.write(l, 1, line.get('beginning_qty'))
+            sheet.write(l, 2, line.get('received_qty'))
+            sheet.write(l, 3, line.get('sale_qty'))
+            sheet.write(l, 4, line.get('internal_qty'))
+            sheet.write(l, 5, line.get('adjustment_qty'))
+            sheet.write(l, 6, line.get('ending_qty'))
+            sheet.write(l, 7, float('%.2f' % line.get('cost')))
+            sheet.write(l, 8, float('%.2f' % line.get('total_value')))
+            l += 1
+
+        sheet.col(0).width = 256 * 72
+        sheet.col(1).width = 256 * 5
+        sheet.col(2).width = 256 * 5
+        sheet.col(3).width = 256 * 5
+        sheet.col(4).width = 256 * 5
+        sheet.col(5).width = 256 * 5
+        sheet.col(6).width = 256 * 5
+        sheet.col(7).width = 256 * 5
+        sheet.col(8).width = 256 * 5
+
+        return workbook

@@ -12,7 +12,8 @@
     'depends': [
         'stock',
         'purchase',
-        'sale'
+        'sale',
+        'report_xls'
     ],
     'data': [
         'security/ir.model.access.csv',
