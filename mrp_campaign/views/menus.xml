@@ -8,7 +8,7 @@
                   parent="mrp.menu_mrp_manufacturing"/>
 
         <menuitem name="Campaign"
-                  id="mrp_campaign_menu"
+                  id="mrp_quality_campaign_menu"
                   action="mrp_campaign_action"
                   groups="product_lot_pharm.quality_assurance_user"
                   sequence="0"
