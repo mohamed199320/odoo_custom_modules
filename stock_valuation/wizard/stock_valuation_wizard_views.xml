@@ -64,6 +64,8 @@
                     </sheet>
                     <footer>
                         <button name="generate_pdf_report" string="PDF" type="object" class="oe_highlight"/>
+
+                        <button name="generate_xls_report" string="EXCEL" type="object" class="oe_highlight"/>
                         or
                         <button string="Cancel" class="oe_link" special="cancel"/>
                     </footer>

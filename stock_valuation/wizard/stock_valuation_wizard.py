@@ -211,13 +211,13 @@ class StockValuationAbstract(models.TransientModel):
             l += 1
 
         sheet.col(0).width = 256 * 72
-        sheet.col(1).width = 256 * 5
-        sheet.col(2).width = 256 * 5
-        sheet.col(3).width = 256 * 5
-        sheet.col(4).width = 256 * 5
-        sheet.col(5).width = 256 * 5
-        sheet.col(6).width = 256 * 5
-        sheet.col(7).width = 256 * 5
-        sheet.col(8).width = 256 * 5
+        sheet.col(1).width = 256 * 15
+        sheet.col(2).width = 256 * 15
+        sheet.col(3).width = 256 * 15
+        sheet.col(4).width = 256 * 15
+        sheet.col(5).width = 256 * 15
+        sheet.col(6).width = 256 * 15
+        sheet.col(7).width = 256 * 15
+        sheet.col(8).width = 256 * 15
 
         return workbook
