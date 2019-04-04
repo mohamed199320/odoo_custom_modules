@@ -12,7 +12,7 @@ class StockValuationAbstract(models.TransientModel):
 
     company_id = fields.Many2one("res.company", "Company", default=lambda self: self.env.user.company_id)
     warehouse_ids = fields.Many2many("stock.warehouse", "wizard_warehouse_rel", string="Warehouses")
-    location_id = fields.Many2one("stock.location", "Locations", domain=[('usage', '=', 'internal')])
+    location_ids = fields.Many2many("stock.location", string="Locations", domain=[('usage', '=', 'internal')])
     date_from = fields.Date("From Date", required=True, default=date.today().replace(day=1))
     date_to = fields.Date("To Date", required=True, default=date.today().replace(day=1) + relativedelta(day=31))
     display_only_summary = fields.Boolean("Display Only Summary?")
@@ -61,7 +61,7 @@ class StockValuationAbstract(models.TransientModel):
         move_domain = [('date', '>=', self.date_from), ('date', '<=', self.date_to)]
         if self.company_id:
             move_domain.append(('company_id', '=', self.company_id.id))
-        location_ids = [self.location_id.id] if self.location_id else []
+        location_ids = self.location_ids.ids if self.location_ids else []
         if self.warehouse_ids:
             for warehouse in self.warehouse_ids:
                 parent_location_id = self.env['stock.location'].search([('name', '=', warehouse.code)])
@@ -78,7 +78,12 @@ class StockValuationAbstract(models.TransientModel):
             else [('type', '!=', 'service')]
         if self.dangerous_only:
             product_domain.append(('is_dangerous', '=', True))
-        product_ids = self.env['product.product'].search(product_domain)
+        product_ids = self.env['product.product'].with_context(dict(
+            self.env.context,
+            to_date=self.date_from,
+            location=location_ids if location_ids else False,
+            warehouse=self.warehouse_ids.ids if self.warehouse_ids else False,
+        )).search(product_domain)
         lines = []
         stock_move_ids = self.env['stock.move'].search(move_domain)
         for product in product_ids:
@@ -99,7 +104,8 @@ class StockValuationAbstract(models.TransientModel):
                 elif stock_move.location_id.usage == 'supplier' and stock_move.location_dest_id.usage == 'internal':
                     received_qty += stock_move.product_qty
 
-            beginning_qty = self.calculate_beginning_qty(product, self.date_from, location_ids)
+            # beginning_qty = self.calculate_beginning_qty(product, self.date_from, location_ids)
+            beginning_qty = product.qty_available
             ending_qty = received_qty - sale_qty + beginning_qty + adjustment_qty
             cost = self.get_history_price(product.id, self.company_id.id, self.date_to)
 

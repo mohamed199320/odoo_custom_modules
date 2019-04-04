@@ -31,7 +31,7 @@
 
                                 <div>
                                     <group>
-                                        <field name="location_id" string="Select Location"/>
+                                        <field name="location_ids" string="Select Locations" widget="many2many_tags"/>
                                     </group>
                                     <div class="o_row note">
                                         (If you do not select any location it will take all above warehouses internal
