@@ -15,4 +15,4 @@ class Production(models.Model):
         return self.lot_life_date.strftime('%d/%m/%Y')
 
     def get_lot_production_date(self):
-        return self.lot_life_date.strftime('%d/%m/%Y')
+        return self.lot_production_date.strftime('%d/%m/%Y')
