@@ -45,7 +45,7 @@
                                         <span t-esc="line['invoice_date']"/>
                                     </td>
                                     <td>
-                                        <span t-esc="line['invoice_amount_total']"/>
+                                        <span t-esc="'%.2f' % line['invoice_amount_total']"/>
                                     </td>
                                     <td/>
                                 </tr>
@@ -60,7 +60,7 @@
                                         <span t-esc="'%s Total' % totals[str(warehouse)]['name']"/>
                                     </th>
                                     <td>
-                                        <span t-esc="totals[str(warehouse)]['total']"/>
+                                        <span t-esc="'%.2f' % totals[str(warehouse)]['total']"/>
                                     </td>
                                     <t t-set="subtotal" t-value="subtotal + totals[str(warehouse)]['total']"/>
                                 </t>
@@ -68,7 +68,7 @@
                                     Total:
                                 </th>
                                 <td>
-                                    <span t-esc="subtotal"/>
+                                    <span t-esc="'%.2f' % subtotal"/>
                                 </td>
                             </tr>
                         </table>
@@ -81,7 +81,7 @@
                                         <span t-esc="'%s TVA' % totals[str(warehouse)]['name']"/>
                                     </th>
                                     <td>
-                                        <span t-esc="totals[str(warehouse)]['tax']"/>
+                                        <span t-esc="'%.2f' % totals[str(warehouse)]['tax']"/>
                                     </td>
                                     <t t-set="subtotal" t-value="subtotal + totals[str(warehouse)]['tax']"/>
                                 </t>
@@ -89,7 +89,7 @@
                                     Total:
                                 </th>
                                 <td>
-                                    <span t-esc="subtotal"/>
+                                    <span t-esc="'%.2f' % subtotal"/>
                                 </td>
                             </tr>
                         </table>
@@ -102,7 +102,7 @@
                                         <span t-esc="'%s HT' % totals[str(warehouse)]['name']"/>
                                     </th>
                                     <td>
-                                        <span t-esc="totals[str(warehouse)]['untaxed']"/>
+                                        <span t-esc="'%.2f' % totals[str(warehouse)]['untaxed']"/>
                                     </td>
                                     <t t-set="subtotal" t-value="subtotal + totals[str(warehouse)]['untaxed']"/>
                                 </t>
@@ -110,7 +110,7 @@
                                     Total:
                                 </th>
                                 <td>
-                                    <span t-esc="subtotal"/>
+                                    <span t-esc="'%.2f' % subtotal"/>
                                 </td>
                             </tr>
                         </table>
