@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 12.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2019-03-12 13:30+0000\n"
-"PO-Revision-Date: 2019-03-12 13:30+0000\n"
+"POT-Creation-Date: 2019-04-07 11:38+0000\n"
+"PO-Revision-Date: 2019-04-07 11:38+0000\n"
 "Last-Translator: <>\n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -27,6 +27,11 @@ msgstr "<br/>\n"
 "                        </span>"
 
 #. module: sale_pharm
+#: model_terms:ir.ui.view,arch_db:sale_pharm.sale_journal_template
+msgid "Amount"
+msgstr "Montant"
+
+#. module: sale_pharm
 #: code:addons/sale_pharm/wizard/invoice_cancel_wizard.py:29
 #, python-format
 msgid "Can not cancel this delivery, Please do that manually"
@@ -34,6 +39,7 @@ msgstr "Impossible d'annuler cette livraison, veuillez le faire manuellement"
 
 #. module: sale_pharm
 #: model_terms:ir.ui.view,arch_db:sale_pharm.invoice_cancel_wizard_form
+#: model_terms:ir.ui.view,arch_db:sale_pharm.sale_journal_wizard_form
 msgid "Cancel"
 msgstr "Annuler"
 
@@ -59,13 +65,25 @@ msgstr "Continuer"
 
 #. module: sale_pharm
 #: model:ir.model.fields,field_description:sale_pharm.field_invoice_cancel_wizard__create_uid
+#: model:ir.model.fields,field_description:sale_pharm.field_sale_journal_wizard__create_uid
 msgid "Created by"
 msgstr "Créé par"
 
 #. module: sale_pharm
 #: model:ir.model.fields,field_description:sale_pharm.field_invoice_cancel_wizard__create_date
+#: model:ir.model.fields,field_description:sale_pharm.field_sale_journal_wizard__create_date
 msgid "Created on"
 msgstr "Créé le"
+
+#. module: sale_pharm
+#: model_terms:ir.ui.view,arch_db:sale_pharm.sale_journal_template
+msgid "Customer"
+msgstr "Client"
+
+#. module: sale_pharm
+#: model_terms:ir.ui.view,arch_db:sale_pharm.sale_journal_template
+msgid "Date"
+msgstr "Date "
 
 #. module: sale_pharm
 #: model:ir.model.fields,field_description:sale_pharm.field_invoice_cancel_wizard__picking_id
@@ -84,11 +102,25 @@ msgstr "Remise"
 
 #. module: sale_pharm
 #: model:ir.model.fields,field_description:sale_pharm.field_invoice_cancel_wizard__display_name
+#: model:ir.model.fields,field_description:sale_pharm.field_report_sale_pharm_sale_journal_template__display_name
+#: model:ir.model.fields,field_description:sale_pharm.field_sale_journal_wizard__display_name
 msgid "Display Name"
 msgstr "Nom affiché"
 
 #. module: sale_pharm
+#: model_terms:ir.ui.view,arch_db:sale_pharm.sale_journal_template
+msgid "From"
+msgstr "De"
+
+#. module: sale_pharm
+#: model:ir.model.fields,field_description:sale_pharm.field_sale_journal_wizard__date_from
+msgid "From Date"
+msgstr "À partir de la date"
+
+#. module: sale_pharm
 #: model:ir.model.fields,field_description:sale_pharm.field_invoice_cancel_wizard__id
+#: model:ir.model.fields,field_description:sale_pharm.field_report_sale_pharm_sale_journal_template__id
+#: model:ir.model.fields,field_description:sale_pharm.field_sale_journal_wizard__id
 msgid "ID"
 msgstr ""
 
@@ -105,17 +137,26 @@ msgid "Invoice Canceling"
 msgstr "Annulation de la facture"
 
 #. module: sale_pharm
+#: model_terms:ir.ui.view,arch_db:sale_pharm.sale_journal_template
+msgid "Invoice N°"
+msgstr "N° Facture"
+
+#. module: sale_pharm
 #: model:ir.model.fields,field_description:sale_pharm.field_invoice_cancel_wizard____last_update
+#: model:ir.model.fields,field_description:sale_pharm.field_report_sale_pharm_sale_journal_template____last_update
+#: model:ir.model.fields,field_description:sale_pharm.field_sale_journal_wizard____last_update
 msgid "Last Modified on"
 msgstr "Dernière modification le"
 
 #. module: sale_pharm
 #: model:ir.model.fields,field_description:sale_pharm.field_invoice_cancel_wizard__write_uid
+#: model:ir.model.fields,field_description:sale_pharm.field_sale_journal_wizard__write_uid
 msgid "Last Updated by"
 msgstr "Dernière mise à jour par"
 
 #. module: sale_pharm
 #: model:ir.model.fields,field_description:sale_pharm.field_invoice_cancel_wizard__write_date
+#: model:ir.model.fields,field_description:sale_pharm.field_sale_journal_wizard__write_date
 msgid "Last Updated on"
 msgstr "Dernière mise à jour le"
 
@@ -132,12 +173,17 @@ msgstr ""
 #. module: sale_pharm
 #: model:ir.model.fields,field_description:sale_pharm.field_sale_order_line__pph
 msgid "P.PH"
-msgstr ""
+msgstr "PPH"
 
 #. module: sale_pharm
 #: model:ir.model.fields,field_description:sale_pharm.field_sale_order_line__ppa
 msgid "PPA"
 msgstr ""
+
+#. module: sale_pharm
+#: model_terms:ir.ui.view,arch_db:sale_pharm.sale_journal_wizard_form
+msgid "PRINT"
+msgstr "Imprimer"
 
 #. module: sale_pharm
 #: model:ir.model.fields,help:sale_pharm.field_sale_order_line__pph
@@ -148,6 +194,11 @@ msgstr "Prix ​​du pharmacien"
 #: model:ir.model.fields,help:sale_pharm.field_sale_order_line__ppa
 msgid "Public price applied"
 msgstr "Prix ​​public appliqué"
+
+#. module: sale_pharm
+#: model_terms:ir.ui.view,arch_db:sale_pharm.sale_journal_template
+msgid "Remarque"
+msgstr ""
 
 #. module: sale_pharm
 #: code:addons/sale_pharm/wizard/invoice_cancel_wizard.py:43
@@ -162,9 +213,21 @@ msgid "SHP"
 msgstr "S.H.P"
 
 #. module: sale_pharm
+#: model:ir.actions.report,name:sale_pharm.sale_journal_report
+msgid "Sale Journal"
+msgstr "Journal des ventes"
+
+#. module: sale_pharm
 #: model:ir.model.fields,field_description:sale_pharm.field_invoice_cancel_wizard__sale_order_id
 msgid "Sale order"
 msgstr "Bon de commande"
+
+#. module: sale_pharm
+#: model:ir.actions.act_window,name:sale_pharm.sale_journal_wizard_action
+#: model:ir.ui.menu,name:sale_pharm.sale_journal_wizard_menu
+#: model_terms:ir.ui.view,arch_db:sale_pharm.sale_journal_template
+msgid "Sales Journal"
+msgstr "Journal des ventes"
 
 #. module: sale_pharm
 #: model:ir.model,name:sale_pharm.model_sale_order_line
@@ -177,11 +240,42 @@ msgid "This is the date on which the goods with this Serial Number may become da
 msgstr "Ceci est la date à laquelle les marchandises avec ce numéro de série deviennent dangereux et ne doivent plus être consommées."
 
 #. module: sale_pharm
+#: model_terms:ir.ui.view,arch_db:sale_pharm.sale_journal_template
+msgid "To"
+msgstr "à"
+
+#. module: sale_pharm
+#: model:ir.model.fields,field_description:sale_pharm.field_sale_journal_wizard__date_to
+msgid "To Date"
+msgstr "À la date"
+
+#. module: sale_pharm
+#: model_terms:ir.ui.view,arch_db:sale_pharm.sale_journal_template
+msgid "Total:"
+msgstr ""
+
+#. module: sale_pharm
+#: model_terms:ir.ui.view,arch_db:sale_pharm.sale_journal_template
+msgid "Warehouse"
+msgstr "Entrepôt"
+
+#. module: sale_pharm
 #: model:ir.model,name:sale_pharm.model_invoice_cancel_wizard
 msgid "invoice.cancel.wizard"
 msgstr ""
 
 #. module: sale_pharm
 #: model_terms:ir.ui.view,arch_db:sale_pharm.invoice_cancel_wizard_form
+#: model_terms:ir.ui.view,arch_db:sale_pharm.sale_journal_wizard_form
 msgid "or"
 msgstr "ou"
+
+#. module: sale_pharm
+#: model:ir.model,name:sale_pharm.model_report_sale_pharm_sale_journal_template
+msgid "report.sale_pharm.sale_journal_template"
+msgstr ""
+
+#. module: sale_pharm
+#: model:ir.model,name:sale_pharm.model_sale_journal_wizard
+msgid "sale.journal.wizard"
+msgstr ""
