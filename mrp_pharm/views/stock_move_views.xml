@@ -76,7 +76,7 @@
                             <field name="lot_id"
                                    context="{'production_product_id': product_id,'production_location_id': location_id,'mrp': True}"/>
                             <field name="product_uom_qty"/>
-                            <field name="qty_done" invisible="1"/>
+                            <field name="qty_done"/>
                             <field name="product_uom_id"/>
                             <field name="lot_produced_id" invisible="1"/>
                         </tree>
