@@ -15,7 +15,9 @@
     'data': [
         'views/sale_view.xml',
         'wizard/invoice_cancel_wizard_views.xml',
+        'wizard/sale_journal_wizard_views.xml',
         'report/report_saleorder.xml',
+        'report/sale_journal_report.xml',
         'security/ir.model.access.csv',
     ],
     'installable': True,

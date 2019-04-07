@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="sale_journal_wizard_form">
+            <field name="name">sale.journal.wizard.form</field>
+            <field name="model">sale.journal.wizard</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="date_from"/>
+                                <field name="date_to"/>
+                            </group>
+                        </group>
+
+                        <footer>
+                            <button name="print_pdf_report" string="PRINT" type="object" class="oe_highlight"/>
+                            or
+                            <button string="Cancel" class="oe_link" special="cancel"/>
+                        </footer>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        <act_window id="sale_journal_wizard_action"
+                    name="Sales Journal"
+                    res_model="sale.journal.wizard"
+                    view_mode="form"
+                    target="new"
+        />
+        <menuitem id="sale_journal_wizard_menu"
+                  name="Sales Journal"
+                  sequence="0"
+                  parent="sale.menu_sale_report"
+                  action="sale_journal_wizard_action"
+        />
+    </data>
+</odoo>

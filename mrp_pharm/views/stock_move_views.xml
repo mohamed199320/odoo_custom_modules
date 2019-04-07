@@ -78,6 +78,7 @@
                             <field name="product_uom_qty"/>
                             <field name="qty_done" invisible="1"/>
                             <field name="product_uom_id"/>
+                            <field name="lot_produced_id" invisible="1"/>
                         </tree>
                     </field>
                 </field>
