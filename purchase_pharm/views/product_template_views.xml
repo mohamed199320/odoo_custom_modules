@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_template_form_pharm_view" model="ir.ui.view">
+        <field name="name">product.template.common.form.pharm</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook/page[@name='purchase']" position="inside">
+                <group string="Divers">
+                    <group>
+                        <label for="purchase_unit"/>
+                        <div class="o_row">
+                            <field name="purchase_unit"/>
+                            <field name="uom_po_id" readonly="1" groups="uom.group_uom"/>
+                        </div>
+                        <field name="unit_type"/>
+                    </group>
+                    <group>
+                        <field name="mines_authorization"/>
+                        <field name="have_importation_program"/>
+                        <field name="max_to_import" attrs="{'invisible': [('have_importation_program', '=', False)]}"/>
+                        <field name="remaining_to_import" attrs="{'invisible': [('have_importation_program', '=', False)]}"/>
+                    </group>
+                </group>
+                <field name="storage_rule_ids" required="1" nolabel="1">
+                    <tree editable="bottom">
+                        <field name="storage_rule_id"/>
+                        <field name="value"/>
+                    </tree>
+                </field>
+            </xpath>
+        </field>
+    </record>
+</odoo>

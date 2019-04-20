@@ -3,7 +3,7 @@
 from datetime import datetime
 
 from odoo import fields, models, api, _
-
+from odoo.addons import decimal_precision as dp
 
 class ProductTemplate(models.Model):
     _inherit = 'product.template'

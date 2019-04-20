@@ -149,4 +149,85 @@
             <field name="sequence_id" ref="seq_product_categ_pr"/>
         </record>
     </data>
+    <data>
+        <record id="product_category_pvc" model="product.category">
+            <field name="name">PVC</field>
+            <field name="property_cost_method">fifo</field>
+            <field name="property_valuation">real_time</field>
+        </record>
+        <record id="product_category_alum" model="product.category">
+            <field name="name">ALUM</field>
+            <field name="property_cost_method">fifo</field>
+            <field name="property_valuation">real_time</field>
+            <field name="type_id" ref="product_pharm.product_category_type_al"/>
+        </record>
+        <record id="product_category_etui" model="product.category">
+            <field name="name">ETUI</field>
+            <field name="property_cost_method">fifo</field>
+            <field name="property_valuation">real_time</field>
+            <field name="type_id" ref="product_pharm.product_category_type_et"/>
+        </record>
+        <record id="product_category_pvc" model="product.category">
+            <field name="name">NOTICE</field>
+            <field name="property_cost_method">fifo</field>
+            <field name="property_valuation">real_time</field>
+            <field name="type_id" ref="product_pharm.product_category_type_nt"/>
+        </record>
+        <record id="product_category_capsule" model="product.category">
+            <field name="name">CAPSULE</field>
+            <field name="property_cost_method">fifo</field>
+            <field name="property_valuation">real_time</field>
+        </record>
+        <record id="product_category_caisse" model="product.category">
+            <field name="name">CAISSE</field>
+            <field name="property_cost_method">fifo</field>
+            <field name="property_valuation">real_time</field>
+            <field name="type_id" ref="product_pharm.product_category_type_ec"/>
+        </record>
+        <record id="product_category_pso" model="product.category">
+            <field name="name">PSO</field>
+            <field name="property_cost_method">fifo</field>
+            <field name="property_valuation">real_time</field>
+            <field name="type_id" ref="product_pharm.product_category_type_pso"/>
+        </record>
+        <record id="product_category_premix" model="product.category">
+            <field name="name">PREMIX</field>
+            <field name="property_cost_method">fifo</field>
+            <field name="property_valuation">real_time</field>
+            <field name="type_id" ref="product_pharm.product_category_type_pr"/>
+        </record>
+        <record id="product_category_mp" model="product.category">
+            <field name="name">MP</field>
+            <field name="property_cost_method">fifo</field>
+            <field name="property_valuation">real_time</field>
+            <field name="type_id" ref="product_pharm.product_category_type_mp"/>
+        </record>
+        <record id="product_category_expiant" model="product.category">
+            <field name="name">EXPIANT</field>
+            <field name="property_cost_method">fifo</field>
+            <field name="property_valuation">real_time</field>
+        </record>
+        <record id="product_category_service" model="product.category">
+            <field name="name">SERVICE</field>
+            <field name="property_cost_method">fifo</field>
+            <field name="property_valuation">real_time</field>
+        </record>
+        <record id="product_category_consommable" model="product.category">
+            <field name="name">CONSOMMABLE</field>
+            <field name="property_cost_method">fifo</field>
+            <field name="property_valuation">real_time</field>
+        </record>
+        <record id="product_category_pf" model="product.category">
+            <field name="name">PF</field>
+            <field name="property_cost_method">fifo</field>
+            <field name="property_valuation">real_time</field>
+            <field name="type_id" ref="product_pharm.product_category_type_pf"/>
+        </record>
+        <record id="product_category_ac" model="product.category">
+            <field name="name">AC</field>
+            <field name="property_cost_method">fifo</field>
+            <field name="property_valuation">real_time</field>
+            <field name="type_id" ref="product_pharm.product_category_type_ac"/>
+        </record>
+    </data>
 </odoo>
