@@ -110,6 +110,10 @@ class ProductTemplate(models.Model):
             else:
                 product.display_name = product.name
 
+    @api.constrains('uom_id', 'uom_po_id')
+    def _check_uom(self):
+        return True
+
     @api.model
     def create(self, values):
         sequence_id = self.env['product.category'].browse(values['categ_id']).mapped('type_id.sequence_id')
