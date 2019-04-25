@@ -31,6 +31,11 @@ class SaleJournalWizard(models.TransientModel):
                 'tax': 0,
             }
         for invoice in invoice_ids:
+            amount_untaxed = invoice.amount_untaxed
+            amount_total = invoice.amount_total
+            if invoice.type == 'out_refund':
+                amount_untaxed = -invoice.amount_untaxed
+                amount_total = -invoice.amount_untaxed
             lines.append({
                 'partner_id': invoice.partner_id.id,
                 'partner_name': invoice.partner_id.name,
@@ -38,8 +43,8 @@ class SaleJournalWizard(models.TransientModel):
                 'warehouse_name': invoice.partner_id.warehouse_id.name,
                 'invoice_number': invoice.number,
                 'invoice_date': invoice.date_invoice.strftime('%d/%m/%Y'),
-                'invoice_amount_total': invoice.amount_total,
-                'invoice_amount_untaxed': invoice.amount_untaxed,
+                'invoice_amount_total': amount_total,
+                'invoice_amount_untaxed': amount_untaxed,
                 'invoice_amount_tax': invoice.amount_tax,
             })
             warehouse_totals[str(invoice.partner_id.warehouse_id.id)]['total'] += invoice.amount_total
