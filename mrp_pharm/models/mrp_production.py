@@ -214,6 +214,9 @@ class Production(models.Model):
 
     @api.multi
     def unreserve_confirmed_orders(self):
-        orders = self.filtered(lambda order: order.state == 'confirmed')
-        orders.do_unreserve()
+        try:
+            orders = self.filtered(lambda order: order.state == 'confirmed')
+            orders.do_unreserve()
+        except:
+            pass
         return True
