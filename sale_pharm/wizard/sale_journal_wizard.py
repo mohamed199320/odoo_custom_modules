@@ -22,7 +22,7 @@ class SaleJournalWizard(models.TransientModel):
             ('state', 'not in', ['draft', 'cancel']),
             ('date_invoice', '<=', self.date_to),
             ('date_invoice', '>=', self.date_from)
-        ])
+        ], order="type,date_invoice")
         for warehouse in warehouse_ids:
             warehouse_totals[str(warehouse.id)] = {
                 'name': warehouse.name,
