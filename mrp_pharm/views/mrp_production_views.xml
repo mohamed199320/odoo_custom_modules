@@ -99,8 +99,20 @@
             <field name="arch" type="xml">
                 <field name="name" position="after">
                     <field name="lot_id" string="Lot"/>
+                    <filter string="Reserved" name="reserved"
+                            domain="[('unreserve_visible','=',True),('state','=','confirmed')]"
+                            help="Confirmed manufacturing orders which have reserved quantites."/>
+                    <separator/>
                 </field>
             </field>
+        </record>
+
+        <record id="production_order_server_action" model="ir.actions.server">
+            <field name="name">Mrp: Unreserve Confirmed Orders</field>
+            <field name="model_id" ref="mrp.model_mrp_production"/>
+            <field name="binding_model_id" ref="mrp.model_mrp_production"/>
+            <field name="state">code</field>
+            <field name="code">records.unreserve_confirmed_orders()</field>
         </record>
     </data>
 </odoo>

@@ -6,14 +6,19 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 12.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2019-03-02 15:00+0000\n"
-"PO-Revision-Date: 2019-03-02 15:00+0000\n"
+"POT-Creation-Date: 2019-04-25 10:26+0000\n"
+"PO-Revision-Date: 2019-04-25 10:26+0000\n"
 "Last-Translator: <>\n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
+
+#. module: mrp_pharm
+#: model:ir.model.fields,field_description:mrp_pharm.field_mrp_production__unreserve_visible
+msgid "Allowed to Unreserve Inventory"
+msgstr "Autorisé à annuler la réservation d'inventaire"
 
 #. module: mrp_pharm
 #: model_terms:ir.ui.view,arch_db:mrp_pharm.mrp_production_form_view_inherit
@@ -46,6 +51,11 @@ msgid "Bill of material"
 msgstr "Nomenclature"
 
 #. module: mrp_pharm
+#: model_terms:ir.ui.view,arch_db:mrp_pharm.view_mrp_production_filter_inherit
+msgid "Confirmed manufacturing orders which have reserved quantites."
+msgstr "Commandes de fabrication confirmés ayant des quantités réservées."
+
+#. module: mrp_pharm
 #: code:addons/mrp_pharm/models/stock_move.py:52
 #, python-format
 msgid "Detailed Operations"
@@ -60,6 +70,11 @@ msgstr "Durée"
 #: model:ir.model.fields,field_description:mrp_pharm.field_mrp_production__lot_life_date
 msgid "Life date"
 msgstr "Date de péremption"
+
+#. module: mrp_pharm
+#: model_terms:ir.ui.view,arch_db:mrp_pharm.view_mrp_production_filter_inherit
+msgid "Lot"
+msgstr ""
 
 #. module: mrp_pharm
 #: model:ir.model.fields,field_description:mrp_pharm.field_mrp_bom__amm
@@ -81,6 +96,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:mrp_pharm.field_stock_move__manual_move_line_ids
 msgid "Manual Move Line"
 msgstr "Movement par lots manuel"
+
+#. module: mrp_pharm
+#: model:ir.actions.server,name:mrp_pharm.production_order_server_action
+msgid "Mrp: Unreserve Confirmed Orders"
+msgstr "Fabrication: Annuler la réservation des commandes confirmées"
 
 #. module: mrp_pharm
 #: model:ir.model.fields,field_description:mrp_pharm.field_mrp_production__need_transfer
@@ -110,7 +130,7 @@ msgid "P.P.A"
 msgstr ""
 
 #. module: mrp_pharm
-#: code:addons/mrp_pharm/models/mrp_production.py:163
+#: code:addons/mrp_pharm/models/mrp_production.py:168
 #, python-format
 msgid "Picking"
 msgstr "Transfert"
@@ -121,7 +141,7 @@ msgid "Picking Type"
 msgstr "Type de transfert"
 
 #. module: mrp_pharm
-#: code:addons/mrp_pharm/models/mrp_production.py:121
+#: code:addons/mrp_pharm/models/mrp_production.py:126
 #, python-format
 msgid "Please setup the transfer type on the bill of material (%s) configuration then try again."
 msgstr "Veuillez définir le type de transfert sur la configuration de la nomenclature (% s), puis réessayez."
@@ -174,6 +194,11 @@ msgid "Public price applied"
 msgstr "Prix ​​public appliqué"
 
 #. module: mrp_pharm
+#: model_terms:ir.ui.view,arch_db:mrp_pharm.mrp_production_form_view_inherit
+msgid "Quantité à consomer"
+msgstr ""
+
+#. module: mrp_pharm
 #: model:ir.model.fields,field_description:mrp_pharm.field_mrp_production__move_raw_ids
 msgid "Raw Materials"
 msgstr "Matières premières"
@@ -184,6 +209,11 @@ msgid "Register lots, packs, location"
 msgstr "Enregistrer des lots, emballages, emplacements"
 
 #. module: mrp_pharm
+#: model_terms:ir.ui.view,arch_db:mrp_pharm.view_mrp_production_filter_inherit
+msgid "Reserved"
+msgstr "Réservé"
+
+#. module: mrp_pharm
 #: model:ir.model.fields,field_description:mrp_pharm.field_stock_move__manual_selected_lot_ids
 msgid "Reserved Lots"
 msgstr "Lots réservés"
@@ -192,6 +222,11 @@ msgstr "Lots réservés"
 #: model:ir.model,name:mrp_pharm.model_stock_move
 msgid "Stock Move"
 msgstr "Mouvement de stock"
+
+#. module: mrp_pharm
+#: model:ir.model.fields,help:mrp_pharm.field_mrp_production__unreserve_visible
+msgid "Technical field to check when we can unreserve"
+msgstr "Champ technique à cocher si nous pouvons annuler la réservation"
 
 #. module: mrp_pharm
 #: model:ir.model,name:mrp_pharm.model_stock_picking
@@ -222,12 +257,3 @@ msgstr "Registre de productivité du poste de travail"
 #: model_terms:ir.ui.view,arch_db:mrp_pharm.workorder_form_view_inherit
 msgid "minutes"
 msgstr ""
-
-#. module: mrp
-#: model:ir.actions.act_window,name:mrp.mrp_routing_action
-#: model:ir.model,name:mrp.model_mrp_routing
-#: model:ir.ui.menu,name:mrp.menu_mrp_routing_action
-#: model_terms:ir.ui.view,arch_db:mrp.res_config_settings_view_form
-#: model_terms:ir.ui.view,arch_db:mrp.view_mrp_bom_filter
-msgid "Routings"
-msgstr "Gamme opératoire"

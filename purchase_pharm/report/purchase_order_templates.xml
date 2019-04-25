@@ -50,7 +50,7 @@
                 <tr t-if="o.incoterm_id">
                     <th style="background: none;white-space: nowrap;padding:4px;">Incoterm</th>
                     <td style="border: none;background: none;white-space: nowrap;padding:4px;">
-                        <span t-field="o.incoterm_id"/>
+                        <span t-esc="'%s, %s' % (o.incoterm_id.name, o.incoterm_id.code)"/>
                     </td>
                 </tr>
                 <tr t-if="o.partner_id.bank_ids">

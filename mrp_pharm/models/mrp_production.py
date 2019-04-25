@@ -62,6 +62,11 @@ class Production(models.Model):
         compute="compute_need_transfer"
     )
 
+    unreserve_visible = fields.Boolean(
+        'Allowed to Unreserve Inventory', compute='_compute_unreserve_visible',
+        store=True,
+        help='Technical field to check when we can unreserve')
+
     @api.onchange('product_qty')
     def on_product_qty_change(self):
         self.real_produced_qty = self.product_qty
@@ -202,4 +207,13 @@ class Production(models.Model):
             moves_to_finish.mapped('move_line_ids').filtered(lambda line: line.lot_id == order.lot_id).update({
                 'qty_done': order.real_produced_qty
             })
+            order.move_raw_ids.mapped('active_move_line_ids').filtered(lambda m: not m.lot_produced_id).write({
+                'lot_produced_id': order.lot_id.id
+            })
         return super(Production, self).post_inventory()
+
+    @api.multi
+    def unreserve_confirmed_orders(self):
+        orders = self.filtered(lambda order: order.state == 'confirmed')
+        orders.do_unreserve()
+        return True

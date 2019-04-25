@@ -18,7 +18,7 @@ class SaleJournalWizard(models.TransientModel):
         warehouse_totals = {}
         warehouse_ids = self.env['stock.warehouse'].search([])
         invoice_ids = self.env['account.invoice'].search([
-            ('type', '=', 'out_invoice'),
+            ('type', 'in', ['out_invoice', 'out_refund']),
             ('state', 'not in', ['draft', 'cancel']),
             ('date_invoice', '<=', self.date_to),
             ('date_invoice', '>=', self.date_from)
