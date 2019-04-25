@@ -100,7 +100,7 @@
                 <field name="name" position="after">
                     <field name="lot_id" string="Lot"/>
                     <filter string="Reserved" name="reserved"
-                            domain="[('unreserve_visible','=',True),('state','=','confirmed')]"
+                            domain="[('unreserve_visible','=',True)]"
                             help="Confirmed manufacturing orders which have reserved quantites."/>
                     <separator/>
                 </field>
