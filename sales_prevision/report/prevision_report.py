@@ -3,7 +3,7 @@
 from odoo import models, api
 
 
-class TCOReport(models.AbstractModel):
+class SalePrevisionReport(models.AbstractModel):
     _name = 'report.sales_prevision.sales_prevision_report'
 
     @api.model

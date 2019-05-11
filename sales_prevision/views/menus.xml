@@ -29,5 +29,10 @@
                   sequence="2"
                   action="sale_prevision_wizard_action"
                   parent="sale_prevision_purchase_menu"/>
+
+        <menuitem name="Previsions"
+                  id="mrp_sale_compute_prevision_mrp_menu"
+                  action="sale_prevision_wizard_action"
+                  parent="mrp.menu_mrp_reporting"/>
     </data>
 </odoo>
