@@ -13,6 +13,11 @@
         </xpath>
         <xpath expr="//table[1]//tbody/tr/td[4]" position="replace">
             <td class="text-right">
+                <span t-esc="line.date_planned.date().strftime('%d/%m/%Y')"/>
+            </td>
+        </xpath>
+        <xpath expr="//table[1]//tbody/tr/td[5]" position="replace">
+            <td class="text-right">
                 <span t-esc="'%.2f' % line.product_qty"/>
                 <span t-field="line.product_uom.name" groups="uom.group_uom"/>
             </td>
