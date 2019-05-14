@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 12.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2018-12-31 20:23+0000\n"
-"PO-Revision-Date: 2018-12-31 20:23+0000\n"
+"POT-Creation-Date: 2019-05-14 15:50+0000\n"
+"PO-Revision-Date: 2019-05-14 15:50+0000\n"
 "Last-Translator: <>\n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -21,18 +21,13 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:mrp_production_report.view_production_pf_graph
 #: model_terms:ir.ui.view,arch_db:mrp_production_report.view_production_pf_search
 msgid "Analysis"
-msgstr "Analyse"
+msgstr "Analyses"
 
 #. module: mrp_production_report
 #: selection:production.mp.report,state:0
 #: selection:production.pf.report,state:0
 msgid "Cancelled"
 msgstr "Annulé"
-
-#. module: mrp_production_report
-#: model_terms:ir.ui.view,arch_db:mrp_production_report.view_production_mp_search
-msgid "This year"
-msgstr "Cette année"
 
 #. module: mrp_production_report
 #: model:ir.model.fields,field_description:mrp_production_report.field_production_mp_report__company_id
@@ -136,7 +131,7 @@ msgstr "Mois"
 #: model_terms:ir.ui.view,arch_db:mrp_production_report.view_production_mp_search
 #: model_terms:ir.ui.view,arch_db:mrp_production_report.view_production_pf_search
 msgid "OF"
-msgstr ""
+msgstr "DE"
 
 #. module: mrp_production_report
 #: model_terms:ir.actions.act_window,help:mrp_production_report.action_mp_all
@@ -184,6 +179,11 @@ msgstr "Prévu"
 
 #. module: mrp_production_report
 #: model:ir.model.fields,field_description:mrp_production_report.field_production_pf_report__product_qty
+msgid "Planned Qty"
+msgstr "Qté plannifée"
+
+#. module: mrp_production_report
+#: model:ir.model.fields,field_description:mrp_production_report.field_production_pf_report__real_produced_qty
 msgid "Produced Qty"
 msgstr "Qté produite"
 
@@ -194,6 +194,7 @@ msgid "Product"
 msgstr "Article"
 
 #. module: mrp_production_report
+#: model:ir.model,name:mrp_production_report.model_mrp_production
 #: model:ir.model.fields,field_description:mrp_production_report.field_production_mp_report__production_id
 msgid "Production"
 msgstr "Fabrication"
@@ -213,11 +214,6 @@ msgid "Production Gain"
 msgstr "Gain de production"
 
 #. module: mrp_production_report
-#: model:ir.model,name:mrp_production_report.model_mrp_production
-msgid "Production Order"
-msgstr "Ordre de fabrication"
-
-#. module: mrp_production_report
 #: model:ir.model.fields,field_description:mrp_production_report.field_mrp_production__realisation
 msgid "Realisation"
 msgstr "Réalisation"
@@ -228,17 +224,17 @@ msgid "Realisation Date"
 msgstr "Date de réalisation"
 
 #. module: mrp_production_report
-#: model:ir.model.fields,field_description:mrp_production_report.field_mrp_production__rebut
-msgid "Scrap"
-msgstr "Rebut"
-
-#. module: mrp_production_report
 #: model:ir.model.fields,field_description:mrp_production_report.field_production_mp_report__user_id
 #: model:ir.model.fields,field_description:mrp_production_report.field_production_pf_report__user_id
 #: model_terms:ir.ui.view,arch_db:mrp_production_report.view_production_mp_search
 #: model_terms:ir.ui.view,arch_db:mrp_production_report.view_production_pf_search
 msgid "Responsible"
 msgstr "Responsable"
+
+#. module: mrp_production_report
+#: model:ir.model.fields,field_description:mrp_production_report.field_mrp_production__rebut
+msgid "Scrap"
+msgstr "Rebut"
 
 #. module: mrp_production_report
 #: model:ir.model.fields,field_description:mrp_production_report.field_production_pf_report__product_qty2
@@ -264,6 +260,7 @@ msgid "Terminé"
 msgstr ""
 
 #. module: mrp_production_report
+#: model_terms:ir.ui.view,arch_db:mrp_production_report.view_production_mp_search
 #: model_terms:ir.ui.view,arch_db:mrp_production_report.view_production_pf_search
 msgid "This year"
 msgstr "Cette année"
@@ -284,4 +281,3 @@ msgstr "UDM"
 #: model:ir.model.fields,field_description:mrp_production_report.field_production_mp_report__price
 msgid "Value"
 msgstr "Valeur"
-

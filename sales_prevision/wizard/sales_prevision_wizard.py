@@ -38,7 +38,7 @@ class SalePrevisionWizard(models.TransientModel):
     location_ids = fields.Many2many(
         'stock.location',
         string='Locations',
-        default=lambda self: self.env['stock.location'].search([('is_sale_location', '=', True)])
+        # default=lambda self: self.env['stock.location'].search([('is_sale_location', '=', True)])
     )
     warehouse_ids = fields.Many2many(
         'stock.warehouse',

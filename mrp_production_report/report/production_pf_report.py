@@ -12,7 +12,8 @@ class ProductionPfReport(models.Model):
 
     of = fields.Char('OF', readonly=True)
     product_id = fields.Many2one('product.product', 'Product', readonly=True)
-    product_qty = fields.Float('Produced Qty', readonly=True)
+    product_qty = fields.Float('Planned Qty', readonly=True)
+    real_produced_qty = fields.Float('Produced Qty', readonly=True)
     user_id = fields.Many2one('res.users', 'Responsible', readonly=True)
     lot_id = fields.Many2one('stock.production.lot', 'Lot', readonly=True)
     product_qty2 = fields.Float('Scraped Qty', readonly=True)
@@ -42,6 +43,7 @@ class ProductionPfReport(models.Model):
                     p.user_id as user_id,
                     p.lot_id as lot_id,
                     p.company_id as company_id,
+                    p.real_produced_qty as real_produced_qty,
                     SUM(CASE
                         WHEN sk.usage = 'internal' THEN m2.product_qty
                     END) product_qty,
@@ -57,7 +59,7 @@ class ProductionPfReport(models.Model):
       FROM mrp_production p
          JOIN stock_move m2 on (m2.production_id=p.id)
             JOIN stock_location sk on (sk.id=m2.location_dest_id)
-                GROUP BY p.date_planned_finished, p.name, m2.product_id, p.product_qty, p.ppa, p.state, p.user_id, p.company_id, p.lot_id
+                GROUP BY p.date_planned_finished, p.name, m2.product_id, p.product_qty, p.real_produced_qty, p.ppa, p.state, p.user_id, p.company_id, p.lot_id
         """
         return select_str
 
