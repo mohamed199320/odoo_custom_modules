@@ -25,8 +25,8 @@ manager_access_supplier_valuation_line_wizard,supplier.valuation.line.wizard,pur
 
 
 user_access_tender_order,tender.order,purchase_tco.model_tender_order,base.group_user,1,0,0,0
-user_access_valuation_value,valuation.value,purchase_tco.model_valuation_value,base.group_purchase_user,1,0,0,0
-user_access_valuation_factor,valuation.factor,purchase_tco.model_valuation_factor,base.group_purchase_user,1,0,0,0
-user_access_supplier_valuation_line_wizard,supplier.valuation.line.wizard,purchase_tco.model_supplier_valuation_line_wizard,base.group_purchase_user,1,0,0,0
-user_access_supplier_valuation_wizard,supplier.valuation.mark,purchase_tco.model_supplier_valuation_mark,base.group_purchase_user,1,0,0,0
-user_access_valuation_coefficient,valuation.coefficient,purchase_tco.model_valuation_coefficient,base.group_purchase_user,1,0,0,0
+user_access_valuation_value,valuation.value,purchase_tco.model_valuation_value,purchase.group_purchase_user,1,0,0,0
+user_access_valuation_factor,valuation.factor,purchase_tco.model_valuation_factor,purchase.group_purchase_user,1,0,0,0
+user_access_supplier_valuation_line_wizard,supplier.valuation.line.wizard,purchase_tco.model_supplier_valuation_line_wizard,purchase.group_purchase_user,1,0,0,0
+user_access_supplier_valuation_wizard,supplier.valuation.mark,purchase_tco.model_supplier_valuation_mark,purchase.group_purchase_user,1,0,0,0
+user_access_valuation_coefficient,valuation.coefficient,purchase_tco.model_valuation_coefficient,purchase.group_purchase_user,1,0,0,0
