@@ -306,7 +306,7 @@ class SalesPrevisionLineWizard(models.TransientModel):
         year = datetime.strptime(str(date_from), '%Y-%m-%d').year
         for production_id in production_ids:
             production += production_id.qty_produced
-            date = production_id.date_finished.strftime('%Y-%m-%d')
+            date = production_id.lot_production_date.strftime('%Y-%m-%d')
             if '%s-03-31' % year >= date >= '%s-01-01' % year:
                 p1 += production_id.qty_produced
             elif '%s-06-30' % year >= date >= '%s-04-01' % year:

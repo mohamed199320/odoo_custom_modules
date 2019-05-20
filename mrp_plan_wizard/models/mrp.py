@@ -77,7 +77,6 @@ class MRPProduction(models.Model):
         prod_obj = self.env['mrp.production']
         purchase_list = purchase_list or {}
         production_list = production_list or {}
-
         bom = bom_obj.search([
             '|',
             ('product_tmpl_id', '=', product.product_tmpl_id.id),
@@ -92,6 +91,7 @@ class MRPProduction(models.Model):
                     purchase_list[product] += qty
                 else:
                     purchase_list[product] = qty
+
                 _logger.debug(
                     "More than one Bill of Material found, so we do not care about it by now and count it as a needed ingredient!")
                 bom = bom[0]
