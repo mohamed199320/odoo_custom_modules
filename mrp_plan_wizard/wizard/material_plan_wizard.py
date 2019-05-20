@@ -297,7 +297,6 @@ class MaterialPlanWizard(models.TransientModel):
         purchase_list = {}
         production_list = {}
 
-        _logger.debug("\n\nGeplante Produkte")
         for line in self.planned_items:
             quantity = line.product_qty
             if line.product_uom_id != line.stock_uom_id:
@@ -309,10 +308,7 @@ class MaterialPlanWizard(models.TransientModel):
                 line.product_id, quantity, line.stock_uom_id.id,
                 purchase_list=purchase_list, production_list=production_list
             )
-            _logger.debug(u"%s: %s %s (Lager: %s %s)", line.product_id.name, line.product_qty, line.product_uom_id.name,
-                          line.product_id.qty_available, line.product_uom_id.name)
 
-        _logger.debug("\n\n\nEinkaufsliste")
         digits = self.env['decimal.precision'].precision_get('Product Unit of Measure')
 
         record_list = []
