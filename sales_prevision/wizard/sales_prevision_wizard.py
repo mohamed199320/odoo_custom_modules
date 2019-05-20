@@ -297,7 +297,7 @@ class SalesPrevisionLineWizard(models.TransientModel):
         domain = [
             ('date_finished', '>=', date_from),
             ('date_finished', '<=', date_to),
-            ('product_tmpl_id', '<=', self.product_template_id.id),
+            ('product_tmpl_id', '=', self.product_template_id.id),
         ]
         if location_ids:
             domain.append(('location_dest_id', 'in', location_ids.ids))
