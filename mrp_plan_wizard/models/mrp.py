@@ -85,6 +85,7 @@ class MRPProduction(models.Model):
         uom_id = self.env['uom.uom'].browse(product_uom_id)
         qty = uom_id._compute_quantity(product_qty, product.uom_id)
         if bom:
+            bom = bom[0]
             # We assume that there should be only one BoM per product as we do not handle a choice of BoM during the calculation
             if len(bom.ids) > 1:
                 if product in purchase_list:
@@ -94,22 +95,22 @@ class MRPProduction(models.Model):
 
                 _logger.debug(
                     "More than one Bill of Material found, so we do not care about it by now and count it as a needed ingredient!")
-                bom = bom[0]
-            if bom.type == 'normal':
-                if product in production_list:
-                    production_list[product] += qty
-                else:
-                    production_list[product] = qty
-
-            res = prod_obj._get_bom_exploded(
-                uom_id, product_qty, bom
-            )
-            if res:
-                purchase_list, production_list = prod_obj._get_ingredients_recursive(
-                    res, ingredients=purchase_list, production_list=production_list
-                )
             else:
-                _logger.info("No ingredients found!")
+                if bom.type == 'normal':
+                    if product in production_list:
+                        production_list[product] += qty
+                    else:
+                        production_list[product] = qty
+
+                res = prod_obj._get_bom_exploded(
+                    uom_id, product_qty, bom
+                )
+                if res:
+                    purchase_list, production_list = prod_obj._get_ingredients_recursive(
+                        res, ingredients=purchase_list, production_list=production_list
+                    )
+                else:
+                    _logger.info("No ingredients found!")
         else:
             if product in purchase_list:
                 purchase_list[product] += qty
