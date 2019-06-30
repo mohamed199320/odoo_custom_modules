@@ -26,7 +26,7 @@
                 <xpath expr="//field[@name='order_line']/form//field[@name='tax_id']" position="attributes">
                     <attribute name="invisible">True</attribute>
                 </xpath>
-                <xpath expr="//notebook/page[@name='other_information']/group[@name='sales_person'" position="inside">
+                <xpath expr="//notebook/page[@name='other_information']/group[@name='sales_person']" position="inside">
                     <field name="is_not_applicable"/>
                 </xpath>
             </field>
