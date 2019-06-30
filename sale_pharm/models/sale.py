@@ -3,6 +3,12 @@
 from odoo import models, fields, api
 
 
+class SaleOrder(models.Model):
+    _inherit = "sale.order"
+
+    is_not_applicable = fields.Boolean('Not applicable')
+
+
 class SaleOrderLine(models.Model):
     _inherit = "sale.order.line"
 

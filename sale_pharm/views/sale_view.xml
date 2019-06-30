@@ -1,35 +1,50 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-  <data>
+    <data>
+        <record model="ir.ui.view" id="sale_order_pharm_form">
+            <field name="name">sale.order.pharm_.form</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
 
-    <record model="ir.ui.view" id="sale_order_pharm_form">
-        <field name="name">sale.order.pharm_.form</field>
-        <field name="model">sale.order</field>
-        <field name="inherit_id" ref="sale.view_order_form"/>
-        <field name="arch" type="xml">
+                <xpath expr="//field[@name='order_line']/tree//field[@name='name']" position="attributes">
+                    <attribute name="invisible">True</attribute>
+                </xpath>
 
-	   <xpath expr="//field[@name='order_line']/tree//field[@name='name']" position="attributes">
-        	<attribute name="invisible">True</attribute>
-            </xpath>
+                <xpath expr="//field[@name='order_line']/tree//field[@name='tax_id']" position="attributes">
+                    <attribute name="invisible">True</attribute>
+                </xpath>
 
-	   <xpath expr="//field[@name='order_line']/tree//field[@name='tax_id']" position="attributes">
-        	<attribute name="invisible">True</attribute>
-            </xpath>
+                <xpath expr="//field[@name='order_line']/tree//field[@name='price_unit']" position="after">
+                    <field name="pph"/>
+                    <field name="ppa"/>
+                    <field name="shp"/>
+                    <field name="lot_id" force_save="1"/>
+                    <field name="life_date" force_save="1"/>
+                </xpath>
 
-	    <xpath expr="//field[@name='order_line']/tree//field[@name='price_unit']" position="after">
-                <field name="pph"/>
-                <field name="ppa"/>
-                <field name="shp"/>
-                <field name="lot_id" force_save="1"/>
-                <field name="life_date" force_save="1"/>
-            </xpath>
+                <xpath expr="//field[@name='order_line']/form//field[@name='tax_id']" position="attributes">
+                    <attribute name="invisible">True</attribute>
+                </xpath>
+                <xpath expr="//notebook/page[@name='other_information']/group[@name='sales_person'" position="inside">
+                    <field name="is_not_applicable"/>
+                </xpath>
+            </field>
+        </record>
 
-	   <xpath expr="//field[@name='order_line']/form//field[@name='tax_id']" position="attributes">
-        	<attribute name="invisible">True</attribute>
-            </xpath>
+        <record model="ir.ui.view" id="sale_order_view_form">
+            <field name="name">sale.order.pharm_.form</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale_management.sale_order_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//button[1]" position="attributes">
+                    <attribute name="attrs">{'invisible': ['|', ('invoice_status', '!=', 'to invoice'), ('is_not_applicable', '=', True)]}</attribute>
+                </xpath>
+                <xpath expr="//button[2]" position="attributes">
+                    <attribute name="attrs">{'invisible': ['|',('invoice_status', '!=', 'no'), '|', ('state', '!=', 'sale'), ('is_not_applicable', '=', True)]}</attribute>
+                </xpath>
+            </field>
+        </record>
 
-        </field>
-    </record>
-
-  </data>
+    </data>
 </odoo>
