@@ -19,19 +19,15 @@ class MaterialPlanWizardLine(models.TransientModel):
         required=True,
         domain=lambda self: [('type_id', '=', 'PF')]
     )
-    product_qty = fields.Float(string='Planned Quantity', digits_compute=dp.get_precision('Product Unit of Measure'),
-                               digits=dp.get_precision('Product Unit of Measure'),
+    product_qty = fields.Float(string='Planned Quantity', digits=dp.get_precision('Product Unit of Measure'),
                                required=True)
     product_uom_id = fields.Many2one('uom.uom', 'UoM', required=True)
-    qty_available = fields.Float(string='Available', digits_compute=dp.get_precision('Product Unit of Measure'),
-                                 digits=dp.get_precision('Product Unit of Measure'),
+    qty_available = fields.Float(string='Available', digits=dp.get_precision('Product Unit of Measure'),
                                  compute='_get_product_info', readonly=True)
-    qty_forecasted = fields.Float(string='Forecasted', digits_compute=dp.get_precision('Product Unit of Measure'),
-                                  digits=dp.get_precision('Product Unit of Measure'),
+    qty_forecasted = fields.Float(string='Forecasted', digits=dp.get_precision('Product Unit of Measure'),
                                   compute='_get_product_info', readonly=True)
     stock_uom_id = fields.Many2one('uom.uom', string='UoM', compute='_get_product_info')
-    qty_needed = fields.Float(string='Minimum need', digits_compute=dp.get_precision('Product Unit of Measure'),
-                              digits=dp.get_precision('Product Unit of Measure'),
+    qty_needed = fields.Float(string='Minimum need', digits=dp.get_precision('Product Unit of Measure'),
                               compute='_get_product_info', default=0, readonly=True)
     bom_avail = fields.Boolean(string='BoM', compute='_get_product_info', readonly=True)
     wizard_id = fields.Many2one('mrp.plan.wizard', string='Material Planning Wizard')
@@ -75,7 +71,6 @@ class MaterialNeedWizardLine(models.TransientModel):
     )
     product_qty = fields.Float(
         string='Needed Quantity',
-        digits_compute=dp.get_precision('Product Unit of Measure'),
         digits=dp.get_precision('Product Unit of Measure'),
         readonly=True
     )
@@ -86,14 +81,12 @@ class MaterialNeedWizardLine(models.TransientModel):
     )
     qty_available = fields.Float(
         string='Available',
-        digits_compute=dp.get_precision('Product Unit of Measure'),
         digits=dp.get_precision('Product Unit of Measure'),
         compute='_get_product_info',
         readonly=True
     )
     qty_forecasted = fields.Float(
         string='Forecasted',
-        digits_compute=dp.get_precision('Product Unit of Measure'),
         digits=dp.get_precision('Product Unit of Measure'),
         compute='_get_product_info',
         readonly=True
@@ -105,7 +98,6 @@ class MaterialNeedWizardLine(models.TransientModel):
     )
     qty_needed = fields.Float(
         string='Minimum Need',
-        digits_compute=dp.get_precision('Product Unit of Measure'),
         digits=dp.get_precision('Product Unit of Measure'),
         compute='_get_product_info',
         readonly=True
@@ -153,7 +145,7 @@ class MaterialProductionPlanWizardLine(models.TransientModel):
     )
     product_qty = fields.Float(
         string='Quantity',
-        digits_compute=dp.get_precision('Product Unit of Measure'),
+        digits=dp.get_precision('Product Unit of Measure'),
         readonly=True
     )
     product_uom_id = fields.Many2one(
