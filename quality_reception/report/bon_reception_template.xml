@@ -99,12 +99,15 @@
                                             <tr style="height:40%;">
                                                 <td colspan="3" class="big-title">RECEIPT PROCEDURE OF GOODS</td>
                                             </tr>
+                                            <tr style="height:40%;">
+                                                <td colspan="3" class="big-title">ANNEXE 3 : DELIVERY RECEIPT</td>
+                                            </tr>
                                             <tr style="height:20%;">
                                                 <td>
                                                     Identification N°
                                                 </td>
                                                 <td>
-                                                    LOG-PG-005
+                                                    LOG-PG-006
                                                 </td>
                                                 <td>
                                                     Version : 02
@@ -210,10 +213,10 @@
                                                     <span t-field="line.product_uom_id" groups="uom.group_uom"/>
                                                 </td>
                                                 <td>
-                                                    <span t-esc="int(line.qty_done // packing)"/>
+                                                    <span t-esc="line.qty_done // packing"/>
                                                 </td>
                                                 <td>
-                                                    <t t-esc="'%.2f' % (line.qty_done % packing)"/>
+                                                    <t t-esc="line.qty_done % packing"/>
                                                 </td>
                                                 <td>
                                                     <span t-field="line.lot_id.ref"/>
