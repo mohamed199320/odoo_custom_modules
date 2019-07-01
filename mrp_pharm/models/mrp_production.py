@@ -225,7 +225,4 @@ class Production(models.Model):
     @api.multi
     def update_sequence(self):
         for production in self:
-            sss = self.env['ir.sequence'].next_by_code('mrp.production')
-            import pdb
-            pdb.set_trace()
-            production.name = 'New'
+            production.name = self.env['ir.sequence'].next_by_code('mrp.production')
