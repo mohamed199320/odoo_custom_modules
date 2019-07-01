@@ -48,6 +48,7 @@ class MrpProduction(models.Model):
 
     @api.model
     def create(self, values):
+        values['name'] = self.env['ir.sequence'].next_by_code('mrp.production')
         if not values.get('product_uom_id'):
             values['product_uom_id'] = self.env['product.product'].browse(values['product_id']).uom_id.id
         production = super(mp, self).create(values)
@@ -77,13 +78,13 @@ class MrpProduction(models.Model):
     @api.multi
     def action_confirm(self):
         for production in self:
-            if not production.name or production.name == _('New'):
-                picking_type_id = production._get_default_picking_type()
-                picking_type_id = self.env['stock.picking.type'].browse(picking_type_id)
-                if picking_type_id:
-                    production.name = picking_type_id.sequence_id.next_by_id()
-                else:
-                    production.name = self.env['ir.sequence'].next_by_code('mrp.production') or _('New')
+            # if not production.name or production.name == _('New'):
+            #     picking_type_id = production._get_default_picking_type()
+            #     picking_type_id = self.env['stock.picking.type'].browse(picking_type_id)
+            #     if picking_type_id:
+            #         production.name = picking_type_id.sequence_id.next_by_id()
+            #     else:
+            #         production.name = self.env['ir.sequence'].next_by_code('mrp.production') or _('New')
             production.state = 'confirmed'
             if not self.procurement_group_id:
                 production.procurement_group_id = self.env["procurement.group"].create({'name': production.name}).id
