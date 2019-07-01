@@ -210,10 +210,10 @@
                                                     <span t-field="line.product_uom_id" groups="uom.group_uom"/>
                                                 </td>
                                                 <td>
-                                                    <span t-esc="line.qty_done // packing"/>
+                                                    <span t-esc="int(line.qty_done // packing)"/>
                                                 </td>
                                                 <td>
-                                                    <t t-esc="line.qty_done % packing"/>
+                                                    <t t-esc="'%.2f' % (line.qty_done % packing)"/>
                                                 </td>
                                                 <td>
                                                     <span t-field="line.lot_id.ref"/>
