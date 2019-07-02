@@ -4,7 +4,7 @@ from odoo import models, fields
 
 
 class ProductCategory(models.Model):
-    _name = 'product.category'
+    _inherit = 'product.category'
 
     production_picking_type_id = fields.Many2one(
         'stock.picking.type',
