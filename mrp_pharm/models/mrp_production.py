@@ -224,4 +224,6 @@ class Production(models.Model):
 
     @api.onchange('product_id')
     def on_product_change(self):
-        self.picking_type_id = self.product_id.categ_id.production_picking_type_id
+        picking_type_id = self.product_id.categ_id.production_picking_type_id
+        if picking_type_id:
+            self.picking_type_id = picking_type_id
