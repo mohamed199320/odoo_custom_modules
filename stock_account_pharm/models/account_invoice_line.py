@@ -86,3 +86,39 @@ class AccountInvoiceLine(models.Model):
                     lambda rml: rml.lot_id == ml.lot_id
                 ).mapped('qty_done')) < ml.qty_done
             )
+
+    # @api.depends('sale_line_ids')
+    # def compute_moves(self):
+    #     customer_location = self.env.ref('stock.stock_location_customers')
+    #     lots = []
+    #
+    #     def get_returns(move_line_ids):
+    #         res = []
+    #         for ml in move_line_ids:
+    #             if ml.location_id == customer_location:
+    #                 res.append(ml)
+    #         return res
+    #
+    #     def get_moves_by_lot(move_line_ids, lot_id):
+    #         res = []
+    #         for ml in move_line_ids:
+    #             if ml.lot_id == lot_id:
+    #                 res.append(ml)
+    #         return res
+    #
+    #     def get_deliveries(move_line_ids):
+    #         res = []
+    #         for ml in move_line_ids:
+    #             if ml.location_dest_id == customer_location:
+    #                 res.append(ml)
+    #         return res
+    #
+    #     for invoice_line in self:
+    #         move_line_ids = invoice_line.mapped('sale_line_ids.sale_id.picking_ids.move_ids_without_package.move_line_ids')
+    #         move_line_ids.filtered(lambda ml: ml.product_id == invoice_line.product_id)
+    #         returns = get_returns(move_line_ids)
+    #         deliveries = get_deliveries(move_line_ids)
+    #         for delivery in deliveries:
+    #             if sum([r.qty_done for r in get_moves_by_lot(returns, delivery.lot_id)]) < delivery.qty_done:
+    #                 lots.append(delivery.lot_id)
+    #         invoice_line.lot_ids = lots

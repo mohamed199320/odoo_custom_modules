@@ -1,0 +1,42 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+#	* stock_lot_history
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 12.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2019-07-03 12:03+0000\n"
+"PO-Revision-Date: 2019-07-03 12:03+0000\n"
+"Last-Translator: <>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: stock_lot_history
+#: model:ir.model.fields,field_description:stock_lot_history.field_stock_quantity_history__display_per_lot
+msgid "Display history per lot"
+msgstr "État de stock par lot"
+
+#. module: stock_lot_history
+#: model:ir.model.fields,field_description:stock_lot_history.field_stock_quant__old_quantity
+msgid "Quantity"
+msgstr "Quantité"
+
+#. module: stock_lot_history
+#: model:ir.model,name:stock_lot_history.model_stock_quant
+msgid "Quants"
+msgstr "Quantités"
+
+#. module: stock_lot_history
+#: model:ir.model,name:stock_lot_history.model_stock_quantity_history
+msgid "Stock Quantity History"
+msgstr "Historique des quantités en stock"
+
+#. module: stock_lot_history
+#: code:addons/stock_lot_history/wizard/stock_quantity_history.py:19
+#, python-format
+msgid "Stock history at:"
+msgstr "État de stock en:"
