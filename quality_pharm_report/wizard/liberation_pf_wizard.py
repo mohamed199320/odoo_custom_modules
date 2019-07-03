@@ -23,7 +23,7 @@ class LiberationPfWizard(models.TransientModel):
     @api.multi
     def print_report_xls(self):
         workbook = self.create_workbook()
-        return self.env['report.xls'].report_action(workbook, _('Liberation PF Excel'))
+        return self.env['report.xls'].report_action(workbook, _('Liberation'))
 
     def get_product_qty_by_month(self, product_id, date_from, date_to, move_ids):
         quantity = sum(move_ids.filtered(
