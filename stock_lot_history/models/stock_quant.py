@@ -5,7 +5,7 @@ from odoo import models, fields
 class StockQuant(models.Model):
     _inherit = 'stock.quant'
 
-    old_quantity = fields.Float('Quantity', compute="compute_old_quantity")
+    old_quantity = fields.Float('Old Quantity', compute="compute_old_quantity")
 
     def compute_old_quantity(self):
         date = self.env.context.get('to_date')

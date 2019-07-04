@@ -22,8 +22,8 @@ msgstr "État de stock par lot"
 
 #. module: stock_lot_history
 #: model:ir.model.fields,field_description:stock_lot_history.field_stock_quant__old_quantity
-msgid "Quantity"
-msgstr "Quantité"
+msgid "Old Quantity"
+msgstr "Ancienne quantité"
 
 #. module: stock_lot_history
 #: model:ir.model,name:stock_lot_history.model_stock_quant
