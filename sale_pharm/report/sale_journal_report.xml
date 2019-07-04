@@ -47,7 +47,9 @@
                                     <td>
                                         <span t-esc="'%.2f' % line['invoice_amount_total']"/>
                                     </td>
-                                    <td/>
+                                    <td>
+                                        <span t-if="line['invoice_amount_tax']" t-esc="'TVA: %.2f' % line['invoice_amount_tax']"/>
+                                    </td>
                                 </tr>
                             </tbody>
                         </table>
