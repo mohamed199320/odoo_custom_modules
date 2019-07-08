@@ -129,22 +129,22 @@ class ProductTemplate(models.Model):
             record.mapped('product_variant_id').update({
                 'active': False
             })
-            activity_env = self.env['mail.activity']
-            activity_type = self.env.ref("product_pharm.product_activity_type")
-            model = self.env['ir.model'].search([('model', "=", self._name)], limit=1)
-            for user in self.env['res.users'].search([]).filtered(
-                    lambda u: u.has_group('product_pharm.product_quality_manager')):
-                data = {
-                    'res_id': record.id,
-                    'res_model_id': model.id,
-                    'activity_type_id': activity_type.id,
-                    'summary': _('The product %s was created by %s. Please check this product then enable it')
-                               % (record.name, self.env.user.name),
-                    'note': _('New product was created'),
-                    'user_id': user.id,
-                    'date_deadline': datetime.today()
-                }
-                activity_env.sudo().create(data)
+            # activity_env = self.env['mail.activity']
+            # activity_type = self.env.ref("product_pharm.product_activity_type")
+            # model = self.env['ir.model'].search([('model', "=", self._name)], limit=1)
+            # for user in self.env['res.users'].search([]).filtered(
+            #         lambda u: u.has_group('product_pharm.product_quality_manager')):
+            #     data = {
+            #         'res_id': record.id,
+            #         'res_model_id': model.id,
+            #         'activity_type_id': activity_type.id,
+            #         'summary': _('The product %s was created by %s. Please check this product then enable it')
+            #                    % (record.name, self.env.user.name),
+            #         'note': _('New product was created'),
+            #         'user_id': user.id,
+            #         'date_deadline': datetime.today()
+            #     }
+            #     activity_env.sudo().create(data)
         return record
 
     def write(self, vals):
