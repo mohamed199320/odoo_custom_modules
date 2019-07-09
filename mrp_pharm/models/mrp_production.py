@@ -189,7 +189,13 @@ class Production(models.Model):
                     'life_date': lot_name
                 })
                 vals_list['lot_id'] = lot_id.id
-        return super(Production, self).create(vals_list)
+        record = super(Production, self).create(vals_list)
+        picking_type_id = record.product_id.categ_id.production_picking_type_id
+        if picking_type_id:
+            record.write({
+                'picking_type_id': picking_type_id.id
+            })
+        return record
 
     @api.multi
     def _generate_workorders(self, exploded_boms):
