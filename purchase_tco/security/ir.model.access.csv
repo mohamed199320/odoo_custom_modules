@@ -2,18 +2,23 @@ id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 user_access_tender_order,tender.order,purchase_tco.model_tender_order,purchase.group_purchase_user,1,0,0,0
 manager_access_tender_order,tender.order,purchase_tco.model_tender_order,purchase.group_purchase_manager,1,1,1,1
 
+base_user_access_valuation_value,supplier.valuation,purchase_tco.model_valuation_value,base.group_user,1,0,0,0
 user_access_valuation_value,valuation.value,purchase_tco.model_valuation_value,purchase.group_purchase_user,1,0,0,0
 manager_access_valuation_value,valuation.value,purchase_tco.model_valuation_value,purchase.group_purchase_manager,1,1,1,1
 
+base_user_access_valuation_factor,supplier.valuation,purchase_tco.model_valuation_factor,base.group_user,1,0,0,0
 user_access_valuation_factor,valuation.factor,purchase_tco.model_valuation_factor,purchase.group_purchase_user,1,0,0,0
 manager_access_valuation_factor,valuation.factor,purchase_tco.model_valuation_factor,purchase.group_purchase_manager,1,1,1,1
 
+base_user_access_valuation_coefficient,supplier.valuation,purchase_tco.model_valuation_coefficient,base.group_user,1,0,0,0
 user_access_valuation_coefficient,valuation.coefficient,purchase_tco.model_valuation_coefficient,purchase.group_purchase_user,1,0,0,0
 manager_access_valuation_coefficient,valuation.coefficient,purchase_tco.model_valuation_coefficient,purchase.group_purchase_manager,1,1,1,1
 
+base_user_access_supplier_valuation,supplier.valuation,purchase_tco.model_supplier_valuation,base.group_user,1,0,0,0
 user_access_supplier_valuation,supplier.valuation,purchase_tco.model_supplier_valuation,purchase.group_purchase_user,1,0,0,0
 manager_access_supplier_valuation,supplier.valuation,purchase_tco.model_supplier_valuation,purchase.group_purchase_manager,1,1,1,1
 
+base_user_access_valuation_mark,supplier.valuation,purchase_tco.model_supplier_valuation_mark,base.group_user,1,0,0,0
 user_access_supplier_valuation_mark,supplier.valuation.mark,purchase_tco.model_supplier_valuation_mark,purchase.group_purchase_user,1,0,0,0
 manager_access_supplier_valuation_mark,supplier.valuation.mark,purchase_tco.model_supplier_valuation_mark,purchase.group_purchase_manager,1,1,1,1
 
