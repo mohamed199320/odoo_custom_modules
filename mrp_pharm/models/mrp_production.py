@@ -2,7 +2,7 @@
 
 from odoo import models, fields, api, _
 from odoo.addons import decimal_precision as dp
-from odoo.exceptions import ValidationError
+from odoo.exceptions import ValidationError, AccessError
 from odoo.tools.float_utils import float_is_zero
 
 
@@ -193,7 +193,8 @@ class Production(models.Model):
         picking_type_id = record.product_id.categ_id.production_picking_type_id
         if picking_type_id:
             record.write({
-                'picking_type_id': picking_type_id.id
+                'picking_type_id': picking_type_id.id,
+                'location_dest_id': picking_type_id.default_location_dest_id.id,
             })
         return record
 
