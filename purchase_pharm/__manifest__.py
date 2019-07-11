@@ -15,6 +15,7 @@
     """,
     'data': [
         'views/product_template_views.xml',
+        'views/purchase_order_views.xml',
         'report/purchase_order_templates.xml',
     ],
 

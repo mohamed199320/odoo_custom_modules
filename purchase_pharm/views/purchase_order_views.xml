@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="purchase_order_pharm_view" model="ir.ui.view">
+        <field name="name">purchase.order.form.pharm</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook/page[1]/field[@name='order_line']/tree" position="inside">
+                <field name="have_importation_program" invisible="1"/>
+                <field name="mines_authorization"/>
+                <field name="remaining_to_import" attrs="{'invisible': [('have_importation_program', '=', False)]}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
