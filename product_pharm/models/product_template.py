@@ -110,15 +110,17 @@ class ProductTemplate(models.Model):
             else:
                 product.display_name = product.name
 
-    @api.constrains('uom_id', 'uom_po_id')
-    def _check_uom(self):
-        return True
+    # @api.constrains('uom_id', 'uom_po_id')
+    # def _check_uom(self):
+    #     return True
 
     @api.model
     def create(self, values):
         sequence_id = self.env['product.category'].browse(values['categ_id']).mapped('type_id.sequence_id')
         if sequence_id:
             values['product_code'] = self.env['ir.sequence'].next_by_code(sequence_id.code)
+        if not values.get('uom_po_id'):
+            values['uom_po_id'] = values.get('uom_id')
         record = super(ProductTemplate, self).create(
             values
         )
