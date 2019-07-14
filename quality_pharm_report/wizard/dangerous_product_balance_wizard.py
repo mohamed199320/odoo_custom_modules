@@ -21,7 +21,10 @@ class LiberationPfWizard(models.TransientModel):
 
     def get_report_lines(self):
         lines = []
-        for product_id in self.product_ids:
+        product_ids = self.env['product.product'].with_context(dict(self.env.context, to_date=self.date_from)).search([
+            ('id', 'in', self.product_ids.ids)
+        ])
+        for product_id in product_ids:
             data = {
                 'product_name': product_id.name,
                 'product_technical_description': product_id.technical_description,
@@ -30,27 +33,18 @@ class LiberationPfWizard(models.TransientModel):
             moves = self.env['stock.move'].search([
                 ('state', '=', 'done'),
                 ('product_id', '=', product_id.id),
-                ('picking_id.scheduled_date', '>=', self.date_from),
+                ('date', '>=', self.date_from),
+                ('date', '<', self.date_to + timedelta(days=1)),
             ])
             in_qty = sum(moves.filtered(
-                lambda move: move.location_id.usage == 'view' and move.location_dest_id.usage == 'internal'
+                lambda move: move.location_id.usage in ['customer', 'supplier'] and move.location_dest_id.usage == 'internal'
             ).mapped('quantity_done'))
             out_qty = sum(moves.filtered(
-                lambda move: move.location_id.usage == 'internal' and move.location_dest_id.usage == 'view'
+                lambda move: move.location_id.usage == 'internal' and move.location_dest_id.usage in ['production', 'customer', 'supplier']
             ).mapped('quantity_done'))
-            in_qty_to_selected_date = sum(moves.filtered(
-                lambda move: move.picking_id.scheduled_date.date() <= self.date_to
-                             and move.location_id.usage == 'view'
-                             and move.location_dest_id.usage == 'internal'
-            ).mapped('quantity_done'))
-            out_qty_to_selected_date = sum(moves.filtered(
-                lambda move: move.picking_id.scheduled_date.date() <= self.date_to
-                             and move.location_id.usage == 'internal'
-                             and move.location_dest_id.usage == 'view'
-            ).mapped('quantity_done'))
-            data['initial_stock'] = product_id.qty_available - in_qty + out_qty
-            data['in_qty'] = in_qty_to_selected_date
-            data['out_qty'] = out_qty_to_selected_date
+            data['initial_stock'] = product_id.qty_available
+            data['in_qty'] = in_qty
+            data['out_qty'] = out_qty
             lines.append(data)
         return lines
 
