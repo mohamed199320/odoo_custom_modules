@@ -37,10 +37,10 @@ class LiberationPfWizard(models.TransientModel):
                 ('date', '<', self.date_to + timedelta(days=1)),
             ])
             in_qty = sum(moves.filtered(
-                lambda move: move.location_id.usage in ['customer', 'supplier'] and move.location_dest_id.usage == 'internal'
+                lambda move: move.location_id.usage in ['customer', 'supplier', 'inventory'] and move.location_dest_id.usage == 'internal'
             ).mapped('quantity_done'))
             out_qty = sum(moves.filtered(
-                lambda move: move.location_id.usage == 'internal' and move.location_dest_id.usage in ['production', 'customer', 'supplier']
+                lambda move: move.location_id.usage == 'internal' and move.location_dest_id.usage in ['production', 'customer', 'supplier', 'inventory']
             ).mapped('quantity_done'))
             data['initial_stock'] = product_id.qty_available
             data['in_qty'] = in_qty
