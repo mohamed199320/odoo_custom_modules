@@ -150,6 +150,8 @@ class ProductTemplate(models.Model):
         return record
 
     def write(self, vals):
+        if vals.get('uom_id') and not vals.get('uom_po_id'):
+            vals['uom_po_id'] = vals.get('uom_id')
         super(ProductTemplate, self).write(vals)
         if vals.get('active'):
             self.mapped('product_variant_id').update({
