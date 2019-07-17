@@ -64,19 +64,9 @@ class SalePrevisionWizard(models.TransientModel):
 
     @api.onchange('fiscal_year_id')
     def on_fiscal_year_change(self):
-        lines = []
         if self.fiscal_year_id:
-            sale_prevision_id = self.env['sale.prevision'].search([
-                ('fiscal_year_id', '=', self.fiscal_year_id.id)
-            ], limit=1)
-            for line in sale_prevision_id.prevision_line_ids:
-                lines.append((0, 0, {
-                    'product_template_id': line.product_template_id.id,
-                    'prevision_qty': line.prevision_qty,
-                }))
             self.date_from = self.fiscal_year_id.date_from.replace(day=1, month=1)
             self.date_to = self.fiscal_year_id.date_to.replace(day=31, month=12)
-        self.prevision_line_ids = lines
 
     @api.multi
     def compute_prevision_lines(self):
@@ -95,11 +85,25 @@ class SalePrevisionWizard(models.TransientModel):
             else:
                 location_ids = self.env['stock.location'].search([('usage', '=', 'internal')])
 
+        wizard_lines = []
+        records = False
+        if self.fiscal_year_id:
+            sale_prevision_id = self.env['sale.prevision'].search([
+                ('fiscal_year_id', '=', self.fiscal_year_id.id)
+            ], limit=1)
+            for line in sale_prevision_id.prevision_line_ids:
+                wizard_lines.append({
+                    'product_template_id': line.product_template_id.id,
+                    'prevision_qty': line.prevision_qty,
+                })
+            if wizard_lines:
+                records = self.env['sale.prevision.line.wizard'].create(wizard_lines)
+
         date_from = self.date_from
         date_to = self.date_to
         month = datetime.strptime(str(self.date), '%Y-%m-%d').month
         lines = []
-        for line in self.prevision_line_ids:
+        for line in records:
             production, p1, p2, p3, p4 = line.compute_production(date_from, date_to, location_ids)
             data = {
                 'product_id': line.product_template_id.id,
