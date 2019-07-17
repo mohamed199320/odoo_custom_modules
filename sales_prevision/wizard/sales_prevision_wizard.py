@@ -184,6 +184,9 @@ class SalePrevisionWizard(models.TransientModel):
         workbook.set_colour_RGB(0x22, 224, 17, 95)
         style_center = xlwt.easyxf(
             'font:height 220;align: horiz center, vert center;border: left thin,right thin,top thin,bottom thin')
+        style_number = xlwt.easyxf(
+            'font:height 220;align: horiz center, vert center;border: left thin,right thin,top thin,bottom thin')
+        style_number.num_format_str = '# ##0,00'
         colorized = xlwt.easyxf(
             'font:height 220,bold True;pattern: pattern solid, fore_colour gray25;align: horiz center, vert center; '
             'border: left thin,right thin,top thin,bottom thin')
@@ -229,33 +232,33 @@ class SalePrevisionWizard(models.TransientModel):
             style = colorized if line['security'] > line['total_qty'] else style_center
             sheet.write(row, 0, line['product'], style)
             sheet.write(row, 1, line['form'], style)
-            sheet.write(row, 2, '{0:,.2f}'.format(line['inventory']), style)
-            sheet.write(row, 3, '{0:,.2f}'.format(line['prevision_qty']), style)
-            sheet.write(row, 4, '{0:,.2f}'.format(line['productions']), style)
-            sheet.write(row, 5, '{0:,.2f}'.format(line['p1']), style)
-            sheet.write(row, 6, '{0:,.2f}'.format(line['p2']), style)
-            sheet.write(row, 7, '{0:,.2f}'.format(line['p3']), style)
-            sheet.write(row, 8, '{0:,.2f}'.format(line['p4']), style)
+            sheet.write(row, 2, line['inventory'], style_number)
+            sheet.write(row, 3, line['prevision_qty'], style_number)
+            sheet.write(row, 4, line['productions'], style_number)
+            sheet.write(row, 5, line['p1'], style_number)
+            sheet.write(row, 6, line['p2'], style_number)
+            sheet.write(row, 7, line['p3'], style_number)
+            sheet.write(row, 8, line['p4'], style_number)
 
             col = 9
             for warehouse in warehouse_ids:
-                sheet.write(row, col, '{0:,.2f}'.format(line['%s_month' % warehouse.code]), style)
+                sheet.write(row, col, line['%s_month' % warehouse.code], style_number)
                 col += 1
-            sheet.write(row, col, '{0:,.2f}'.format(line['sales_total_month']), style)
+            sheet.write(row, col, line['sales_total_month'], style_number)
             col += 1
             for warehouse in warehouse_ids:
-                sheet.write(row, col, '{0:,.2f}'.format(line['%s_year' % warehouse.code]), style)
+                sheet.write(row, col, line['%s_year' % warehouse.code], style_number)
                 col += 1
-            sheet.write(row, col, '{0:,.2f}'.format(line['sales_total_year']), style)
+            sheet.write(row, col, line['sales_total_year'], style_number)
             col += 1
-            sheet.write(row, col, '{0:,.2f}'.format(line['total_qty']), style)
+            sheet.write(row, col, line['total_qty'], style_number)
             col += 1
             for location in location_ids:
-                sheet.write(row, col, '{0:,.2f}'.format(line['stock_location_%s' % location.id]), style)
+                sheet.write(row, col, line['stock_location_%s' % location.id], style_number)
                 col += 1
-            sheet.write(row, col, '{0:,.2f}'.format(line['security']), style)
+            sheet.write(row, col, line['security'], style_number)
             col += 1
-            sheet.write(row, col, '{0:,.2f}'.format(line['must_be_produced']), style)
+            sheet.write(row, col, line['must_be_produced'], style_number)
             row += 1
         for i in range(0, len(warehouse_ids) * 2 + len(location_ids) + 14):
             sheet.col(i).width = 256 * 15
