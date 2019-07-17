@@ -1,5 +1,6 @@
 # -*- coding:utf-8 -*-
-from odoo import models, api
+from odoo import models, api, _
+import xlwt
 
 
 class SalePrevisionWizard(models.TransientModel):
