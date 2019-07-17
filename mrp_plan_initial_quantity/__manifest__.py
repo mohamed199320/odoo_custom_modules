@@ -10,6 +10,7 @@
     "author": "OSIS",
     "website": "https://www.osis.dz",
     'data': [
-        'views/sales_prevision_views.xml'
+        'views/sales_prevision_views.xml',
+        'report/prevision_template.xml',
     ],
 }

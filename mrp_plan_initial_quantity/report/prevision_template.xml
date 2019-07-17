@@ -1,0 +1,10 @@
+<odoo>
+    <template id="sales_prevision_report_inherit" inherit_id="sales_prevision.sales_prevision_report">
+        <xpath expr="//table/thead/tr/th[last()]" position="before">
+            <th class="teal">Initial quantity</th>
+        </xpath>
+        <xpath expr="//table/tbody/tr/td[last()]" position="before">
+            <td t-esc="'{0:,.2f}'.format(line['initial_qty'] or 0)"/>
+        </xpath>
+    </template>
+</odoo>
