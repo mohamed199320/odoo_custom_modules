@@ -26,7 +26,6 @@ class SalePrevisionWizard(models.TransientModel):
         data['lines'] = updated_lines
         return data
 
-
     def create_workbook(self):
         data = self.get_report_data()
         warehouse_ids = self.env['stock.warehouse'].search([('id', 'in', data['warehouse_ids'])])

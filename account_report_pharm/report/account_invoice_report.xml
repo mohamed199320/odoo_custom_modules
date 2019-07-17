@@ -280,11 +280,12 @@
         <xpath expr="//p[@name='payment_term']" position="replace">
             <table style="width:100% !important;margin-top:12px;">
                 <tr style="height:150px !important;">
-                    <td style="width:45%;border: 2px solid rgb(222, 226, 230);padding:8px;vertical-align:top;">
+                    <td style="width:45%;border: 2px solid rgb(222, 226, 230);padding:8px;vertical-align:top;" t-if="o.type not in ['out_refund', 'out_refund']">
                         <h4 style="text-align:center">Payment:</h4>
                         <br/>
                         <span t-field="o.payment_term_id.name"/>
                     </td>
+                    <td style="width:45%;" t-else=""/>
                     <td style="width:10%;"/>
                     <td style="width:45%;border: 2px solid rgb(222, 226, 230);padding:8px;vertical-align:top;">
                         <h4 style="text-align:center">Reserved for Commercial</h4>
@@ -405,7 +406,8 @@
                     <br/>
                     <br/>
                     <br/>
-                    <b style="font-size:12px; !important;">HEREBY ORDERS THIS INVOICE AT:</b>
+                    <b style="font-size:12px; !important;" t-if="o.type in ['out_refund', 'in_refund']">HEREBY ORDERS THIS REFUND AT:</b>
+                    <b style="font-size:12px; !important;" t-if="o.type in ['out_invoice', 'in_invoice']">HEREBY ORDERS THIS INVOICE AT:</b>
                     <br/>
                     <span style="font-size:12px;padding:0px !important;" t-esc="total_amount_text"/>
                 </p>

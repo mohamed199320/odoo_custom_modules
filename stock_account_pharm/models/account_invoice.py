@@ -68,22 +68,25 @@ class AccountInvoice(models.Model):
         for invoice in self:
             invoice.amount_brut = sum((line.price_unit * line.quantity) for line in invoice.invoice_line_ids)
 
-            invoice.amount_without_service = sum(
+            # invoice.amount_without_service = sum([
+            #     (line.price_unit * line.quantity) for line in
+            #     invoice.invoice_line_ids.filtered(lambda line: line.product_id.type != 'service')])
+            invoice.amount_without_service = sum([
                 (line.price_unit * line.quantity) for line in
-                invoice.invoice_line_ids.filtered(lambda line: line.product_id.type != 'service'))
+                invoice.invoice_line_ids.filtered(lambda line: line.product_id.type not in extra_discount)])
 
-            invoice.amount_with_service = sum(
+            invoice.amount_with_service = sum([
                 (line.price_unit * line.quantity) for line in invoice.invoice_line_ids.filtered(
-                    lambda line: line.product_id.type == 'service' and line.product_id != extra_discount))
+                    lambda line: line.product_id.type == 'service' and line.product_id not in extra_discount)])
 
-            invoice.amount_discount = sum(
-                (line.price_subtotal_brut - line.price_subtotal) for line in invoice.invoice_line_ids)
+            invoice.amount_discount = sum([
+                (line.price_subtotal_brut - line.price_subtotal) for line in invoice.invoice_line_ids])
 
             invoice.amount_tax = sum(invoice.mapped('tax_line_ids.amount'))
 
-            invoice.amount_global_discount = sum(
+            invoice.amount_global_discount = sum([
                 abs(line.price_unit * line.quantity) for line in invoice.invoice_line_ids.filtered(
-                    lambda line: line.product_id in extra_discount))
+                    lambda line: line.product_id in extra_discount)])
             invoice.amount_untaxed = sum(
                 invoice.mapped('invoice_line_ids.price_subtotal')) + invoice.amount_global_discount
 
