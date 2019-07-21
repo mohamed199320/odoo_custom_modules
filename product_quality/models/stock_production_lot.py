@@ -87,9 +87,9 @@ class StockProductionLot(models.Model):
     @api.model
     def _transfer_expired_lot(self):
         location_src_id = self.env['stock.location'].search([('name', '=', 'EE')])
-        location_dest_id = self.env.ref('product_quality.improper_location')
-        location_mp_id = self.env.ref('product_quality.improper_mp_location')
-        location_pf_id = self.env.ref('product_quality.improper_pf_location')
+        location_dest_id = self.env.ref('product_quality.expired_location')
+        location_mp_id = self.env.ref('product_quality.expired_mp_location')
+        location_pf_id = self.env.ref('product_quality.expired_pf_location')
         mp_categ = self.env.ref('product_pharm.product_category_type_mp')
         pf_categ = self.env.ref('product_pharm.product_category_type_pf')
 
@@ -105,7 +105,7 @@ class StockProductionLot(models.Model):
                 location_id=location_src_id) > 0)
         if lot_ids:
             picking_id = self.env['stock.picking'].create({
-                'picking_type_id': self.env.ref('product_quality.improper_stock_transfer_picking_type').id,
+                'picking_type_id': self.env.ref('product_quality.expired_stock_transfer_picking_type').id,
                 'company_id': self.env.user.company_id.id,
                 'location_dest_id': location_dest_id.id,
                 'location_id': location_src_id.id,

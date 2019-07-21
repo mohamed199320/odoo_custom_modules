@@ -32,6 +32,7 @@
         'views/product_template_views.xml',
         'data/mail_alert_cron.xml',
         'data/improper_stock_data.xml',
+        'data/expired_stock_data.xml',
         'data/improper_stock_activity_type.xml',
     ],
 }

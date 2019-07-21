@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <data noupdate="1">
+    <data noupdate="0">
         <record id="improper_stock_activity_type" model="mail.activity.type">
-            <field name="name">Improper stock picking</field>
-            <field name="summary">Improper stock picking</field>
+            <field name="name">Expired stock picking</field>
+            <field name="summary">Expired stock picking</field>
             <field name="days">1</field>
             <field name="sequence">1</field>
             <field name="icon">fa-product-hunt</field>
