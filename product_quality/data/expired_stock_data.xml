@@ -15,7 +15,7 @@
             <field name="type">no_conform</field>
         </record>
 
-        <record id="improper_mp_location" model="stock.location">
+        <record id="expired_mp_location" model="stock.location">
             <field name="name">EXPIRÉ MP</field>
             <field name="location_id" ref="product_quality.expired_location"/>
             <field name="usage">transit</field>
