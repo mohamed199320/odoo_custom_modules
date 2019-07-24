@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
-    <data noupdate="0">
+    <data noupdate="1">
         <record id="expired_location" model="stock.location">
             <field name="name">EXPIRÉ</field>
             <field name="location_id" ref="stock.stock_location_locations_virtual"/>
