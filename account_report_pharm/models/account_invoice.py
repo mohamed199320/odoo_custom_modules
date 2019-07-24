@@ -8,7 +8,7 @@ class AccountInvoice(models.Model):
 
     def get_invoice_lines_sublists(self):
         self.ensure_one()
-        max = 13
+        max = 12
         lists = []
         sublist = []
         count = 0
