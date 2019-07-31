@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <template id="invoice_info">
-        <thead style="display: table-header-group;page-break-inside: avoid;">
-        <table style="width:100% !important;margin-bottom:16px;margin-top:16px;font-size:12px;" class="header">
+        <table style="width:100% !important;margin-bottom:16px;margin-top:16px;font-size:12px;">
                 <tr>
                     <td style="width:45%;border: 2px solid rgb(222, 226, 230);padding:8px;vertical-align:top;">
                         <address t-field="o.partner_id"
@@ -76,7 +75,6 @@
                     </td>
                 </tr>
             </table>
-        </thead>
     </template>
     <template id="external_layout">
         <t t-if="not o" t-set="o" t-value="doc"/>
@@ -169,9 +167,10 @@
 
         <xpath expr="//table[@name='invoice_line_table']" position="replace">
             <!--<t t-foreach="o.get_invoice_lines_sublists()" t-as="sublist">-->
-            <t t-call="account_report_pharm.invoice_info"/>
+
                 <table class="table table-sm top-gap" t-att-data-gap="true" style="font-size:12px;">
                     <thead style="background:#A2D9DB;text-align:center;">
+                        <t t-call="account_report_pharm.invoice_info"/>
                         <tr>
                             <th>
                                 <span>Description</span>
