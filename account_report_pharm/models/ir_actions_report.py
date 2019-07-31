@@ -50,13 +50,8 @@ class ActionReport(models.Model):
             head_file_fd, head_file_path = tempfile.mkstemp(suffix='.html', prefix='report.header.tmp.')
             with closing(os.fdopen(head_file_fd, 'wb')) as head_file:
                 tree = ET.fromstring(header, parser=ET.HTMLParser())
-                script = tree.find(".//script")
-                styles = tree.find(".//link")
-                parent = script.getparent()
-                parent.remove(script)
-                for style in styles:
-                    parent = style.getparent()
-                    parent.remove(style)
+                body_tag = tree.find(".//body")
+                body_tag.set('style', 'position: absolute !important; height: 500px !important;')
                 head_file.write(header)
             temporary_files.append(head_file_path)
             files_command_args.extend(['--header-html', head_file_path])
@@ -72,11 +67,6 @@ class ActionReport(models.Model):
             prefix = '%s%d.' % ('report.body.tmp.', i)
             body_file_fd, body_file_path = tempfile.mkstemp(suffix='.html', prefix=prefix)
             with closing(os.fdopen(body_file_fd, 'wb')) as body_file:
-                # tree = ET.fromstring(body, parser=ET.HTMLParser())
-                # table = tree.find(".//table[@data-gap='True']")
-                # if table:
-                #     index = command_args.index('--margin-top')+1
-                #     command_args[index] = '60.0'
                 body_file.write(body)
             paths.append(body_file_path)
             temporary_files.append(body_file_path)
@@ -107,10 +97,10 @@ class ActionReport(models.Model):
             pdf_content = pdf_document.read()
 
         # Manual cleanup of the temporary files
-        # for temporary_file in temporary_files:
-        #     try:
-        #         os.unlink(temporary_file)
-        #     except (OSError, IOError):
-        #         _logger.error('Error when trying to remove file %s' % temporary_file)
+        for temporary_file in temporary_files:
+            try:
+                os.unlink(temporary_file)
+            except (OSError, IOError):
+                _logger.error('Error when trying to remove file %s' % temporary_file)
 
         return pdf_content
