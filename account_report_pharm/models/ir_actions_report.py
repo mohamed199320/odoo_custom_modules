@@ -62,8 +62,18 @@ class ActionReport(models.Model):
             files_command_args.extend(['--footer-html', foot_file_path])
 
         paths = []
+
+        # Add blank space to bodies
+        prefix = '%s%d.' % ('report.body.tmp.', 0)
+        body = '<div height="100px"/>'
+        body_file_fd, body_file_path = tempfile.mkstemp(suffix='.html', prefix=prefix)
+        with closing(os.fdopen(body_file_fd, 'wb')) as body_file:
+            body_file.write(str.encode(body))
+        paths.append(body_file_path)
+        temporary_files.append(body_file_path)
+
         for i, body in enumerate(bodies):
-            prefix = '%s%d.' % ('report.body.tmp.', i)
+            prefix = '%s%d.' % ('report.body.tmp.', i+1)
             body_file_fd, body_file_path = tempfile.mkstemp(suffix='.html', prefix=prefix)
             with closing(os.fdopen(body_file_fd, 'wb')) as body_file:
                 body_file.write(body)
