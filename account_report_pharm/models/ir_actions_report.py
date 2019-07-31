@@ -69,8 +69,9 @@ class ActionReport(models.Model):
             with closing(os.fdopen(body_file_fd, 'wb')) as body_file:
                 tree = ET.fromstring(body, parser=ET.HTMLParser())
                 table = tree.find(".//table[@data-gap='True']")
-                if table:
-                    table.addprevious(ET.XML("<div><br/><br/><br/><br/><br/><br/><br/><br/><br/></div>"))
+                body_tag = tree.find(".//body")
+                if table and body_tag:
+                    body_tag.set('style', 'padding-top:200px;')
                     body = ET.tostring(tree)
                     body_file.write(body)
             paths.append(body_file_path)
@@ -102,10 +103,10 @@ class ActionReport(models.Model):
             pdf_content = pdf_document.read()
 
         # Manual cleanup of the temporary files
-        for temporary_file in temporary_files:
-            try:
-                os.unlink(temporary_file)
-            except (OSError, IOError):
-                _logger.error('Error when trying to remove file %s' % temporary_file)
+        # for temporary_file in temporary_files:
+        #     try:
+        #         os.unlink(temporary_file)
+        #     except (OSError, IOError):
+        #         _logger.error('Error when trying to remove file %s' % temporary_file)
 
         return pdf_content
