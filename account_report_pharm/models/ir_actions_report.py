@@ -43,7 +43,8 @@ class ActionReport(models.Model):
             landscape,
             specific_paperformat_args=specific_paperformat_args,
             set_viewport_size=set_viewport_size)
-
+        #import pdb
+        #pdb.set_trace()
         files_command_args = []
         temporary_files = []
         if header:
@@ -52,7 +53,7 @@ class ActionReport(models.Model):
                 head_file.write(header)
             temporary_files.append(head_file_path)
             files_command_args.extend(['--header-html', head_file_path])
-            files_command_args.extend(['-T', "200mm"])
+            files_command_args.extend(['-T', "50mm"])
         if footer:
             foot_file_fd, foot_file_path = tempfile.mkstemp(suffix='.html', prefix='report.footer.tmp.')
             with closing(os.fdopen(foot_file_fd, 'wb')) as foot_file:
