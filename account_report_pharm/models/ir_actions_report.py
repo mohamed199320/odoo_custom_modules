@@ -65,7 +65,7 @@ class ActionReport(models.Model):
 
         # Add blank space to bodies
         prefix = '%s%d.' % ('report.body.tmp.', 0)
-        body = '<div height="50mm"/>'
+        body = '<div height="50mm" style="background: red;"/>'
         body_file_fd, body_file_path = tempfile.mkstemp(suffix='.html', prefix=prefix)
         with closing(os.fdopen(body_file_fd, 'wb')) as body_file:
             body_file.write(str.encode(body))
