@@ -62,7 +62,7 @@ class ActionReport(models.Model):
             files_command_args.extend(['--footer-html', foot_file_path])
 
         paths = []
-        blank = str.encode('<div height="50mm" style="background: red;"/>')
+        blank = str.encode('<div height="100px"/>')
         for i, body in enumerate(bodies):
             prefix = '%s%d.' % ('report.body.tmp.', i)
             body_file_fd, body_file_path = tempfile.mkstemp(suffix='.html', prefix=prefix)
