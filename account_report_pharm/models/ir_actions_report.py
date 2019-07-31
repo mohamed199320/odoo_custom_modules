@@ -44,17 +44,22 @@ class ActionReport(models.Model):
             landscape,
             specific_paperformat_args=specific_paperformat_args,
             set_viewport_size=set_viewport_size)
-        #import pdb
-        #pdb.set_trace()
         files_command_args = []
         temporary_files = []
         if header:
             head_file_fd, head_file_path = tempfile.mkstemp(suffix='.html', prefix='report.header.tmp.')
             with closing(os.fdopen(head_file_fd, 'wb')) as head_file:
+                tree = ET.fromstring(header, parser=ET.HTMLParser())
+                script = tree.find(".//script")
+                styles = tree.find(".//link")
+                parent = script.getparent()
+                parent.remove(script)
+                for style in styles:
+                    parent = style.getparent()
+                    parent.remove(style)
                 head_file.write(header)
             temporary_files.append(head_file_path)
             files_command_args.extend(['--header-html', head_file_path])
-            files_command_args.extend(['-T', "50mm"])
         if footer:
             foot_file_fd, foot_file_path = tempfile.mkstemp(suffix='.html', prefix='report.footer.tmp.')
             with closing(os.fdopen(foot_file_fd, 'wb')) as foot_file:
@@ -69,11 +74,10 @@ class ActionReport(models.Model):
             with closing(os.fdopen(body_file_fd, 'wb')) as body_file:
                 tree = ET.fromstring(body, parser=ET.HTMLParser())
                 table = tree.find(".//table[@data-gap='True']")
-                body_tag = tree.find(".//body")
-                if table and body_tag:
-                    body_tag.set('style', 'padding-top:200px;')
-                    body = ET.tostring(tree)
-                    body_file.write(body)
+                if table:
+                    index = command_args.index('--margin-top')+1
+                    command_args[index] = '200.0'
+                body_file.write(body)
             paths.append(body_file_path)
             temporary_files.append(body_file_path)
 
