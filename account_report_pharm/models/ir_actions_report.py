@@ -51,7 +51,7 @@ class ActionReport(models.Model):
             with closing(os.fdopen(head_file_fd, 'wb')) as head_file:
                 tree = ET.fromstring(header, parser=ET.HTMLParser())
                 body_tag = tree.find(".//body")
-                body_tag.set('style', 'position: absolute !important; height: 500px !important;')
+                body_tag.set('style', "position: inherit !important;margin-bottom: 100px !important;height: 300px; !important")
                 head_file.write(header)
             temporary_files.append(head_file_path)
             files_command_args.extend(['--header-html', head_file_path])
