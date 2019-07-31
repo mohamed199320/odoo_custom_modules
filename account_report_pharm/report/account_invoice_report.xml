@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <template id="invoice_info">
-        <table style="width:100% !important;margin-bottom:16px;margin-top:16px;font-size:12px;">
+        <table style="width:100% !important;margin-bottom:16px;margin-top:16px;font-size:12px;" class="header">
                 <tr>
                     <td style="width:45%;border: 2px solid rgb(222, 226, 230);padding:8px;vertical-align:top;">
                         <address t-field="o.partner_id"
@@ -124,7 +124,7 @@
                     <div>Tèl./Fax +213 (0) 36 47 97 59</div>
                 </div>
             </div>
-            <t t-call="account_report_pharm.invoice_info"/>
+            <!--<t t-call="account_report_pharm.invoice_info"/>-->
         </div>
         <div class="article o_report_layout_standard" t-att-data-oe-model="o and o._name" t-att-data-oe-id="o and o.id"
              t-att-data-oe-lang="o and o.env.context.get('lang')">
@@ -167,7 +167,7 @@
 
         <xpath expr="//table[@name='invoice_line_table']" position="replace">
             <!--<t t-foreach="o.get_invoice_lines_sublists()" t-as="sublist">-->
-            <!--<t t-call="account_report_pharm.invoice_info"/>-->
+            <t t-call="account_report_pharm.invoice_info"/>
                 <table class="table table-sm top-gap" t-att-data-gap="true" style="font-size:12px;">
                     <thead style="background:#A2D9DB;text-align:center;">
                         <tr>
