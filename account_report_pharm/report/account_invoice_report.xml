@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <template id="invoice_info">
+        <div style="display: table-header-group;page-break-inside: avoid;">
         <table style="width:100% !important;margin-bottom:16px;margin-top:16px;font-size:12px;" class="header">
                 <tr>
                     <td style="width:45%;border: 2px solid rgb(222, 226, 230);padding:8px;vertical-align:top;">
@@ -75,6 +76,7 @@
                     </td>
                 </tr>
             </table>
+        </div>
     </template>
     <template id="external_layout">
         <t t-if="not o" t-set="o" t-value="doc"/>
