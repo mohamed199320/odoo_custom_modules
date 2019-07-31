@@ -14,12 +14,12 @@
             </t>
         </t>
         <t t-call="account_report_pharm.external_layout_pharm">
-            <br/>
-            <br/>
-            <br/>
-            <br/>
-            <br/>
-            <br/>
+            <!--<br/>-->
+            <!--<br/>-->
+            <!--<br/>-->
+            <!--<br/>-->
+            <!--<br/>-->
+            <!--<br/>-->
             <t t-raw="0"/>
         </t>
     </template>
@@ -163,7 +163,7 @@
         <!--************************************************-->
 
         <xpath expr="//table[@name='invoice_line_table']" position="replace">
-            <t t-foreach="o.get_invoice_lines_sublists()" t-as="sublist">
+            <!--<t t-foreach="o.get_invoice_lines_sublists()" t-as="sublist">-->
                 <table class="table table-sm" style="font-size:12px;">
                     <thead style="background:#A2D9DB;text-align:center;">
                         <tr>
@@ -200,7 +200,7 @@
                     <tbody>
                         <t t-set="current_subtotal" t-value="0"/>
                         <t t-set="additional_count" t-value="0"/>
-                        <t t-foreach="sublist" t-as="line">
+                        <t t-foreach="o.invoice_line_ids" t-as="line">
 
                             <t t-set="current_subtotal" t-value="current_subtotal + line.price_subtotal"
                                groups="account.group_show_line_subtotals_tax_excluded"/>
@@ -263,17 +263,17 @@
                         </t>
                     </tbody>
                 </table>
-                <t t-if="len(sublist) > 9">
-                    <p style="page-break-before:always;">
-                        <br/>
-                        <br/>
-                        <br/>
-                        <br/>
-                        <br/>
-                        <br/>
-                    </p>
-                </t>
-            </t>
+                <!--<t t-if="len(sublist) > 9">-->
+                    <!--<p style="page-break-before:always;">-->
+                        <!--<br/>-->
+                        <!--<br/>-->
+                        <!--<br/>-->
+                        <!--<br/>-->
+                        <!--<br/>-->
+                        <!--<br/>-->
+                    <!--</p>-->
+                <!--</t>-->
+            <!--</t>-->
         </xpath>
 
         <xpath expr="//div[@class='page']/p[1]" position="replace"/>
