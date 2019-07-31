@@ -8,6 +8,7 @@ from contextlib import closing
 from odoo import models, api, _
 from odoo.addons.base.models.ir_actions_report import _get_wkhtmltopdf_bin
 from odoo.exceptions import UserError
+import lxml.etree as ET
 
 _logger = logging.getLogger(__name__)
 
@@ -62,12 +63,16 @@ class ActionReport(models.Model):
             files_command_args.extend(['--footer-html', foot_file_path])
 
         paths = []
-        blank = str.encode('<div height="100px"/>')
         for i, body in enumerate(bodies):
             prefix = '%s%d.' % ('report.body.tmp.', i)
             body_file_fd, body_file_path = tempfile.mkstemp(suffix='.html', prefix=prefix)
             with closing(os.fdopen(body_file_fd, 'wb')) as body_file:
-                body_file.write(blank+body)
+                tree = ET.fromstring(body, parser=ET.HTMLParser())
+                table = tree.find(".//table[@data-gap='True']")
+                if table:
+                    table.addprevious(ET.XML("<div><br/><br/><br/><br/><br/><br/><br/><br/><br/></div>"))
+                    body = ET.tostring(tree)
+                    body_file.write(body)
             paths.append(body_file_path)
             temporary_files.append(body_file_path)
 

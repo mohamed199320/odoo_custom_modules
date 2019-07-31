@@ -164,7 +164,7 @@
 
         <xpath expr="//table[@name='invoice_line_table']" position="replace">
             <!--<t t-foreach="o.get_invoice_lines_sublists()" t-as="sublist">-->
-                <table class="table table-sm" style="font-size:12px;">
+                <table class="table table-sm top-gap" t-att-data-gap="true" style="font-size:12px;">
                     <thead style="background:#A2D9DB;text-align:center;">
                         <tr>
                             <th>
