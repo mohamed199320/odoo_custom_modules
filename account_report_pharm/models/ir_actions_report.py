@@ -76,7 +76,7 @@ class ActionReport(models.Model):
                 table = tree.find(".//table[@data-gap='True']")
                 if table:
                     index = command_args.index('--margin-top')+1
-                    command_args[index] = '200.0'
+                    command_args[index] = '60.0'
                 body_file.write(body)
             paths.append(body_file_path)
             temporary_files.append(body_file_path)
