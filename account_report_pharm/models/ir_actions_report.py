@@ -72,11 +72,11 @@ class ActionReport(models.Model):
             prefix = '%s%d.' % ('report.body.tmp.', i)
             body_file_fd, body_file_path = tempfile.mkstemp(suffix='.html', prefix=prefix)
             with closing(os.fdopen(body_file_fd, 'wb')) as body_file:
-                tree = ET.fromstring(body, parser=ET.HTMLParser())
-                table = tree.find(".//table[@data-gap='True']")
-                if table:
-                    index = command_args.index('--margin-top')+1
-                    command_args[index] = '60.0'
+                # tree = ET.fromstring(body, parser=ET.HTMLParser())
+                # table = tree.find(".//table[@data-gap='True']")
+                # if table:
+                #     index = command_args.index('--margin-top')+1
+                #     command_args[index] = '60.0'
                 body_file.write(body)
             paths.append(body_file_path)
             temporary_files.append(body_file_path)
