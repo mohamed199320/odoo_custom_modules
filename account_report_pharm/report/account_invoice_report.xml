@@ -1,54 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <template id="external_layout">
-        <t t-if="not o" t-set="o" t-value="doc"/>
-        <t t-if="not company">
-            <t t-if="company_id">
-                <t t-set="company" t-value="company_id"/>
-            </t>
-            <t t-elif="o and 'company_id' in o">
-                <t t-set="company" t-value="o.company_id.sudo()"/>
-            </t>
-            <t t-else="else">
-                <t t-set="company" t-value="res_company"/>
-            </t>
-        </t>
-        <t t-call="account_report_pharm.external_layout_pharm">
-            <!--<br/>-->
-            <!--<br/>-->
-            <!--<br/>-->
-            <!--<br/>-->
-            <!--<br/>-->
-            <!--<br/>-->
-            <t t-raw="0"/>
-        </t>
-    </template>
-    <template id="external_layout_pharm">
-        <div class="header" style="font-size:12px !important;">
-            <div class="row">
-                <div class="col-3 mb4">
-                    <img t-if="company.logo" t-att-src="image_data_uri(company.logo)" style="max-height: 45px;"
-                         alt="Logo"/>
-                </div>
-                <div class="col-9 text-right" style="margin-top:22px;" t-field="company.report_header" name="moto"/>
-            </div>
-            <div t-if="company.logo or company.report_header" class="row zero_min_height">
-                <div class="col-12">
-                    <div style="border-bottom: 1px solid black;"/>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-6" name="company_address">
-                    <div t-field="company.partner_id"
-                         t-options="{&quot;widget&quot;: &quot;contact&quot;, &quot;fields&quot;: [&quot;address&quot;, &quot;name&quot;], &quot;no_marker&quot;: true}"/>
-                </div>
-                <div class="col-6 text-right" name="company_address">
-                    <div>Tèl. (Alger) +213 (0) 21 83 75 00</div>
-                    <div>Tèl. (Sétif) +213 (0) 36 47 97 56</div>
-                    <div>Tèl./Fax +213 (0) 36 47 97 59</div>
-                </div>
-            </div>
-            <table style="width:100% !important;margin-bottom:16px;margin-top:16px;font-size:12px;">
+    <template id="invoice_info">
+        <table style="width:100% !important;margin-bottom:16px;margin-top:16px;font-size:12px;">
                 <tr>
                     <td style="width:45%;border: 2px solid rgb(222, 226, 230);padding:8px;vertical-align:top;">
                         <address t-field="o.partner_id"
@@ -122,6 +75,56 @@
                     </td>
                 </tr>
             </table>
+    </template>
+    <template id="external_layout">
+        <t t-if="not o" t-set="o" t-value="doc"/>
+        <t t-if="not company">
+            <t t-if="company_id">
+                <t t-set="company" t-value="company_id"/>
+            </t>
+            <t t-elif="o and 'company_id' in o">
+                <t t-set="company" t-value="o.company_id.sudo()"/>
+            </t>
+            <t t-else="else">
+                <t t-set="company" t-value="res_company"/>
+            </t>
+        </t>
+        <t t-call="account_report_pharm.external_layout_pharm">
+            <!--<br/>-->
+            <!--<br/>-->
+            <!--<br/>-->
+            <!--<br/>-->
+            <!--<br/>-->
+            <!--<br/>-->
+            <t t-raw="0"/>
+        </t>
+    </template>
+    <template id="external_layout_pharm">
+        <div class="header" style="font-size:12px !important;">
+            <div class="row">
+                <div class="col-3 mb4">
+                    <img t-if="company.logo" t-att-src="image_data_uri(company.logo)" style="max-height: 45px;"
+                         alt="Logo"/>
+                </div>
+                <div class="col-9 text-right" style="margin-top:22px;" t-field="company.report_header" name="moto"/>
+            </div>
+            <div t-if="company.logo or company.report_header" class="row zero_min_height">
+                <div class="col-12">
+                    <div style="border-bottom: 1px solid black;"/>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-6" name="company_address">
+                    <div t-field="company.partner_id"
+                         t-options="{&quot;widget&quot;: &quot;contact&quot;, &quot;fields&quot;: [&quot;address&quot;, &quot;name&quot;], &quot;no_marker&quot;: true}"/>
+                </div>
+                <div class="col-6 text-right" name="company_address">
+                    <div>Tèl. (Alger) +213 (0) 21 83 75 00</div>
+                    <div>Tèl. (Sétif) +213 (0) 36 47 97 56</div>
+                    <div>Tèl./Fax +213 (0) 36 47 97 59</div>
+                </div>
+            </div>
+            <t t-call="account_report_pharm.invoice_info"/>
         </div>
         <div class="article o_report_layout_standard" t-att-data-oe-model="o and o._name" t-att-data-oe-id="o and o.id"
              t-att-data-oe-lang="o and o.env.context.get('lang')">
@@ -164,6 +167,7 @@
 
         <xpath expr="//table[@name='invoice_line_table']" position="replace">
             <!--<t t-foreach="o.get_invoice_lines_sublists()" t-as="sublist">-->
+            <!--<t t-call="account_report_pharm.invoice_info"/>-->
                 <table class="table table-sm top-gap" t-att-data-gap="true" style="font-size:12px;">
                     <thead style="background:#A2D9DB;text-align:center;">
                         <tr>

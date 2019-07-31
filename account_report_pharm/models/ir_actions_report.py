@@ -37,7 +37,6 @@ class ActionReport(models.Model):
         :return: Content of the pdf as a string
         '''
         paperformat_id = self.get_paperformat()
-
         # Build the base command args for wkhtmltopdf bin
         command_args = self._build_wkhtmltopdf_args(
             paperformat_id,
