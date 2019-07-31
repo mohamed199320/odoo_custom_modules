@@ -1,26 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <template id="invoice_info">
-        <table style="width:100% !important;margin-bottom:16px;margin-top:16px;font-size:12px;">
-                <tr>
+        <table style="width:100% !important;margin-bottom:16px;margin-top:16px;font-size:12px;border:none !important;">
+                <tr style="border:none !important;">
                     <td style="width:45%;border: 2px solid rgb(222, 226, 230);padding:8px;vertical-align:top;">
                         <address t-field="o.partner_id"
                                  t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": True}'/>
-                        <table>
-                            <tbody>
-                                <tr t-if="o.partner_id.rc">
+                        <table style="border:none !important;">
+                            <tbody style="border:none !important;">
+                                <tr t-if="o.partner_id.rc" style="border:none !important;">
                                     <th style="padding-right:8px;">RC.</th>
                                     <td>
                                         <span t-field="o.partner_id.rc"/>
                                     </td>
                                 </tr>
-                                <tr t-if="o.partner_id.nif">
+                                <tr t-if="o.partner_id.nif" style="border:none !important;">
                                     <th style="padding-right:8px;">NIF</th>
                                     <td>
                                         <span t-field="o.partner_id.nif"/>
                                     </td>
                                 </tr>
-                                <tr t-if="o.partner_id.ai">
+                                <tr t-if="o.partner_id.ai" style="border:none !important;">
                                     <th style="padding-right:8px;">AI</th>
                                     <td>
                                         <span t-field="o.partner_id.ai"/>
@@ -44,27 +44,27 @@
                                 <span t-field="o.number"/>
                             </b>
                         </div>
-                        <table>
-                            <tbody>
-                                <tr t-if="o.date_invoice">
+                        <table style="border:none !important;">
+                            <tbody style="border:none !important;">
+                                <tr t-if="o.date_invoice" style="border:none !important;">
                                     <th style="padding-right:8px;">Doc Date</th>
                                     <td>
                                         <span t-field="o.date_invoice"/>
                                     </td>
                                 </tr>
-                                <tr t-if="o.reference">
+                                <tr t-if="o.reference" style="border:none !important;">
                                     <th style="padding-right:8px;">Reference</th>
                                     <td>
                                         <span t-field="o.reference"/>
                                     </td>
                                 </tr>
-                                <tr t-if="o.user_id">
+                                <tr t-if="o.user_id" style="border:none !important;">
                                     <th style="padding-right:8px;">Delegate</th>
                                     <td>
                                         <span t-field="o.user_id"/>
                                     </td>
                                 </tr>
-                                <tr t-if="o.get_picking_id()">
+                                <tr t-if="o.get_picking_id()" style="border:none !important;">
                                     <th style="padding-right:8px;">DO N°</th>
                                     <td>
                                         <span t-esc="o.get_picking_id()"/>
@@ -169,9 +169,13 @@
             <!--<t t-foreach="o.get_invoice_lines_sublists()" t-as="sublist">-->
 
                 <table class="table table-sm top-gap" t-att-data-gap="true" style="font-size:12px;">
-                    <thead style="background:#A2D9DB;text-align:center;">
-                        <t t-call="account_report_pharm.invoice_info"/>
+                    <thead>
                         <tr>
+                          <th colspan="9">
+                            <t t-call="account_report_pharm.invoice_info"/>
+                          </th>
+                        </tr>
+                        <tr style="background:#A2D9DB;text-align:center;">
                             <th>
                                 <span>Description</span>
                             </th>
