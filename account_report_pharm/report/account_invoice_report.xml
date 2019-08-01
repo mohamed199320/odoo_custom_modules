@@ -55,7 +55,7 @@
                     <span t-field="o.user_id" style="padding-left: 8px;"/>
                 </div>
                 <div t-if="o.origin">
-                    <b>Delivery N°</b>
+                    <b>SO N°</b>
                     <span t-esc="o.origin" style="padding-left: 8px;"/>
                 </div>
             </div>

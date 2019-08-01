@@ -40,8 +40,8 @@ msgstr ""
 
 #. module: account_report_pharm
 #: model_terms:ir.ui.view,arch_db:account_report_pharm.invoice_info
-msgid "<b>Delivery N°</b>"
-msgstr "<b>N° Livraison</b>"
+msgid "<b>SO N°</b>"
+msgstr "<b>N° BC</b>"
 
 #. module: account_report_pharm
 #: model_terms:ir.ui.view,arch_db:account_report_pharm.invoice_info
