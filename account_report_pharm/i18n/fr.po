@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 12.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2019-07-17 15:41+0000\n"
-"PO-Revision-Date: 2019-07-17 15:41+0000\n"
+"POT-Creation-Date: 2019-08-01 09:28+0000\n"
+"PO-Revision-Date: 2019-08-01 09:28+0000\n"
 "Last-Translator: <>\n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -19,12 +19,13 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:account_report_pharm.report_invoice_document_inherit
 msgid "&amp;nbsp;\n"
 "                                        <span>on</span>"
-msgstr ""
+msgstr  "&amp;nbsp;\n"
+"                                        <span>en</span>"
 
 #. module: account_report_pharm
 #: model_terms:ir.ui.view,arch_db:account_report_pharm.report_invoice_document_inherit
 msgid ",\n"
-"                                            Qty:"
+"                                        Qty:"
 msgstr "                                            Qté:"
 
 #. module: account_report_pharm
@@ -33,22 +34,57 @@ msgid ", Expiry:"
 msgstr ", Expiration:"
 
 #. module: account_report_pharm
+#: model_terms:ir.ui.view,arch_db:account_report_pharm.invoice_info
+msgid "<b>AI</b>"
+msgstr ""
+
+#. module: account_report_pharm
+#: model_terms:ir.ui.view,arch_db:account_report_pharm.invoice_info
+msgid "<b>Delivery N°</b>"
+msgstr "<b>N° Livraison</b>"
+
+#. module: account_report_pharm
+#: model_terms:ir.ui.view,arch_db:account_report_pharm.invoice_info
+msgid "<b>Delegate</b>"
+msgstr "<b>Délégué</b>"
+
+#. module: account_report_pharm
+#: model_terms:ir.ui.view,arch_db:account_report_pharm.invoice_info
+msgid "<b>Doc Date</b>"
+msgstr "Date Doc."
+
+#. module: account_report_pharm
+#: model_terms:ir.ui.view,arch_db:account_report_pharm.invoice_info
+msgid "<b>NIF</b>"
+msgstr ""
+
+#. module: account_report_pharm
+#: model_terms:ir.ui.view,arch_db:account_report_pharm.invoice_info
+msgid "<b>RC.</b>"
+msgstr ""
+
+#. module: account_report_pharm
+#: model_terms:ir.ui.view,arch_db:account_report_pharm.invoice_info
+msgid "<b>Reference</b>"
+msgstr "<b>Référence</b>"
+
+#. module: account_report_pharm
 #: model_terms:ir.ui.view,arch_db:account_report_pharm.report_invoice_document_inherit
 msgid "<br/>\n"
-"                                            Lot:"
+"                                        Lot:"
 msgstr ""
 
 #. module: account_report_pharm
 #: model_terms:ir.ui.view,arch_db:account_report_pharm.report_invoice_document_inherit
 msgid "<span groups=\"account.group_show_line_subtotals_tax_excluded\">Amount Brut</span>\n"
-"                                <span groups=\"account.group_show_line_subtotals_tax_included\">Total Price</span>"
+"                            <span groups=\"account.group_show_line_subtotals_tax_included\">Total Price</span>"
 msgstr "<span groups=\"account.group_show_line_subtotals_tax_excluded\">Amnt Brut</span>\n"
-"                                <span groups=\"account.group_show_line_subtotals_tax_included\">Total Price</span>"
+"                                <span groups=\"account.group_show_line_subtotals_tax_included\">Prix total</span>"
 
 #. module: account_report_pharm
 #: model_terms:ir.ui.view,arch_db:account_report_pharm.report_invoice_document_inherit
 msgid "<span>Description</span>"
-msgstr "<span>Description</span>"
+msgstr "<span>Déscription</span>"
 
 #. module: account_report_pharm
 #: model_terms:ir.ui.view,arch_db:account_report_pharm.report_invoice_document_inherit
@@ -126,64 +162,41 @@ msgid "<strong>Total</strong>"
 msgstr ""
 
 #. module: account_report_pharm
-#: model_terms:ir.ui.view,arch_db:account_report_pharm.external_layout_pharm
-msgid "AI"
-msgstr ""
-
-#. module: account_report_pharm
-#: model_terms:ir.ui.view,arch_db:account_report_pharm.external_layout_pharm
+#: model_terms:ir.ui.view,arch_db:account_report_pharm.invoice_info
 msgid "Cancelled Invoice"
 msgstr "Facture annulée"
 
 #. module: account_report_pharm
-#: model_terms:ir.ui.view,arch_db:account_report_pharm.external_layout_pharm
+#: model_terms:ir.ui.view,arch_db:account_report_pharm.invoice_info
 msgid "Credit Note"
 msgstr "Avoir"
 
 #. module: account_report_pharm
-#: model_terms:ir.ui.view,arch_db:account_report_pharm.external_layout_pharm
-msgid "DO N°"
-msgstr "BL N°"
-
-#. module: account_report_pharm
-#: model_terms:ir.ui.view,arch_db:account_report_pharm.external_layout_pharm
-msgid "Delegate"
-msgstr "Délégué"
-
-#. module: account_report_pharm
-#: model_terms:ir.ui.view,arch_db:account_report_pharm.external_layout_pharm
-msgid "Doc Date"
-msgstr "Date Doc"
-
-#. module: account_report_pharm
-#: model_terms:ir.ui.view,arch_db:account_report_pharm.external_layout_pharm
+#: model_terms:ir.ui.view,arch_db:account_report_pharm.invoice_info
 msgid "Draft Invoice"
 msgstr "Facture en brouillon"
 
 #. module: account_report_pharm
 #: model_terms:ir.ui.view,arch_db:account_report_pharm.report_invoice_document_inherit
-msgid "HEREBY ORDERS THIS INVOICE AT:"
-msgstr "ARRETE LA PRESENETE FACTURE A LA SOMME DE :"
+msgid "HEREBY ORDERS\n"
+"                        THIS INVOICE AT:"
+msgstr ""
 
 #. module: account_report_pharm
 #: model_terms:ir.ui.view,arch_db:account_report_pharm.report_invoice_document_inherit
-msgid "HEREBY ORDERS THIS REFUND AT:"
-msgstr "ARRETE LE PRESENET AVOIR A LA SOMME DE :"
+msgid "HEREBY ORDERS\n"
+"                        THIS REFUND AT:"
+msgstr "ARRETE LA PRESENETE FACTURE A LA SOMME DE :"
 
 #. module: account_report_pharm
 #: model:ir.model,name:account_report_pharm.model_account_invoice
-#: model_terms:ir.ui.view,arch_db:account_report_pharm.external_layout_pharm
+#: model_terms:ir.ui.view,arch_db:account_report_pharm.invoice_info
 msgid "Invoice"
 msgstr "Facture"
 
 #. module: account_report_pharm
 #: model_terms:ir.ui.view,arch_db:account_report_pharm.external_layout_pharm
 msgid "Logo"
-msgstr ""
-
-#. module: account_report_pharm
-#: model_terms:ir.ui.view,arch_db:account_report_pharm.external_layout_pharm
-msgid "NIF"
 msgstr ""
 
 #. module: account_report_pharm
@@ -198,14 +211,9 @@ msgid "Payment:"
 msgstr "Paiement"
 
 #. module: account_report_pharm
-#: model_terms:ir.ui.view,arch_db:account_report_pharm.external_layout_pharm
-msgid "RC."
+#: model:ir.model,name:account_report_pharm.model_ir_actions_report
+msgid "Report Action"
 msgstr ""
-
-#. module: account_report_pharm
-#: model_terms:ir.ui.view,arch_db:account_report_pharm.external_layout_pharm
-msgid "Reference"
-msgstr "Référence"
 
 #. module: account_report_pharm
 #: model_terms:ir.ui.view,arch_db:account_report_pharm.report_invoice_document_inherit
@@ -228,11 +236,23 @@ msgid "Tèl./Fax +213 (0) 36 47 97 59"
 msgstr ""
 
 #. module: account_report_pharm
-#: model_terms:ir.ui.view,arch_db:account_report_pharm.external_layout_pharm
+#: model_terms:ir.ui.view,arch_db:account_report_pharm.invoice_info
 msgid "Vendor Bill"
 msgstr "Facture fournisseur"
 
 #. module: account_report_pharm
-#: model_terms:ir.ui.view,arch_db:account_report_pharm.external_layout_pharm
+#: model_terms:ir.ui.view,arch_db:account_report_pharm.invoice_info
 msgid "Vendor Credit Note"
 msgstr "Avoir de fournisseur"
+
+#. module: account_report_pharm
+#: code:addons/account_report_pharm/models/ir_actions_report.py:84
+#, python-format
+msgid "Wkhtmltopdf failed (error code: %s). Memory limit too low or maximum file number of subprocess reached. Message : %s"
+msgstr ""
+
+#. module: account_report_pharm
+#: code:addons/account_report_pharm/models/ir_actions_report.py:87
+#, python-format
+msgid "Wkhtmltopdf failed (error code: %s). Message: %s"
+msgstr ""
