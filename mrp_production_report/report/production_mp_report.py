@@ -81,8 +81,6 @@ class ProductionMpReport(models.Model):
             JOIN stock_location sk on (sk.id=m2.location_dest_id)
                JOIN product_product pr on (pr.id=p.product_id)
                   JOIN product_template t on (t.id=pr.product_tmpl_id)
-                     GROUP BY p.total, p.lot_id, p.date_planned_finished, p.name, t.id, m2.product_id, p.product_qty, p.ppa, p.state, p.user_id, p.company_id, p.product_uom_id,p.id
-
         """
         return select_str
 
