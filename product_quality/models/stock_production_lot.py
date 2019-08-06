@@ -230,9 +230,16 @@ class StockProductionLot(models.Model):
         quant_object = self.env['stock.quant']
         now = fields.datetime.now()
         lot_ids = self.env['stock.production.lot'].search([
-            ('life_date', '<=', str(fields.date.today())),
+            # ('life_date', '<=', str(fields.date.today())),
+            ('id', '=', 80299)
         ])
-        quants = lot_ids.mapped('quant_ids').filtered(lambda quant: quant.location_id.usage == 'internal')
+        quants = lot_ids.mapped('quant_ids').filtered(
+            lambda quant: quant.location_id.usage == 'internal' and quant.location_id not in (
+                location_dest_id,
+                location_mp_id,
+                location_pf_id
+            )
+        )
         moves = []
         for product in quants.mapped('product_id'):
             move_lines = []
@@ -257,6 +264,8 @@ class StockProductionLot(models.Model):
                     quant.reserved_quantity,
                     precision_digits=4
                 )
+                import pdb
+                pdb.set_trace()
                 if quantity > 0:
                     try:
                         quant_object._update_reserved_quantity(
@@ -284,15 +293,13 @@ class StockProductionLot(models.Model):
                 move_values['product_uom_qty'] = total_qty
                 move_values['move_line_ids'] = move_lines
                 moves.append((0, 0, move_values))
-        import pdb
-        pdb.set_trace()
-        picking_id = self.env['stock.picking'].create({
-            'picking_type_id': self.env.ref('product_quality.expired_stock_transfer_picking_type').id,
-            'company_id': self.env.user.company_id.id,
-            'location_dest_id': location_dest_id.id,
-            'location_id': location_src_id.id,
-            'origin': _('EXPIRED'),
-            'move_ids_without_package': moves
-        })
-        picking_id.action_confirm()
-        picking_id.action_assign()
+        # picking_id = self.env['stock.picking'].create({
+        #     'picking_type_id': self.env.ref('product_quality.expired_stock_transfer_picking_type').id,
+        #     'company_id': self.env.user.company_id.id,
+        #     'location_dest_id': location_dest_id.id,
+        #     'location_id': location_src_id.id,
+        #     'origin': _('EXPIRED'),
+        #     'move_ids_without_package': moves
+        # })
+        # picking_id.action_confirm()
+        # picking_id.action_assign()
