@@ -237,7 +237,6 @@ class StockProductionLot(models.Model):
         for product in quants.mapped('product_id'):
             move_lines = []
             product_quants = quants.filtered(lambda quant: quant.product_id == product)
-            total_qty = 0
             move_values = {
                 'name': '/',
                 'state': 'waiting',
@@ -260,7 +259,6 @@ class StockProductionLot(models.Model):
                     rounding_method='HALF-UP'
                 )
                 if quantity > 0:
-                    total_qty = sum([quantity, total_qty])
                     quant_object._update_reserved_quantity(
                         product,
                         quant.location_id,
@@ -277,7 +275,9 @@ class StockProductionLot(models.Model):
                         'qty_done': quantity,
                     }
                     move_lines.append((0, 0, move_line_values))
-            move_values['product_uom_qty'] = total_qty,
+            move_values['product_uom_qty'] = sum([
+                line[2].get('qty_done') for line in move_lines
+            ]),
             move_values['move_line_ids'] = move_lines
             moves.append((0, 0, move_values))
         import pdb
