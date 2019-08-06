@@ -284,6 +284,8 @@ class StockProductionLot(models.Model):
                 move_values['product_uom_qty'] = total_qty
                 move_values['move_line_ids'] = move_lines
                 moves.append((0, 0, move_values))
+        import pdb
+        pdb.set_trace()
         picking_id = self.env['stock.picking'].create({
             'picking_type_id': self.env.ref('product_quality.expired_stock_transfer_picking_type').id,
             'company_id': self.env.user.company_id.id,
@@ -292,7 +294,5 @@ class StockProductionLot(models.Model):
             'origin': _('EXPIRED'),
             'move_ids_without_package': moves
         })
-        import pdb
-        pdb.set_trace()
         picking_id.action_confirm()
         picking_id.action_assign()
