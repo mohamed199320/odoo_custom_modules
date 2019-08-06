@@ -30,11 +30,18 @@ class StockQuant(models.Model):
                         'quant_id': quant.id,
                     })
                 else:
-                    reserved_line_obj.search([
-                        ('quant_id', '=', quant.id),
-                        ('res_model', '=', context.get('tracking_values')[0].get('res_model')),
-                        ('res_id', '=', context.get('tracking_values')[0].get('res_id')),
-                    ]).unlink()
+                    try:
+                        reserved_line_obj.search([
+                            ('quant_id', '=', quant.id),
+                            ('res_model', '=', context.get('tracking_values')[0].get('res_model')),
+                            ('res_id', '=', context.get('tracking_values')[0].get('res_id')),
+                        ]).unlink()
+                    except:
+                        reserved_line_obj.search([
+                            ('quant_id', '=', quant.id),
+                            ('res_model', '=', context.get('tracking_values')[0].get('res_model')),
+                            ('res_id', '=', context.get('tracking_values')[0].get('res_id').id),
+                        ]).unlink()
         return reserved_quants
 
 
