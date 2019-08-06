@@ -259,13 +259,11 @@ class StockProductionLot(models.Model):
             for quant in product_quants:
                 quantity = float_round(
                     quant.quantity,
-                    precision_digits=4
+                    precision_digits=3
                 ) - float_round(
                     quant.reserved_quantity,
-                    precision_digits=4
+                    precision_digits=3
                 )
-                import pdb
-                pdb.set_trace()
                 if quantity > 0:
                     try:
                         quant_object._update_reserved_quantity(
@@ -293,13 +291,13 @@ class StockProductionLot(models.Model):
                 move_values['product_uom_qty'] = total_qty
                 move_values['move_line_ids'] = move_lines
                 moves.append((0, 0, move_values))
-        # picking_id = self.env['stock.picking'].create({
-        #     'picking_type_id': self.env.ref('product_quality.expired_stock_transfer_picking_type').id,
-        #     'company_id': self.env.user.company_id.id,
-        #     'location_dest_id': location_dest_id.id,
-        #     'location_id': location_src_id.id,
-        #     'origin': _('EXPIRED'),
-        #     'move_ids_without_package': moves
-        # })
-        # picking_id.action_confirm()
-        # picking_id.action_assign()
+        picking_id = self.env['stock.picking'].create({
+            'picking_type_id': self.env.ref('product_quality.expired_stock_transfer_picking_type').id,
+            'company_id': self.env.user.company_id.id,
+            'location_dest_id': location_dest_id.id,
+            'location_id': location_src_id.id,
+            'origin': _('EXPIRED'),
+            'move_ids_without_package': moves
+        })
+        picking_id.action_confirm()
+        picking_id.action_assign()
