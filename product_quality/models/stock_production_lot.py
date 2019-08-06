@@ -84,92 +84,121 @@ class StockProductionLot(models.Model):
                                                         )
             return template_body2
 
-    @api.model
-    def _transfer_expired_lot(self):
-        location_src_id = self.env['stock.location'].search([('name', '=', 'EE')])
-        location_dest_id = self.env.ref('product_quality.expired_location')
-        location_mp_id = self.env.ref('product_quality.expired_mp_location')
-        location_pf_id = self.env.ref('product_quality.expired_pf_location')
-        mp_categ = self.env.ref('product_pharm.product_category_type_mp')
-        pf_categ = self.env.ref('product_pharm.product_category_type_pf')
-
-        quant_object = self.env['stock.quant']
-
-        lot_ids = self.env['stock.production.lot'].search([
-            ('life_date', '<=', str(fields.date.today())),
-        ]).filtered(
-            lambda lot: lot.product_id.categ_id.type_id in (
-            mp_categ, pf_categ) and quant_object._get_available_quantity(
-                product_id=lot.product_id,
-                lot_id=lot,
-                location_id=location_src_id) > 0)
-        if lot_ids:
-            picking_id = self.env['stock.picking'].create({
-                'picking_type_id': self.env.ref('product_quality.expired_stock_transfer_picking_type').id,
-                'company_id': self.env.user.company_id.id,
-                'location_dest_id': location_dest_id.id,
-                'location_id': location_src_id.id,
-                'origin': 'NCONF',
-            })
-            product_ids = lot_ids.mapped('product_id')
-            for product in product_ids:
-                lots = lot_ids.filtered(lambda lot: lot.product_id == product)
-                try:
-                    quantity = sum([
-                            float_round(
-                                qty,
-                                precision_rounding=product.uom_id.rounding,
-                                rounding_method='HALF-UP'
-                            )
-                            for qty in lots.mapped('product_qty')
-                        ])
-                    move_id = self.env['stock.move'].create({
-                        'name': '/',
-                        'state': 'waiting',
-                        'company_id': self.env.user.company_id.id,
-                        'product_id': product.id,
-                        'product_uom_qty': quantity,
-                        'product_uom': product.uom_id.id,
-                        'date': fields.datetime.now(),
-                        'date_expected': fields.datetime.now(),
-                        'location_dest_id': location_dest_id.id,
-                        'location_id': location_src_id.id,
-                        'picking_id': picking_id.id,
-                    })
-                    for lot in lots:
-                        quants = quant_object._gather(
-                            product_id=lot.product_id,
-                            location_id=location_src_id,
-                            lot_id=lot,
-                        ).filtered(lambda quant: quant.quantity > 0)
-                        for quant in quants:
-                            uom_qty = float_round(
-                                quant.quantity,
-                                precision_rounding=product.uom_id.rounding,
-                                rounding_method='HALF-UP'
-                            ) if product.uom_id.rounding == 1 else quant.quantity
-                            self.env['stock.move.line'].create({
-                                'location_dest_id': location_mp_id.id if lot.product_id.categ_id.type_id == mp_categ else location_pf_id.id,
-                                'location_id': quant.location_id.id,
-                                'lot_id': lot.id,
-                                'move_id': move_id.id,
-                                'product_id': product.id,
-                                'product_uom_id': product.uom_id.id,
-                                'product_uom_qty': uom_qty,
-                                'qty_done': uom_qty,
-                                'picking_id': picking_id.id,
-                            })
-                            quant_object._update_reserved_quantity(
-                                product,
-                                quant.location_id,
-                                uom_qty,
-                                lot
-                            )
-                except:
-                    pass
-            picking_id.action_confirm()
-            picking_id.action_assign()
-            self._notify_users(picking_id, lot_ids)
+    # @api.model
+    # def _transfer_expired_lot(self):
+    #     location_src_id = self.env['stock.location'].search([('name', '=', 'EE')])
+    #     mgmp_src_id = self.env['stock.location'].search([('name', '=', 'MGMP'), ('location_id', '=', location_src_id.id)])
+    #     pf_src_id = self.env['stock.location'].search([('name', '=', 'MGEXP'), ('location_id', '=', location_src_id.id)])
+    #     location_dest_id = self.env.ref('product_quality.expired_location')
+    #     location_mp_id = self.env.ref('product_quality.expired_mp_location')
+    #     location_pf_id = self.env.ref('product_quality.expired_pf_location')
+    #     mp_categ = self.env.ref('product_pharm.product_category_type_mp')
+    #     pf_categ = self.env.ref('product_pharm.product_category_type_pf')
+    #     quant_object = self.env['stock.quant']
+    #
+    #     lot_ids = self.env['stock.production.lot'].search([
+    #         ('life_date', '<=', str(fields.date.today())),
+    #     ])
+    #     mp_lot_ids = lot_ids.filtered(
+    #         lambda lot: lot.product_id.categ_id.type_id == mp_categ and quant_object._get_available_quantity(
+    #             product_id=lot.product_id,
+    #             lot_id=lot,
+    #             location_id=mgmp_src_id,
+    #             strict=True,
+    #             allow_negative=True) > 0)
+    #     pf_lot_ids = lot_ids.filtered(
+    #         lambda lot: lot.product_id.categ_id.type_id == pf_categ and quant_object._get_available_quantity(
+    #             product_id=lot.product_id,
+    #             lot_id=lot,
+    #             location_id=pf_src_id,
+    #             strict=True,
+    #             allow_negative=True) > 0)
+    #     lot_ids = mp_lot_ids + pf_lot_ids
+    #     if lot_ids:
+    #         picking_id = self.env['stock.picking'].create({
+    #             'picking_type_id': self.env.ref('product_quality.expired_stock_transfer_picking_type').id,
+    #             'company_id': self.env.user.company_id.id,
+    #             'location_dest_id': location_dest_id.id,
+    #             'location_id': location_src_id.id,
+    #             'origin': _('EXPIRED'),
+    #         })
+    #         product_ids = lot_ids.mapped('product_id')
+    #         for product in product_ids:
+    #             lots = lot_ids.filtered(lambda lot: lot.product_id == product)
+    #             try:
+    #                 quantity = sum([
+    #                         float_round(
+    #                             quant_object._get_available_quantity(
+    #                                 product_id=lot.product_id,
+    #                                 lot_id=lot,
+    #                                 location_id=location_mp_id,
+    #                                 strict=True,
+    #                                 allow_negative=True
+    #                             ),
+    #                             precision_rounding=product.uom_id.rounding,
+    #                             rounding_method='HALF-UP'
+    #                         )
+    #                         +
+    #                         float_round(
+    #                             quant_object._get_available_quantity(
+    #                                 product_id=lot.product_id,
+    #                                 lot_id=lot,
+    #                                 location_id=location_pf_id,
+    #                                 strict=True,
+    #                                 allow_negative=True
+    #                             ),
+    #                             precision_rounding=product.uom_id.rounding,
+    #                             rounding_method='HALF-UP'
+    #                         )
+    #                         for lot in lots
+    #                     ])
+    #                 move_id = self.env['stock.move'].create({
+    #                     'name': '/',
+    #                     'state': 'waiting',
+    #                     'company_id': self.env.user.company_id.id,
+    #                     'product_id': product.id,
+    #                     'product_uom_qty': quantity,
+    #                     'product_uom': product.uom_id.id,
+    #                     'date': fields.datetime.now(),
+    #                     'date_expected': fields.datetime.now(),
+    #                     'location_dest_id': location_dest_id.id,
+    #                     'location_id': location_src_id.id,
+    #                     'picking_id': picking_id.id,
+    #                 })
+    #                 for lot in lots:
+    #                     quants = quant_object._gather(
+    #                         product_id=lot.product_id,
+    #                         location_id=location_src_id,
+    #                         lot_id=lot,
+    #                     ).filtered(lambda quant: quant.quantity > 0)
+    #                     for quant in quants:
+    #                         uom_qty = float_round(
+    #                             quant.quantity-quant.reserved_quantity,
+    #                             precision_rounding=product.uom_id.rounding,
+    #                             rounding_method='HALF-UP'
+    #                         ) if product.uom_id.rounding == 1 else (quant.quantity-quant.reserved_quantity)
+    #                         self.env['stock.move.line'].create({
+    #                             'location_dest_id': location_mp_id.id if lot.product_id.categ_id.type_id == mp_categ else location_pf_id.id,
+    #                             'location_id': quant.location_id.id,
+    #                             'lot_id': lot.id,
+    #                             'move_id': move_id.id,
+    #                             'product_id': product.id,
+    #                             'product_uom_id': product.uom_id.id,
+    #                             'product_uom_qty': uom_qty,
+    #                             'qty_done': uom_qty,
+    #                             'picking_id': picking_id.id,
+    #                         })
+    #                         quant_object._update_reserved_quantity(
+    #                             product,
+    #                             quant.location_id,
+    #                             uom_qty,
+    #                             lot
+    #                         )
+    #             except:
+    #                 pass
+    #         picking_id.action_confirm()
+    #         picking_id.action_assign()
+        #     self._notify_users(picking_id, lot_ids)
 
     @api.model
     def _notify_users(self, picking_id, lot_ids):
@@ -190,3 +219,77 @@ class StockProductionLot(models.Model):
                 'date_deadline': fields.datetime.today()
             }
             activity_env.sudo().create(data)
+
+
+@api.model
+def _transfer_expired_lot(self):
+    location_src_id = self.env['stock.location'].search([('name', '=', 'EE')])
+    location_dest_id = self.env.ref('product_quality.expired_location')
+    location_mp_id = self.env.ref('product_quality.expired_mp_location')
+    location_pf_id = self.env.ref('product_quality.expired_pf_location')
+    mp_categ = self.env.ref('product_pharm.product_category_type_mp')
+    quant_object = self.env['stock.quant']
+    now = fields.datetime.now()
+    lot_ids = self.env['stock.production.lot'].search([
+        ('life_date', '<=', str(fields.date.today())),
+    ])
+    quants = lot_ids.mapped('quant_ids').filtered(lambda quant: quant.location_id.usage == 'internal')
+    moves = []
+    for product in quants.mapped('product_id'):
+        move_lines = []
+        product_quants = quants.filtered(lambda quant: quant.product_id == product)
+        total_qty = 0
+        move_values = {
+            'name': '/',
+            'state': 'waiting',
+            'company_id': self.env.user.company_id.id,
+            'product_id': product.id,
+            'product_uom': product.uom_id.id,
+            'date': now,
+            'date_expected': now,
+            'location_dest_id': location_dest_id.id,
+            'location_id': location_src_id.id,
+        }
+        for quant in product_quants:
+            quantity = float_round(
+                quant.quantity,
+                precision_rounding=product.uom_id.rounding,
+                rounding_method='HALF-UP'
+            ) - float_round(
+                quant.reserved_quantity,
+                precision_rounding=product.uom_id.rounding,
+                rounding_method='HALF-UP'
+            )
+            if quantity > 0:
+                total_qty += quantity
+                quant_object._update_reserved_quantity(
+                    product,
+                    quant.location_id,
+                    quantity,
+                    quant.lot_id
+                )
+                move_line_values = {
+                    'location_dest_id': location_mp_id.id if quant.lot_id.product_id.categ_id.type_id == mp_categ else location_pf_id.id,
+                    'location_id': quant.location_id.id,
+                    'lot_id': quant.lot_id.id,
+                    'product_id': product.id,
+                    'product_uom_id': product.uom_id.id,
+                    'product_uom_qty': quantity,
+                    'qty_done': quantity,
+                }
+                move_lines.append((0, 0, move_line_values))
+        move_values['product_uom_qty'] = total_qty,
+        move_values['move_line_ids'] = move_lines
+        moves.append((0, 0, move_values))
+    import pdb
+    pdb.set_trace()
+    picking_id = self.env['stock.picking'].create({
+        'picking_type_id': self.env.ref('product_quality.expired_stock_transfer_picking_type').id,
+        'company_id': self.env.user.company_id.id,
+        'location_dest_id': location_dest_id.id,
+        'location_id': location_src_id.id,
+        'origin': _('EXPIRED'),
+        'move_ids_without_package': moves
+    })
+    picking_id.action_confirm()
+    picking_id.action_assign()
