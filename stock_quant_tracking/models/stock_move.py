@@ -19,7 +19,7 @@ class StockMove(models.Model):
                 elif line.production_id or line.picking_id.mrp_production_id:
                     values.append({
                         'res_model': 'mrp.production',
-                        'res_id': line.production_id.id or line.picking_id.mrp_production_id
+                        'res_id': line.production_id.id or line.picking_id.mrp_production_id.id
                     })
                 else:
                     values.append({
@@ -58,7 +58,7 @@ class StockMoveLine(models.Model):
                 elif line.production_id or line.picking_id.mrp_production_id:
                     values.append({
                         'res_model': 'mrp.production',
-                        'res_id': line.production_id.id or line.picking_id.mrp_production_id
+                        'res_id': line.production_id.id or line.picking_id.mrp_production_id.id
                     })
                 else:
                     values.append({
