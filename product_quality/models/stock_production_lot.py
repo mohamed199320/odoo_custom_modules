@@ -260,7 +260,7 @@ class StockProductionLot(models.Model):
                     rounding_method='HALF-UP'
                 )
                 if quantity > 0:
-                    total_qty += quantity
+                    total_qty = sum(quantity+total_qty)
                     quant_object._update_reserved_quantity(
                         product,
                         quant.location_id,
