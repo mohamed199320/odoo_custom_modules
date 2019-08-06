@@ -198,7 +198,7 @@ class StockProductionLot(models.Model):
     #                 pass
     #         picking_id.action_confirm()
     #         picking_id.action_assign()
-        #     self._notify_users(picking_id, lot_ids)
+    #     self._notify_users(picking_id, lot_ids)
 
     @api.model
     def _notify_users(self, picking_id, lot_ids):
@@ -252,34 +252,38 @@ class StockProductionLot(models.Model):
             for quant in product_quants:
                 quantity = float_round(
                     quant.quantity,
-                    precision_rounding=product.uom_id.rounding,
-                    rounding_method='HALF-UP'
+                    precision_digits=4
                 ) - float_round(
                     quant.reserved_quantity,
-                    precision_rounding=product.uom_id.rounding,
-                    rounding_method='HALF-UP'
+                    precision_digits=4
                 )
                 if quantity > 0:
-                    total_qty += quantity
-                    quant_object._update_reserved_quantity(
-                        product,
-                        quant.location_id,
-                        quantity,
-                        quant.lot_id
-                    )
-                    move_line_values = {
-                        'location_dest_id': location_mp_id.id if quant.lot_id.product_id.categ_id.type_id == mp_categ else location_pf_id.id,
-                        'location_id': quant.location_id.id,
-                        'lot_id': quant.lot_id.id,
-                        'product_id': product.id,
-                        'product_uom_id': product.uom_id.id,
-                        'product_uom_qty': quantity,
-                        'qty_done': quantity,
-                    }
-                    move_lines.append((0, 0, move_line_values))
-            move_values['product_uom_qty'] = total_qty
-            move_values['move_line_ids'] = move_lines
-            moves.append((0, 0, move_values))
+                    try:
+                        quant_object._update_reserved_quantity(
+                            product,
+                            quant.location_id,
+                            quantity,
+                            quant.lot_id
+                        )
+                        total_qty += quantity
+                        move_line_values = {
+                            'location_dest_id': location_mp_id.id
+                            if quant.lot_id.product_id.categ_id.type_id == mp_categ
+                            else location_pf_id.id,
+                            'location_id': quant.location_id.id,
+                            'lot_id': quant.lot_id.id,
+                            'product_id': product.id,
+                            'product_uom_id': product.uom_id.id,
+                            'product_uom_qty': quantity,
+                            'qty_done': quantity,
+                        }
+                        move_lines.append((0, 0, move_line_values))
+                    except:
+                        pass
+            if move_lines:
+                move_values['product_uom_qty'] = total_qty
+                move_values['move_line_ids'] = move_lines
+                moves.append((0, 0, move_values))
         picking_id = self.env['stock.picking'].create({
             'picking_type_id': self.env.ref('product_quality.expired_stock_transfer_picking_type').id,
             'company_id': self.env.user.company_id.id,
@@ -288,5 +292,7 @@ class StockProductionLot(models.Model):
             'origin': _('EXPIRED'),
             'move_ids_without_package': moves
         })
+        import pdb
+        pdb.set_trace()
         picking_id.action_confirm()
         picking_id.action_assign()
