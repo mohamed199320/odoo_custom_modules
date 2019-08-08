@@ -113,8 +113,7 @@ class StockProductionLot(models.Model):
         mp_categ = self.env.ref('product_pharm.product_category_type_mp')
         now = fields.datetime.now()
         lot_ids = self.env['stock.production.lot'].search([
-            # ('life_date', '<=', str(fields.date.today())),
-            ('id', '=', 68955)
+            ('life_date', '<=', str(fields.date.today())),
         ])
         quants = lot_ids.mapped('quant_ids').filtered(
             lambda quant: quant.location_id.usage == 'internal' and quant.location_id not in (
