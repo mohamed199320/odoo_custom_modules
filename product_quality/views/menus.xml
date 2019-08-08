@@ -40,6 +40,12 @@
                   parent="quant_menu_root"
                   sequence="3"/>
 
+        <menuitem id="stock_report_expired_stock_menu"
+                  action="action_production_stock_expired"
+                  name="Etat des stock expiré"
+                  parent="stock.menu_warehouse_report"
+                  sequence="3"/>
+
         <menuitem id="alert_expiry_stock_menu"
                   action="action_production_alert_expiry_stock"
                   name="Alert expiry stock"

@@ -48,7 +48,7 @@
             <field name="type">ir.actions.act_window</field>
             <field name="res_model">stock.quant</field>
             <field name="domain">[('expiry_state', '=', 'expired'), ('usage', '=', 'internal')]</field>
-            <field name="context">{}</field>
+            <field name="context">{'search_default_internal_loc': 1, 'search_default_locationgroup':1}</field>
             <field name="view_type">form</field>
             <field name="view_mode">tree,form</field>
         </record>
@@ -60,6 +60,7 @@
             <field name="type">ir.actions.act_window</field>
             <field name="res_model">stock.quant</field>
             <field name="domain">[('usage', '=', 'internal')]</field>
+            <field name="context">{'search_default_internal_loc': 1, 'search_default_locationgroup':1}</field>
             <field name="view_type">form</field>
             <field name="view_mode">tree,form</field>
         </record>
@@ -71,7 +72,7 @@
             <field name="type">ir.actions.act_window</field>
             <field name="res_model">stock.quant</field>
             <field name="domain">[('expiry_state','=','normal'), ('usage', '=', 'internal')]</field>
-            <field name="context">{}</field>
+            <field name="context">{'search_default_internal_loc': 1, 'search_default_locationgroup':1}</field>
             <field name="view_type">form</field>
             <field name="view_mode">tree,form</field>
         </record>
@@ -81,7 +82,7 @@
             <field name="type">ir.actions.act_window</field>
             <field name="res_model">stock.quant</field>
             <field name="domain">[('expiry_state','=','alert'), ('usage', '=', 'internal')]</field>
-            <field name="context">{}</field>
+            <field name="context">{'search_default_internal_loc': 1, 'search_default_locationgroup':1}</field>
             <field name="view_type">form</field>
             <field name="view_mode">tree,form</field>
         </record>
@@ -90,7 +91,7 @@
             <field name="name">Improper MP</field>
             <field name="type">ir.actions.act_window</field>
             <field name="res_model">stock.quant</field>
-            <field name="context">{'filter_by_location': 'product_quality.improper_mp_location' }</field>
+            <field name="context">{'filter_by_location': 'product_quality.improper_mp_location', 'search_default_internal_loc': 1, 'search_default_locationgroup':1}</field>
             <field name="view_type">form</field>
             <field name="view_mode">tree,form</field>
         </record>
@@ -99,7 +100,7 @@
             <field name="name">Improper PF</field>
             <field name="type">ir.actions.act_window</field>
             <field name="res_model">stock.quant</field>
-            <field name="context">{'filter_by_location': 'product_quality.improper_pf_location' }</field>
+            <field name="context">{'filter_by_location': 'product_quality.improper_pf_location', 'search_default_internal_loc': 1, 'search_default_locationgroup':1}</field>
             <field name="view_type">form</field>
             <field name="view_mode">tree,form</field>
         </record>
