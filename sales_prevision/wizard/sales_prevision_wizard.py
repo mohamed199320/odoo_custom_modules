@@ -68,6 +68,19 @@ class SalePrevisionWizard(models.TransientModel):
             self.date_from = self.fiscal_year_id.date_from.replace(day=1, month=1)
             self.date_to = self.fiscal_year_id.date_to.replace(day=31, month=12)
 
+    @api.model
+    def compute_quantity(self, product_template_id, location_id):
+        quantities = []
+        for product in product_template_id.product_variant_ids:
+            quantities.append(
+                self.env['stock.quant']._get_available_quantity(
+                    product_id=product,
+                    location_id=location_id,
+                    strict=False
+                )
+            )
+        return sum(quantities)
+
     @api.multi
     def compute_prevision_lines(self):
         warehouse_ids = self.warehouse_ids
@@ -120,6 +133,10 @@ class SalePrevisionWizard(models.TransientModel):
 
             total_month = total_year = 0
             for warehouse_id in warehouse_ids:
+                data['stock_%s' % warehouse_id.code] = self.compute_quantity(
+                    line.product_template_id,
+                    warehouse_id.view_location_id
+                )
                 month_sales, year_sales = line.compute_sale(date_from, date_to, month, warehouse_id)
                 data['%s_month' % warehouse_id.code] = month_sales
                 data['%s_year' % warehouse_id.code] = year_sales
@@ -351,7 +368,17 @@ class SalesPrevisionLineWizard(models.TransientModel):
 
     @api.multi
     def compute_quantity(self, location_id):
-        return sum(self.env['stock.quant'].search([
-            ('product_id', 'in', self.product_template_id.product_variant_ids.ids),
-            ('location_id', '=', location_id.id),
-        ]).mapped('quantity'))
+        quantities = []
+        for product in self.product_template_id.product_variant_ids:
+            quantities.append(
+                self.env['stock.quant']._get_available_quantity(
+                    product_id=product,
+                    location_id=location_id,
+                    strict=True
+                )
+            )
+        return sum(quantities)
+        # return sum(self.env['stock.quant'].search([
+        #     ('product_id', 'in', self.product_template_id.product_variant_ids.ids),
+        #     ('location_id', '=', location_id.id),
+        # ]).mapped('quantity'))

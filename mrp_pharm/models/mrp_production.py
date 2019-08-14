@@ -2,7 +2,7 @@
 
 from odoo import models, fields, api, _
 from odoo.addons import decimal_precision as dp
-from odoo.exceptions import ValidationError, AccessError
+from odoo.exceptions import ValidationError
 from odoo.tools.float_utils import float_is_zero
 
 
@@ -73,7 +73,7 @@ class Production(models.Model):
     def compute_real_produced_qty(self):
         for production in self:
             qty = sum(production.finished_move_line_ids.mapped('qty_done')) \
-                                           - sum(production.scrap_ids.mapped('scrap_qty'))
+                  - sum(production.scrap_ids.mapped('scrap_qty'))
             production.real_produced_qty = qty if qty >= 0 else 0
 
     @api.onchange('product_qty')
