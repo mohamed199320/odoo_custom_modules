@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 12.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2019-07-11 09:41+0000\n"
-"PO-Revision-Date: 2019-07-11 09:41+0000\n"
+"POT-Creation-Date: 2019-08-14 11:56+0000\n"
+"PO-Revision-Date: 2019-08-14 11:56+0000\n"
 "Last-Translator: <>\n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -26,9 +26,39 @@ msgid "<strong>Planned Date:</strong>"
 msgstr "<strong>Date Prévue:</strong>"
 
 #. module: purchase_pharm
+#: model:ir.filters,name:purchase_pharm.filter_purchase_order_average_delivery_time
+msgid "Average Delivery Time"
+msgstr "Délai de livraison moyen"
+
+#. module: purchase_pharm
 #: model_terms:ir.ui.view,arch_db:purchase_pharm.report_purchaseorder_document_inherit
 msgid "Bank"
 msgstr "Banque"
+
+#. module: purchase_pharm
+#: selection:pharm.purchase.report,state:0
+msgid "Cancelled"
+msgstr "Annulé"
+
+#. module: purchase_pharm
+#: model:ir.model.fields,field_description:purchase_pharm.field_pharm_purchase_report__date_receipt
+msgid "Date Receipt"
+msgstr "Date de réception"
+
+#. module: purchase_pharm
+#: model:ir.model.fields,field_description:purchase_pharm.field_pharm_purchase_report__picking_id
+msgid "Delivery"
+msgstr "Livraison"
+
+#. module: purchase_pharm
+#: model:ir.model.fields,field_description:purchase_pharm.field_pharm_purchase_report__delay_delivery
+msgid "Delivery delay"
+msgstr "Délai de livraison"
+
+#. module: purchase_pharm
+#: model:ir.model.fields,field_description:purchase_pharm.field_pharm_purchase_report__display_name
+msgid "Display Name"
+msgstr "Nom affiché"
 
 #. module: purchase_pharm
 #: model_terms:ir.ui.view,arch_db:purchase_pharm.product_template_form_pharm_view
@@ -36,9 +66,34 @@ msgid "Divers"
 msgstr ""
 
 #. module: purchase_pharm
+#: selection:pharm.purchase.report,state:0
+msgid "Done"
+msgstr "Fait"
+
+#. module: purchase_pharm
+#: selection:pharm.purchase.report,state:0
+msgid "Draft RFQ"
+msgstr "Brouillon"
+
+#. module: purchase_pharm
+#: model_terms:ir.ui.view,arch_db:purchase_pharm.view_purchase_order_search
+msgid "Extended Filters"
+msgstr "Filtres étendus"
+
+#. module: purchase_pharm
 #: model_terms:ir.ui.view,arch_db:purchase_pharm.report_purchaseorder_document_inherit
 msgid "Fiscal Position"
 msgstr "Position fiscale"
+
+#. module: purchase_pharm
+#: model_terms:ir.ui.view,arch_db:purchase_pharm.view_purchase_order_search
+msgid "Group By"
+msgstr "Regrouper par"
+
+#. module: purchase_pharm
+#: model:ir.model.fields,field_description:purchase_pharm.field_pharm_purchase_report__id
+msgid "ID"
+msgstr ""
 
 #. module: purchase_pharm
 #: model:ir.model.fields,field_description:purchase_pharm.field_product_product__have_importation_program
@@ -51,6 +106,11 @@ msgstr "Programme d'importation"
 #: model_terms:ir.ui.view,arch_db:purchase_pharm.report_purchaseorder_document_inherit
 msgid "Incoterm"
 msgstr ""
+
+#. module: purchase_pharm
+#: model:ir.model.fields,field_description:purchase_pharm.field_pharm_purchase_report____last_update
+msgid "Last Modified on"
+msgstr "Dernière modification le"
 
 #. module: purchase_pharm
 #: model:ir.model.fields,field_description:purchase_pharm.field_product_product__max_to_import
@@ -67,9 +127,40 @@ msgid "Mines authorization"
 msgstr "Autorisation des mines"
 
 #. module: purchase_pharm
+#: model:ir.model.fields,field_description:purchase_pharm.field_pharm_purchase_report__date_order
+#: model_terms:ir.ui.view,arch_db:purchase_pharm.view_purchase_order_search
+msgid "Order Date"
+msgstr "Date de la commande"
+
+#. module: purchase_pharm
+#: model:ir.model.fields,field_description:purchase_pharm.field_pharm_purchase_report__state
+msgid "Order Status"
+msgstr "État de la commande"
+
+#. module: purchase_pharm
+#: model_terms:ir.ui.view,arch_db:purchase_pharm.view_purchase_order_search
+msgid "Orders"
+msgstr "Commandes"
+
+#. module: purchase_pharm
+#: model:ir.model.fields,field_description:purchase_pharm.field_pharm_purchase_report__partner_id
+msgid "Partner"
+msgstr "Partenaire"
+
+#. module: purchase_pharm
+#: model:ir.model.fields,field_description:purchase_pharm.field_pharm_purchase_report__country_id
+msgid "Partner Country"
+msgstr "Pays du partenaire"
+
+#. module: purchase_pharm
 #: model_terms:ir.ui.view,arch_db:purchase_pharm.report_purchaseorder_document_inherit
 msgid "Payment Term"
 msgstr "Payement"
+
+#. module: purchase_pharm
+#: model:ir.filters,name:purchase_pharm.filter_purchase_order_price_per_supplier
+msgid "Price Per Vendor"
+msgstr "Prix par fournisseur"
 
 #. module: purchase_pharm
 #: model:ir.model,name:purchase_pharm.model_product_template
@@ -77,15 +168,83 @@ msgid "Product Template"
 msgstr "Modèle d'article"
 
 #. module: purchase_pharm
+#: model:ir.model.fields,field_description:purchase_pharm.field_pharm_purchase_report__products_count
+msgid "Products count"
+msgstr "Nombre d'article"
+
+#. module: purchase_pharm
+#: model:ir.actions.act_window,name:purchase_pharm.action_purchase_reporting
+msgid "Purchase Analysis"
+msgstr "Analyse des achats"
+
+#. module: purchase_pharm
+#: model_terms:ir.actions.act_window,help:purchase_pharm.action_purchase_reporting
+msgid "Purchase Analysis allows you to easily check and analyse your company purchase history and performance. From this menu you can track your negotiation performance, the delivery performance of your vendors, etc."
+msgstr "L'analyse des achats vous permet de facilement contrôler et analyser l'historique et la performance des achats de votre société. A partir de ce menu, vous pouvez suivre votre performance de négociation, la performance de livraison de vos fournisseurs, etc."
+
+#. module: purchase_pharm
+#: model:ir.model,name:purchase_pharm.model_purchase_order
+#: selection:pharm.purchase.report,state:0
+msgid "Purchase Order"
+msgstr "Commande fournisseur"
+
+#. module: purchase_pharm
 #: model:ir.model,name:purchase_pharm.model_purchase_order_line
 msgid "Purchase Order Line"
 msgstr "Ligne de commande d'achat"
+
+#. module: purchase_pharm
+#: model:ir.model.fields,field_description:purchase_pharm.field_stock_picking__purchase_id
+#: model_terms:ir.ui.view,arch_db:purchase_pharm.view_purchase_order_search
+msgid "Purchase Orders"
+msgstr "Bon de commande"
+
+#. module: purchase_pharm
+#: model_terms:ir.ui.view,arch_db:purchase_pharm.view_purchase_order_graph
+#: model_terms:ir.ui.view,arch_db:purchase_pharm.view_purchase_order_pivot
+msgid "Purchase Orders Statistics"
+msgstr "Statistiques sur les bons de commandes"
+
+#. module: purchase_pharm
+#: model:ir.model,name:purchase_pharm.model_purchase_report
+msgid "Purchase Report"
+msgstr "Analyse d'achat"
+
+#. module: purchase_pharm
+#: model:ir.model.fields,field_description:purchase_pharm.field_pharm_purchase_report__purchase_value
+msgid "Purchase Value"
+msgstr "Valeur d'achat"
+
+#. module: purchase_pharm
+#: model:ir.model.fields,field_description:purchase_pharm.field_pharm_purchase_report__purchase_id
+msgid "Purchase order"
+msgstr "Bon de commande"
 
 #. module: purchase_pharm
 #: model:ir.model.fields,field_description:purchase_pharm.field_product_product__purchase_unit
 #: model:ir.model.fields,field_description:purchase_pharm.field_product_template__purchase_unit
 msgid "Purchase unit"
 msgstr "Unité d'achat"
+
+#. module: purchase_pharm
+#: model_terms:ir.ui.view,arch_db:purchase_pharm.view_purchase_order_search
+msgid "Purchased Last 365 Days"
+msgstr "Acheté dans les 365 Derniers Jours"
+
+#. module: purchase_pharm
+#: model_terms:ir.ui.view,arch_db:purchase_pharm.view_purchase_order_search
+msgid "Quotations"
+msgstr "Devis"
+
+#. module: purchase_pharm
+#: selection:pharm.purchase.report,state:0
+msgid "RFQ Sent"
+msgstr ""
+
+#. module: purchase_pharm
+#: model:ir.model.fields,field_description:purchase_pharm.field_pharm_purchase_report__receipt_value
+msgid "Receipt Value"
+msgstr "Valeur receptionnée"
 
 #. module: purchase_pharm
 #: model:ir.model.fields,field_description:purchase_pharm.field_product_product__remaining_to_import
@@ -95,7 +254,59 @@ msgid "Remaining to import"
 msgstr "Reste à importer"
 
 #. module: purchase_pharm
+#: model:ir.ui.menu,name:purchase_pharm.purchase_report
+msgid "Reporting"
+msgstr "Analyse"
+
+#. module: purchase_pharm
+#: model_terms:ir.ui.view,arch_db:purchase_pharm.view_purchase_order_search
+msgid "Status"
+msgstr "Statut"
+
+#. module: purchase_pharm
+#: selection:pharm.purchase.report,state:0
+msgid "To Approve"
+msgstr "À approuver"
+
+#. module: purchase_pharm
+#: model:ir.model.fields,field_description:purchase_pharm.field_pharm_purchase_report__price_total
+msgid "Total Price"
+msgstr "Prix total"
+
+#. module: purchase_pharm
+#: model:ir.model,name:purchase_pharm.model_stock_picking
+msgid "Transfer"
+msgstr "Transfert"
+
+#. module: purchase_pharm
 #: model:ir.model.fields,field_description:purchase_pharm.field_product_product__unit_type
 #: model:ir.model.fields,field_description:purchase_pharm.field_product_template__unit_type
 msgid "Unit type"
 msgstr "Type d'unité"
+
+#. module: purchase_pharm
+#: model_terms:ir.ui.view,arch_db:purchase_pharm.view_purchase_order_search
+msgid "Vendor"
+msgstr "Fournisseur"
+
+#. module: purchase_pharm
+#: model_terms:ir.ui.view,arch_db:purchase_pharm.view_purchase_order_search
+msgid "Vendor Country"
+msgstr "Pays du fournisseur"
+
+#. module: purchase_pharm
+#: code:addons/purchase_pharm/models/purchase.py:50
+#, python-format
+msgid "You can only import %s %s for this product."
+msgstr "Vous ne pouvez importez que %s %s pour cet article."
+
+#. module: purchase_pharm
+#: code:addons/purchase_pharm/models/purchase.py:48
+#, python-format
+msgid "You have completed the maximum quantity to import for this product %s.%s"
+msgstr "Vous avez achevez le quanité maximal à importer pour cet article %s.%s"
+
+#. module: purchase_pharm
+#: model:ir.model,name:purchase_pharm.model_pharm_purchase_report
+msgid "pharm.purchase.report"
+msgstr ""

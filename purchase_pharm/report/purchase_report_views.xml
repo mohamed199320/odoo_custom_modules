@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+        <record model="ir.ui.view" id="view_purchase_order_pivot">
+            <field name="name">purchase.month.pivot</field>
+            <field name="model">pharm.purchase.report</field>
+            <field name="arch" type="xml">
+                <pivot string="Purchase Orders Statistics" disable_linking="True">
+                    <field name="partner_id" type="row"/>
+                    <field name="picking_id" type="row"/>
+                    <field name="purchase_id" type="row"/>
+                    <field name="country_id" type="row"/>
+                    <field name="date_receipt" interval="month" type="col"/>
+                    <field name="date_order" interval="month" type="col"/>
+                    <field name="price_total" type="measure"/>
+                    <field name="purchase_value" type="measure"/>
+                    <field name="receipt_value" type="measure"/>
+                    <field name="products_count" type="measure"/>
+                </pivot>
+            </field>
+        </record>
+        <record model="ir.ui.view" id="view_purchase_order_graph">
+            <field name="name">purchase.month.graph</field>
+            <field name="model">pharm.purchase.report</field>
+            <field name="arch" type="xml">
+                <graph string="Purchase Orders Statistics">
+                    <field name="partner_id" type="row"/>
+                    <field name="date_receipt" interval="month" type="col"/>
+                    <field name="date_order" interval="month" type="col"/>
+                    <field name="price_total" type="measure"/>
+                    <field name="purchase_value" type="measure"/>
+                    <field name="receipt_value" type="measure"/>
+                    <field name="products_count" type="measure"/>
+                </graph>
+            </field>
+        </record>
+
+        <record id="filter_purchase_order_price_per_supplier" model="ir.filters">
+            <field name="name">Price Per Vendor</field>
+            <field name="model_id">pharm.purchase.report</field>
+            <field name="domain">[('state','!=','draft'),('state','!=','cancel')]</field>
+            <field name="user_id" eval="False"/>
+            <field name="context">{'group_by': ['partner_id'], 'col_group_by': ['date_receipt:month'], 'measures': ['price_total']}</field>
+        </record>
+        <record id="filter_purchase_order_average_delivery_time" model="ir.filters">
+            <field name="name">Average Delivery Time</field>
+            <field name="model_id">pharm.purchase.report</field>
+            <field name="domain">[('state','!=','draft'),('state','!=','cancel')]</field>
+            <field name="user_id" eval="False"/>
+            <field name="context">{'group_by': ['partner_id'], 'measures': ['delay_delivery']}</field>
+        </record>
+
+
+        <record id="view_purchase_order_search" model="ir.ui.view">
+        <field name="name">report.pharm.purchase.order.search</field>
+        <field name="model">pharm.purchase.report</field>
+        <field name="arch" type="xml">
+            <search string="Purchase Orders">
+                <filter string="Quotations" name="quotes" domain="[('state','=','draft')]"/>
+                <filter string="Orders" name="orders" domain="[('state','!=','draft'),('state','!=','cancel')]"/>
+                <filter string="Purchased Last 365 Days" name="last_year_purchase"
+                        domain="[('date_receipt', '&gt;', (context_today() - relativedelta(days=365)).strftime('%Y-%m-%d'))]"/>
+                <field name="partner_id"/>
+                <group expand="0" string="Extended Filters">
+                    <field name="date_receipt"/>
+                </group>
+                <group expand="1" string="Group By">
+                    <filter string="Vendor" name="group_partner_id" context="{'group_by':'partner_id'}"/>
+                    <filter string="Vendor Country" name="country_id" context="{'group_by':'country_id'}"/>
+                    <filter string="Status" name="status" context="{'group_by':'state'}"/>
+                    <separator/>
+                    <filter string="Order Date" name="order_month" context="{'group_by': 'date_receipt:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_purchase_reporting" model="ir.actions.act_window">
+        <field name="name">Purchase Analysis</field>
+        <field name="res_model">pharm.purchase.report</field>
+        <field name="view_type">form</field>
+        <field name="view_mode">graph,pivot</field>
+        <field name="context">{'search_default_orders': 1}</field>
+        <field name="view_id"/>
+        <field name="help">Purchase Analysis allows you to easily check and analyse your company purchase history and performance. From this menu you can track your negotiation performance, the delivery performance of your vendors, etc.</field>
+    </record>
+
+    <menuitem
+            id="purchase_report"
+            name="Reporting"
+            parent="purchase.menu_purchase_root"
+            sequence="99"
+            groups="purchase.group_purchase_manager"
+            action="purchase_pharm.action_purchase_reporting"/>
+
+    <delete id="purchase.purchase_report" model="ir.ui.menu"/>
+</odoo>

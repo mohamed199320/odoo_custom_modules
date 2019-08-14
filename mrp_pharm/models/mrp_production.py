@@ -41,7 +41,9 @@ class Production(models.Model):
         'Produced quantity',
         digits=dp.get_precision('Product Unit of Measure'),
         default=1.0,
-        readonly=False,
+        readonly=True,
+        compute="compute_real_produced_qty",
+        store=True,
         track_visibility='onchange',
         states={'done': [('readonly', True)]}
     )
@@ -66,6 +68,13 @@ class Production(models.Model):
         'Allowed to Unreserve Inventory', compute='_compute_unreserve_visible',
         store=True,
         help='Technical field to check when we can unreserve')
+
+    @api.depends('finished_move_line_ids', 'scrap_ids')
+    def compute_real_produced_qty(self):
+        for production in self:
+            qty = sum(production.finished_move_line_ids.mapped('qty_done')) \
+                                           - sum(production.scrap_ids.mapped('scrap_qty'))
+            production.real_produced_qty = qty if qty >= 0 else 0
 
     @api.onchange('product_qty')
     def on_product_qty_change(self):

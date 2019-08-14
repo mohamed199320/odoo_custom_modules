@@ -17,6 +17,8 @@
         'views/product_template_views.xml',
         'views/purchase_order_views.xml',
         'report/purchase_order_templates.xml',
+        'report/purchase_report_views.xml',
+        'security/ir.model.access.csv',
     ],
 
     'installable': True,
