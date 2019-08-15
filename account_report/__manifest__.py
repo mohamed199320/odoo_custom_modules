@@ -13,8 +13,8 @@
         Add Accounting reports to account module
     """,
     'data': [
-        'report/account_report_payment_receipt_templates.xml',
-        'report/account_invoice_report_view.xml',
+        'wizard/account_report_aged_partner_balance_view.xml',
+        'report/report_agedpartnerbalance.xml',
     ],
     'installable': True,
     'auto_install': False,
