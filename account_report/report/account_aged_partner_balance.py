@@ -11,6 +11,7 @@ from dateutil.relativedelta import relativedelta
 class ReportAgedPartnerBalance(models.AbstractModel):
 
     _inherit = 'report.account.report_agedpartnerbalance'
+    _name = 'report.account_report.report_agedpartnerbalance'
 
     @api.model
     def _get_report_values(self, docids, data=None):
