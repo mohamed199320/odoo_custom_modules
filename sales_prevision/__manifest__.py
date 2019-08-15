@@ -12,6 +12,7 @@
 
     'depends': [
         'sales_team',
+        'purchase',
         'product_pharm',
         'customer_default_stock',
         'mrp_plan_wizard',
