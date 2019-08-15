@@ -243,3 +243,16 @@ class Production(models.Model):
         picking_type_id = self.product_id.categ_id.production_picking_type_id
         if picking_type_id:
             self.picking_type_id = picking_type_id
+
+    @api.multi
+    @api.depends('workorder_ids.state', 'move_finished_ids', 'is_locked')
+    def _get_produced_qty(self):
+        for production in self:
+            done_moves = production.move_finished_ids.filtered(lambda x: x.state != 'cancel' and x.product_id.id == production.product_id.id)
+            qty_produced = sum(done_moves.mapped('quantity_done'))
+            wo_done = True
+            if any([x.state not in ('done', 'cancel') for x in production.workorder_ids]):
+                wo_done = False
+            production.check_to_done = production.is_locked and done_moves and (production.state not in ('done', 'cancel')) and wo_done
+            production.qty_produced = qty_produced
+        return True
