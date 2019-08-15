@@ -18,11 +18,11 @@
                   action="sale_prevision_wizard_action"
                   parent="sale_prevision_menu"/>
 
-        <menuitem name="Prevision de ventes"
-                  id="sale_prevision_purchase_menu"
-                  sequence="50"
-                  groups="mrp_plan_wizard.mrp_planning_user,mrp_plan_wizard.mrp_planning_manager"
-                  parent="purchase.purchase_report"/>
+        <!--<menuitem name="Prevision de ventes"-->
+                  <!--id="sale_prevision_purchase_menu"-->
+                  <!--sequence="50"-->
+                  <!--groups="mrp_plan_wizard.mrp_planning_user,mrp_plan_wizard.mrp_planning_manager"-->
+                  <!--parent="purchase.purchase_report"/>-->
 
         <menuitem name="Previsions"
                   id="sale_compute_prevision_mrp_menu"
