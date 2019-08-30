@@ -25,32 +25,46 @@ class AccountInvoice(models.Model):
                                   store=True,
                                   compute='compute_picking_ids')
 
-    amount_brut = fields.Float(string='Gross', digits=dp.get_precision('Account'),
-                               store=True, readonly=True, compute='_compute_amount',
+    amount_brut = fields.Float(string='Gross',
+                               digits=dp.get_precision('Account'),
+                               store=True, readonly=True,
+                               compute='_compute_amount',
                                track_visibility='always')
 
-    amount_ht = fields.Float(string='Amount HT', digits=dp.get_precision('Account'),
-                             store=True, readonly=True, compute='_compute_amount',
+    amount_ht = fields.Float(string='Amount HT',
+                             digits=dp.get_precision('Account'),
+                             store=True, readonly=True,
+                             compute='_compute_amount',
                              track_visibility='always')
 
-    amount_with_service = fields.Float(string='With service', digits=dp.get_precision('Account'),
-                                       store=True, readonly=True, compute='_compute_amount',
+    amount_with_service = fields.Float(string='With service',
+                                       digits=dp.get_precision('Account'),
+                                       store=True, readonly=True,
+                                       compute='_compute_amount',
                                        track_visibility='always')
 
-    amount_without_service = fields.Float(string='Without service', digits=dp.get_precision('Account'),
-                                          store=True, readonly=True, compute='_compute_amount',
+    amount_without_service = fields.Float(string='Without service',
+                                          digits=dp.get_precision('Account'),
+                                          store=True, readonly=True,
+                                          compute='_compute_amount',
                                           track_visibility='always')
 
-    amount_discount = fields.Float(string='Discount', digits=dp.get_precision('Account'),
-                                   store=True, readonly=True, compute='_compute_amount',
+    amount_discount = fields.Float(string='Discount',
+                                   digits=dp.get_precision('Account'),
+                                   store=True, readonly=True,
+                                   compute='_compute_amount',
                                    track_visibility='always')
 
-    amount_global_discount = fields.Float(string='Extra discount', digits=dp.get_precision('Account'),
-                                          store=True, readonly=True, compute='_compute_amount',
+    amount_global_discount = fields.Float(string='Extra discount',
+                                          digits=dp.get_precision('Account'),
+                                          store=True, readonly=True,
+                                          compute='_compute_amount',
                                           track_visibility='always')
 
-    amount_without_tax = fields.Float(string='Duty-free amount', digits=dp.get_precision('Account'),
-                                      store=True, readonly=True, compute='_compute_amount',
+    amount_without_tax = fields.Float(string='Duty-free amount',
+                                      digits=dp.get_precision('Account'),
+                                      store=True, readonly=True,
+                                      compute='_compute_amount',
                                       track_visibility='always')
 
     @api.depends('sale_ids')
@@ -66,29 +80,37 @@ class AccountInvoice(models.Model):
             self.env.ref('stock_account_pharm.extra_discount_product_taxed')
         ]
         for invoice in self:
-            invoice.amount_brut = sum((line.price_unit * line.quantity) for line in invoice.invoice_line_ids)
+            invoice.amount_brut = sum(
+                (line.price_unit * line.quantity) for line in
+                invoice.invoice_line_ids)
 
             # invoice.amount_without_service = sum([
             #     (line.price_unit * line.quantity) for line in
             #     invoice.invoice_line_ids.filtered(lambda line: line.product_id.type != 'service')])
             invoice.amount_without_service = sum([
                 (line.price_unit * line.quantity) for line in
-                invoice.invoice_line_ids.filtered(lambda line: line.product_id.type not in extra_discount)])
+                invoice.invoice_line_ids.filtered(
+                    lambda line: line.product_id.type not in extra_discount)])
 
             invoice.amount_with_service = sum([
-                (line.price_unit * line.quantity) for line in invoice.invoice_line_ids.filtered(
-                    lambda line: line.product_id.type == 'service' and line.product_id not in extra_discount)])
+                (line.price_unit * line.quantity) for line in
+                invoice.invoice_line_ids.filtered(
+                    lambda
+                        line: line.product_id.type == 'service' and line.product_id not in extra_discount)])
 
             invoice.amount_discount = sum([
-                (line.price_subtotal_brut - line.price_subtotal) for line in invoice.invoice_line_ids])
+                (line.price_subtotal_brut - line.price_subtotal) for line in
+                invoice.invoice_line_ids])
 
             invoice.amount_tax = sum(invoice.mapped('tax_line_ids.amount'))
 
             invoice.amount_global_discount = sum([
-                abs(line.price_unit * line.quantity) for line in invoice.invoice_line_ids.filtered(
+                abs(line.price_unit * line.quantity) for line in
+                invoice.invoice_line_ids.filtered(
                     lambda line: line.product_id in extra_discount)])
             invoice.amount_untaxed = sum(
-                invoice.mapped('invoice_line_ids.price_subtotal')) + invoice.amount_global_discount
+                invoice.mapped(
+                    'invoice_line_ids.price_subtotal')) + invoice.amount_global_discount
 
             invoice.amount_ht = invoice.amount_discount + invoice.amount_untaxed
 
@@ -101,15 +123,22 @@ class AccountInvoice(models.Model):
     @api.multi
     def get_total_amount_text(self, lang='fr'):
         self.ensure_one()
-        dinars = int(self.amount_total)
-        centimes = int((self.amount_total - dinars) * 100)
+        # dinars = int(self.amount_total)
+        # centimes = int((self.amount_total - dinars) * 100)
+
+        amount = str(self.amount_total).split('.')
+        dinars = int(amount[0])
+        centimes = int(amount[1])
+
         return '%s dinars%s.' % (
-                num2words.num2words(dinars, lang=lang),
-                (' et %s centimes' % num2words.num2words(centimes, lang=lang)) if centimes > 0 else ''
+            num2words.num2words(dinars, lang=lang),
+            (' et %s centimes' % num2words.num2words(centimes,
+                                                     lang=lang))
+            # if centimes > 0 else ''
         )
 
     @api.multi
     def get_picking_id(self):
         self.ensure_one()
-        return self.env['stock.picking'].search([('invoice_id', '=', self.id)], limit=1)
-
+        return self.env['stock.picking'].search([('invoice_id', '=', self.id)],
+                                                limit=1)
