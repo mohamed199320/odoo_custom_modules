@@ -28,7 +28,7 @@
                   id="sale_compute_prevision_mrp_menu"
                   sequence="2"
                   action="sale_prevision_wizard_action"
-                  parent="sale_prevision_purchase_menu"/>
+                  parent="sale_prevision_menu"/>
 
         <menuitem name="Previsions"
                   id="mrp_sale_compute_prevision_mrp_menu"

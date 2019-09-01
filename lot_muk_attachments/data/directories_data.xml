@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <data noupdate="1">
+
+        <record forcecreate="True" id="directories_storage" model="muk_dms.storage">
+            <field name="name">ANALYSIS</field>
+        </record>
+
+        <record forcecreate="True" id="analysis_category" model="muk_dms.category">
+            <field name="name">PRODUCTION</field>
+        </record>
+
+        <record forcecreate="True" id="analysis_tag" model="muk_dms.tag">
+            <field name="name">ANALYSIS</field>
+            <field name="category" ref="analysis_category"/>
+        </record>
+
+
+    </data>
+</odoo>

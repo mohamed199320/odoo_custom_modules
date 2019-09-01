@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data>
+
+    <record id="view_dms_file_kanban_inht" model="ir.ui.view">
+      <field name="name">muk_dms_file.kanban.inht</field>
+      <field name="model">muk_dms.file</field>
+      <field name="inherit_id"
+             ref="muk_dms.view_dms_file_kanban"/>
+      <field name="arch" type="xml">
+
+        <xpath expr="//field[@name='active']" position="after">
+          <field name="url_link"/>
+        </xpath>
+        <xpath expr="//div[@class='o_kanban_image_wrapper']" position="after">
+          <span t-if="record.url_link.raw_value">
+            <field name="url_link" string="Download" widget="url" readonly="1"
+                   text="Download"/>
+          </span>
+          <span t-else="">
+            <a t-attf-href="/web/content?id=#{record.id.raw_value}&amp;field=content&amp;model=muk_dms.file&amp;filename_field=name&amp;download=true">
+              Download
+            </a>
+          </span>
+        </xpath>
+
+      </field>
+    </record>
+
+    <record id="muk_dms_view_dms_file_form_inht" model="ir.ui.view">
+      <field name="name">muk_dms_file.form.inht</field>
+      <field name="model">muk_dms.file</field>
+      <field name="inherit_id"
+             ref="muk_dms.view_dms_file_form"/>
+      <field name="arch" type="xml">
+        <xpath expr="//field[@name='mimetype']" position="after">
+          <field name="url_link" string="Download" widget="url" readonly="1"
+                 text="Download"/>
+        </xpath>
+
+        <xpath expr="//field[@name='content']" position="attributes">
+          <attribute name="required">0</attribute>
+        </xpath>
+
+      </field>
+    </record>
+
+
+    <record id="stock_production_lot_view"
+            model="ir.ui.view">
+      <field name="name">stock.production.lot.attachment
+      </field>
+      <field name="model">stock.production.lot</field>
+      <field name="inherit_id"
+             ref="stock.view_production_lot_form"/>
+      <field name="arch" type="xml">
+
+        <xpath expr="//form/sheet/group[last()]" position="after">
+          <notebook>
+            <page string="Files Donwnloads">
+              <field name="lot_attachment_ids"
+                     context="{'default_lot_id': id}">
+                <form string="Lot Attachment">
+                  <group>
+                    <field name="lot_id"
+                           invisible="1"/>
+
+                  </group>
+                  <group colspan="4" col="4">
+                    <field name="name"/>
+                    <field name="url_link" readonly="1"
+                           widget="url"/>
+                    <field name="file_id"
+                           context="{'lot_id': lot_id}"
+                           widget="selection"/>
+                    <field name="attachment_group_ids"
+                           widget="many2many_tags"/>
+                  </group>
+                </form>
+                <tree string="Lot Attachment">
+                  <field name="name"/>
+                  <field name="file_id"/>
+                  <field name="directory_id" readonly="1"/>
+                  <button name="action_update" type="object"
+                          string="Update" class="oe_highlight"
+                          attrs="{'invisible':[('directory_id','!=', False)]}"/>
+                </tree>
+              </field>
+            </page>
+          </notebook>
+        </xpath>
+      </field>
+    </record>
+
+  </data>
+</odoo>

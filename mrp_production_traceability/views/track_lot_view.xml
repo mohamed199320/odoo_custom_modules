@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_track_production_lot_tree" model="ir.ui.view">
+            <field name="name">view.track.production.lot.tree</field>
+            <field name="model">mrp.track.lot</field>
+            <field name="arch" type="xml">
+                <tree string="Production Lots" create='false' delete='false'>
+                    <field name="component" />
+                    <field name="component_lot" widget="many2many_tags" />
+                    <field name="product" />
+                    <field name="product_lot" />
+                    <field name="production" />
+               	   <field name="product_categ" />
+                </tree>
+            </field>
+        </record>
+        <record model="ir.ui.view" id="view_track_production_lot_form">
+            <field name="name">view.track.production.lot.form</field>
+            <field name="model">mrp.track.lot</field>
+            <field name="arch" type="xml">
+                <form string="Track Production Lots" create='false' delete='false'>
+                    <group>
+                        <field name="production" />
+                        <field name="st_move" />
+                        <field name="component"/>
+                        <field name="component_lot" widget="many2many_tags"/>
+                        <field name="product" />
+                        <field name="product_lot" />
+                        <field name="product_categ" />
+                    </group>
+                </form>
+            </field>
+        </record>
+        <!-- track lot Search view -->
+        <record id="view_track_production_lot_tree_filter" model="ir.ui.view">
+            <field name="name">production.track.lot.search</field>
+            <field name="model">mrp.track.lot</field>
+            <field name="arch" type="xml">
+                <search string="Search Production Lots">
+                    <field name="production"/>
+                    <field name="component" />
+                    <field name="component_lot" />
+                    <field name="product" />
+                    <field name="product_lot" />
+                    <group expand="0" string="Group By">
+                        <filter string="Production" name='production' domain="[]" context="{'group_by':'production'}"/>
+                        <filter string="Component" name='component' domain="[]" context="{'group_by':'component'}"/>
+                        <filter string="Component Lot" name='component_lot' domain="[]" context="{'group_by':'component_lot'}"/>
+                        <filter string="Final Product" name='product' domain="[]" context="{'group_by':'product'}"/>
+                        <filter string="Final Product Lot" name='product_lot' domain="[]" context="{'group_by':'product_lot'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="track_production_lots_act" model="ir.actions.act_window">
+            <field name="name">Track Production Lots</field>
+            <field name="res_model">mrp.track.lot</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,pivot</field>
+        </record>
+
+        <menuitem id="track_production_lots" name="Track Production Lots"
+            parent="stock.menu_stock_inventory_control" action="track_production_lots_act"
+            sequence="103" />
+    </data>
+</odoo>
+
