@@ -30,7 +30,7 @@ class MrpTrackLot(models.Model):
                                     related='product.categ_id',
                                     string='Category', store=True)
     product_name = fields.Char(related='product_categ.name',
-                                    string='Category', store=True)
+                               string='Category', store=True)
     product_lot = fields.Many2one('stock.production.lot',
                                   related='track_lot.production.lot_id',
                                   string='Final Product Lot', store=True)

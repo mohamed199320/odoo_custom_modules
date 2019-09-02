@@ -9,15 +9,8 @@
              ref="muk_dms.view_dms_file_kanban"/>
       <field name="arch" type="xml">
 
-        <xpath expr="//field[@name='active']" position="after">
-          <field name="url_link"/>
-        </xpath>
         <xpath expr="//div[@class='o_kanban_image_wrapper']" position="after">
-          <span t-if="record.url_link.raw_value">
-            <field name="url_link" string="Download" widget="url" readonly="1"
-                   text="Download"/>
-          </span>
-          <span t-else="">
+          <span>
             <a t-attf-href="/web/content?id=#{record.id.raw_value}&amp;field=content&amp;model=muk_dms.file&amp;filename_field=name&amp;download=true">
               Download
             </a>
@@ -33,13 +26,9 @@
       <field name="inherit_id"
              ref="muk_dms.view_dms_file_form"/>
       <field name="arch" type="xml">
-        <xpath expr="//field[@name='mimetype']" position="after">
-          <field name="url_link" string="Download" widget="url" readonly="1"
-                 text="Download"/>
-        </xpath>
-
+       
         <xpath expr="//field[@name='content']" position="attributes">
-          <attribute name="required">0</attribute>
+          <attribute name="required">1</attribute>
         </xpath>
 
       </field>
@@ -58,34 +47,17 @@
         <xpath expr="//form/sheet/group[last()]" position="after">
           <notebook>
             <page string="Files Donwnloads">
-              <field name="lot_attachment_ids"
-                     context="{'default_lot_id': id}">
-                <form string="Lot Attachment">
-                  <group>
-                    <field name="lot_id"
-                           invisible="1"/>
 
-                  </group>
-                  <group colspan="4" col="4">
-                    <field name="name"/>
-                    <field name="url_link" readonly="1"
-                           widget="url"/>
-                    <field name="file_id"
-                           context="{'lot_id': lot_id}"
-                           widget="selection"/>
-                    <field name="attachment_group_ids"
-                           widget="many2many_tags"/>
-                  </group>
-                </form>
-                <tree string="Lot Attachment">
-                  <field name="name"/>
-                  <field name="file_id"/>
-                  <field name="directory_id" readonly="1"/>
-                  <button name="action_update" type="object"
-                          string="Update" class="oe_highlight"
-                          attrs="{'invisible':[('directory_id','!=', False)]}"/>
-                </tree>
-              </field>
+ 		<field name="file_ids"
+                     context="{'default_lot_id': id}">
+		 	<tree string="File Attachment" editable="bottom">
+				  <field name="content" filename="name"/>
+				  <field name="name"/>
+				  <field name="directory"/>
+				  <button name="action_update" type="object"
+				          string="Analysis report" class="oe_highlight"/>
+			</tree>
+		</field>
             </page>
           </notebook>
         </xpath>
@@ -93,4 +65,4 @@
     </record>
 
   </data>
-</odoo>
+</odoo>                  
