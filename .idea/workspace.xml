@@ -3,9 +3,7 @@
   <component name="ChangeListManager">
     <list default="true" id="63f70291-1ac6-4c31-bb2b-85740c275d81" name="Default" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lot_muk_attachments/models/lot.py" beforeDir="false" afterPath="$PROJECT_DIR$/lot_muk_attachments/models/lot.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lot_muk_attachments/views/lot_view.xml" beforeDir="false" afterPath="$PROJECT_DIR$/lot_muk_attachments/views/lot_view.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mrp_production_traceability/models/mrp_track_lot.py" beforeDir="false" afterPath="$PROJECT_DIR$/mrp_production_traceability/models/mrp_track_lot.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock_account_pharm/data/discount_product_data.xml" beforeDir="false" afterPath="$PROJECT_DIR$/stock_account_pharm/data/discount_product_data.xml" afterDir="false" />
     </list>
     <option name="EXCLUDED_CONVERTED_TO_IGNORED" value="true" />
     <option name="SHOW_DIALOG" value="false" />
