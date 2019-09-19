@@ -36,7 +36,7 @@ class ProductionPfReport(models.Model):
         select_str = """
         SELECT
         min(m2.id) as id,
-                    p.lot_production_date::timestamp::date as date,
+                    p.date_planned_start::timestamp::date as date,
                     p.name as of,
                     m2.product_id as product_id,
                     p.state,
@@ -59,7 +59,7 @@ class ProductionPfReport(models.Model):
       FROM mrp_production p
          JOIN stock_move m2 on (m2.production_id=p.id)
             JOIN stock_location sk on (sk.id=m2.location_dest_id)
-                GROUP BY p.lot_production_date, p.name, m2.product_id, p.product_qty, p.real_produced_qty, p.ppa, p.state, p.user_id, p.company_id, p.lot_id
+                GROUP BY p.date_planned_start, p.name, m2.product_id, p.product_qty, p.real_produced_qty, p.ppa, p.state, p.user_id, p.company_id, p.lot_id
         """
         return select_str
 
