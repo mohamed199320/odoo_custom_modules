@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="audit_log_list_view" model="ir.ui.view">
+            <field name="name">audit.log.list</field>
+            <field name="model">audit.log</field>
+            <field name="arch" type="xml">
+                <tree create="false" edit="false" default_order='create_date desc'>
+                    <field name="create_date" string="Date"/>
+                    <field name="user_id"/>
+                    <field name="product_tmpl_id"/>
+                    <field name="product_id"/>
+                    <field name="lot_id"/>
+                    <field name="quantity"/>
+                    <field name="old_values"/>
+                    <field name="new_values"/>
+                </tree>
+            </field>
+        </record>
+        <record id="audit_log_form_view" model="ir.ui.view">
+            <field name="name">audit.log.form</field>
+            <field name="model">audit.log</field>
+            <field name="arch" type="xml">
+                <form create="false" edit="false">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="create_date" string="Date"/>
+                                <field name="user_id"/>
+                            </group>
+                            <group>
+                                <field name="product_tmpl_id"/>
+                                <field name="product_id"/>
+                            </group>
+                            <group>
+                                <field name="lot_id"/>
+                                <field name="quantity"/>
+                            </group>
+                            <group>
+                                <field name="old_values"/>
+                                <field name="new_values"/>
+                            </group>
+                            <group>
+                                <field name="note"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="audit_log_view_search" model="ir.ui.view">
+            <field name="name">audit.log.search</field>
+            <field name="model">audit.log</field>
+            <field name="arch" type="xml">
+                <search string="Audit Log">
+                    <field name="type"/>
+                    <filter string="Lot transfer" name="filter_lot_transfer" domain="[('type','=','lot_transfer')]"/>
+                    <filter string="Transfer" name="filter_transfer" domain="[('type','=','transfer')]"/>
+                    <filter string="Lot" name="filter_lot" domain="[('type','=','lot')]"/>
+                    <filter string="Product" name="filter_product" domain="[('type','=','product')]"/>
+                    <filter string="Partner" name="filter_partner" domain="[('type','=','partner')]"/>
+                    <filter string="Others" name="filter_others" domain="[('type','=','others')]"/>
+                    <separator/>
+                    <group expand="0" string="Group By">
+                        <filter string="Type" name="group_type" domain="[]" context="{'group_by':'type'}"/>
+                        <filter string="Product" name="group_product" domain="[]" context="{'group_by':'product_id'}"/>
+                        <filter string="Lot" name="group_lot" domain="[]" context="{'group_by':'lot_id'}"/>
+                        <filter string="User" name="group_user" domain="[]" context="{'group_by':'user_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="audit_log_action" model="ir.actions.act_window">
+            <field name="name">Audit Log</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">audit.log</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+            <field name="filter" eval="True"/>
+            <field name="auto_search" eval="True"/>
+            <field name="context">{'search_default_group_type': True}</field>
+        </record>
+
+        <menuitem id="audit_log_menu_root" name="Audit" action="audit_log_action"/>
+    </data>
+</odoo>

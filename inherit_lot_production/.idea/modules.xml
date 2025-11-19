@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file:///opt/odoo10/odoo-10.0/myaddons/account_invoice_lot_ax/.idea/account_invoice_lot_ax.iml" filepath="/opt/odoo10/odoo-10.0/myaddons/account_invoice_lot_ax/.idea/account_invoice_lot_ax.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../balance_dangerous/.idea/balance_dangerous.iml" filepath="$PROJECT_DIR$/../balance_dangerous/.idea/balance_dangerous.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../cancel_resarvetion/.idea/cancel_resarvetion.iml" filepath="$PROJECT_DIR$/../cancel_resarvetion/.idea/cancel_resarvetion.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../change_nomenclature/.idea/change_nomenclature.iml" filepath="$PROJECT_DIR$/../change_nomenclature/.idea/change_nomenclature.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/inherit_lot_production.iml" filepath="$PROJECT_DIR$/.idea/inherit_lot_production.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../list_lot/.idea/list_lot.iml" filepath="$PROJECT_DIR$/../list_lot/.idea/list_lot.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../livraison_client/.idea/livraison_client.iml" filepath="$PROJECT_DIR$/../livraison_client/.idea/livraison_client.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../mrp_route_paper/.idea/mrp_route_paper.iml" filepath="$PROJECT_DIR$/../mrp_route_paper/.idea/mrp_route_paper.iml" />
+      <module fileurl="file:///opt/odoo10/odoo-10.0/myaddons/product_expiry_ext/.idea/product_expiry_ext.iml" filepath="/opt/odoo10/odoo-10.0/myaddons/product_expiry_ext/.idea/product_expiry_ext.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../product_quality/.idea/product_quality.iml" filepath="$PROJECT_DIR$/../product_quality/.idea/product_quality.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../reservations_manis/.idea/reservations_manis.iml" filepath="$PROJECT_DIR$/../reservations_manis/.idea/reservations_manis.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../stock_balance3/.idea/stock_balance3.iml" filepath="$PROJECT_DIR$/../stock_balance3/.idea/stock_balance3.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../stock_bl_v2/.idea/stock_bl_v2.iml" filepath="$PROJECT_DIR$/../stock_bl_v2/.idea/stock_bl_v2.iml" />
+    </modules>
+  </component>
+</project>

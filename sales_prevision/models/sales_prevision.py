@@ -55,3 +55,9 @@ class SalesPrevisionLine(models.Model):
     prevision_id = fields.Many2one(
         'sale.prevision'
     )
+
+
+class product_template(models.Model):
+    _inherit = "product.template"
+
+    stock_sec = fields.Integer('Stock Sécurité')

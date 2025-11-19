@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="ecae0085-8c48-4467-a6a4-00ae8818bac6" name="Default Changelist" comment="">
+      <change beforePath="$PROJECT_DIR$/../__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/../__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../account_report/report/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/../account_report/report/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../account_report/report/report_agedpartnerbalance.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../account_report/report/report_agedpartnerbalance.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../account_report/wizard/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/../account_report/wizard/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../account_report/wizard/account_report_aged_partner_balance.py" beforeDir="false" afterPath="$PROJECT_DIR$/../account_report/wizard/account_report_aged_partner_balance.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../account_report/wizard/account_report_aged_partner_balance_view.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../account_report/wizard/account_report_aged_partner_balance_view.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../account_report/wizard/account_report_common.py" beforeDir="false" afterPath="$PROJECT_DIR$/../account_report/wizard/account_report_common.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../account_report/wizard/account_report_common_partner.py" beforeDir="false" afterPath="$PROJECT_DIR$/../account_report/wizard/account_report_common_partner.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../dms_pharm/models/file.py" beforeDir="false" afterPath="$PROJECT_DIR$/../dms_pharm/models/file.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../dms_pharm/views/file.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../dms_pharm/views/file.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../internal_proc_order/models/purchase.py" beforeDir="false" afterPath="$PROJECT_DIR$/../internal_proc_order/models/purchase.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../lot_muk_attachments/README.rst" beforeDir="false" afterPath="$PROJECT_DIR$/../lot_muk_attachments/README.rst" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../lot_muk_attachments/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/../lot_muk_attachments/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../lot_muk_attachments/__manifest__.py" beforeDir="false" afterPath="$PROJECT_DIR$/../lot_muk_attachments/__manifest__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../lot_muk_attachments/i18n/fr.po" beforeDir="false" afterPath="$PROJECT_DIR$/../lot_muk_attachments/i18n/fr.po" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../lot_muk_attachments/models/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/../lot_muk_attachments/models/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../lot_muk_attachments/models/lot.py" beforeDir="false" afterPath="$PROJECT_DIR$/../lot_muk_attachments/models/lot.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../lot_muk_attachments/security/ir.model.access.csv" beforeDir="false" afterPath="$PROJECT_DIR$/../lot_muk_attachments/security/ir.model.access.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../lot_muk_attachments/views/lot_view.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../lot_muk_attachments/views/lot_view.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../mrp_pharm/__manifest__.py" beforeDir="false" afterPath="$PROJECT_DIR$/../mrp_pharm/__manifest__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../mrp_pharm/models/mrp_workcenter_productivity.py" beforeDir="false" afterPath="$PROJECT_DIR$/../mrp_pharm/models/mrp_workcenter_productivity.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../mrp_pharm/models/mrp_workorder.py" beforeDir="false" afterPath="$PROJECT_DIR$/../mrp_pharm/models/mrp_workorder.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../mrp_plan_wizard/__manifest__.py" beforeDir="false" afterPath="$PROJECT_DIR$/../mrp_plan_wizard/__manifest__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../mrp_plan_wizard/wizard/material_plan_wizard.py" beforeDir="false" afterPath="$PROJECT_DIR$/../mrp_plan_wizard/wizard/material_plan_wizard.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../mrp_plan_wizard/wizard/material_plan_wizard_views.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../mrp_plan_wizard/wizard/material_plan_wizard_views.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../mrp_production_draft/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/../mrp_production_draft/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../mrp_production_draft/__manifest__.py" beforeDir="false" afterPath="$PROJECT_DIR$/../mrp_production_draft/__manifest__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../mrp_production_draft/models/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/../mrp_production_draft/models/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../mrp_production_draft/models/mrp_production.py" beforeDir="false" afterPath="$PROJECT_DIR$/../mrp_production_draft/models/mrp_production.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../mrp_production_draft/static/description/banner.gif" beforeDir="false" afterPath="$PROJECT_DIR$/../mrp_production_draft/static/description/banner.gif" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../mrp_production_draft/static/description/cybro_logo.png" beforeDir="false" afterPath="$PROJECT_DIR$/../mrp_production_draft/static/description/cybro_logo.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../mrp_production_draft/static/description/cybrosys-mrp-draft-1.png" beforeDir="false" afterPath="$PROJECT_DIR$/../mrp_production_draft/static/description/cybrosys-mrp-draft-1.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../mrp_production_draft/static/description/cybrosys-mrp-draft-2.png" beforeDir="false" afterPath="$PROJECT_DIR$/../mrp_production_draft/static/description/cybrosys-mrp-draft-2.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../mrp_production_draft/static/description/cybrosys-mrp-draft-3.png" beforeDir="false" afterPath="$PROJECT_DIR$/../mrp_production_draft/static/description/cybrosys-mrp-draft-3.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../mrp_production_draft/static/description/delete_warning.png" beforeDir="false" afterPath="$PROJECT_DIR$/../mrp_production_draft/static/description/delete_warning.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../mrp_production_draft/static/description/icon.png" beforeDir="false" afterPath="$PROJECT_DIR$/../mrp_production_draft/static/description/icon.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../mrp_production_draft/static/description/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/../mrp_production_draft/static/description/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../mrp_production_draft/views/mrp_production_view.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../mrp_production_draft/views/mrp_production_view.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.rst" beforeDir="false" afterPath="$PROJECT_DIR$/README.rst" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/__manifest__.py" beforeDir="false" afterPath="$PROJECT_DIR$/__manifest__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/i18n/fr.po" beforeDir="false" afterPath="$PROJECT_DIR$/i18n/fr.po" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/models/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/models/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/models/mrp_production.py" beforeDir="false" afterPath="$PROJECT_DIR$/models/mrp_production.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/models/mrp_track_lot.py" beforeDir="false" afterPath="$PROJECT_DIR$/models/mrp_track_lot.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/models/stock_move.py" beforeDir="false" afterPath="$PROJECT_DIR$/models/stock_move.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/models/stock_production_lot.py" beforeDir="false" afterPath="$PROJECT_DIR$/models/stock_production_lot.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/security/ir.model.access.csv" beforeDir="false" afterPath="$PROJECT_DIR$/security/ir.model.access.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/views/stock_move_view.xml" beforeDir="false" afterPath="$PROJECT_DIR$/views/stock_move_view.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/views/track_lot_view.xml" beforeDir="false" afterPath="$PROJECT_DIR$/views/track_lot_view.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../product_lot_pharm/models/stock_quant.py" beforeDir="false" afterPath="$PROJECT_DIR$/../product_lot_pharm/models/stock_quant.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../product_quality/models/mrp_bom.py" beforeDir="false" afterPath="$PROJECT_DIR$/../product_quality/models/mrp_bom.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../product_quality/views/mrp_bom_views.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../product_quality/views/mrp_bom_views.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../product_quality/views/product_product_views.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../product_quality/views/product_product_views.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../product_quantity_display/models/sale_order_line.py" beforeDir="false" afterPath="$PROJECT_DIR$/../product_quantity_display/models/sale_order_line.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../product_quantity_display/models/stock_move_line.py" beforeDir="false" afterPath="$PROJECT_DIR$/../product_quantity_display/models/stock_move_line.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../prt_report_attachment_preview/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/../prt_report_attachment_preview/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../prt_report_attachment_preview/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/../prt_report_attachment_preview/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../prt_report_attachment_preview/__manifest__.py" beforeDir="false" afterPath="$PROJECT_DIR$/../prt_report_attachment_preview/__manifest__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../prt_report_attachment_preview/controllers/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/../prt_report_attachment_preview/controllers/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../prt_report_attachment_preview/controllers/prt_controllers.py" beforeDir="false" afterPath="$PROJECT_DIR$/../prt_report_attachment_preview/controllers/prt_controllers.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../prt_report_attachment_preview/doc/changelog.rst" beforeDir="false" afterPath="$PROJECT_DIR$/../prt_report_attachment_preview/doc/changelog.rst" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../prt_report_attachment_preview/static/description/after.png" beforeDir="false" afterPath="$PROJECT_DIR$/../prt_report_attachment_preview/static/description/after.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../prt_report_attachment_preview/static/description/banner.png" beforeDir="false" afterPath="$PROJECT_DIR$/../prt_report_attachment_preview/static/description/banner.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../prt_report_attachment_preview/static/description/before.png" beforeDir="false" afterPath="$PROJECT_DIR$/../prt_report_attachment_preview/static/description/before.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../prt_report_attachment_preview/static/description/icon.png" beforeDir="false" afterPath="$PROJECT_DIR$/../prt_report_attachment_preview/static/description/icon.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../prt_report_attachment_preview/static/description/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/../prt_report_attachment_preview/static/description/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../prt_report_attachment_preview/static/src/js/prt_report_preview.js" beforeDir="false" afterPath="$PROJECT_DIR$/../prt_report_attachment_preview/static/src/js/prt_report_preview.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../prt_report_attachment_preview/views/prt_report_preview_template.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../prt_report_attachment_preview/views/prt_report_preview_template.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../purchase_pharm/report/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/../purchase_pharm/report/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../purchase_pharm/report/purchase_order_templates.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../purchase_pharm/report/purchase_order_templates.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../quality_pharm_report/wizard/dangerous_product_balance_wizard.py" beforeDir="false" afterPath="$PROJECT_DIR$/../quality_pharm_report/wizard/dangerous_product_balance_wizard.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../sales_prevision/models/sales_prevision.py" beforeDir="false" afterPath="$PROJECT_DIR$/../sales_prevision/models/sales_prevision.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../sales_prevision/views/stock_location_views.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../sales_prevision/views/stock_location_views.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../sales_prevision/wizard/sales_prevision_wizard.py" beforeDir="false" afterPath="$PROJECT_DIR$/../sales_prevision/wizard/sales_prevision_wizard.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../sales_prevision/wizard/sales_prevision_wizard_views.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../sales_prevision/wizard/sales_prevision_wizard_views.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../smile_decimal_precision/README.rst" beforeDir="false" afterPath="$PROJECT_DIR$/../smile_decimal_precision/README.rst" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../smile_decimal_precision/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/../smile_decimal_precision/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../smile_decimal_precision/__manifest__.py" beforeDir="false" afterPath="$PROJECT_DIR$/../smile_decimal_precision/__manifest__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../smile_decimal_precision/i18n/fr.po" beforeDir="false" afterPath="$PROJECT_DIR$/../smile_decimal_precision/i18n/fr.po" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../smile_decimal_precision/models/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/../smile_decimal_precision/models/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../smile_decimal_precision/models/decimal_precision.py" beforeDir="false" afterPath="$PROJECT_DIR$/../smile_decimal_precision/models/decimal_precision.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../smile_decimal_precision/models/fields.py" beforeDir="false" afterPath="$PROJECT_DIR$/../smile_decimal_precision/models/fields.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../smile_decimal_precision/models/ir_http.py" beforeDir="false" afterPath="$PROJECT_DIR$/../smile_decimal_precision/models/ir_http.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../smile_decimal_precision/models/res_currency.py" beforeDir="false" afterPath="$PROJECT_DIR$/../smile_decimal_precision/models/res_currency.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../smile_decimal_precision/report/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/../smile_decimal_precision/report/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../smile_decimal_precision/report/ir_qweb.py" beforeDir="false" afterPath="$PROJECT_DIR$/../smile_decimal_precision/report/ir_qweb.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../smile_decimal_precision/static/description/choose_field.png" beforeDir="false" afterPath="$PROJECT_DIR$/../smile_decimal_precision/static/description/choose_field.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../smile_decimal_precision/static/description/edit_decimal_accuracy.png" beforeDir="false" afterPath="$PROJECT_DIR$/../smile_decimal_precision/static/description/edit_decimal_accuracy.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../smile_decimal_precision/static/description/icon.png" beforeDir="false" afterPath="$PROJECT_DIR$/../smile_decimal_precision/static/description/icon.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../smile_decimal_precision/static/description/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/../smile_decimal_precision/static/description/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../smile_decimal_precision/static/description/new_decimal_accuracy.png" beforeDir="false" afterPath="$PROJECT_DIR$/../smile_decimal_precision/static/description/new_decimal_accuracy.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../smile_decimal_precision/static/description/select_decimal_accuracy.png" beforeDir="false" afterPath="$PROJECT_DIR$/../smile_decimal_precision/static/description/select_decimal_accuracy.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../smile_decimal_precision/views/decimal_precision_view.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../smile_decimal_precision/views/decimal_precision_view.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../smile_decimal_precision/views/res_currency_view.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../smile_decimal_precision/views/res_currency_view.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../stock_account_pharm/models/account_invoice.py" beforeDir="false" afterPath="$PROJECT_DIR$/../stock_account_pharm/models/account_invoice.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../stock_liberation/models/stock_production_lot.py" beforeDir="false" afterPath="$PROJECT_DIR$/../stock_liberation/models/stock_production_lot.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../stock_liberation/views/stock_move_operation_views.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../stock_liberation/views/stock_move_operation_views.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../stock_liberation/views/stock_quant_views.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../stock_liberation/views/stock_quant_views.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../stock_reservation/models/mrp_workorder.py" beforeDir="false" afterPath="$PROJECT_DIR$/../stock_reservation/models/mrp_workorder.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../web_responsive/README.rst" beforeDir="false" afterPath="$PROJECT_DIR$/../web_responsive/README.rst" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../web_responsive/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/../web_responsive/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../web_responsive/__manifest__.py" beforeDir="false" afterPath="$PROJECT_DIR$/../web_responsive/__manifest__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../web_responsive/i18n/da.po" beforeDir="false" afterPath="$PROJECT_DIR$/../web_responsive/i18n/da.po" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../web_responsive/i18n/de.po" beforeDir="false" afterPath="$PROJECT_DIR$/../web_responsive/i18n/de.po" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../web_responsive/i18n/es.po" beforeDir="false" afterPath="$PROJECT_DIR$/../web_responsive/i18n/es.po" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../web_responsive/i18n/fr.po" beforeDir="false" afterPath="$PROJECT_DIR$/../web_responsive/i18n/fr.po" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../web_responsive/i18n/hr.po" beforeDir="false" afterPath="$PROJECT_DIR$/../web_responsive/i18n/hr.po" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../web_responsive/i18n/pt.po" beforeDir="false" afterPath="$PROJECT_DIR$/../web_responsive/i18n/pt.po" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../web_responsive/i18n/pt_BR.po" beforeDir="false" afterPath="$PROJECT_DIR$/../web_responsive/i18n/pt_BR.po" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../web_responsive/i18n/web_responsive.pot" beforeDir="false" afterPath="$PROJECT_DIR$/../web_responsive/i18n/web_responsive.pot" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../web_responsive/i18n/zh_CN.po" beforeDir="false" afterPath="$PROJECT_DIR$/../web_responsive/i18n/zh_CN.po" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../web_responsive/models/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/../web_responsive/models/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../web_responsive/models/res_users.py" beforeDir="false" afterPath="$PROJECT_DIR$/../web_responsive/models/res_users.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../web_responsive/readme/CONTRIBUTORS.rst" beforeDir="false" afterPath="$PROJECT_DIR$/../web_responsive/readme/CONTRIBUTORS.rst" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../web_responsive/readme/DESCRIPTION.rst" beforeDir="false" afterPath="$PROJECT_DIR$/../web_responsive/readme/DESCRIPTION.rst" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../web_responsive/readme/ROADMAP.rst" beforeDir="false" afterPath="$PROJECT_DIR$/../web_responsive/readme/ROADMAP.rst" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../web_responsive/readme/USAGE.rst" beforeDir="false" afterPath="$PROJECT_DIR$/../web_responsive/readme/USAGE.rst" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../web_responsive/static/description/icon.png" beforeDir="false" afterPath="$PROJECT_DIR$/../web_responsive/static/description/icon.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../web_responsive/static/description/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/../web_responsive/static/description/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../web_responsive/static/img/appmenu.gif" beforeDir="false" afterPath="$PROJECT_DIR$/../web_responsive/static/img/appmenu.gif" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../web_responsive/static/img/chatter.gif" beforeDir="false" afterPath="$PROJECT_DIR$/../web_responsive/static/img/chatter.gif" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../web_responsive/static/img/chatter_topbar.gif" beforeDir="false" afterPath="$PROJECT_DIR$/../web_responsive/static/img/chatter_topbar.gif" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../web_responsive/static/img/formview.gif" beforeDir="false" afterPath="$PROJECT_DIR$/../web_responsive/static/img/formview.gif" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../web_responsive/static/img/listview.gif" beforeDir="false" afterPath="$PROJECT_DIR$/../web_responsive/static/img/listview.gif" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../web_responsive/static/src/css/web_responsive.scss" beforeDir="false" afterPath="$PROJECT_DIR$/../web_responsive/static/src/css/web_responsive.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../web_responsive/static/src/js/web_responsive.js" beforeDir="false" afterPath="$PROJECT_DIR$/../web_responsive/static/src/js/web_responsive.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../web_responsive/static/src/xml/apps.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../web_responsive/static/src/xml/apps.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../web_responsive/static/src/xml/form_view.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../web_responsive/static/src/xml/form_view.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../web_responsive/static/src/xml/navbar.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../web_responsive/static/src/xml/navbar.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../web_responsive/tests/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/../web_responsive/tests/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../web_responsive/tests/test_res_users.py" beforeDir="false" afterPath="$PROJECT_DIR$/../web_responsive/tests/test_res_users.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../web_responsive/views/assets.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../web_responsive/views/assets.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../web_responsive/views/res_users.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../web_responsive/views/res_users.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../web_responsive/views/web.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../web_responsive/views/web.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../xx_be_theme_collapse/README.MD" beforeDir="false" afterPath="$PROJECT_DIR$/../xx_be_theme_collapse/README.MD" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../xx_be_theme_collapse/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/../xx_be_theme_collapse/__init__.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../xx_be_theme_collapse/static/description/banner.png" beforeDir="false" afterPath="$PROJECT_DIR$/../xx_be_theme_collapse/static/description/banner.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../xx_be_theme_collapse/static/description/icon.png" beforeDir="false" afterPath="$PROJECT_DIR$/../xx_be_theme_collapse/static/description/icon.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../xx_be_theme_collapse/static/description/images/features.png" beforeDir="false" afterPath="$PROJECT_DIR$/../xx_be_theme_collapse/static/description/images/features.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../xx_be_theme_collapse/static/description/images/features2.png" beforeDir="false" afterPath="$PROJECT_DIR$/../xx_be_theme_collapse/static/description/images/features2.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../xx_be_theme_collapse/static/description/images/line.png" beforeDir="false" afterPath="$PROJECT_DIR$/../xx_be_theme_collapse/static/description/images/line.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../xx_be_theme_collapse/static/description/images/overview.png" beforeDir="false" afterPath="$PROJECT_DIR$/../xx_be_theme_collapse/static/description/images/overview.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../xx_be_theme_collapse/static/description/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/../xx_be_theme_collapse/static/description/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../xx_be_theme_collapse/static/src/css/styles.css" beforeDir="false" afterPath="$PROJECT_DIR$/../xx_be_theme_collapse/static/src/css/styles.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../xx_be_theme_collapse/static/src/img/collapse_button_left_to_right.svg" beforeDir="false" afterPath="$PROJECT_DIR$/../xx_be_theme_collapse/static/src/img/collapse_button_left_to_right.svg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../xx_be_theme_collapse/static/src/js/xx-companion-collapser.js" beforeDir="false" afterPath="$PROJECT_DIR$/../xx_be_theme_collapse/static/src/js/xx-companion-collapser.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../xx_be_theme_collapse/views/assets.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../xx_be_theme_collapse/views/assets.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../xx_be_theme_collapse/views/templates.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../xx_be_theme_collapse/views/templates.xml" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
+  </component>
+  <component name="ProjectId" id="1oxuAlB2OOQP00AxHiIsgOjBU2v" />
+  <component name="ProjectLevelVcsManager" settingsEditedManually="true" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">
+    <property name="RunOnceActivity.OpenProjectViewOnStart" value="true" />
+    <property name="RunOnceActivity.ShowReadmeOnStart" value="true" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$/../line_production" />
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="ecae0085-8c48-4467-a6a4-00ae8818bac6" name="Default Changelist" comment="" />
+      <created>1614240425017</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1614240425017</updated>
+    </task>
+    <servers />
+  </component>
+</project>

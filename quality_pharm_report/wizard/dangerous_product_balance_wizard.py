@@ -16,7 +16,7 @@ class LiberationPfWizard(models.TransientModel):
 
     @api.multi
     def print_report_xls(self):
-        workbook = self.create_workbook()
+        workbook = self.sudo().create_workbook()
         return self.env['report.xls'].report_action(workbook, _('Dangerous product Excel'))
 
     def get_report_lines(self):

@@ -1,0 +1,99 @@
+<odoo>
+  <data>
+
+    
+<report
+    id="action_lss_inventaire_xlsx"
+    model="stock.quant"
+    string="Inventaire XLSX"
+    report_type="xlsx"
+    name="lss.inventaire"
+    file="Inventaire"
+    attachment_use="False"
+/>
+
+
+    
+	<!--
+			    <report id="action_lss_inventaire"
+				    string="Inventaire"
+				    model="lss.inventaire"
+				    report_type="qweb-pdf"
+				    name="lss_inevtaire.lss_inevtairy"
+				    paperformat="report.paperformat_euro"
+			    />
+
+			    <template id="lss_inevtairy">
+			      <t t-call="report.html_container">
+				  <t t-call="report.internal_layout">
+				  <div class="page">
+				    <style>
+				      table, th, td {
+				      border: 1px solid black;
+				      border-collapse: collapse;
+				      }
+
+				      h2,h1,th,td{
+				      text-align: center;
+				      }
+
+				      table {
+					page-break-inside: avoid;
+					}
+
+					.c{
+					text-align: right;
+
+					}
+
+					.line{
+					    display: inline;
+					    height: 15px;
+					    width: 15px;
+					}
+
+					.line_table{
+					    display: inline;
+					}
+
+					.inline_table{
+					    display: inline-block;
+					}
+
+				    </style>
+				    <t t-foreach="docs" t-as="o">
+
+					 <table style="width:100%" class="table table-striped">
+					     <thead>
+					     <tr>
+						 <th>Article</th>
+						 <th>Emplacement</th>
+						 <th>Lot</th>
+						 <th>Lot_F</th>
+						 <th>QTe</th>
+						 <th>Qte Physique</th>
+					     </tr>
+					     </thead>
+					     <tbody>
+						<t t-foreach="o.lines()" t-as="line">
+						    <tr>
+						    <td><span t-esc="line['Article']" style="color:#1E055C"/></td>
+						    <td><span t-esc="line['Emplacement']" style="color:#1E055C"/></td>
+						    <td><span t-esc="line['Lot']" style="color:#1E055C"/></td>
+						        <td><span t-esc="line['Lot_F']" style="color:#1E055C"/></td>
+						    <td><span t-esc="line['QTe']" style="color:#1E055C"/></td>
+						    <td></td>
+						    </tr>
+						</t>
+					     </tbody>
+					    </table>
+
+				    </t>
+				  </div>
+			      </t>
+			      </t>
+			    </template>
+		-->
+
+  </data>
+</odoo>

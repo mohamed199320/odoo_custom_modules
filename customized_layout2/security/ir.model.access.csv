@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_customized_layout2_customized_layout2,customized_layout2.customized_layout2,model_customized_layout2_customized_layout2,,1,0,0,0

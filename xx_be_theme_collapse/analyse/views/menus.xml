@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+
+        <menuitem id="analyse_menu_root"
+                  name="Qualims"
+                  parent="product_quality.quality_menu_root"
+                  sequence="2"
+        	/>
+
+		<menuitem id="analyse_menu_setting"
+		          name="Setting"
+		          parent="product_quality.quality_menu_root"
+		          sequence="50"
+			/>
+			<menuitem id="analyse_type_menu"
+				  name="Analyse types"
+				  action="action_analyse_type"
+				  parent="analyse_menu_setting"
+				  sequence="1"
+			/>
+			<menuitem id="analyse_sheet_menu"
+				  name="Analyse sheets"
+				  action="action_analyse_sheet"
+				  parent="analyse_menu_setting"
+				  sequence="10"
+			/>
+
+		<menuitem id="analyse_analyse_menu"
+		          name="Analyses"
+		          parent="product_quality.quality_menu_root"
+		          sequence="20"
+			/>
+		<menuitem id="analyse_folder_menu"
+		          name="Analyse Folder"
+		          action="action_analyse_folder"
+		          parent="analyse_analyse_menu"
+		          sequence="10"
+        	/>
+		<menuitem id="analyse_menu"
+		          name="Analyse "
+		          action="action_analyse_analyse"
+		          parent="analyse_analyse_menu"
+		          sequence="20"
+		/>
+		<menuitem id="analyse_line_menu"
+		          name="Lignes d'Analyses"
+		          action="action_analyse_line"
+		          parent="analyse_analyse_menu"
+		          sequence="30"
+		/>
+
+    </data>
+</odoo>

@@ -1,0 +1,18 @@
+<odoo>
+  <data>
+
+    <record id="equipment_category_form_inh" model="ir.ui.view">
+        <field name="name">equipment.category.form.inh</field>
+        <field name="model">maintenance.equipment.category</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_category_view_form"/>
+        <field name="arch" type="xml">
+          <field name="technician_user_id" position="after">
+              <field name="active"/>
+          </field>
+        </field>
+    </record>
+
+
+
+  </data>
+</odoo>

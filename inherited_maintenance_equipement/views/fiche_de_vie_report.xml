@@ -1,0 +1,168 @@
+<odoo>
+    <data>
+
+
+        <report id="fiche_de_vie_report"
+                string="Fiche de Vie"
+                model="maintenance.equipment"
+                report_type="qweb-pdf"
+                name="inherited_maintenance_equipement.fiche_de_vie"
+                paperformat="base.paperformat_euro"
+        />
+
+        <template id="fiche_de_vie">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+                    <t t-call="inherited_maintenance_equipement.fiche_de_vie_layout">
+                        <div class="page">
+                            <style>
+                                table, th, td {
+                                border: 1px solid black;
+                                border-collapse: collapse;
+                                }
+
+                                h2,h1,th,td{
+                                text-align: center;
+                                }
+
+                                table {
+                                width: 100%;
+                                page-break-inside: avoid;
+                                }
+
+                                .c{
+                                text-align: right;
+
+                                }
+
+                                .line{
+                                display: inline;
+                                height: 15px;
+                                width: 15px;
+                                }
+
+                                .line_table{
+                                display: inline;
+                                }
+
+                                .inline_table{
+                                display: inline-block;
+                                }
+
+
+                                ol{
+                                display: flex;
+                                }
+
+                                .table_size{
+                                font-size: 0.8rem;
+                                }
+
+
+                                table {
+                                width: 100%;
+                                border-collapse: collapse;
+                                font-family: Arial, sans-serif;
+                                }
+
+                                th, td {
+                                padding: 12px 15px;
+                                text-align: left;
+                                border-bottom: 1px solid #ddd;
+                                }
+
+                                th {
+                                background-color: #f2f2f2;
+                                }
+
+                                tr:hover {
+                                background-color: #f5f5f5;
+                                }
+
+                            </style>
+
+                            <div class="oe_structure"/>
+
+                            <table>
+                                <tr>
+                                    <th>Machine:     <span t-field="o.name"/>     [<span t-field="o.serial_no"/>]</th>
+                                </tr>
+                                <tr>
+                                    <th>Lieu d'affectation:  <span t-field="o.line_prod"/> </th>
+                                </tr>
+                                <tr>
+                                    <th>Catégorie:  <span t-field="o.category_id"/> </th>
+                                </tr>
+                            </table>
+                            <p>A utiliser pour chaque matériel s'il dispose d'un numéro de série</p>
+                            <table>
+                                <tr>
+                                    <th>Marque</th>
+                                    <th><span t-field="o.marque_m"/></th>
+                                </tr>
+                                <tr>
+                                    <th>Type</th>
+                                    <th><span t-field="o.model"/></th>
+                                </tr>
+                                <tr>
+                                    <th>Numéro de série</th>
+                                    <th><span t-field="o.default_code"/></th>
+                                </tr>
+                                <tr>
+                                    <th>Fournisseur</th>
+                                    <th><span t-field="o.partner_id"/></th>
+                                </tr>
+                                <tr>
+                                    <th>Date d'acquisition</th>
+                                    <th><span t-field="o.date_acquisition"/></th>
+                                </tr>
+                                <tr>
+                                    <th>Date de mise en service</th>
+                                    <th><span t-field="o.service_dare"/></th>
+                                </tr>
+                                <tr>
+                                    <th>Contrat de maintenance avec la societé</th>
+                                    <th><span t-field="o.contrat"/></th>
+                                </tr>
+                                <tr>
+                                    <th>Date de mise au rebut</th>
+                                    <th><span t-field="o.rebut_date"/></th>
+                                </tr>
+                            </table>
+
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Numéro de rapport</th>
+                                        <th>Type de l'opération</th>
+                                        <th>Résultat de l'intervention</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="o.calcul_result()" t-as="lines">
+                                        <t t-foreach="lines" t-as="line">
+                                    <tr>
+                                        <td><span t-field="line.dis_id.date_int"/></td>
+                                        <td><span t-field="line.dis_id.name"/></td>
+                                        <td><span t-field="line.dis_id.note"/></td>
+                                        <td><span t-field="line.dis_id.state"/></td>
+                                    </tr>
+                                    </t>
+                                    </t>
+                                </tbody>
+                            </table>
+                            <p>Commentaire sur le matériel:</p>
+                            <table>
+                                <tr>
+                                    <th></th>
+                                </tr>
+                            </table>
+
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>

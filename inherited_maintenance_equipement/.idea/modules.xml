@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/../_maint_dis_xlsx_report/.idea/_maint_dis_xlsx_report.iml" filepath="$PROJECT_DIR$/../_maint_dis_xlsx_report/.idea/_maint_dis_xlsx_report.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../../muk_addons/customized_layout_maint_dis/.idea/customized_layout_maint_dis.iml" filepath="$PROJECT_DIR$/../../muk_addons/customized_layout_maint_dis/.idea/customized_layout_maint_dis.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../export_stockinfo_xls/.idea/export_stockinfo_xls.iml" filepath="$PROJECT_DIR$/../export_stockinfo_xls/.idea/export_stockinfo_xls.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/inherited_maintenance_equipement.iml" filepath="$PROJECT_DIR$/.idea/inherited_maintenance_equipement.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../../../../lettreamount/.idea/lettreamount.iml" filepath="$PROJECT_DIR$/../../../../lettreamount/.idea/lettreamount.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../lsa_invoice_journal/.idea/lsa_invoice_journal.iml" filepath="$PROJECT_DIR$/../lsa_invoice_journal/.idea/lsa_invoice_journal.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../lss_stock_pric_lot/.idea/lss_stock_pric_lot.iml" filepath="$PROJECT_DIR$/../lss_stock_pric_lot/.idea/lss_stock_pric_lot.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../../muk_addons/maint_cat_error/.idea/maint_cat_error.iml" filepath="$PROJECT_DIR$/../../muk_addons/maint_cat_error/.idea/maint_cat_error.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../../muk_addons/maint_dis/.idea/maint_dis.iml" filepath="$PROJECT_DIR$/../../muk_addons/maint_dis/.idea/maint_dis.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../../muk_addons/maint_inter_type/.idea/maint_inter_type.iml" filepath="$PROJECT_DIR$/../../muk_addons/maint_inter_type/.idea/maint_inter_type.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../../muk_addons/maint_piece/.idea/maint_piece.iml" filepath="$PROJECT_DIR$/../../muk_addons/maint_piece/.idea/maint_piece.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../../muk_addons/maint_se_error/.idea/maint_se_error.iml" filepath="$PROJECT_DIR$/../../muk_addons/maint_se_error/.idea/maint_se_error.iml" />
+    </modules>
+  </component>
+</project>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/../change_nomenclature/.idea/change_nomenclature.iml" filepath="$PROJECT_DIR$/../change_nomenclature/.idea/change_nomenclature.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../mgmtsystem/.idea/mgmtsystem.iml" filepath="$PROJECT_DIR$/../mgmtsystem/.idea/mgmtsystem.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../mgmtsystem_nonconformity/.idea/mgmtsystem_nonconformity.iml" filepath="$PROJECT_DIR$/../mgmtsystem_nonconformity/.idea/mgmtsystem_nonconformity.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/non_conf_inherited.iml" filepath="$PROJECT_DIR$/.idea/non_conf_inherited.iml" />
+    </modules>
+  </component>
+</project>

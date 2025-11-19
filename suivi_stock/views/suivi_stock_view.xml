@@ -1,0 +1,104 @@
+<odoo>
+    <data>
+
+      <record id="view_tree_suivi_stock" model="ir.ui.view">
+        <field name="name">Suivi Stock Tree </field>
+        <field name="model">stock.suivi</field>
+        <field name="arch" type="xml">
+            <tree>
+                      <field name="code_dci"/>
+                      <field name="dci"/>
+                      <field name="product_id"/>
+                      <field name="lot_id"/>
+                      <field name="qty_done"/>
+                      <field name="life_date"/>
+                      <field name="picking_id"/>
+                      <field name="date_bl"/>
+                     <field name="customer_id"/>
+                     <field name="location"/>
+                     <field name="destination"/>
+            </tree>
+         </field>
+        </record>
+
+        <record id="view_pivot_suivi_stock" model="ir.ui.view">
+        <field name="name">Suivi Stock Pivot </field>
+           <field name="model">stock.suivi</field>
+            <field name="arch" type="xml">
+              <pivot>
+                <field name="product_id" type="row"/>
+                <field name="customer_id" type="col"/>
+                <field name="qty_done" type="measure"/>
+              </pivot>
+            </field>
+        </record>
+
+    <record id="view_search_suivi_stock" model="ir.ui.view">
+      <field name="name">Suivi Stock Search</field>
+      <field name="model">stock.suivi</field>
+      <field name="arch" type="xml">
+        <search>
+          <field name="code_dci"/>
+          <field name="dci"/>
+          <field name="product_id"/>
+          <field name="lot_id"/>
+          <field name="picking_id"/>
+          <field name="customer_id"/>
+        </search>
+      </field>
+    </record>
+<!--________________________________________________________________________________________-->
+    <record id="stock_picking_inherited_form_view_suivi_stock" model="ir.ui.view">
+        <field name="name">stock_picking_inherited_form_view_suivi_stock</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <sheet position="before">
+          <hearder>
+              <button name="up_date_suivi"  string="Update Suivi Stock" type="object"
+                      confirm=" vous voulez vraiment supprimer tous les Suivis !!!"
+                      groups="base.group_erp_manager"
+              />
+          </hearder>
+            </sheet>
+        </field>
+    </record>
+
+      <!--________________________________________________________________________________________-->
+    <record id="suivi_stock_dci_form" model="ir.ui.view">
+        <field name="name">suivi_stock_dci_form</field>
+        <field name="model">product.dci</field>
+        <field name="inherit_id" ref="product_pharm.product_dci_form_view_inherit"/>
+        <field name="arch" type="xml">
+            <field name="name" position="after">
+              <field name="code_dci"/>
+            </field>
+        </field>
+    </record>
+
+
+
+
+    <record id="suivi_stock_xlsx" model="ir.ui.view">
+      <field name="name">Suivi Stock Xlsx</field>
+      <field name="model">report.stock.suivi</field>
+      <field name="arch" type="xml">
+        <form>
+          <group>
+            <group><field name="date_debut" required="True" />
+           </group>
+            <group>
+              <field name="date_fin" required="True" />
+           </group>
+          </group>
+          <footer>
+            <button type="action" name="815"
+            string="download XLSX" class="oe_highlight"/>
+            <button special="cancel" string="Cancel"/>
+          </footer>
+        </form>
+      </field>
+    </record>
+
+    </data>
+</odoo>

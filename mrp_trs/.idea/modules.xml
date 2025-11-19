@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/../cancel_tansfert/.idea/cancel_tansfert.iml" filepath="$PROJECT_DIR$/../cancel_tansfert/.idea/cancel_tansfert.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../maint_dis/.idea/maint_dis.iml" filepath="$PROJECT_DIR$/../maint_dis/.idea/maint_dis.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../maint_preventive/.idea/maint_preventive.iml" filepath="$PROJECT_DIR$/../maint_preventive/.idea/maint_preventive.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../mrp_error/.idea/mrp_error.iml" filepath="$PROJECT_DIR$/../mrp_error/.idea/mrp_error.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../mrp_slect_error/.idea/mrp_slect_error.iml" filepath="$PROJECT_DIR$/../mrp_slect_error/.idea/mrp_slect_error.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/mrp_trs.iml" filepath="$PROJECT_DIR$/.idea/mrp_trs.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../pdr_product/.idea/pdr_product.iml" filepath="$PROJECT_DIR$/../pdr_product/.idea/pdr_product.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../stock_lock_lot/.idea/stock_lock_lot.iml" filepath="$PROJECT_DIR$/../stock_lock_lot/.idea/stock_lock_lot.iml" />
+    </modules>
+  </component>
+</project>

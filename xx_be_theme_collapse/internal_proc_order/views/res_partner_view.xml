@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+	<record id="view_partner_form_activite" model="ir.ui.view">
+	    <field name="name">res.partner.form.activite</field>
+	    <field name="model">res.partner</field>
+	    <field name="inherit_id" ref="base.view_partner_form"/>
+	    <field name="arch" type="xml">
+		<field name="category_id" position="after">
+		   <field name="activite_id" widget="many2many_tags" options="{'color_field': 'color', 'no_create_edit': True}" placeholder="Activité..."/>
+		</field>
+	       </field>
+	</record>
+
+       <record id="view_res_partner_filter" model="ir.ui.view">
+            <field name="name">res.partner.select</field>
+            <field name="model">res.partner</field>
+	    <field name="inherit_id" ref="base.view_res_partner_filter"/>
+            <field name="arch" type="xml">
+		<field name="category_id" position="after">
+                   <field name="activite_id" string="Activité" filter_domain="[('activite_id','ilike', self)]"/>
+		</field>
+                     
+                 <filter name="group_country"  position="after">
+                       <filter name="activite_id" string="Activité" context="{'group_by': 'activite_id'}"/>
+		</filter>
+
+	    </field>
+	</record>
+</odoo>

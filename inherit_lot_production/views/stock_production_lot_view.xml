@@ -1,0 +1,68 @@
+<odoo>
+  <data>
+
+
+<!--
+    <record id="stock_production_lot_form_inherited" model="ir.ui.view">
+        <field name="name">stock_production_lot_form_inherited</field>
+        <field name="model">stock.production.lot</field>
+        <field name="inherit_id" ref="product_expiry.view_move_form_expiry_simple"/>
+        <field name="arch" type="xml">
+
+          <field name="product_id" position="after">
+            <field name="maker_id"/>
+          </field>
+
+        </field>
+    </record>
+
+
+
+      <record id="stock_production_lot_form_inherited" model="ir.ui.view">
+        <field name="name">stock_production_lot_form_inherited</field>
+        <field name="model">stock.production.lot</field>
+        <field name="inherit_id" ref="stock.view_production_lot_form_simple"/>
+        <field name="arch" type="xml">
+
+          <field name="ref" position="before">
+            <field name="maker_id"/>
+          </field>
+
+          <field name="ref" position="after">
+                <field name="etat_lot"/>
+          </field>
+
+
+        </field>
+    </record>
+-->
+
+    <record id="stock_production_lot_form_inherited2" model="ir.ui.view">
+        <field name="name">stock_production_lot_form_inherited2</field>
+        <field name="model">stock.production.lot</field>
+        <field name="inherit_id" ref="stock.view_production_lot_form"/>
+        <field name="arch" type="xml">
+          <field name="ref" position="before">
+            <field name="maker_id"/>
+          </field>
+        </field>
+    </record>
+<!--
+    <record id="stock_production_lot_tree_inherited2" model="ir.ui.view">
+        <field name="name">stock_production_lot_tree_inherited2</field>
+        <field name="model">stock.move.line</field>
+        <field name="inherit_id" ref="stock.view_move_line_tree"/>
+        <field name="arch" type="xml">
+          <field name="date" position="after">
+            <field name="lot_pfpso_id"/>
+            <field name="compagne_id"/>
+            <field name="qte_pf_pso"/>
+            <field name="cq_prm"/>
+            <field name="rebut_pf_pso"/>
+          </field>
+        </field>
+    </record>
+-->
+
+  </data>
+</odoo>

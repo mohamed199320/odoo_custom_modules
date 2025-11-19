@@ -1,0 +1,19 @@
+<odoo>
+  <data>
+    <record id="product_pdr_view" model="ir.ui.view">
+        <field name="name">product_pdr_view</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_normal_form_view"/>
+        <field name="arch" type="xml">
+          <field name="categ_id" position="after">
+            <field name="marque"/>
+            <field name="code_ext"/>
+            <field name="type_pdr"/>
+            <field name="machine"/>
+            <field name="machine_id"/>
+          </field>
+        </field>
+    </record>
+
+  </data>
+</odoo>

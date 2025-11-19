@@ -1,0 +1,11 @@
+<odoo>
+    <data>
+
+        <act_window id="lots_xlsx_inv" name="Suivi Livraison Excel" res_model="report.lss.inventaire"
+                    view_mode="form" target="new"
+                     context="{}" domain="[]" limit="80"/>
+
+        <menuitem id="lots_xlsx_inv_manu" name="Extractions Lots XLSX" parent="stock.menu_warehouse_report"
+                  sequence="111" action="lots_xlsx_inv"/>
+    </data>
+</odoo>

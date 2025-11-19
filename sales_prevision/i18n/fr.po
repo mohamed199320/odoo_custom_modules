@@ -127,7 +127,7 @@ msgstr "Exercice fiscal"
 #. module: sales_prevision
 #: model:ir.model.fields,field_description:sales_prevision.field_sale_prevision_wizard__date_from
 msgid "From Date"
-msgstr "À partir de la date"
+msgstr "Date de cloture inventaire"
 
 #. module: sales_prevision
 #: model:ir.model.fields,field_description:sales_prevision.field_report_sales_prevision_sales_prevision_report__id

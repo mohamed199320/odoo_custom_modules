@@ -135,41 +135,33 @@
                                 <tr>
                                     <th class="magenta">PRODUCT</th>
                                     <th class="magenta">FORM</th>
-                                    <th class="teal">INVENTORY</th>
                                     <th class="teal">PREVISION</th>
+                                    <th class="teal">INVENTORY</th>
                                     <th class="teal">PRODUCTION</th>
-                                    <th class="teal">P1</th>
-                                    <th class="teal">P2</th>
-                                    <th class="teal">P3</th>
-                                    <th class="teal">P4</th>
+                                    <th class="teal">Production mensuelle</th>
+                                    <th class="magenta">Remains to be manufactured</th>
+                                    <th class="teal">EXP</th>
+                                    <th class="teal">QPF</th>
+                                    <th class="teal">Eulma EXP</th>
+                                    <th class="teal">Alger EXP</th>
+                                    <!--
                                     <t t-foreach="warehouse_ids" t-as="warehouse">
                                         <th class="teal">
                                             <span>STOCK</span>
                                             <br/>
                                             <span t-esc="warehouse.name"/>
                                         </th>
-                                    </t>
+                                    </t>s
+                                    -->
                                     <th class="magenta">
-                                        <span>Total</span>
-                                        <br/>
-                                        <span>(MONTH SALES)</span>
+                                        <span>Vente mensuelle</span>
                                     </th>
-                                    <!--<t t-foreach="warehouse_ids" t-as="warehouse">-->
-                                        <!--<th class="teal">-->
-                                            <!--<span t-esc="warehouse.name"/>-->
-                                            <!--<br/>-->
-                                            <!--<span>(YEAR SALES)</span>-->
-                                        <!--</th>-->
-                                    <!--</t>-->
                                     <th class="magenta">Total Sales</th>
-                                    <th class="teal">Actual Stock</th>
-                                    <!--<t t-foreach="location_ids" t-as="location">-->
-                                        <!--<th class="teal">-->
-                                            <!--<span t-esc="location.display_name"/>-->
-                                        <!--</th>-->
-                                    <!--</t>-->
+                                    <th class="magenta">Chiffre Affaire</th>
+                                    <th/>
+                                    <!--
                                     <th class="teal">Security</th>
-                                    <th class="magenta">Remains to be manufactured</th>
+                                     -->
                                 </tr>
 
                             </thead>
@@ -178,27 +170,27 @@
                                     t-attf-class="#{'colorized' if line['security'] > line['total_qty'] else ''}">
                                     <td t-esc="line['product']"/>
                                     <td t-esc="line['form']"/>
-                                    <td t-esc="'{0:,.2f}'.format(line['inventory'])"/>
                                     <td t-esc="'{0:,.2f}'.format(line['prevision_qty'])"/>
+                                    <td t-esc="'{0:,.2f}'.format(line['inventory'])"/>
                                     <td t-esc="'{0:,.2f}'.format(line['productions'])"/>
-                                    <td t-esc="'{0:,.2f}'.format(line['p1'])"/>
-                                    <td t-esc="'{0:,.2f}'.format(line['p2'])"/>
-                                    <td t-esc="'{0:,.2f}'.format(line['p3'])"/>
-                                    <td t-esc="'{0:,.2f}'.format(line['p4'])"/>
+                                    <td t-esc="'{0:,.2f}'.format(line['menthly_production'])"/>
+                                    <td t-esc="'{0:,.2f}'.format(line['must_be_produced'] or 0)"/>
+                                    <td t-esc="'{0:,.2f}'.format(line['exp'])"/>
+                                    <td t-esc="'{0:,.2f}'.format(line['qpf'])"/>
+                                    <td t-esc="'{0:,.2f}'.format(line['exp_eulma'])"/>
+                                    <td t-esc="'{0:,.2f}'.format(line['exp_alger'])"/>
+                                    <!--
                                     <t t-foreach="warehouse_ids" t-as="warehouse">
                                         <td t-esc="'{0:,.2f}'.format(line['stock_%s' % warehouse.code])"/>
                                     </t>
+                                    -->
                                     <td t-esc="'{0:,.2f}'.format(line['sales_total_month'])"/>
-                                    <!--<t t-foreach="warehouse_ids" t-as="warehouse">-->
-                                        <!--<td t-esc="'{0:,.2f}'.format(line['%s_year' % warehouse.code])"/>-->
-                                    <!--</t>-->
                                     <td t-esc="'{0:,.2f}'.format(line['sales_total_year'])"/>
-                                    <td t-esc="'{0:,.2f}'.format(line['total_qty'])"/>
-                                    <!--<t t-foreach="location_ids" t-as="location">-->
-                                        <!--<td t-esc="'{0:,.2f}'.format(line['stock_location_%s' % location.id])"/>-->
-                                    <!--</t>-->
+                                    <td t-esc="'{0:,.2f}'.format(line['chiffre_affaire'])"/>
+                                    <td/>
+                                    <!--
                                     <td t-esc="'{0:,.2f}'.format(line['security'])"/>
-                                    <td t-esc="'{0:,.2f}'.format(line['must_be_produced'] or 0)"/>
+                                    -->
                                 </tr>
                             </tbody>
                         </table>

@@ -1,0 +1,23 @@
+
+
+<odoo>
+  <data>
+
+    <record id="article_pdr_preventive" model="ir.ui.view">
+      <field name="name"> Article PDR </field>
+      <field name="model">report.article.prd</field>
+      <field name="arch" type="xml">
+        <form>
+          <footer>
+            <button type="action" name="700"
+            string="download XLSX" class="oe_highlight"/>
+            <button special="cancel" string="Cancel"/>
+          </footer>
+        </form>
+      </field>
+    </record>
+
+
+
+  </data>
+</odoo>

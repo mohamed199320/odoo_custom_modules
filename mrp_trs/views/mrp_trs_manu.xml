@@ -1,0 +1,18 @@
+<odoo>
+  <data>
+
+        <act_window id="action_mrp_trs" name="TRS" res_model="mrp.trs"
+                    view_mode="tree,graph,pivot,form" target="current"
+                     context="{'search_default_groupby_machine':True,'search_default_groupby_day':True}" domain="[]" limit="80"/>
+
+        <menuitem id="menu_mrp_trs" name="TRS" parent="mrp.menu_mrp_reporting"
+                  sequence="10" action="action_mrp_trs"/>
+
+        <act_window id="action_slect_error" name="Arréts TRS" res_model="mrp.slect.error"
+                    view_mode="pivot,graph" target="current"
+                     context="{'search_default_groupby_machine':True,u'pivot_column_groupby':[u'description']}" domain="[]" limit=""/>
+
+        <menuitem id="manu_slect_error" name="Arréts TRS" parent="mrp.menu_mrp_reporting"
+                  sequence="11" action="action_slect_error"/>
+  </data>
+</odoo>

@@ -1,6 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <data>
+
+        <record id="view_location_form_inherit_" model="ir.ui.view">
+            <field name="name">stock.location.form.inherit_</field>
+            <field name="model">stock.location</field>
+            <field name="inherit_id" ref="stock.view_location_form"/>
+            <field name="arch" type="xml">
+                <field name="return_location" position="after">
+                    <field name="wizard_place"/>
+                </field>
+            </field>
+        </record>
+
+
+
         <record
                 id="purchase_plan_wizard_form_view"
                 model="ir.ui.view">
@@ -47,6 +61,8 @@
                                 <field name="product_uom_id"/>
                                 <field name="bom_avail" invisible="1"/>
                                 <field name="qty_available" string="Available"/>
+                                <field name="qty_available_alert"/>
+                                <field name="qty_available_end_life" />
                                 <field name="qty_forecasted" string="Forecasted"/>
                                 <field name="qty_needed" string="Minimum Need"/>
                                 <field name="stock_uom_id" string="UoM"/>

@@ -1,0 +1,16 @@
+<odoo>
+  <data>
+       <record id="view_from_maint_cat_error" model="ir.ui.view">
+        <field name="name">Catégories</field>
+        <field name="model">maint.cat.error</field>
+         <field name="arch" type="xml">
+            <form>
+             <sheet>
+                 <span>Categorie</span>
+                      <field name="name"/>
+             </sheet>
+            </form>
+         </field>
+        </record>
+  </data>
+</odoo>

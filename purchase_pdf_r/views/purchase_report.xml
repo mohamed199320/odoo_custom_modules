@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <report
+                id="purchase_tco_report"
+                string="Precommande"
+                model="purchase.order"
+                report_type="qweb-pdf"
+                file="purchase_pdf_r.report_tco"
+                name="purchase_pdf_r.report_tco"
+                print_report_name="
+                (object.state in ('draft', 'sent') and 'Request for Quotation - %s' % (object.name) or
+                'Purchase Order - %s' % (object.name))"
+        />
+
+
+        <template id="report_tco">
+            <t t-call="web.html_container">
+                <t t-call="web.external_layout">
+                    <t t-foreach="docs" t-as="o">
+                        <t t-set="o" t-value="o.with_context({'lang':o.partner_id.lang})"/>
+                        <t t-set="address">
+                            <div t-field="o.partner_id"
+                                 t-options="{&quot;widget&quot;: &quot;contact&quot;, &quot;fields&quot;: [&quot;address&quot;, &quot;name&quot;, &quot;phone&quot;], &quot;no_marker&quot;: True, &quot;phone_icons&quot;: True}"/>
+                            <p t-if="o.partner_id.vat"><t t-esc="o.company_id.country_id.vat_label or 'Tax ID'"/>:
+                                <span t-field="o.partner_id.vat"/>
+                            </p>
+                        </t>
+                        <t t-if="o.dest_address_id">
+                            <t t-set="information_block">
+                                <strong>Shipping address:</strong>
+                                <div t-if="o.dest_address_id">
+                                    <div t-field="o.dest_address_id"
+                                         t-options="{&quot;widget&quot;: &quot;contact&quot;, &quot;fields&quot;: [&quot;address&quot;, &quot;name&quot;, &quot;phone&quot;], &quot;no_marker&quot;: True, &quot;phone_icons&quot;: True}"
+                                         name="purchase_shipping_address"/>
+                                </div>
+
+                            </t>
+                        </t>
+                        <div class="page">
+                            <div class="oe_structure"/>
+
+                            <h2>Précommande:
+                                <span t-field="o.name"/>
+                            </h2>
+
+
+                            <div id="informations" class="row mt32 mb32">
+
+                                <div t-if="o.dmd_appro" class="col-3 bm-2">
+                                    <strong>N°Appro:</strong>
+                                    <p t-field="o.dmd_appro" class="m-0"/>
+                                </div>
+
+                                <div t-if="o.section" class="col-3 bm-2">
+                                    <strong>Section:</strong>
+                                    <p t-field="o.section" class="m-0"/>
+                                </div>
+
+
+                                <div t-if="o.partner_ref" class="col-3 bm-2">
+                                    <strong>Your Order Reference:</strong>
+                                    <p t-field="o.partner_ref" class="m-0"/>
+                                </div>
+                                <div t-if="o.date_order" class="col-3 bm-2">
+                                    <strong>Order Date:</strong>
+                                    <p t-field="o.date_order" class="m-0"/>
+                                </div>
+                            </div>
+
+                            <table class="table table-sm o_main_table">
+                                <thead>
+                                    <tr>
+                                        <th>
+                                            <strong>Description</strong>
+                                        </th>
+                                        <!--
+                                        <th>
+                                            <strong>Taxes</strong>
+                                        </th>
+                                        -->
+                                        <th class="text-center">
+                                            <strong>Date de commande.</strong>
+                                        </th>
+                                        <th class="text-right">
+                                            <strong>Quantité commandée</strong>
+                                        </th>
+                                        <!--
+                                        <th class="text-right">
+                                            <strong>Quantité Reçue</strong>
+                                        </th>
+                                        -->
+                                        <th class="text-right">
+                                            <strong>Prix Unitaire</strong>
+                                        </th>
+                                        <th class="text-right">
+                                            <strong>Total</strong>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="o.order_line" t-as="line">
+                                        <td>
+                                            <span t-field="line.name"/>
+                                        </td>
+                                        <!--
+                                        <td>
+                                            <span t-esc="', '.join(map(lambda x: x.name, line.taxes_id))"/>
+                                        </td>
+                                        -->
+                                        <td class="text-center">
+                                            <span t-field="line.date_planned"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <span t-field="line.product_qty"/>
+                                            <span t-field="line.product_uom.name" groups="uom.group_uom"/>
+                                        </td>
+					<!--
+                                        <td class="text-right">
+                                            <span t-field="line.qty_received"/>
+                                            <span t-field="line.product_uom.name" groups="uom.group_uom"/>
+                                        </td>
+                                        -->
+                                        <td class="text-right">
+                                            <span t-field="line.price_unit"/>
+                                        </td>
+                                        <td class="text-right">
+                                            <span t-field="line.price_subtotal"
+                                                  t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: o.currency_id}"/>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <div id="total" class="row justify-content-end">
+                                <div class="col-4">
+                                    <table class="table table-sm">
+                                        <tr class="border-black">
+                                            <td>
+                                                <strong>HTTC</strong>
+                                            </td>
+                                            <td class="text-right">
+                                                <span t-field="o.amount_untaxed"
+                                                      t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: o.currency_id}"/>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>Taxes</td>
+                                            <td class="text-right">
+                                                <span t-field="o.amount_tax"
+                                                      t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: o.currency_id}"/>
+                                            </td>
+                                        </tr>
+                                        <tr class="border-black o_total">
+                                            <td>
+                                                <strong>Total</strong>
+                                            </td>
+                                            <td class="text-right">
+                                                <span t-field="o.amount_total"
+                                                      t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: o.currency_id}"/>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <p t-field="o.notes"/>
+                            <div class="oe_structure"/>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>
+

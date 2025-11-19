@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/.idea/lot_alert_action.iml" filepath="$PROJECT_DIR$/.idea/lot_alert_action.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../Bureau/odoo12setif/odoo/lsee/picking_reception/.idea/picking_reception.iml" filepath="$PROJECT_DIR$/../Bureau/odoo12setif/odoo/lsee/picking_reception/.idea/picking_reception.iml" />
+    </modules>
+  </component>
+</project>

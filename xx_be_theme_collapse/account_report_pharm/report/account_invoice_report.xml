@@ -1,0 +1,439 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="invoice_info">
+        <div style="width:100% !important;margin-bottom:16px;margin-top:16px;font-size:12px;border:none !important;">
+            <div style="width:45%;
+            float:left;
+            height: 175px;
+            border: 2px solid rgb(222, 226, 230);
+            padding:8px;
+            vertical-align:top;">
+                <address t-field="o.partner_id"
+                         t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": True}'/>
+                <div t-if="o.partner_id.rc" style="border:none !important;">
+                    <b>RC.</b>
+                    <span t-field="o.partner_id.rc" style="padding-left: 8px;"/>
+                </div>
+                <div t-if="o.partner_id.nif">
+                    <b>NIF</b>
+                    <span t-field="o.partner_id.nif" style="padding-left: 8px;"/>
+                </div>
+                <div t-if="o.partner_id.ai">
+                    <b>AI</b>
+                    <span t-field="o.partner_id.ai" style="padding-left: 8px;"/>
+                </div>
+            </div>
+            <div style="width:45%;
+            height: 175px;
+            float:right;
+            border: 2px solid rgb(222, 226, 230);
+            padding:8px;
+            vertical-align:top;">
+                <div style="text-align:center;">
+                    <b style="font-size:14px;">
+                        <span t-if="o.type == 'out_invoice' and o.state in ('open', 'in_payment', 'paid')">
+                            Invoice
+                        </span>
+                        <span t-if="o.type == 'out_invoice' and o.state == 'draft'">Draft Invoice</span>
+                        <span t-if="o.type == 'out_invoice' and o.state == 'cancel'">Cancelled Invoice</span>
+                        <span t-if="o.type == 'out_refund'">Credit Note</span>
+                        <span t-if="o.type == 'in_refund'">Vendor Credit Note</span>
+                        <span t-if="o.type == 'in_invoice'">Vendor Bill</span>
+                        <span t-field="o.number"/>
+                    </b>
+                </div>
+                <div t-if="o.date_invoice">
+                    <b>Doc Date</b>
+                    <span t-field="o.date_invoice" style="padding-left: 8px;"/>
+                </div>
+                <div t-if="o.reference" style="border:none !important;">
+                    <b>Reference</b>
+                    <span t-field="o.reference" style="padding-left: 8px;"/>
+                </div>
+                <div t-if="o.user_id" style="border:none !important;">
+                    <b>Delegate</b>
+                    <span t-field="o.user_id" style="padding-left: 8px;"/>
+                </div>
+                <div t-if="o.origin">
+                    <b>SO N°</b>
+                    <span t-esc="o.origin" style="padding-left: 8px;"/>
+                </div>
+            </div>
+        </div>
+    </template>
+    <template id="external_layout">
+        <t t-if="not o" t-set="o" t-value="doc"/>
+        <t t-if="not company">
+            <t t-if="company_id">
+                <t t-set="company" t-value="company_id"/>
+            </t>
+            <t t-elif="o and 'company_id' in o">
+                <t t-set="company" t-value="o.company_id.sudo()"/>
+            </t>
+            <t t-else="else">
+                <t t-set="company" t-value="res_company"/>
+            </t>
+        </t>
+        <t t-call="account_report_pharm.external_layout_pharm">
+            <!--<br/>-->
+            <!--<br/>-->
+            <!--<br/>-->
+            <!--<br/>-->
+            <!--<br/>-->
+            <!--<br/>-->
+            <t t-raw="0"/>
+        </t>
+    </template>
+    <template id="external_layout_pharm">
+        <div class="header" style="font-size:12px !important;">
+            <div class="row">
+                <div class="col-3 mb4">
+                    <img t-if="company.logo" t-att-src="image_data_uri(company.logo)" style="max-height: 45px;"
+                         alt="Logo"/>
+                </div>
+                <div class="col-9 text-right" style="margin-top:22px;" t-field="company.report_header" name="moto"/>
+            </div>
+            <div t-if="company.logo or company.report_header" class="row zero_min_height">
+                <div class="col-12">
+                    <div style="border-bottom: 1px solid black;"/>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-6" name="company_address">
+                    <div t-field="company.partner_id"
+                         t-options="{&quot;widget&quot;: &quot;contact&quot;, &quot;fields&quot;: [&quot;address&quot;, &quot;name&quot;], &quot;no_marker&quot;: true}"/>
+                </div>
+                <div class="col-6 text-right" name="company_address">
+                    <div>Tèl. (Alger) +213 (0) 21 83 75 00</div>
+                    <div>Tèl. (Sétif) +213 (0) 36 47 97 56</div>
+                    <div>Tèl./Fax +213 (0) 36 47 97 59</div>
+                </div>
+            </div>
+            <!--<t t-call="account_report_pharm.invoice_info"/>-->
+        </div>
+        <div class="article o_report_layout_standard" t-att-data-oe-model="o and o._name" t-att-data-oe-id="o and o.id"
+             t-att-data-oe-lang="o and o.env.context.get('lang')">
+            <t t-call="web.address_layout"/>
+            <t t-raw="0"/>
+        </div>
+        <div class="footer o_standard_footer" style="font-size:12px !important;">
+            <div class="text-center" style="border-top: 1px solid black;">
+                <div name="financial_infos">
+                    <span t-field="company.report_footer"/>
+                </div>
+                <div t-if="report_type == 'pdf'" style="margin-top:2px;">
+                    Page:
+                    <span class="page"/>
+                </div>
+            </div>
+        </div>
+    </template>
+    <template id="account_report_pharm.report_invoice_document_inherit" inherit_id="account.report_invoice_document">
+        <xpath expr="//t[@t-call='web.external_layout']/t[1]" position="before">
+            <style type="text/css">
+                .total_table,total_table tr,total_table td,total_table th
+                {
+                border-color: rgb(222, 226, 230);
+                }
+            </style>
+        </xpath>
+        <xpath expr="//t[@t-set='address']" position="replace">
+            <t t-set="print_empty_space" t-value="0"/>
+        </xpath>
+
+        <xpath expr="//h2" position="replace"/>
+        <xpath expr="//div[@class='page']//div[1]" position="replace"/>
+
+        <xpath expr="//t[@t-set='display_discount']" position="replace">
+            <t t-set="display_discount" t-value="True"/>
+        </xpath>
+
+        <!--************************************************-->
+
+        <xpath expr="//table[@name='invoice_line_table']" position="replace">
+            <!--<t t-foreach="o.get_invoice_lines_sublists()" t-as="sublist">-->
+
+            <table class="table table-sm top-gap" t-att-data-gap="true" style="font-size:12px;">
+                <thead>
+                    <tr>
+                        <th colspan="9">
+                            <t t-call="account_report_pharm.invoice_info"/>
+                        </th>
+                    </tr>
+                    <tr style="background:#A2D9DB;text-align:center;">
+                        <th>
+                            <span>Description</span>
+                        </th>
+                        <th>
+                            <span>Unit Price</span>
+                        </th>
+                        <th>
+                            <span>Quantity</span>
+                        </th>
+                        <th class="text-right">
+                            <span groups="account.group_show_line_subtotals_tax_excluded">Amount Brut</span>
+                            <span groups="account.group_show_line_subtotals_tax_included">Total Price</span>
+                        </th>
+                        <th>
+                            <span>Disc.(%)</span>
+                        </th>
+                        <th t-if="display_discount">
+                            <span>Disc.V</span>
+                        </th>
+                        <th>
+                            <span>Pharm.P</span>
+                        </th>
+                        <th>
+                            <span>PPA</span>
+                        </th>
+                        <th>
+                            <span>SHP</span>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <t t-set="current_subtotal" t-value="0"/>
+                    <t t-set="additional_count" t-value="0"/>
+                    <t t-foreach="o.invoice_line_ids" t-as="line">
+
+                        <t t-set="current_subtotal" t-value="current_subtotal + line.price_subtotal"
+                           groups="account.group_show_line_subtotals_tax_excluded"/>
+                        <t t-set="current_subtotal" t-value="current_subtotal + line.price_total"
+                           groups="account.group_show_line_subtotals_tax_included"/>
+
+                        <tr t-att-class="'bg-200 font-weight-bold o_line_section' if line.display_type == 'line_section' else 'font-italic o_line_note' if line.display_type == 'line_note' else ''">
+                            <td class="text-left">
+                                <span t-field="line.product_id.display_name"/>
+                                <p style="font-size:12px;line-height: normal;padding-bottom:2px !important;margin-bottom:2px !important;">
+                                    <span t-field="line.product_id.dci"/>
+                                    <t t-set="additional_count"
+                                       t-value="additional_count + (len(line.move_line_ids)-1 if len(line.move_line_ids) > 1 else 0)"/>
+                                    <t t-foreach="line.move_line_ids" t-as="move_line_id">
+                                        <br/>
+                                        Lot:
+                                        <span t-field="move_line_id.lot_id.name"/>,
+                                        Qty:
+                                        <span t-esc="'%.2f' % move_line_id.qty_done"/>
+                                        <t t-if="move_line_id.lot_id.life_date">
+                                            , Expiry:
+                                            <span t-esc="move_line_id.lot_id.life_date.strftime('%d/%m/%Y')"/>
+                                        </t>
+                                    </t>
+                                </p>
+                            </td>
+                            <td class="text-right">
+                                <span t-field="line.price_unit"
+                                      t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                            </td>
+                            <td class="text-right">
+                                <span t-esc="'%.2f' % line.quantity"/>
+                                <span t-field="line.uom_id" groups="uom.group_uom"/>
+                            </td>
+                            <td class="text-left">
+                                <span t-field="line.price_subtotal_brut"
+                                      groups="account.group_show_line_subtotals_tax_excluded"/>
+                                <span t-field="line.total_included"
+                                      groups="account.group_show_line_subtotals_tax_included"/>
+                            </td>
+                            <td t-if="display_discount"
+                                class="text-right">
+                                <span t-field="line.discount"/>
+                            </td>
+
+                            <td t-if="display_discount"
+                                t-attf-class="text-right">
+                                <span t-esc="line.discount_amount"/>
+                            </td>
+                            <td class="text-right">
+                                <span t-field="line.product_id.pph"/>
+                            </td>
+                            <td class="text-right">
+                                <span t-field="line.product_id.ppa"/>
+                            </td>
+                            <td class="text-right">
+                                <span t-field="line.product_id.shp"/>
+                            </td>
+                        </tr>
+                    </t>
+                </tbody>
+            </table>
+            <!--<t t-if="len(sublist) > 9">-->
+            <!--<p style="page-break-before:always;">-->
+            <!--<br/>-->
+            <!--<br/>-->
+            <!--<br/>-->
+            <!--<br/>-->
+            <!--<br/>-->
+            <!--<br/>-->
+            <!--</p>-->
+            <!--</t>-->
+            <!--</t>-->
+        </xpath>
+
+        <xpath expr="//div[@class='page']/p[1]" position="replace"/>
+        <xpath expr="//p[@name='payment_term']" position="replace">
+            <table style="width:100% !important;margin-top:12px;">
+                <tr style="height:150px !important;">
+                    <td style="width:45%;border: 2px solid rgb(222, 226, 230);padding:8px;vertical-align:top;"
+                        t-if="o.type not in ['out_refund', 'out_refund']">
+                        <h4 style="text-align:center">Payment:</h4>
+                        <br/>
+                        <span t-field="o.payment_term_id.name"/>
+                    </td>
+                    <td style="width:45%;" t-else=""/>
+                    <td style="width:10%;"/>
+                    <td style="width:45%;border: 2px solid rgb(222, 226, 230);padding:8px;vertical-align:top;">
+                        <h4 style="text-align:center">Reserved for Commercial</h4>
+                    </td>
+                </tr>
+            </table>
+        </xpath>
+        <xpath expr="//div[@id='total']/div" position="replace">
+            <div class="col-4">
+                <table class="table table-sm">
+                    <tr class="border-black o_subtotal" style="">
+                        <td>
+                            <strong>Subtotal</strong>
+                        </td>
+                        <td class="text-right">
+                            <span t-field="o.amount_untaxed"/>
+                        </td>
+                    </tr>
+                    <t t-foreach="o.amount_by_group" t-as="amount_by_group">
+                        <tr style="">
+                            <t t-if="len(o.tax_line_ids) == 1 and o.amount_untaxed == amount_by_group[2]">
+                                <td>
+                                    <span t-esc="amount_by_group[0]"/>
+                                </td>
+                                <td class="text-right o_price_total">
+                                    <span t-esc="amount_by_group[3]"/>
+                                </td>
+                            </t>
+                            <t t-else="">
+                                <td>
+                                    <span t-esc="amount_by_group[0]"/>
+                                    <span>&amp;nbsp;
+                                        <span>on</span>
+                                        <t t-esc="amount_by_group[4]"/>
+                                    </span>
+                                </td>
+                                <td class="text-right o_price_total">
+                                    <span t-esc="amount_by_group[3]"/>
+                                </td>
+                            </t>
+                        </tr>
+                    </t>
+                    <tr class="border-black o_total">
+                        <td>
+                            <strong>Total</strong>
+                        </td>
+                        <td class="text-right">
+                            <span t-field="o.amount_total"/>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </xpath>
+        <xpath expr="//div[@id='total']/div/table" position="replace">
+            <table class="table table-sm total_table" style="font-size:12px;">
+                <tr class="border-black">
+                    <td>
+                        <strong>Total untaxed</strong>
+                    </td>
+                    <td class="text-right">
+                        <span t-field="o.amount_ht"
+                              t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                    </td>
+                </tr>
+                <tr class="border-black">
+                    <td>
+                        <strong>Product discounts</strong>
+                    </td>
+                    <td class="text-right">
+                        <span t-esc="o.amount_discount"
+                              t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                    </td>
+                </tr>
+                <tr class="border-black">
+                    <td>
+                        <strong>Extra discount</strong>
+                    </td>
+                    <td class="text-right">
+                        <span t-esc="o.amount_global_discount"
+                              t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                    </td>
+                </tr>
+                <tr class="border-black">
+                    <td>
+                        <strong>Net untaxed</strong>
+                    </td>
+                    <td class="text-right">
+                        <span t-esc="o.amount_without_tax"
+                              t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                    </td>
+                </tr>
+                <tr class="border-black">
+                    <td>
+                        <strong>TVA amount</strong>
+                    </td>
+                    <td class="text-right">
+                        <span t-esc="o.amount_tax"
+                              t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                    </td>
+                </tr>
+                <tr class="border-black">
+                    <th>
+                        <strong>TTC amount</strong>
+                    </th>
+                    <td class="text-right">
+                        <span t-field="o.amount_total"
+                              t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                    </td>
+                </tr>
+            </table>
+        </xpath>
+        <xpath expr="//div[@id='total']/div" position="before">
+            <div class="col-8">
+                <t t-set="total_amount_text" t-value="o.get_total_amount_text(o.partner_id.lang)"/>
+                <p t-if="total_amount_text" style="line-height: normal;">
+                    <br/>
+                    <br/>
+                    <br/>
+                    <br/>
+                    <br/>
+                    <b style="font-size:12px; !important;" t-if="o.type in ['out_refund', 'in_refund']">HEREBY ORDERS
+                        THIS REFUND AT:
+                    </b>
+                    <b style="font-size:12px; !important;" t-if="o.type in ['out_invoice', 'in_invoice']">HEREBY ORDERS
+                        THIS INVOICE AT:
+                    </b>
+                    <br/>
+                    <span style="font-size:12px;padding:0px !important;" t-esc="total_amount_text"/>
+                </p>
+            </div>
+        </xpath>
+        <xpath expr="//t[@t-call='web.external_layout']" position="attributes">
+            <attribute name="t-call">account_report_pharm.external_layout</attribute>
+        </xpath>
+    </template>
+
+    <template id="report_invoice_inherit" inherit_id="account.report_invoice">
+        <xpath expr="//t[@t-call='account.report_invoice_document']" position="replace">
+            <t t-call="account_report_pharm.report_invoice_document_inherit" t-lang="o.partner_id.lang"/>
+        </xpath>
+    </template>
+
+    <record id="paperformat_invoice_pharm" model="report.paperformat">
+        <field name="name">Invoice Pharm</field>
+        <field name="default" eval="True"/>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">7</field>
+        <field name="margin_bottom">7</field>
+        <field name="margin_left">7</field>
+        <field name="margin_right">7</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">200</field>
+        <field name="dpi">90</field>
+    </record>
+</odoo>

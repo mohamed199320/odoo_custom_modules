@@ -11,8 +11,8 @@ class BOM(models.Model):
 
     transfer_type_id = fields.Many2one(
         'stock.picking.type',
-        'Picking Type',
-        default=lambda self: self.env.ref('mrp_pharm.production_picking_type')
+        'Picking Type'
+        #default=lambda self: self.env.ref('mrp_pharm.production_picking_type')
     )
     amm = fields.Float(
         string='Lot size', digits=dp.get_precision('Product Price'))

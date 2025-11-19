@@ -1,8 +1,11 @@
 # -*- coding:utf-8 -*-
 
-from datetime import datetime
+from datetime import datetime,date
+import calendar
+from dateutil.relativedelta import relativedelta
 
 import xlwt
+import pdb
 
 from odoo import models, fields, api, _
 from odoo.exceptions import UserError
@@ -18,7 +21,6 @@ class SalePrevisionWizard(models.TransientModel):
     )
     date_from = fields.Date(
         'From Date',
-        default=fields.date.today().replace(month=1, day=1),
         required=True
     )
     date_to = fields.Date(
@@ -38,8 +40,14 @@ class SalePrevisionWizard(models.TransientModel):
     location_ids = fields.Many2many(
         'stock.location',
         string='Locations',
-        # default=lambda self: self.env['stock.location'].search([('is_sale_location', '=', True)])
+        default = lambda self: self.env['stock.location'].search(
+            [('id', 'in', [14, 32, 33,38,61,63,66])]).ids
     )
+
+
+
+
+
     warehouse_ids = fields.Many2many(
         'stock.warehouse',
         string='Warehouses'
@@ -65,7 +73,7 @@ class SalePrevisionWizard(models.TransientModel):
     @api.onchange('fiscal_year_id')
     def on_fiscal_year_change(self):
         if self.fiscal_year_id:
-            self.date_from = self.fiscal_year_id.date_from.replace(day=1, month=1)
+            self.date_from = '' #self.fiscal_year_id.date_from.replace(day=1, month=1)
             self.date_to = self.fiscal_year_id.date_to.replace(day=31, month=12)
 
     @api.model
@@ -117,42 +125,47 @@ class SalePrevisionWizard(models.TransientModel):
         month = datetime.strptime(str(self.date), '%Y-%m-%d').month
         lines = []
         for line in records:
-            production, p1, p2, p3, p4 = line.compute_production(date_from, date_to, location_ids)
+            productions, menthly_production, exp, qpf, exp_eulma,exp_alger,chiffre_affaire = line.compute_production(date_from, date_to, location_ids,month)
             data = {
                 'product_id': line.product_template_id.id,
                 'product': line.product_template_id.name,
                 'form': line.pharmaceutical_form.name,
-                'inventory': line.compute_inventory(date_from, date_to, location_ids),
+                'inventory': line.debut_qty(date_from),#line.compute_inventory(date_from, date_to, location_ids),
                 'prevision_qty': line.prevision_qty,
-                'productions': production,
-                'p1': p1,
-                'p2': p2,
-                'p3': p3,
-                'p4': p4,
+                'productions': productions,
+                'menthly_production': menthly_production,
+                'exp': exp,
+                'qpf': qpf,
+                'exp_eulma': exp_eulma,
+                'exp_alger': exp_alger,
+                'chiffre_affaire': chiffre_affaire,
             }
 
-            total_month = total_year = 0
+            total_month = total_year = year_sold =0
             for warehouse_id in warehouse_ids:
                 data['stock_%s' % warehouse_id.code] = self.compute_quantity(
                     line.product_template_id,
                     warehouse_id.view_location_id
                 )
-                month_sales, year_sales = line.compute_sale(date_from, date_to, month, warehouse_id)
+                month_sales, year_sales,year_sold = line.compute_sale(date_from, date_to, month, warehouse_id)
                 data['%s_month' % warehouse_id.code] = month_sales
                 data['%s_year' % warehouse_id.code] = year_sales
+                data['%s_year' % warehouse_id.code] = year_sold
                 total_month += month_sales
                 total_year += year_sales
+                year_sold += year_sold
             data['sales_total_month'] = total_month
             data['sales_total_year'] = total_year
+            data['sales_total_year_sold'] = year_sold
 
-            total_qty = 0
+            #total_qty = 0
             for location_id in location_ids:
                 quantity = line.compute_quantity(location_id)
-                total_qty += quantity
+                #total_qty += quantity
                 data['stock_location_%s' % location_id.id] = quantity
-            data['total_qty'] = total_qty
+            data['total_qty'] = line.compute_inventory(date_from, date_to, location_ids)#total_qty#line.debut_qty()
 
-            data['security'] = int(line.prevision_qty / 6)
+            data['security'] = line.product_template_id.stock_sec
             data['must_be_produced'] = line.prevision_qty - data['productions']
 
             lines.append(data)
@@ -187,14 +200,15 @@ class SalePrevisionWizard(models.TransientModel):
 
     @api.multi
     def print_report_xls(self):
-        workbook = self.create_workbook()
-        return self.env['report.xls'].report_action(workbook, _('Sales previsions Excel'))
+        workbook = self.sudo().create_workbook()
+        return self.sudo().env['report.xls'].sudo().report_action(workbook, _('Sales previsions Excel'))
 
     def create_workbook(self):
-        data = self.get_report_data()
-        warehouse_ids = self.env['stock.warehouse'].search([('id', 'in', data['warehouse_ids'])])
-        location_ids = self.env['stock.location'].search([('id', 'in', data['location_ids'])])
-        workbook = xlwt.Workbook()
+        data = self.sudo().get_report_data()
+        warehouse_ids = self.sudo().env['stock.warehouse'].search([('id', 'in', data['warehouse_ids'])])
+        location_ids = self.sudo().env['stock.location'].search([('id', 'in', data['location_ids'])])
+
+        workbook = xlwt.sudo().Workbook()
         xlwt.add_palette_colour("teal", 0x21)
         workbook.set_colour_RGB(0x21, 0, 128, 128)
         xlwt.add_palette_colour("magenta", 0x22)
@@ -223,26 +237,18 @@ class SalePrevisionWizard(models.TransientModel):
         sheet.write(0, 4, _('PRODUCTION'), teal)
         sheet.write(0, 5, _('P1'), teal)
         sheet.write(0, 6, _('P2'), teal)
-        sheet.write(0, 7, _('P3'), teal)
-        sheet.write(0, 8, _('P4'), teal)
-        col = 9
+        col=7
         for warehouse in warehouse_ids:
             sheet.write(0, col, '%s \n (%s)' % (warehouse.name, _('MONTH SALES')), teal)
             col += 1
         sheet.write(0, col, '%s \n (%s)' % ('Total', _('MONTH SALES')), magenta)
-        col += 1
-        for warehouse in warehouse_ids:
-            sheet.write(0, col, '%s \n (%s)' % (warehouse.name, _('YEAR SALES')), teal)
-            col += 1
+        col+=1
         sheet.write(0, col, _('Total Sales'), magenta)
-        col += 1
-        sheet.write(0, col, _('Actual Stock'), teal)
-        col += 1
-        for location in location_ids:
-            sheet.write(0, col, location.display_name, teal)
-            col += 1
+        col+=1
+        sheet.write(0, col, 'P3', magenta)
+        col+=1
         sheet.write(0, col, _('Security'), teal)
-        col += 1
+        col+=1
         sheet.write(0, col, _('Remains to be manufactured'), teal)
         row = 1
         for line in data['lines']:
@@ -254,29 +260,19 @@ class SalePrevisionWizard(models.TransientModel):
             sheet.write(row, 4, line['productions'], style_number)
             sheet.write(row, 5, line['p1'], style_number)
             sheet.write(row, 6, line['p2'], style_number)
-            sheet.write(row, 7, line['p3'], style_number)
-            sheet.write(row, 8, line['p4'], style_number)
-
-            col = 9
+            col = 7
             for warehouse in warehouse_ids:
                 sheet.write(row, col, line['%s_month' % warehouse.code], style_number)
                 col += 1
             sheet.write(row, col, line['sales_total_month'], style_number)
             col += 1
-            for warehouse in warehouse_ids:
-                sheet.write(row, col, line['%s_year' % warehouse.code], style_number)
-                col += 1
             sheet.write(row, col, line['sales_total_year'], style_number)
             col += 1
-            sheet.write(row, col, line['total_qty'], style_number)
+            sheet.write(row, col, line['p3'], style_number)
             col += 1
-            for location in location_ids:
-                sheet.write(row, col, line['stock_location_%s' % location.id], style_number)
-                col += 1
             sheet.write(row, col, line['security'], style_number)
             col += 1
             sheet.write(row, col, line['must_be_produced'], style_number)
-            row += 1
         for i in range(0, len(warehouse_ids) * 2 + len(location_ids) + 14):
             sheet.col(i).width = 256 * 15
         return workbook
@@ -303,6 +299,7 @@ class SalesPrevisionLineWizard(models.TransientModel):
 
     @api.multi
     def compute_inventory(self, date_from, date_to, location_ids):
+        """
         domain = [
             ('date', '>=', date_from),
             ('date', '<=', date_to),
@@ -315,34 +312,103 @@ class SalesPrevisionLineWizard(models.TransientModel):
                 lambda line: line.product_id.product_tmpl_id == self.product_template_id
             ).mapped('product_qty')
         )
+        """
+        stock_obj= self.env['stock.quant'].search([('product_tmpl_id.id','=',self.product_template_id.id),
+                                                   ('location_id','in',(14, 32, 33,38,61,63,66))])
+        qte = sum(stock_obj.mapped('quantity'))
+        return qte
+
 
     @api.multi
-    def compute_production(self, date_from, date_to, location_ids):
+    def debut_qty(self,debut_qty):
+        #year=date.today().year
+        #date_debut='%s-01-10 00:00:00'%str(year)
+        my_datetime = datetime(debut_qty.year, debut_qty.month, debut_qty.day)
+
+        quants2 = self.env['stock.move.line'].search([('product_id.product_tmpl_id.id', '=', self.product_template_id.id),
+                                                 ('state', '=', 'done'),
+                                                 ('date', '<', my_datetime)])
+        #pdb.set_trace()
+
+        debut_1 = quants2.filtered(
+            lambda quant: quant.location_dest_id.usage == 'internal' and quant.location_id.usage != 'internal')  # ok
+        debut_2 = quants2.filtered(
+            lambda quant: quant.location_dest_id.usage != 'internal' and quant.location_id.usage == 'internal')  # ok
+        debut_1 = sum(debut_1.mapped('qty_done'))  # ok
+        debut_2 = sum(debut_2.mapped('qty_done'))  # ok
+
+        return debut_1-debut_2
+
+
+
+    @api.multi
+    def compute_production(self, date_from, date_to, location_ids,month):
         domain = [
             ('date_finished', '>=', date_from),
             ('date_finished', '<=', date_to),
             ('product_tmpl_id', '=', self.product_template_id.id),
         ]
+        """
         if location_ids:
             domain.append(('location_dest_id', 'in', location_ids.ids))
-        production_ids = self.env['mrp.production'].search(domain)
-        production = p1 = p2 = p3 = p4 = 0
+        """
+        production = chiffre_affaire = menthly_production = 0
         year = datetime.strptime(str(date_from), '%Y-%m-%d').year
+        production_ids = self.env['mrp.production'].search(domain)
         for production_id in production_ids:
             production += production_id.qty_produced
-            date = production_id.lot_production_date.strftime('%Y-%m-%d')
-            if '%s-03-31' % year >= date >= '%s-01-01' % year:
-                p1 += production_id.qty_produced
-            elif '%s-06-30' % year >= date >= '%s-04-01' % year:
-                p2 += production_id.qty_produced
-            elif '%s-09-30' % year >= date >= '%s-07-01' % year:
-                p3 += production_id.qty_produced
-            elif '%s-12-31' % year >= date >= '%s-10-01' % year:
-                p4 += production_id.qty_produced
-        return production, p1, p2, p3, p4
+
+        first_day, day_count = calendar.monthrange(year,month)
+        date_debut_month= str(year)+'-'+str(month)+'-'+str(first_day)
+        date_fin_month= str(year)+'-'+str(month)+'-'+str(day_count)
+        domain2 = [
+            ('date_finished', '>=', date_debut_month),
+            ('date_finished', '<=', date_fin_month),
+            ('product_tmpl_id', '=', self.product_template_id.id),
+        ]
+        month_production_ids = self.env['mrp.production'].search(domain2)
+        for production_id in month_production_ids:
+            menthly_production += production_id.qty_produced
+
+        exp=self.env['stock.quant'].search([('product_id.product_tmpl_id.id','=',self.product_template_id.id),('location_id.id','=',14)])
+        qpf=self.env['stock.quant'].search([('product_id.product_tmpl_id.id','=',self.product_template_id.id),('location_id.id','in',(32,33))])
+        exp_eulma=self.env['stock.quant'].search([('product_id.product_tmpl_id.id','=',self.product_template_id.id),('location_id.id','=',195)])
+        exp_alger=self.env['stock.quant'].search([('product_id.product_tmpl_id.id','=',self.product_template_id.id),('location_id.id','=',106)])
+        exp = sum(exp.mapped('quantity'))  # ok
+        qpf = sum(qpf.mapped('quantity'))  # ok
+        exp_eulma = sum(exp_eulma.mapped('quantity'))  # ok
+        exp_alger = sum(exp_alger.mapped('quantity'))  # ok
+
+        invoice_ids = self.env['account.invoice'].search([
+            ('date_invoice', '>=', date_from),
+            ('date_invoice', '<=', date_to),
+            ('type', '=', 'out_invoice'),
+            ('state', 'not in', ['draft', 'cancel']),
+        ])
+
+        invoice_ids2 = self.env['account.invoice'].search([
+            ('date_invoice', '>=', date_from),
+            ('date_invoice', '<=', date_to),
+            ('type', '=', 'out_refund'),
+            ('state', 'not in', ['draft', 'cancel']),
+        ])
+
+        sold1 = sum(invoice_ids.mapped('invoice_line_ids').filtered(
+            lambda line: line.product_id.product_tmpl_id == self.product_template_id
+        ).mapped('price_total'))
+
+        sold2 = sum(invoice_ids2.mapped('invoice_line_ids').filtered(
+            lambda line: line.product_id.product_tmpl_id == self.product_template_id
+        ).mapped('price_total'))
+
+        chiffre_affaire =sold1-sold2
+
+
+        return production,menthly_production , exp, qpf, exp_eulma, exp_alger, chiffre_affaire
 
     @api.multi
     def compute_sale(self, date_from, date_to, month, warehouse_id):
+
         invoice_ids = self.env['account.invoice'].search([
             ('date_invoice', '>=', date_from),
             ('date_invoice', '<=', date_to),
@@ -352,7 +418,20 @@ class SalesPrevisionLineWizard(models.TransientModel):
             lambda invoice: invoice.partner_id.warehouse_id == warehouse_id
         )
 
+        invoice_ids2 = self.env['account.invoice'].search([
+            ('date_invoice', '>=', date_from),
+            ('date_invoice', '<=', date_to),
+            ('type', '=', 'out_refund'),
+            ('state', 'not in', ['draft', 'cancel']),
+        ]).filtered(
+            lambda invoice: invoice.partner_id.warehouse_id == warehouse_id
+        )
+
         month_invoice_ids = invoice_ids.filtered(
+            lambda invoice: datetime.strptime(str(invoice.date_invoice), '%Y-%m-%d').month == month
+        )
+
+        month_invoice_ids2 = invoice_ids2.filtered(
             lambda invoice: datetime.strptime(str(invoice.date_invoice), '%Y-%m-%d').month == month
         )
 
@@ -360,11 +439,36 @@ class SalesPrevisionLineWizard(models.TransientModel):
             lambda line: line.product_id.product_tmpl_id == self.product_template_id
         ).mapped('quantity'))
 
+
+        month_sales2 = sum(month_invoice_ids2.mapped('invoice_line_ids').filtered(
+            lambda line: line.product_id.product_tmpl_id == self.product_template_id
+        ).mapped('quantity'))
+
+        month_sales=month_sales-month_sales2
+
+
         year_sales = sum(invoice_ids.mapped('invoice_line_ids').filtered(
             lambda line: line.product_id.product_tmpl_id == self.product_template_id
         ).mapped('quantity'))
 
-        return month_sales, year_sales
+        year_sales2 = sum(invoice_ids2.mapped('invoice_line_ids').filtered(
+            lambda line: line.product_id.product_tmpl_id == self.product_template_id
+        ).mapped('quantity'))
+
+        year_sales =year_sales-year_sales2
+
+        year_sales_sold = sum(invoice_ids.mapped('invoice_line_ids').filtered(
+            lambda line: line.product_id.product_tmpl_id == self.product_template_id
+        ).mapped('price_total'))
+
+        year_sales2_sold = sum(invoice_ids2.mapped('invoice_line_ids').filtered(
+            lambda line: line.product_id.product_tmpl_id == self.product_template_id
+        ).mapped('price_total'))
+
+        year_sales_sold =year_sales_sold-year_sales2_sold
+
+
+        return month_sales, year_sales,year_sales_sold
 
     @api.multi
     def compute_quantity(self, location_id):

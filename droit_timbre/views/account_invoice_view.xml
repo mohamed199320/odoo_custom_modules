@@ -1,0 +1,31 @@
+<odoo>
+  <data>
+
+      <record id="account_invoice_form_inherit" model="ir.ui.view">
+        <field name="name">account_invoice_form_inherit</field>
+        <field name="model">account.invoice</field>
+        <field name="inherit_id" ref="account.invoice_form"/>
+        <field name="arch" type="xml">
+
+           <field name="payment_term_id" position="after">
+               <field name="droit_timbre"
+                   attrs="{'invisible':[ ('type','!=','out_invoice') ],'readonly':[ ('state','!=','draft') ]}"
+               />
+               <field name="droit_timbre"/>
+          </field>
+
+           <field name="amount_tax" position="after">
+               <field name="droit_timbre_amount"
+                   attrs="{'invisible':[('droit_timbre','!=',True)]}"
+               />
+          </field>
+
+        </field>
+    </record>
+
+
+
+
+
+  </data>
+</odoo>

@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <report id="action_bon_demande_app_diag"
+            string="Demande d'approvisionnement DIAG"
+            model="internal.procurement.order"
+            report_type="qweb-pdf"
+            name="picking_reception.bon_demande_app_diag"
+            paperformat="base.paperformat_euro"
+    />
+
+    <template id="bon_demande_app_diag">
+        <t t-call="web.html_container">
+            <t t-call="picking_reception.demande_app_layout">
+                <style>
+
+                    .page {
+                    margin: 20px;
+                    font-family: Arial, sans-serif;
+                    }
+
+                    .row::after {
+                    content: "";
+                    display: table;
+                    clear: both;
+                    }
+
+                    .col-3 {
+                    width: 25%;
+                    float: left;
+                    }
+                    .address {
+                    margin-bottom: 20px;
+                    }
+
+                    .information-block {
+                    margin-bottom: 20px;
+                    }
+
+                    h3 {
+                    font-size: 1.5em;
+                    color: #333;
+                    margin-top: 10px;
+                    margin-bottom: 20px;
+                    }
+
+                    table {
+                    width: 100%;
+                    border-collapse: collapse;
+                    margin-bottom: 20px;
+                    }
+
+                    th, td {
+                    border: 1px solid #ddd;
+                    padding: 10px;
+                    text-align: left;
+                    }
+
+                    th {
+                    background-color: #f2f2f2;
+                    }
+
+                    .text-right {
+                    text-align: right;
+                    }
+
+                    .border-black td {
+                    border-bottom: 1px solid black;
+                    }
+
+                    #total {
+                    margin-top: 32px;
+                    margin-bottom: 32px;
+                    }
+                </style>
+                <t t-foreach="docs" t-as="o">
+                    <div class="page">
+
+                        <div class="oe_structure"/>
+                        <h3>Demande d'Achat: 
+                            <span t-field="o.name"/>
+                        </h3>
+                        <div class="oe_structure"/>
+
+                        <div class="row mt32 mb32">
+                            <div class="col-3 bm-2">
+                                <strong>Demandeur:</strong>
+                                <p t-field="o.user_demandeur_id" class="m-0"/>
+                            </div>
+                            <div class="col-3 bm-2">
+                                <strong>Confirmé Par:</strong>
+                                <p t-field="o.user_id" class="m-0"/>
+                            </div>
+                            <div class="col-3 bm-2">
+                                <strong>Section:</strong>
+                                <p t-field="o.section" class="m-0"/>
+                            </div>
+                            <div class="col-3 bm-2">
+                                <strong>Date d'expression:</strong>
+                                <p t-field="o.date" class="m-0"/>
+                            </div>
+                        </div>
+
+
+                        <br/>
+                        <br/>
+
+
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th class="text-center">
+                                        <strong>Article</strong>
+                                    </th>
+                                    <th class="text-center">
+                                        <strong>Description</strong>
+                                    </th>
+                                    <th class="text-center">
+                                        <strong>QTe</strong>
+                                    </th>
+                                    <th class="text-center">
+                                        <strong>Date</strong>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.order_line" t-as="l">
+                                    <td>
+                                        <span t-field="l.product_id"/>
+                                    </td>
+                                    <td>
+                                        <span t-field="l.description"/>
+                                    </td>
+                                    <td>
+                                        <span t-field="l.qty_uom"/>
+                                    </td>
+                                    <td>
+                                        <span t-field="l.date_dispo"/>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+
+                        <p t-field="o.note"/>
+                        <div class="oe_structure"/>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

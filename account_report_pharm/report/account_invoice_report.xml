@@ -4,7 +4,7 @@
         <div style="width:100% !important;margin-bottom:16px;margin-top:16px;font-size:12px;border:none !important;">
             <div style="width:45%;
             float:left;
-            height: 175px;
+            height: 210px;
             border: 2px solid rgb(222, 226, 230);
             padding:8px;
             vertical-align:top;">
@@ -18,19 +18,27 @@
                     <b>NIF</b>
                     <span t-field="o.partner_id.nif" style="padding-left: 8px;"/>
                 </div>
+                <div t-if="o.partner_id.nis">
+                    <b>NIS</b>
+                    <span t-field="o.partner_id.nis" style="padding-left: 8px;"/>
+                </div>
                 <div t-if="o.partner_id.ai">
                     <b>AI</b>
                     <span t-field="o.partner_id.ai" style="padding-left: 8px;"/>
                 </div>
+                <div t-if="o.partner_id.ref">
+                    <b>Référence Client</b>
+                    <span t-field="o.partner_id.ref" style="padding-left: 8px;"/>
+                </div>
             </div>
             <div style="width:45%;
-            height: 175px;
+            height: 210px;
             float:right;
             border: 2px solid rgb(222, 226, 230);
             padding:8px;
             vertical-align:top;">
                 <div style="text-align:center;">
-                    <b style="font-size:14px;">
+                    <b style="font-size:12px;">
                         <span t-if="o.type == 'out_invoice' and o.state in ('open', 'in_payment', 'paid')">
                             Invoice
                         </span>
@@ -57,6 +65,14 @@
                 <div t-if="o.origin">
                     <b>SO N°</b>
                     <span t-esc="o.origin" style="padding-left: 8px;"/>
+                </div>
+                <div t-if="o.picking_id_1" style="border:none !important;">
+                    <b>N° BL</b>
+                    <span t-field="o.picking_id_1" style="padding-left: 8px;"/>
+                </div>
+                <div t-if="o.picking_id_1.sale_id.num_bc_client" style="border:none !important;">
+                    <b>N° BC Client</b>
+                    <span t-field="o.picking_id_1.sale_id.num_bc_client" style="padding-left: 8px;"/>
                 </div>
             </div>
         </div>
@@ -104,9 +120,16 @@
                          t-options="{&quot;widget&quot;: &quot;contact&quot;, &quot;fields&quot;: [&quot;address&quot;, &quot;name&quot;], &quot;no_marker&quot;: true}"/>
                 </div>
                 <div class="col-6 text-right" name="company_address">
+                    <!--
                     <div>Tèl. (Alger) +213 (0) 21 83 75 00</div>
                     <div>Tèl. (Sétif) +213 (0) 36 47 97 56</div>
                     <div>Tèl./Fax +213 (0) 36 47 97 59</div>
+
+                    <div>Tèl. (Alger) +213 (0) 770 96 69 93</div>
+                    <div>Tèl./Fax +213 (0) 44 76 56 82</div>
+                    -->
+                    <div>Tèl.  +213 (0) 770 09 21 21</div>
+
                 </div>
             </div>
             <!--<t t-call="account_report_pharm.invoice_info"/>-->
@@ -208,19 +231,35 @@
                                     <span t-field="line.product_id.dci"/>
                                     <t t-set="additional_count"
                                        t-value="additional_count + (len(line.move_line_ids)-1 if len(line.move_line_ids) > 1 else 0)"/>
-                                    <t t-foreach="line.move_line_ids" t-as="move_line_id">
-                                        <br/>
-                                        Lot:
-                                        <span t-field="move_line_id.lot_id.name"/>,
-                                        Qty:
-                                        <span t-esc="'%.2f' % move_line_id.qty_done"/>
-                                        <t t-if="move_line_id.lot_id.life_date">
-                                            , Expiry:
-                                            <span t-esc="move_line_id.lot_id.life_date.strftime('%d/%m/%Y')"/>
+                                    <t t-if="o.print_new_report">
+                                        <t t-foreach="line.lot_ids2" t-as="move_line_id">
+                                            <br/>
+                                            Lot:
+                                            <span t-field="move_line_id.lot_id.name"/>,
+                                            Qty:
+                                            <span t-esc="'%.2f' % move_line_id.qty_done"/>
+                                            <t t-if="move_line_id.lot_id.life_date">
+                                                , EXP:
+                                                <span t-esc="move_line_id.lot_id.life_date.strftime('%d/%m/%Y')"/>
+                                            </t>
+                                        </t>
+                                    </t>
+                                    <t t-else="">
+                                        <t t-foreach="line.move_line_ids" t-as="move_line_id">
+                                            <br/>
+                                            Lot:
+                                            <span t-field="move_line_id.lot_id.name"/>,
+                                            Qty:
+                                            <span t-esc="'%.2f' % move_line_id.qty_done"/>
+                                            <t t-if="move_line_id.lot_id.life_date">
+                                                , Expiry:
+                                                <span t-esc="move_line_id.lot_id.life_date.strftime('%d/%m/%Y')"/>
+                                            </t>
                                         </t>
                                     </t>
                                 </p>
                             </td>
+
                             <td class="text-right">
                                 <span t-field="line.price_unit"
                                       t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
@@ -401,14 +440,17 @@
                     <br/>
                     <br/>
                     <br/>
-                    <b style="font-size:12px; !important;" t-if="o.type in ['out_refund', 'in_refund']">HEREBY ORDERS
-                        THIS REFUND AT:
+                    <b style="font-size:12px; !important;" t-if="o.type in ['out_refund', 'in_refund']">
+                        ARRETE LE PRESENT AVOIR A LA SOMME DE :
                     </b>
-                    <b style="font-size:12px; !important;" t-if="o.type in ['out_invoice', 'in_invoice']">HEREBY ORDERS
-                        THIS INVOICE AT:
+                    <b style="font-size:12px; !important;" t-if="o.type in ['out_invoice', 'in_invoice']">
+                        ARRETE LA PRESENTE FACTURE A LA SOMME DE :
                     </b>
                     <br/>
+                    <!--
                     <span style="font-size:12px;padding:0px !important;" t-esc="total_amount_text"/>
+                    -->
+                    <span style="font-size:12px;padding:0px !important;" t-esc="o.total_in_words"/>
                 </p>
             </div>
         </xpath>

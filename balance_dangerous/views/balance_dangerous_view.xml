@@ -1,0 +1,34 @@
+<odoo>
+  <data>
+
+    <record id="dangerous_manu" model="ir.ui.view">
+      <field name="name">Balance Dangerous</field>
+      <field name="model">report.balance.dangerous</field>
+      <field name="arch" type="xml">
+        <form>
+
+          <group>
+            <group><field name="date_debut" required="True" />
+          </group>
+            <group>
+              <field name="date_fin" required="True" />
+           </group>
+          </group>
+
+          <footer>
+
+            <button type="action" name="706"
+            string="download XLSX" class="oe_highlight"/>
+
+            <button special="cancel" string="Cancel"/>
+
+          </footer>
+        </form>
+
+      </field>
+    </record>
+
+
+
+  </data>
+</odoo>

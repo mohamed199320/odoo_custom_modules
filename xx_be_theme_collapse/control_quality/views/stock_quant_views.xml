@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="action_laboratory_stock" model="ir.actions.act_window">
+            <field name="name">Laboratory stock</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">stock.quant</field>
+            <field name="domain" eval="[('location_id', '=', ref('control_quality.laboratory_location'))]"/>
+            <field name="context">{}</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+        <record id="action_laboratory_consumption_stock" model="ir.actions.act_window">
+            <field name="name">Laboratory consumption</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">stock.picking</field>
+            <field name="domain"
+                   eval="[('picking_type_id', '=', ref('control_quality.laboratory_consumption_picking'))]"/>
+            <field name="context">{'laboratory_consumption': True}</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+        <record id="action_development_stock" model="ir.actions.act_window">
+            <field name="name">Development stock</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">stock.quant</field>
+            <field name="domain" eval="[('location_id', '=', ref('control_quality.development_location'))]"/>
+            <field name="context">{}</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <record id="action_development_consumption_stock" model="ir.actions.act_window">
+            <field name="name">Development consumption</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">stock.picking</field>
+            <field name="domain"
+                   eval="[('picking_type_id', '=', ref('control_quality.development_consumption_picking'))]"/>
+            <field name="context">{'development_consumption': True}</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <record id="action_development_transfer_stock" model="ir.actions.act_window">
+            <field name="name">Development transfer</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">stock.picking</field>
+            <field name="domain"
+                   eval="[('picking_type_id', '=', ref('control_quality.development_transfer_picking'))]"/>
+            <field name="context">{'development_transfer': True}</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <record id="action_laboratory_transfer_stock" model="ir.actions.act_window">
+            <field name="name">Laboratory transfer</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">stock.picking</field>
+            <field name="domain"
+                   eval="[('picking_type_id', '=', ref('control_quality.laboratory_transfer_picking'))]"/>
+            <field name="context">{'laboratory_transfer': True}</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+    </data>
+</odoo>

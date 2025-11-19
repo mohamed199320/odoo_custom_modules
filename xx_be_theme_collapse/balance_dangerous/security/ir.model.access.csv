@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_balance_nagerous_balance_nagerous,balance_nagerous.balance_nagerous,model_balance_nagerous_balance_nagerous,,1,0,0,0

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/../inherited_purchase/.idea/inherited_purchase.iml" filepath="$PROJECT_DIR$/../inherited_purchase/.idea/inherited_purchase.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/picking_reception.iml" filepath="$PROJECT_DIR$/.idea/picking_reception.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/stock_picking_report_reception.iml" filepath="$PROJECT_DIR$/.idea/stock_picking_report_reception.iml" />
+    </modules>
+  </component>
+</project>

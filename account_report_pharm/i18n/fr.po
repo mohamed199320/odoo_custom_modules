@@ -55,6 +55,11 @@ msgstr ""
 
 #. module: account_report_pharm
 #: model_terms:ir.ui.view,arch_db:account_report_pharm.invoice_info
+msgid "<b>NIS</b>"
+msgstr ""
+
+#. module: account_report_pharm
+#: model_terms:ir.ui.view,arch_db:account_report_pharm.invoice_info
 msgid "<b>RC.</b>"
 msgstr ""
 
@@ -180,13 +185,13 @@ msgstr "Facture en brouillon"
 #: model_terms:ir.ui.view,arch_db:account_report_pharm.report_invoice_document_inherit
 msgid "HEREBY ORDERS\n"
 "                        THIS INVOICE AT:"
-msgstr "ARRETE LA PRESENETE FACTURE A LA SOMME DE :"
+msgstr "ARRETE LA PRESENTE FACTURE A LA SOMME DE :"
 
 #. module: account_report_pharm
 #: model_terms:ir.ui.view,arch_db:account_report_pharm.report_invoice_document_inherit
 msgid "HEREBY ORDERS\n"
 "                        THIS REFUND AT:"
-msgstr "ARRETE LE PRESENET AVOIR A LA SOMME DE :"
+msgstr "ARRETE LE PRESENT AVOIR A LA SOMME DE :"
 
 #. module: account_report_pharm
 #: model:ir.model,name:account_report_pharm.model_account_invoice

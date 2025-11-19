@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <report id="action_maint_dist"
+            string="Maintenance Disponibilite"
+            model="maint.dis"
+            report_type="qweb-pdf"
+            name="maint_dis.maint_dis_report"
+            paperformat="base.paperformat_euro"
+    />
+
+    <template id="maint_dis_report">
+        <t t-call="web.html_container">
+            <t t-call="maint_dis.demande_product_layout">
+                <t t-foreach="docs" t-as="o">
+                    <div class="page">
+                        <!-- Report page content -->
+                        <style>
+                            table, th, td {
+                            border: 1px solid black;
+                            border-collapse: collapse;
+                            }
+
+                            h2,h1,th,td{
+                            text-align: center;
+                            }
+
+                            table {
+                            page-break-inside: avoid;
+                            }
+
+                            .c{
+                            text-align: right;
+
+                            }
+
+                            .line{
+                            display: inline;
+                            height: 15px;
+                            width: 15px;
+                            }
+
+                            .line_table{
+                            display: inline;
+                            }
+
+                            .inline_table{
+                            display: inline-block;
+                            }
+
+                            .left {
+                            text-align: left;
+                            }
+
+                        </style>
+
+                        <t t-foreach="docs" t-as="o">
+
+                            <h2>Rapport D'intervention N°:
+                                <span t-field="o.name"/>
+                            </h2>
+                            <!--
+                            <p>
+                                <b> <i>
+                                <span t-field="o.effect"/>
+                                Le : <span t-field="o.date_int"/>
+                                Type : <span t-field="o.type_rapport"/>
+                                    </i>
+                                </b>
+                            </p>
+                            -->
+                            <table style="width:100%" class="table table-condensed table-bordered">
+                                <tr>
+                                    <td class="col-xs-4">
+                                        <span>Date:</span>
+                                        <span t-field="o.date_int"/>
+                                    </td>
+                                    <td class="col-xs-4">
+                                        <span>Type:</span>
+                                        <span t-field="o.type_rapport"/>
+                                    </td>
+                                    <td class="col-xs-4">
+                                        <span>N° Ordre de travail:</span>
+                                        <span t-field="o.demand_id"/>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <br/>
+                            <br/>
+                            <table style="width:100%" class="table table-condensed table-bordered">
+
+                                <tr>
+                                    <th>
+                                        <h3>
+                                            <span t-field="o.ligne_prod"/>
+                                        </h3>
+                                    </th>
+                                </tr>
+
+                                <tr>
+                                    <td class="col-xs-12" rowspan="12">
+                                        <br/>
+                                        <span>Date debut d'intervention:</span>
+                                        <span t-field="o.date_debut"/>
+                                        <br/>
+                                        <span>Date fin d'intervention:</span>
+                                        <span t-field="o.date_fin"/>
+                                        <br/>
+                                        <!--
+                                     <span>Temps de présence (minutes): </span>   <span t-field="o.presence_machine"/> <br/>
+                                     <span>Temps de fonctionnement (minutes): </span>   <span t-field="o.temps_fonct"/> <br/>
+                                            -->
+                                        <span>Temps de réparation (minutes):</span>
+                                        <span t-field="o.temps_reparation"/>
+                                        <br/>
+                                        <span>Nombre de réparation:</span>
+                                        <span t-field="o.nbr_reparation"/>
+                                        <br/>
+                                        <span>Nature de l'intervention:</span>
+                                        <t t-foreach="o.maint_idsc" t-as="p">
+                                            <span t-field="p.name"/>
+                                        </t>
+                                        <br/>
+                                        <!--
+                                     <span>MTBF (minutes): </span>   <span t-esc="'%.2f'%(o.mtbf)"/> <br/>
+                                     <span>MTTR (minutes): </span>   <span t-esc="'%.2f'%(o.mttr)"/> <br/>
+                                          <span>Disponibilité (%): </span>
+                                          <span t-esc="'%.2f'%(o.disponibilite)"/>
+                                        -->
+
+                                    </td>
+                                </tr>
+
+                            </table>
+                            <br/>
+
+
+                            <table style="width:100%" class="table table-condensed table-bordered">
+                                <tr>
+                                    <th colspan="2">Piéce ou élements remplacés</th>
+                                </tr>
+
+                                <tr>
+                                    <td>Piece</td>
+                                    <td>Qt</td>
+                                </tr>
+
+                                <t t-foreach="o.error_idsc" t-as="p">
+                                    <t t-foreach="p.piece_ids" t-as="k">
+                                        <tr>
+                                            <td height="30">
+                                                <span t-field="k.product"/>
+                                            </td>
+                                            <td>
+                                                <span t-field="k.use_qty"/>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </t>
+                            </table>
+
+                            <br/>
+
+                            <table style="width:100%" class="table table-condensed table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th class="col-xs-2 text-center">
+                                            <strong>Catégorie</strong>
+                                        </th>
+                                        <th class="col-xs-3 text-center">
+                                            <strong>Equipement</strong>
+                                        </th>
+                                        <th class="col-xs-2 text-center">
+                                            <strong>Temps</strong>
+                                        </th>
+                                        <th class="col-xs-2 text-center">
+                                            <strong>L'intervenant</strong>
+                                        </th>
+                                        <th class="col-xs-3 text-center">
+                                            <strong>Déscription</strong>
+                                        </th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    <t t-foreach="o.error_idsc" t-as="l">
+                                        <tr>
+                                            <td class="col-xs-2 text-center">
+                                                <span t-field="l.cat_id"/>
+                                            </td>
+                                            <td class="col-xs-3 text-center">
+                                                <span t-field="l.error_id"/>
+                                            </td>
+                                            <td class="col-xs-2 text-center">
+                                                <span t-field="l.time"/>
+                                            </td>
+                                            <td class="col-xs-2 text-center">
+                                                <t t-foreach="l.maint_user" t-as="p">
+                                                    <span t-field="p.name"/>
+                                                    <br/>
+                                                </t>
+                                            </td>
+                                            <td class="col-xs-3 text-center">
+                                                <span t-field="l.note"/>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+
+                            <br/>
+
+                            <table style="width:100%" class="table table-condensed table-bordered">
+
+                                <tr>
+                                    <th>Compte rendu</th>
+                                </tr>
+
+                                <tr>
+                                    <td class="left" height="130">
+                                        <span t-field="o.note"/>
+                                    </td>
+                                </tr>
+
+
+                            </table>
+
+                            <br/>
+
+                            <table style="width:100%" class="table table-condensed table-bordered">
+                                <tr>
+                                    <td colspan="4" class="col-xs-6">
+                                        <strong>Visa de l'intervenant</strong>
+                                    </td>
+                                    <td colspan="4" class="col-xs-6">
+                                        <strong>Visa de responsable maintenance</strong>
+                                    </td>
+                                </tr>
+
+
+                                <tr>
+                                    <td colspan="4" class="col-xs-6">
+                                        <span>Signature électronique de:</span>
+                                        <span t-field="o.create_uid.name"/>
+                                        <br/>
+                                        <span>Email:</span>
+                                        <span t-field="o.create_uid.login"/>
+                                        <br/>
+                                        <span>Date:</span>
+                                        <span t-field="o.create_date"/>
+                                    </td>
+
+                                     <td colspan="4" class="col-xs-6">
+                                        <span>Signature électronique de:</span>
+                                        <span t-field="o.write_uid.name"/>
+                                        <br/>
+                                        <span>Email:</span>
+                                        <span t-field="o.write_uid.login"/>
+                                        <br/>
+                                        <span>Date:</span>
+                                        <span t-field="o.write_date"/>
+                                    </td>
+                                </tr>
+                            </table>
+                        </t>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

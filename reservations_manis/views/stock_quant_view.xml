@@ -1,0 +1,28 @@
+<odoo>
+  <data>
+
+    <record id="stock_quant_inherited_form_view2" model="ir.ui.view">
+        <field name="name">stock_quant_inherited_form_view2</field>
+        <field name="model">stock.quant</field>
+        <field name="inherit_id" ref="stock.view_stock_quant_form"/>
+        <field name="arch" type="xml">
+                    <sheet position="before">
+          <hearder>
+
+              <button name="cancel_all_all" string="Drop All Reserved QTY for All Products" type="object"
+                      groups="base.group_erp_manager"
+                  confirm="Vous voulez vraiment Annuler les Quantités revervées !!!"/>
+
+          </hearder>
+                    </sheet>
+
+
+
+        </field>
+    </record>
+
+
+
+
+  </data>
+</odoo>

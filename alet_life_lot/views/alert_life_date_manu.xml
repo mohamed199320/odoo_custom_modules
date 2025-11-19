@@ -1,0 +1,11 @@
+<odoo>
+    <data>
+
+    <act_window id="action_list_product"  name="List of Alert Products" res_model="alert.life.lot"
+                view_mode="form" target="new"/>
+    <!-- Menu item to open To-do Task list -->
+    <menuitem id="menu_list_product" name="" action="action_list_product"
+                parent="stock.menu_warehouse_report" sequence="101"/>
+
+    </data>
+</odoo>

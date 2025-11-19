@@ -1,0 +1,30 @@
+<odoo>
+    <data>
+        <record id="stock_picking_inherited_form_view" model="ir.ui.view">
+            <field name="name">stock_picking_inherited_form_view</field>
+            <field name="model">account.invoice</field>
+            <field name="inherit_id" ref="account.invoice_form"/>
+            <field name="arch" type="xml">
+                <sheet position="before">
+                    <hearder>
+                        <button name="add_all_lot"
+                                string="Ajouter les Lots" type="object"
+                                groups="base.group_erp_manager"
+                                confirm="Ajouter Tous les lots !!!"/>
+                        <button name="add_one_lot"
+                                string="Ajouter  Lot" type="object"
+                                groups="base.group_erp_manager"
+                                confirm="Ajouter les lots !!!"/>
+                    </hearder>
+                </sheet>
+
+                        <field name="date_due" position="after">
+                            <field name="picking_id_1" groups="base.group_erp_manager"/>
+                            <field name="date_de_debut" groups="base.group_erp_manager"/>
+                            <field name="date_de_fin" groups="base.group_erp_manager"/>
+                            <field name="print_new_report"/>
+                        </field>
+            </field>
+        </record>
+    </data>
+</odoo>

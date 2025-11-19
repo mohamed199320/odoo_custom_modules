@@ -1,0 +1,60 @@
+<odoo>
+  <data>
+    <!-- explicit list view definition -->
+    <!--
+    <record model="ir.ui.view" id="cancel_tansfert.list">
+      <field name="name">cancel_tansfert list</field>
+      <field name="model">cancel_tansfert.cancel_tansfert</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="name"/>
+          <field name="value"/>
+          <field name="value2"/>
+        </tree>
+      </field>
+    </record>
+    -->
+
+    <!-- actions opening views on models -->
+    <!--
+    <record model="ir.actions.act_window" id="cancel_tansfert.action_window">
+      <field name="name">cancel_tansfert window</field>
+      <field name="res_model">cancel_tansfert.cancel_tansfert</field>
+      <field name="view_mode">tree,form</field>
+    </record>
+    -->
+
+    <!-- server action to the one above -->
+    <!--
+    <record model="ir.actions.server" id="cancel_tansfert.action_server">
+      <field name="name">cancel_tansfert server</field>
+      <field name="model_id" ref="model_cancel_tansfert_cancel_tansfert"/>
+      <field name="state">code</field>
+      <field name="code">
+        action = {
+          "type": "ir.actions.act_window",
+          "view_mode": "tree,form",
+          "res_model": self._name,
+        }
+      </field>
+    </record>
+    -->
+
+    <!-- Top menu item -->
+    <!--
+    <menuitem name="cancel_tansfert" id="cancel_tansfert.menu_root"/>
+    -->
+    <!-- menu categories -->
+    <!--
+    <menuitem name="Menu 1" id="cancel_tansfert.menu_1" parent="cancel_tansfert.menu_root"/>
+    <menuitem name="Menu 2" id="cancel_tansfert.menu_2" parent="cancel_tansfert.menu_root"/>
+    -->
+    <!-- actions -->
+    <!--
+    <menuitem name="List" id="cancel_tansfert.menu_1_list" parent="cancel_tansfert.menu_1"
+              action="cancel_tansfert.action_window"/>
+    <menuitem name="Server to list" id="cancel_tansfert" parent="cancel_tansfert.menu_2"
+              action="cancel_tansfert.action_server"/>
+    -->
+  </data>
+</odoo>

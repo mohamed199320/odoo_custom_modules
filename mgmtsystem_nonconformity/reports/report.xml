@@ -1,0 +1,343 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+      <report id="Non_Conf_Report"
+            string="Non_Confermite"
+            model="mgmtsystem.nonconformity"
+            report_type="qweb-pdf"
+            name="mgmtsystem_nonconformity.non_conf_report"
+      />
+
+    <template id="non_conf_report">
+        <t t-call="report.html_container">
+            <t t-call="non_conf_latyout.non_conf_latyout">
+              <t t-foreach="docs" t-as="o">
+
+                <div class="page">
+                                <!-- Report page content -->
+            <style>
+              table, th, td {
+              border: 1px solid black;
+              border-collapse: collapse;
+              }
+
+              h2,h1,th,td{
+              text-align: center;
+              }
+
+              table {
+                page-break-inside: avoid;
+                }
+
+                .c{
+                text-align: right;
+
+                }
+
+                .line{
+                    display: inline;
+                    height: 15px;
+                    width: 15px;
+                }
+
+                .line_table{
+                    display: inline;
+                }
+
+                .inline_table{
+                    display: inline-block;
+                }
+
+                .left {
+                    text-align: left;
+                }
+
+                .thick {
+                 font-weight: bold;
+                    }
+
+            </style>
+
+
+                    <t t-foreach="docs" t-as="o">
+
+
+
+
+
+
+                        <table style="width:100%" class="table table-condensed table-bordered">
+                        <thead>
+                            <tr >
+                                <th class="col-xs-12 text-center " colspan="4"><strong>STRUCTURE EMETTRICE</strong></th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+
+                            <tr>
+                                <td class="col-xs-3 text-center">
+                                    <span class="thick">N°: </span>
+                                    <span t-field="o.ref"/>
+                                </td>
+
+                                <td class="col-xs-3 text-center">
+                                    <span class="thick">Date: </span>
+                                    <span t-field="o.create_date"/>
+                                </td>
+
+                                <td class="col-xs-3 text-center">
+                                    <span class="thick">Structure: </span>
+                                    <span t-field="o.departement_id"/>
+                                </td>
+
+                                <td class="col-xs-3 text-center">
+                                    <span class="thick">Severité: </span>
+                                    <span t-field="o.severity_id"/>
+                                </td>
+                            </tr>
+
+
+
+                            <tr>
+                                <td class="col-xs-3 text-center">
+                                    <span class="thick" >Source: </span>
+                                    <t t-foreach="o.origin_ids" t-as="p">
+                                         <br/>
+                                     <span t-field="p.name"/>
+                                    </t>
+                                </td>
+
+                                <td class="col-xs-3 text-center">
+                                    <span class="thick">Nature: </span>
+                                     <br/>
+                                    <span t-field="o.nature"/>
+                                </td>
+
+
+                               <td class="col-xs-3 text-center">
+                                    <span class="thick">Article: </span>
+                                    <t t-foreach="o.product_id" t-as="p">
+                                        <br/>
+                                        [<span t-field="p.default_code"/>]
+                                     <span t-field="p.name"/>
+                                    </t>
+                                </td>
+
+                                <td class="col-xs-3 text-center">
+                                    <span class="thick">Lot: </span>
+                                    <t t-foreach="o.lot_ids" t-as="p">
+                                        <br/>
+
+                                     <span t-field="p.name"/> [<span t-field="p.product_id.default_code"/>]
+                                    </t>
+                                </td>
+                            </tr>
+
+                            <tr >
+                                <td class="col-xs-12 text-center " colspan="4"><strong>DESCRIPTION DE LA NON CONFORMITE</strong></td>
+                            </tr>
+
+
+                            <tr>
+                                <td class="col-xs-3  text-center" colspan="2">
+                                    <span class="thick">Problème identifié et circonstances (quand, où, comment): </span>
+                                    <hr/>
+                                    <span t-field="o.description"/>
+                                </td>
+
+
+                                <td class="col-xs-3 text-center"  rowspan="2">
+                                    <span class="thick">Référence (Exigence légale, normative, procedure, instruction, autre):  </span>
+                                    <hr/>
+                                    <t t-foreach="o.procedure_ids" t-as="p">
+                                     <span t-field="p.name"/>
+                                        <br/>
+                                    </t>
+                                </td>
+
+                                <td class="col-xs-3 text-center"  rowspan="2">
+                                    <span class="thick">Signature Emetteur: </span>
+                                    <hr/>
+                                          <span t-field="o.user_id.name"/> <br/>
+                                          <span>Email: </span>
+                                          <span t-field="o.user_id.login"/> <br/>
+                                          <span>Date: </span>
+                                          <span t-field="o.create_date"/>
+                                </td>
+                            </tr>
+
+
+                            <tr>
+                                <td class="col-xs-3  text-center" colspan="2">
+                                    <span class="thick">Action immédiate: </span>
+                                    <span t-field="o.immediate_action_id"/>
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+                        </table>
+
+                        <table style="width:100%" class="table table-condensed table-bordered">
+                        <thead>
+                            <tr >
+                                <th class="col-xs-12 text-center " colspan="4"><strong>STRUCTURE (S) CONCERNE (S)</strong></th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr >
+                                <td class="col-xs-12 text-center " colspan="4"><strong>CAUSE(S)</strong></td>
+                            </tr>
+
+                            <tr>
+
+                                <td class="col-xs-8 text-center"  colspan="3">
+                                    <t t-foreach="o.cause_ids" t-as="p">
+                                            <span t-field="p.name"/>
+                                        <hr/>
+                                    </t>
+                                </td>
+
+
+                                <td class="col-xs-4 text-center" >
+                                    <span class="thick">Signature RS: </span>
+                                    <hr/>
+                                          <span t-field="o.responsible_user_id.name"/> <br/>
+                                          <span>Email: </span>
+                                          <span t-field="o.responsible_user_id.login"/> <br/>
+                                          <span>Date: </span>
+                                          <span t-field="o.create_date"/>
+                                </td>
+
+                            </tr>
+
+
+                            <tr >
+                                <td class="col-xs-12 text-center " colspan="4"><strong>ACTION (S) ET CORRECTION (S) ENTREPRISE</strong></td>
+                            </tr>
+
+                            <tr>
+
+                                <td class="col-xs-3 text-center"  colspan="2">
+
+                                    <span class="thick">Actions et corrections: </span>
+                                    <t t-foreach="o.action_ids" t-as="p">
+                                        <hr/>
+                                            <span t-field="p.name"/>
+                                    </t>
+                                </td>
+
+                                <td class="col-xs-3 text-center">
+                                    <span class="thick">Responsable: </span>
+                                    <t t-foreach="o.action_ids" t-as="p">
+                                        <hr/>
+                                            <span t-field="p.user_id"/>
+                                    </t>
+                                </td>
+
+                                <td class="col-xs-3 text-center">
+                                    <span class="thick">Date: </span>
+                                    <t t-foreach="o.action_ids" t-as="p">
+                                        <hr/>
+                                            <span t-field="p.create_date"/>
+                                    </t>
+                                </td>
+                            </tr>
+
+                        </tbody>
+                        </table>
+
+
+                        <table style="width:100%" class="table table-condensed table-bordered">
+                        <thead>
+                            <tr >
+                                <th class="col-xs-12 text-center" ><strong>Revue des Actions</strong></th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr >
+                                <td class="col-xs-12 text-center">
+                                    <span t-field="o.action_comments"/>
+                                </td>
+                            </tr>
+                        </tbody>
+                        </table>
+
+
+                        <table style="width:100%" class="table table-condensed table-bordered">
+                        <thead>
+                            <tr >
+                                <th class="col-xs-12 text-center " colspan="4"><strong>Revue d'efficacité</strong></th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr >
+                                <td class="col-xs-12 text-center">
+                                    <span t-field="o.revue_id"/> <br/>
+                                    <span t-field="o.evaluation_comments"/>
+                                </td>
+                            </tr>
+                        </tbody>
+                        </table>
+
+                        <div t-if="(o.is_capa is not False)">
+                        <table style="width:100%" class="table table-condensed table-bordered">
+                            <thead>
+                                <tr >
+                                    <th class="col-xs-12 text-center " colspan="4"><strong>Ouverture de Fiche CAPA</strong></th>
+                                </tr>
+                                <tr >
+                                        <th class="col-xs-2 text-center">
+                                            <span>Réference</span>
+                                        </th>
+                                        <th class="col-xs-2 text-center">
+                                            <span>Type</span>
+                                        </th>
+                                        <th class="col-xs-6 text-center">
+                                            <span>Titre</span>
+                                        </th>
+                                        <th class="col-xs-2 text-center">
+                                            <span>Date</span>
+                                        </th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                    <t t-foreach="o.capa_ids" t-as="p">
+                                        <tr >
+                                        <td class="col-xs-2 text-center">
+                                            <span t-field="p.reference"/>
+                                        </td>
+                                        <td class="col-xs-2 text-center">
+                                            <span t-field="p.type_action"/>
+                                        </td>
+                                        <td class="col-xs-6 text-center">
+                                            <span t-field="p.name"/>
+                                        </td>
+                                        <td class="col-xs-2 text-center">
+                                            <span t-field="p.create_date"/>
+                                        </td>
+                                        </tr>
+                                    </t>
+                            </tbody>
+                        </table>
+                        </div>
+
+
+                    </t>
+
+                </div>
+            </t>
+
+        </t>
+        </t>
+     </template>
+</odoo>

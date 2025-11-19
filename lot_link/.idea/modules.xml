@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/.idea/lot_link.iml" filepath="$PROJECT_DIR$/.idea/lot_link.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../odoo12setif/odoo/lsee/stock_value/.idea/stock_value.iml" filepath="$PROJECT_DIR$/../odoo12setif/odoo/lsee/stock_value/.idea/stock_value.iml" />
+    </modules>
+  </component>
+</project>

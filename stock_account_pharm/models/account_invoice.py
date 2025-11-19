@@ -76,8 +76,8 @@ class AccountInvoice(models.Model):
     @api.onchange('partner_id')
     def _compute_amount(self):
         extra_discount = [
-            self.env.ref('stock_account_pharm.extra_discount_product'),
-            self.env.ref('stock_account_pharm.extra_discount_product_taxed')
+            #self.env.ref('stock_account_pharm.extra_discount_product'),
+            #self.env.ref('stock_account_pharm.extra_discount_product_taxed')
         ]
         for invoice in self:
             invoice.amount_brut = sum(

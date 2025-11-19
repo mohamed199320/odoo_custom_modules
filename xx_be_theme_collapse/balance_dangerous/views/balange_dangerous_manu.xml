@@ -1,0 +1,18 @@
+<odoo>
+    <data>
+
+    <act_window id="dangerous_action"
+                name="Mvt du Stock"
+                res_model="report.balance.dangerous"
+                view_mode="form" target="new"/>
+
+    <!-- Menu item to open To-do Task list -->
+
+    <menuitem id="dangerous_action_manu"
+              name="Produits Dangereux"
+              action="dangerous_action"
+              parent="stock.menu_stock_inventory_control"
+              sequence="3"/>
+
+    </data>
+</odoo>

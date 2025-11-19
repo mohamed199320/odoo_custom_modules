@@ -1,0 +1,18 @@
+<odoo>
+    <data>
+        <!--
+        <record id="account_invoice_inherited_form" model="ir.ui.view">
+          <field name="name">account invoice inherited form</field>
+          <field name="model">account.invoice</field>
+          <field name="inherit_id" ref="account.invoice_form"/>
+          <field name="arch" type="xml">
+            <field name="amount_total" position="after">
+              <field name="total_n"/>
+              <field name="total_d"/>
+              <field name="total_in_words"/>
+            </field>
+          </field>
+      </record>
+    -->
+    </data>
+</odoo>

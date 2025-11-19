@@ -1,0 +1,17 @@
+<odoo>
+  <data>
+       <record id="view_from_piece" model="ir.ui.view">
+       <field name="name">Les_pieces</field>
+        <field name="model">maint.piece</field>
+         <field name="arch" type="xml">
+            <form>
+             <sheet>
+                    <field name="product"/>
+                    <field name="qte_stock"/>
+                    <field name="use_qty"/>
+             </sheet>
+            </form>
+         </field>
+        </record>
+  </data>
+</odoo>

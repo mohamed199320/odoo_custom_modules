@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <report id="action_ordre_travail"
+            string="Ordre de Travail"
+            model="maintenance.request"
+            report_type="qweb-pdf"
+            name="maintenance_req_inherited.maint_dis_report"
+            paperformat="base.paperformat_euro"
+    />
+
+    <template id="maint_dis_report">
+        <t t-call="web.html_container">
+            <t t-call="maintenance_req_inherited.demande_product_layout">
+                <t t-foreach="docs" t-as="o">
+                    <div class="page">
+                        <!-- Report page content -->
+                        <style>
+                            table, th, td {
+                            border: 1px solid black;
+                            border-collapse: collapse;
+                            }
+
+                            h2,h1,th,td{
+                            text-align: center;
+                            }
+
+                            table {
+                            page-break-inside: avoid;
+                            }
+
+                            .c{
+                            text-align: right;
+
+                            }
+
+                            .line{
+                            display: inline;
+                            height: 15px;
+                            width: 15px;
+                            }
+
+                            .line_table{
+                            display: inline;
+                            }
+
+                            .inline_table{
+                            display: inline-block;
+                            }
+
+                            .left {
+                            text-align: left;
+                            }
+
+                        </style>
+
+                        <t t-foreach="docs" t-as="o">
+                            <h2>DT N°:
+                                <span t-field="o.name"/>
+                            </h2>
+
+                            <br/>
+
+                            <table style="width:100%" class="table table-condensed table-bordered">
+                                <tr>
+                                    <td class="col-xs-4">
+                                        <span>Date:</span>
+                                        <span t-field="o.create_date"/>
+                                    </td>
+                                    <td class="col-xs-4">
+                                        <span>Priorité:</span>
+                                        <span t-field="o.priority"/>
+                                    </td>
+                                    <td class="col-xs-4">
+                                        <span>Type:</span>
+                                        <span t-field="o.maintenance_type"/>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <br/>
+
+                            <table style="width:100%" class="table table-condensed table-bordered">
+                                <tr>
+                                    <td class="col-xs-3 text-center" rowspan="3">
+                                        <strong>Demandeur</strong>
+                                    </td>
+                                    <td class="col-xs-3 text-center">
+                                        <strong>Structure</strong>
+                                    </td>
+                                    <td class="col-xs-6 text-center">
+                                        <span t-field="o.department_id"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-xs-3 text-center">
+                                        <strong>Nom</strong>
+                                    </td>
+                                    <td class="col-xs-6 text-center">
+                                        <span t-field="o.employee_id"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-xs-3 text-center">
+                                        <strong>Fonction</strong>
+                                    </td>
+                                    <td class="col-xs-6 text-center">
+                                        <span t-field="o.job_id"/>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td class="col-xs-3 text-center" rowspan="3">
+                                        <strong>Equipement</strong>
+                                    </td>
+                                    <td class="col-xs-3 text-center">
+                                        <strong>Désignation</strong>
+                                    </td>
+                                    <td class="col-xs-6 text-center">
+                                        <span t-field="o.equipment_id.name"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-xs-3 text-center">
+                                        <strong>Codification</strong>
+                                    </td>
+                                    <td class="col-xs-6 text-center">
+                                        <span t-field="o.equipment_id.serial_no"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-xs-3 text-center">
+                                        <strong>Emplacement</strong>
+                                    </td>
+                                    <td class="col-xs-6 text-center">
+                                        <span t-field="o.line_prod"/>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <br/>
+
+                            <table style="width:100%" class="table table-condensed table-bordered">
+                                <tr>
+                                    <th>Motif de la Demande</th>
+                                </tr>
+                                <tr>
+                                    <td class="left"  style="padding: 10px;" height="130" >
+                                        <span t-field="o.description"/>
+                                    </td>
+                                </tr>
+                            </table>
+                            <br/>
+                            <table style="width:100%" class="table table-condensed table-bordered">
+                                <tr>
+                                    <th>Actions faites par l'utilisateur de la machine </th>
+                                </tr>
+                                <tr>
+                                    <td class="left" height="130" style="padding: 10px;">
+                                        <span t-field="o.action"/>
+                                    </td>
+                                </tr>
+                            </table>
+                            <br/>
+
+<table style="width:100%" class="table table-condensed table-bordered">
+    <tr>
+        <th colspan="6" style="width:60%" class="text-center">Details du DT</th>
+        <th colspan="3" class="text-center">Signature d'intervenant</th>
+        <th colspan="3" class="text-center">Signature du demandeur</th>
+    </tr>
+    <tr>
+        <td colspan="6" height="130" style="text-align: left; padding: 10px;">
+            <span>Date et heure de réception:</span> <br/>
+            <span>Date et heure de debut d'intervention:</span> <br/>
+            <span>Date et heure de fin d'intervention:</span> <br/>
+            <span>Duree d'intervention:</span> <br/>
+        </td>
+        <td colspan="3" class="text-center" height="130">
+            <span></span>
+        </td>
+        <td colspan="3" class="text-center" height="130">
+            <span></span>
+        </td>
+    </tr>
+</table>
+
+
+                        </t>
+
+                    </div>
+                </t>
+
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,10 @@
+<odoo>
+    <report
+        id="action_sales_journal_xlsx"
+        name="sale_journal_excel.sales_journal_xlsx"
+        model="sale.journal.excel.wizard"
+        report_type="xlsx"
+        string="Sales Journal (Excel)"
+        file="sale_journal_excel.models.excel_report"
+        attachment_use="False"/>
+</odoo>

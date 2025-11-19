@@ -5,7 +5,7 @@
     'category': 'Manufacturing',
     "version": "12.0.1",
     'depends': [
-        'mrp'
+        'mrp','stock'
     ],
     "author": "WT-IO-IT GmbH, Wolfgang Taferner",
     "website": "https://www.wt-io-it.at",

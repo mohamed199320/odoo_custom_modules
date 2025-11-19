@@ -1,0 +1,15 @@
+<odoo>
+  <data>
+
+<report
+    id="Suivi_Stock_xlsx"
+    model="stock.suivi"
+    string="Suivi Sortie PF"
+    report_type="xlsx"
+    name="stock.suivi"
+    file="Sortie_PF"
+    attachment_use="False"
+/>
+
+  </data>
+</odoo>

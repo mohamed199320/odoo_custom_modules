@@ -1,0 +1,31 @@
+
+<odoo>
+    <data>
+    <act_window id="arret_action"
+                name="Arret"
+                res_model="mrp.error"
+                view_mode="tree,form"
+                target="current"
+    />
+<!--
+        <record id="prcessus_action" model="ir.actions.act_window">
+        	<field name="name">process</field>
+        	<field name="res_model">mrp.process</field>
+        	<field name="view_type">form</field>
+        	<field name="view_mode">tree,form</field>
+        	<field name="domain">[]</field>
+        	<field name="help" type="html">
+            	<p class="oe_view_nocontent_create">Create The First Student
+            	</p>
+        	</field>
+        </record>
+-->
+    <!-- Menu item to open To-do Task list -->
+
+    <menuitem id="arret_manu"
+              name="Arret"
+              action="arret_action"
+              parent="mrp.menu_mrp_reporting" sequence="105"/>
+
+    </data>
+</odoo>

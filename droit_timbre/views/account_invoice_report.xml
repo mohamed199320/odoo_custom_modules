@@ -1,0 +1,19 @@
+<odoo>
+    <data>
+<!--
+    <template id="droit_timbre.report_invoice_document_inherit" inherit_id="account.report_invoice_document">
+        <xpath expr="//t[@t-set='amount_untaxed']" position="after">
+            <tr class="border-black">
+                    <td>
+                        <strong>Droit de timbre</strong>
+                    </td>
+                    <td class="text-right">
+                        <span t-esc="o.droit_timbre_amount" t-options="{&quot;widget&quot;: &quot;monetary&quot;, &quot;display_currency&quot;: o.currency_id}"/>
+                    </td>
+                </tr>
+
+        </xpath>
+    </template>
+-->
+    </data>
+</odoo>

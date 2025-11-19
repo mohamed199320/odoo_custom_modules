@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/../inherited_maintenance_equipement/.idea/inherited_maintenance_equipement.iml" filepath="$PROJECT_DIR$/../inherited_maintenance_equipement/.idea/inherited_maintenance_equipement.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/maint_dis.iml" filepath="$PROJECT_DIR$/.idea/maint_dis.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../maintenance_req_inherited/.idea/maintenance_req_inherited.iml" filepath="$PROJECT_DIR$/../maintenance_req_inherited/.idea/maintenance_req_inherited.iml" />
+    </modules>
+  </component>
+</project>

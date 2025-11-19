@@ -1,0 +1,41 @@
+<odoo>
+  <data>
+
+    <record id="stock_picking_inherited_form_view" model="ir.ui.view">
+        <field name="name">stock_picking_inherited_form_view</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <sheet position="before">
+          <hearder>
+              <button name="annuler_transfert"  string="Annuler tous les transferts" type="object"
+                                            groups="stock.group_stock_manager"
+                      attrs="{'invisible': [('picking_type_id', '!=', 5)]}"
+                      confirm="Vous voulez vraiment Annuler tous les transferts !!!"/>
+
+              <button name="annuler_self_id"  string="Supprimer les lots reservés" type="object"
+                      confirm="Vous voulez vraiment supprimer les lots !!!"
+                      class="btn btn-danger"
+                      attrs="{'invisible': ['|', '|', '|', ('picking_type_code', '=', 'incoming'), ('is_locked', '=', False), '&amp;', ('state', 'not in', ('assigned', 'partially_available')), ('move_type', '!=', 'one'), '&amp;', ('state', 'not in', ('assigned', 'partially_available', 'confirmed')), ('move_type', '=', 'one')]}"
+              />
+
+
+              <button name="annuler_transfert_dlp"  string="Annuler tous les transferts et Livraisons" type="object"
+                                            groups="stock.group_stock_manager"
+                      attrs="{'invisible': [('picking_type_id', '!=', 5)]}"
+                      confirm="Vous voulez vraiment Annuler tous les transferts !!!"/>
+          </hearder>
+            </sheet>
+
+
+        </field>
+    </record>
+
+
+
+
+
+
+
+  </data>
+</odoo>

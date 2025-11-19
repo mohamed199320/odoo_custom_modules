@@ -1,0 +1,9 @@
+<odoo>
+  <data>
+        <act_window id="action_Rebut" name="Type Rebut" res_model="scrape.type"
+                    view_mode="tree,form" target="current"/>
+
+        <menuitem id="menu_Rebut" name="Type Rebut" parent="mrp.menu_mrp_reporting"
+                  sequence="104" action="action_Rebut"/>
+  </data>
+</odoo>

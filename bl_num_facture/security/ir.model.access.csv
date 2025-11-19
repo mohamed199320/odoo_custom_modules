@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_bl_num_facture_bl_num_facture,bl_num_facture.bl_num_facture,model_bl_num_facture_bl_num_facture,,1,0,0,0

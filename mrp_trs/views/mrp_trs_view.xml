@@ -1,0 +1,179 @@
+<odoo>
+    <data>
+
+
+        <record id="view_from_mrp_machine" model="ir.ui.view">
+            <field name="name">LS Trs </field>
+        <field name="model">mrp.trs</field>
+         <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="annuler" type="object" string="Annuler" states="progress"/>
+                    <button name="valider" type="object" string="Valider" states="progress"/>
+                    <button name="progress" type="object" string="Encours" states="done"/>
+                    <field name="state" widget="statusbar" readonly="1"/>
+                </header>
+             <sheet>
+                <group name="group_top">
+                  <group name="group_left">
+                      <field name="center_id" attrs="{'readonly': [('state', 'in', ('done', 'cancel'))]}"/>
+                      <field name="product_id" attrs="{'readonly': [('state', 'in', ('done', 'cancel'))]}"/>
+                      <field name="uom_id"/>
+                      <field name="nrb_equipe" attrs="{'readonly': [('state', 'in', ('done', 'cancel'))]}"/>
+                      <field name="capacite" attrs="{'readonly': [('state', 'in', ('done', 'cancel'))]}"/>
+                      <field name="temps_requis" attrs="{'readonly': [('state', 'in', ('done', 'cancel'))]}"/>
+                      <field name="nbr_piece_produite" attrs="{'readonly': [('state', 'in', ('done', 'cancel'))]}"/>
+                      <field name="nbr_piece_test" attrs="{'readonly': [('state', 'in', ('done', 'cancel'))]}"/>
+                      <field name="nbr_piece_cq" attrs="{'readonly': [('state', 'in', ('done', 'cancel'))]}"/>
+                      <field name="date_prod" attrs="{'readonly': [('state', 'in', ('done', 'cancel'))]}"/>
+                  </group>
+                  <group name="group_right">
+                      <field name="temps_ovt" invisible="1"/>
+                      <field name="qty_th"/>
+                      <field name="temps_arret"/>
+                      <field name="temps_fct"/>
+                      <field name="temps_ecadence"/>
+                      <field name="temps_net"/>
+                      <field name="temps_util"/>
+                      <field name="nbr_piece_rejete"/>
+                      <field name="disponibility"/>
+                      <field name="syntetique"/>
+                  </group>
+                </group>
+
+                    <notebook>
+                        <page string="Les Arrets">
+                          <field name="error_ids" attrs="{'readonly': [('state', 'in', ('done', 'cancel'))]}">
+                            <tree>
+                                <field name="error_id"/>
+                                <field name="description"/>
+                                <field name="cat_id"/>
+                                <field name="time"/>
+                                <field name="note"/>
+                            </tree>
+                          </field>
+                        </page>
+                    </notebook>
+
+             </sheet>
+
+                <sheet position="after">
+                     <div classe="oe_chatter">
+                        <field name="message_follower_ids"
+                               widget="mail_followers"/>
+                      <field name="message_ids" widget="mail_thread"/>
+                     </div>
+                </sheet>
+                
+            </form>
+         </field>
+        </record>
+
+
+        <record id="view_tree_mrp_machine" model="ir.ui.view">
+            <field name="name">LS Trs </field>
+        <field name="model">mrp.trs</field>
+         <field name="arch" type="xml">
+            <tree>
+                      <field name="center_id"/>
+                      <field name="product_id"/>
+                      <field name="date_prod"/>
+                      <field name="nbr_piece_produite"/>
+                      <field name="disponibility"/>
+                      <field name="syntetique"/>
+            </tree>
+         </field>
+        </record>
+
+        <record id="view_graph_todo_task" model="ir.ui.view">
+            <field name="name">LS Trs </field>
+            <field name="model">mrp.trs</field>
+            <field name="arch" type="xml">
+             <graph type="bar" stacked="False">
+                 <field name="center_id"/>
+                 <field name="syntetique" type="measure"/>
+                <!--
+                <field name="date_prod"/>
+                <field name="nbr_piece_a_produire" type="measure"/>
+                <field name="nbr_piece_produite" type="measure"/>-->
+            </graph>
+            </field>
+        </record>
+
+      <record id="view_pivot_todo_task" model="ir.ui.view">
+          <field name="name">LS Trs </field>
+    <field name="model">mrp.trs</field>
+      <field name="arch" type="xml">
+        <pivot>
+          <field name="center_id" type="row"/>
+          <field name="disponibility" type="measure"/>
+            <field name="syntetique" type="measure"/>
+        </pivot>
+      </field>
+    </record>
+
+    <record id="view_filter_todo_task" model="ir.ui.view">
+      <field name="name">Trs Filter</field>
+      <field name="model">mrp.trs</field>
+      <field name="arch" type="xml">
+        <search>
+            <field name="center_id"/>
+
+            <group expand="0" string="Group By">
+                <filter string="Day" name="groupby_day" domain="[]" context="{'group_by':'date_prod:day'}" />
+                <filter string="Week" name="groupby_week" domain="[]" context="{'group_by':'date_prod:week'}" />
+                <filter string="Month" name="groupby_month" domain="[]" context="{'group_by':'date_prod:month'}" />
+                <filter string="Poste de charges" name="groupby_machine" domain="[]" context="{'group_by':'center_id'}" />
+             <!--   <filter string="A Prouire " name="groupby_produire" domain="[]" context="{'group_by':'nbr_piece_a_produire'}" />
+                <filter string="Prouite " name="groupby_produire" domain="[]" context="{'group_by':'nbr_piece_produite'}" /> -->
+            </group>
+        </search>
+      </field>
+    </record>
+<!--________________________________________________________________________________________-->
+        <record id="view_mrp_slect_error_graph" model="ir.ui.view">
+            <field name="name">MRP SELECT ERROR GRAph </field>
+            <field name="model">mrp.slect.error</field>
+            <field name="arch" type="xml">
+             <graph type="bar" stacked="False">
+                 <field name="center_id"/>
+                 <field name="description"/>
+                 <field name="time" type="measure"/>
+            </graph>
+
+            </field>
+        </record>
+
+      <record id="view_pivot_mrp_slect_error" model="ir.ui.view">
+          <field name="name">MRP SLECT ERROR Pivot </field>
+            <field name="model">mrp.slect.error</field>
+              <field name="arch" type="xml">
+                <pivot>
+                  <field name="center_id" type="row"/>
+                  <field name="description" type="column"/>
+                  <field name="time" type="measure"/>
+                </pivot>
+              </field>
+            </record>
+
+    <record id="view_filter_mrp_error" model="ir.ui.view">
+      <field name="name">filter_mrp_error</field>
+      <field name="model">mrp.slect.error</field>
+      <field name="arch" type="xml">
+        <search>
+            <field name="error_id"/>
+            <field name="description"/>
+
+            <group expand="0" string="Group By">
+                <filter string="Day" name="groupby_day" domain="[]" context="{'group_by':'date_prod:day'}" />
+                <filter string="Week" name="groupby_week" domain="[]" context="{'group_by':'date_prod:week'}" />
+                <filter string="Month" name="groupby_month" domain="[]" context="{'group_by':'date_prod:month'}" />
+                <filter string="Poste de charges" name="groupby_machine" domain="[]" context="{'group_by':'center_id'}" />
+                <filter string="Arrét" name="groupby_code_description" domain="[]" context="{'group_by':'description'}" />
+            </group>
+        </search>
+      </field>
+    </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,9 @@
+<odoo>
+  <data>
+        <act_window id="action_suivi_achat" name="Suivi Achats" res_model="suivi.achat"
+                    view_mode="tree,pivot" target="current"
+                     context="{}" domain="[]" limit="80"/>
+        <menuitem id="menu_suivi_Achat" name="Suivi Ahats" parent="stock.menu_warehouse_report"
+                  sequence="109" action="action_suivi_achat"/>
+  </data>
+</odoo>

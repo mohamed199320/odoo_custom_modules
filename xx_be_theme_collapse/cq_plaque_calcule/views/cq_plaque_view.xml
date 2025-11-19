@@ -1,0 +1,198 @@
+<odoo>
+    <data>
+
+        <record model="ir.ui.view" id="cq_plaque_calcule.list">
+            <field name="name">cq_plaque_calcule list</field>
+            <field name="model">cq_plaque_calcule.cq_plaque_calcule</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="level"/>
+                    <field name="ref"/>
+                    <!--
+                    <field name="num_1"/>
+                    <field name="num_2"/>
+                    <field name="num_3"/>
+                    <field name="num_4"/>
+                    <field name="num_5"/>
+                    <field name="num_6"/>
+                    <field name="num_7"/>
+                    <field name="num_8"/>
+                    <field name="num_9"/>
+                    <field name="num_10"/>
+                    <field name="num1"/>
+
+                    <field name="num_11"/>
+                    <field name="num_12"/>
+                    <field name="num_13"/>
+                    <field name="num_14"/>
+                    <field name="num_15"/>
+                    <field name="num_16"/>
+                    <field name="num_17"/>
+                    <field name="num_18"/>
+                    <field name="num_19"/>
+                    <field name="num_20"/>
+                    <field name="num2"/>
+
+                    <field name="num_21"/>
+                    <field name="num_22"/>
+                    <field name="num_23"/>
+                    <field name="num_24"/>
+                    <field name="num_25"/>
+                    <field name="num_26"/>
+                    <field name="num_27"/>
+                    <field name="num_28"/>
+                    <field name="num_29"/>
+                    <field name="num_30"/>
+                    <field name="num3"/>
+
+                    <field name="num_31"/>
+                    <field name="num_32"/>
+                    <field name="num_33"/>
+                    <field name="num_34"/>
+                    <field name="num_35"/>
+                    <field name="num_36"/>
+                    <field name="num_37"/>
+                    <field name="num_38"/>
+                    <field name="num_39"/>
+                    <field name="num_40"/>
+                    <field name="num4"/>
+                    <field name="num"/>
+                    -->
+                    <field name="num"/>
+                    <field name="nbr"/>
+                    <field name="failed_test"/>
+                    <field name="passed_rate"/>
+                    <field name="mean_sd" attrs="{'invisible': [('level', '!=',  'Level1')]}"/>
+                    <field name="mean_cv" attrs="{'invisible': [('level', '=',  'Level1')]}"/>
+                    <field name="vial_bias" attrs="{'invisible': [('level', '!=',  'Level1')]}"/>
+                    <field name="vial_bias_p" attrs="{'invisible': [('level', '=',  'Level1')]}"/>
+                </tree>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="cq_plaque_calcule.from">
+            <field name="name">cq_plaque_calcule form</field>
+            <field name="model">cq_plaque_calcule.cq_plaque_calcule</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="level" style="color:Blue;" required="True"/>
+                        </group>
+
+                        <group>
+                            <field name="ref" style="color:Blue;" required="True"/>
+                        </group>
+
+                        <group name="group_top">
+                            <group>
+                                <field name="num_1"/>
+                                <field name="num_2"/>
+                                <field name="num_3"/>
+                                <field name="num_4"/>
+                                <field name="num_5"/>
+                                <field name="num_6"/>
+                                <field name="num_7"/>
+                                <field name="num_8"/>
+                                <field name="num_9"/>
+                                <field name="num_10"/>
+                                <field name="num1" style="color:Green;"/>
+                                <field name="nbr1" style="color:Green;"/>
+                                <field name="failed_test1"  style="color:Red;" />
+                                <field name="mean_sd_1"  style="color:Blue;" attrs="{'invisible': [('level', '!=', 'Level1')]}"/>
+                                <field name="mean_cv_1"  style="color:Blue;" attrs="{'invisible': [('level', '=', 'Level1')]}"/>
+                            </group>
+
+                            <group>
+                                <field name="num_11"/>
+                                <field name="num_12"/>
+                                <field name="num_13"/>
+                                <field name="num_14"/>
+                                <field name="num_15"/>
+                                <field name="num_16"/>
+                                <field name="num_17"/>
+                                <field name="num_18"/>
+                                <field name="num_19"/>
+                                <field name="num_20"/>
+                                <field name="num2" style="color:Green;"/>
+                                <field name="nbr2" style="color:Green;"/>
+                                <field name="failed_test2"  style="color:Red;"/>
+                                <field name="mean_sd_2"  style="color:Blue;" attrs="{'invisible': [('level', '!=', 'Level1')]}"/>
+                                <field name="mean_cv_2"  style="color:Blue;" attrs="{'invisible': [('level', '=', 'Level1')]}"/>
+                            </group>
+
+                            <group>
+                                <field name="num_21"/>
+                                <field name="num_22"/>
+                                <field name="num_23"/>
+                                <field name="num_24"/>
+                                <field name="num_25"/>
+                                <field name="num_26"/>
+                                <field name="num_27"/>
+                                <field name="num_28"/>
+                                <field name="num_29"/>
+                                <field name="num_30"/>
+                                <field name="num3" style="color:Green;"/>
+                                <field name="nbr3" style="color:Green;"/>
+                                <field name="failed_test3"  style="color:Red;"/>
+                                <field name="mean_sd_3"  style="color:Blue;" attrs="{'invisible': [('level', '!=', 'Level1')]}"/>
+                                <field name="mean_cv_3"  style="color:Blue;" attrs="{'invisible': [('level', '=', 'Level1')]}"/>
+                            </group>
+
+                            <group>
+                                <field name="num_31"/>
+                                <field name="num_32"/>
+                                <field name="num_33"/>
+                                <field name="num_34"/>
+                                <field name="num_35"/>
+                                <field name="num_36"/>
+                                <field name="num_37"/>
+                                <field name="num_38"/>
+                                <field name="num_39"/>
+                                <field name="num_40"/>
+                                <field name="num4" style="color:Green;"/>
+                                <field name="nbr4" style="color:Green;"/>
+                                <field name="failed_test4"  style="color:Red;" />
+                                <field name="mean_sd_4"   style="color:Blue;" attrs="{'invisible': [('level', '!=', 'Level1')]}"/>
+                                <field name="mean_cv_4"  style="color:Blue;" attrs="{'invisible': [('level', '=', 'Level1')]}"/>
+                            </group>
+
+                            <group>
+                                <field name="num"  style="color:Blue;" />
+                                <field name="nbr"  style="color:Blue;" />
+                                <field name="min"  style="color:Blue;" />
+                                <field name="max"  style="color:Blue;" />
+                            </group>
+
+                            <group>
+                                <field name="failed_test" style="color:Red;"/>
+                                <field name="passed_rate" style="color:Blue;"/>
+                                <field name="mean_sd"  style="color:Green;" attrs="{'invisible': [('level', '!=', 'Level1')]}"/>
+                                <field name="mean_cv" style="color:Green;" attrs="{'invisible': [('level', '=', 'Level1')]}"/>
+                                <field name="vial_bias" style="color:Green;" attrs="{'invisible': [('level', '!=', 'Level1')]}"/>
+                                <field name="vial_bias_p" style="color:Green;" attrs="{'invisible': [('level', '=',  'Level1')]}"/>
+                            </group>
+
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+
+        <record model="ir.actions.act_window" id="cq_plaque_calcule.action_window">
+            <field name="name">Ligne de Calcul</field>
+            <field name="res_model">cq_plaque_calcule.cq_plaque_calcule</field>
+            <field name="view_mode">tree,form,pivot</field>
+        </record>
+
+
+        <menuitem name="Ligne de Calcul" id="cq_plaque_calcule.menu_1" parent="cq_table_lss.menu_root"
+                  sequence="10"/>
+        <menuitem name="Ligne de Calcul" id="cq_plaque_calcule.menu_1_list"
+                  parent="cq_table_lss.menu_root"
+                  sequence="3"
+                  action="cq_plaque_calcule.action_window"/>
+
+    </data>
+</odoo>

@@ -1,0 +1,25 @@
+<odoo>
+  <data>
+       <record id="view_from_slect_error" model="ir.ui.view">
+        <field name="name">Les arrêts</field>
+        <field name="model">maint.slect.error</field>
+         <field name="arch" type="xml">
+            <form>
+             <sheet>
+                    <span>Temps(Munit)</span>
+                    <field name="cat_id"/> <br/>
+                    <span>Temps(Munit)</span>
+                    <field name="error_id"/> <br/>
+                    <span>Responsable</span>
+                    <field name="maint_user"/> <br/>
+                    <span>Temps(Munit)</span>
+                    <field name="time"/> <br/>
+                    <span>Note</span>
+                    <field name="note"/>
+
+             </sheet>
+            </form>
+         </field>
+        </record>
+  </data>
+</odoo>

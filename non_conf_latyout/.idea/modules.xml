@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/../mgmtsystem_nonconformity/.idea/mgmtsystem_nonconformity.iml" filepath="$PROJECT_DIR$/../mgmtsystem_nonconformity/.idea/mgmtsystem_nonconformity.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/non_conf_latyout.iml" filepath="$PROJECT_DIR$/.idea/non_conf_latyout.iml" />
+    </modules>
+  </component>
+</project>

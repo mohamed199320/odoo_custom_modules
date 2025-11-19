@@ -1,0 +1,149 @@
+<odoo>
+    <data>
+
+
+        <report id="action_nomenclature"
+                string="Nomenclature DIAG"
+                model="mrp.bom"
+                report_type="qweb-pdf"
+                name="picking_reception.nomenclature_report"
+                paperformat="base.paperformat_euro"
+        />
+
+        <template id="nomenclature_report">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+                    <t t-call="picking_reception.nomenclature_layout">
+                        <div class="page">
+                            <style>
+                                table, th, td {
+                                border: 1px solid black;
+                                border-collapse: collapse;
+                                }
+
+                                h2,h1,th,td{
+                                text-align: center;
+                                }
+
+                                table {
+                                width: 100%;
+                                page-break-inside: avoid;
+                                }
+
+                                .c{
+                                text-align: right;
+
+                                }
+
+                                .line{
+                                display: inline;
+                                height: 15px;
+                                width: 15px;
+                                }
+
+                                .line_table{
+                                display: inline;
+                                }
+
+                                .inline_table{
+                                display: inline-block;
+                                }
+
+
+                                ol{
+                                display: flex;
+                                }
+
+                                .table_size{
+                                font-size: 0.8rem;
+                                }
+
+                            </style>
+                            <div class="oe_structure"/>
+
+                            <div>
+                                <h3>
+                                    <t>Structure de nomenclature</t>
+                                </h3>
+                                <table class="table table-sm">
+                                    <tr>
+                                        <th>
+                                            <strong>Articke</strong>
+                                        </th>
+                                        <th>
+                                            <strong>Référence</strong>
+                                        </th>
+
+                                        <th>
+                                            <strong>Gamme</strong>
+                                        </th>
+                                        <th>
+                                            <strong>Quantité</strong>
+                                        </th>
+                                        <th>
+                                            <strong>Unité</strong>
+                                        </th>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <span t-field="o.product_id"/>
+                                        </td>
+                                        <td>
+                                            <span t-field="o.code"/>
+                                        </td>
+                                        <td>
+                                            <span t-field="o.routing_id"/>
+                                        </td>
+                                        <td>
+                                            <span t-field="o.product_qty"/>
+                                        </td>
+                                        <td>
+                                            <span t-field="o.product_uom_id"/>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+
+                            <h3>
+                                <t>
+                                    Composants
+                                </t>
+                            </h3>
+
+                            <table class="table table-sm table_size">
+                                <thead>
+                                    <tr>
+                                        <th>Article</th>
+                                        <th>Quantité</th>
+                                        <th>Unité</th>
+                                        <th>Opération</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                            <t t-foreach="o.bom_line_ids" t-as="line">
+                                                <tr>
+                                                    <td>
+                                                        <span t-field="line.product_id"/>
+                                                    </td>
+                                                  <td>
+                                                        <span t-field="line.product_qty"/>
+                                                    </td>
+                                                  <td>
+                                                        <span t-field="line.product_uom_id"/>
+                                                    </td>
+                                                  <td>
+                                                        <span t-field="line.operation_id"/>
+                                                    </td>
+                                                </tr>
+                                            </t>
+                                </tbody>
+                            </table>
+
+                            <div class="oe_structure"/>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>

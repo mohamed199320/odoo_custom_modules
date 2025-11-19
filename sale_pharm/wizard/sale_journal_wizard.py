@@ -5,7 +5,7 @@ from datetime import date
 from dateutil.relativedelta import *
 
 from odoo import models, fields
-
+import pdb
 
 class SaleJournalWizard(models.TransientModel):
     _name = "sale.journal.wizard"
@@ -49,9 +49,10 @@ class SaleJournalWizard(models.TransientModel):
                 'invoice_amount_untaxed': amount_untaxed,
                 'invoice_amount_tax': amount_tax,
             })
-            warehouse_totals[str(invoice.partner_id.warehouse_id.id)]['total'] += amount_total
-            warehouse_totals[str(invoice.partner_id.warehouse_id.id)]['tax'] += amount_tax
-            warehouse_totals[str(invoice.partner_id.warehouse_id.id)]['untaxed'] += amount_untaxed
+            #pdb.set_trace()
+            warehouse_totals['1']['total'] += amount_total
+            warehouse_totals['1']['tax'] += amount_tax
+            warehouse_totals['1']['untaxed'] += amount_untaxed
         return {
             'lines': lines,
             'totals': warehouse_totals,

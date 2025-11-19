@@ -1,0 +1,29 @@
+<odoo>
+  <data>
+
+    <record model="ir.ui.view" id="mrp_process.form">
+      <field name="name">mrp_process form</field>
+      <field name="model">mrp.process</field>
+      <field name="arch" type="xml">
+        <form>
+
+          <span>Process</span><br/>
+          <field name="name"/><br/>
+          <span>Machine</span><br/>
+          <field name="machine_id"/><br/>
+          <span>Nbr equipe</span><br/>
+          <field name="nrb_equipe"/><br/>
+          <span>Capacité (minute)</span><br/>
+          <field name="capacity"/> <br/>
+          <!--
+          <span>Temps de travail (minutes)</span><br/>
+          <field name="temps_dis"/>
+          -->
+        </form>
+
+      </field>
+    </record>
+
+
+  </data>
+</odoo>

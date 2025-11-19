@@ -1,0 +1,83 @@
+<odoo>
+    <data>
+
+        <record model="ir.ui.view" id="cq_table_lss.list">
+            <field name="name">Tableau Controle Qualite</field>
+            <field name="model">cq.table.lss</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="date"/>
+                    <field name="name"/>
+                    <field name="num_controle"/>
+                    <field name="product_id"/>
+                    <field name="lot_id"/>
+                    <field name="lot_id_pso"/>
+                    <field name="lot_id_mp"/>
+                    <field name="lot_id_mylar"/>
+                    <field name="lot_id_enz"/>
+                    <field name="val_z"/>
+                    <field name="val_k"/>
+                </tree>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="cq_table_lss.form">
+            <field name="name">Tableau Controle Qualite FORM</field>
+            <field name="model">cq.table.lss</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                    <button name="valider" type="object" string="Valider" states="progress" groups="cq_table_lss.table_cq_user" />
+                    <button name="progress" type="object" string="Encours" states="done" groups="cq_table_lss.table_cq_manager" />
+                    <field name="state" widget="statusbar" readonly="1"/>
+                </header>
+                    <sheet>
+                        <group name="group_top">
+                            <group name="group_left">
+                                <field name="date" required="True" attrs="{'readonly': [('state', '=', 'done')]}" />
+                                <field name="name" required="True" attrs="{'readonly': [('state', '=', 'done')]}"/>
+                                <field name="num_controle" required="True" attrs="{'readonly': [('state', '=', 'done')]}"/>
+                                <field name="product_id" required="True" attrs="{'readonly': [('state', '=', 'done')]}"/>
+                                <field name="lot_id" required="True" attrs="{'readonly': [('state', '=', 'done')]}"/>
+                            </group>
+                            <group name="group_right" required="True" attrs="{'readonly': [('state', '=', 'done')]}">
+                                <field name="lot_id_pso" required="True" attrs="{'readonly': [('state', '=', 'done')]}"/>
+                                <field name="lot_id_mp" required="True" options="{'no_create': True, 'no_create_edit':True}"
+                                 attrs="{'readonly': [('state', '=', 'done')]}"/>
+                                <field name="lot_id_mylar" required="True" options="{'no_create': True, 'no_create_edit':True}"
+                                 attrs="{'readonly': [('state', '=', 'done')]}"/>
+                                <field name="lot_id_enz" required="True" options="{'no_create': True, 'no_create_edit':True}"
+                                 attrs="{'readonly': [('state', '=', 'done')]}"/>
+                                <field name="val_z" required="True" attrs="{'readonly': [('state', '=', 'done')]}"/>
+                                <field name="val_k" required="True" attrs="{'readonly': [('state', '=', 'done')]}"/>
+                            </group>
+                        </group>
+                    </sheet>
+                    <sheet position="after">
+                        <div classe="oe_chatter">
+                            <field name="message_follower_ids" widget="mail_followers"/>
+                            <field name="message_ids" widget="mail_thread"/>
+                        </div>
+                    </sheet>
+
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="cq_table_lss.action_window">
+            <field name="name">En-tête</field>
+            <field name="res_model">cq.table.lss</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <menuitem name="Tableau CQ" id="cq_table_lss.menu_root"/>
+        <menuitem name="En-tête" id="cq_table_lss.menu_1_list" parent="cq_table_lss.menu_root" sequence="2"
+                  action="cq_table_lss.action_window"/>
+
+        <!--
+        <menuitem name="Tableau CQ" id="cq_table_lss.menu_root"/>
+        <menuitem name="En-tête" id="cq_table_lss.menu_1_list" parent="cq_table_lss.menu_root" sequence="1"
+                  action="cq_table_lss.action_window"/>
+        -->
+    </data>
+</odoo>

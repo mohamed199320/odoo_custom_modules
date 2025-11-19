@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/../cq_plaque/.idea/cq_plaque.iml" filepath="$PROJECT_DIR$/../cq_plaque/.idea/cq_plaque.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../cq_plaque_calcule/.idea/cq_plaque_calcule.iml" filepath="$PROJECT_DIR$/../cq_plaque_calcule/.idea/cq_plaque_calcule.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/cq_table_lss.iml" filepath="$PROJECT_DIR$/.idea/cq_table_lss.iml" />
+    </modules>
+  </component>
+</project>

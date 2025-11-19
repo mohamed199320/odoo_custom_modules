@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_non_conf_inherited_non_conf_inherited,non_conf_inherited.non_conf_inherited,model_non_conf_inherited_non_conf_inherited,,1,0,0,0

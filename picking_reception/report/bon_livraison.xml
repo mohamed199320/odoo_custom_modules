@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <report id="bon_livraison_diag"
+            string="Bon de livraison DIAG"
+            model="stock.picking"
+            report_type="qweb-pdf"
+            name="picking_reception.bon_livraison_diag_pdf"
+            paperformat="base.paperformat_euro"
+    />
+    <template id="bon_livraison_diag_pdf">
+        <t t-call="web.html_container">
+            <t t-call="picking_reception.demande_product_layout_bl">
+                <t t-foreach="docs" t-as="o">
+                    <t t-set="o" t-value="o.with_context(lang=o.partner_id.lang)"/>
+                    <t t-set="partner"
+                       t-value="o.partner_id or (o.move_lines and o.move_lines[0].partner_id) or False"/>
+                    <t t-if="partner" name="partner_header">
+                        <t t-set="address">
+                            <div t-esc="partner"
+                                 t-options='{"widget": "contact", "fields": ["address", "name", "phone"], "no_marker": True}'/>
+                        </t>
+                    </t>
+
+                    <t t-if="o.move_lines and o.move_lines[0].partner_id" name="partner_header">
+                        <div class="spaced">
+                            <b>Adresse du client :</b>
+                            <div t-field="o.move_lines[0].partner_id"
+                                 t-options="{&quot;widget&quot;: &quot;contact&quot;, &quot;fields&quot;: [&quot;address&quot;, &quot;name&quot;], &quot;no_marker&quot;: True}"/>
+                        </div>
+                    </t>
+
+                    <div class="page">
+                        <style>
+                            /* Styles for the table headers */
+                            table.table-sm thead th {
+                            background-color: #f5f5f5;
+                            font-weight: bold;
+                            text-align: center;
+                            }
+
+                            /* Styles for the table body */
+                            table.table-sm tbody td {
+                            padding: 8px;
+                            text-align: center;
+                            }
+
+                            /* Make tables 100% width */
+                            table.table-sm {
+                            width: 100%;
+                            }
+
+                            /* Apply background color gradient to tables */
+                            table.table-sm {
+                            background: linear-gradient(to bottom, #f9f9f9, #ffffff);
+                            }
+
+                            /* Styles for the partner address */
+                            div.spaced {
+                            margin-bottom: 10px;
+                            }
+
+
+                            /* Styles for the section headers */
+                            h2.section-header {
+                            font-size: 18px;
+                            font-weight: bold;
+                            margin-bottom: 10px;
+                            }
+
+                            /* Additional styles for customization */
+                            /* Replace with your desired styles */
+
+
+                        </style>
+                        <br/>
+                        <br/>
+
+                        <table class="table table-sm">
+                            <tr>
+                                <th>Date</th>
+                                <td>
+                                    <span t-field="o.date_done"/>
+                                </td>
+                                <th>Commande</th>
+                                <td>
+                                    <span t-if="o.picking_type_id.code == 'outgoing'">
+                                        Bon de livraison
+                                    </span>
+                                    <span t-else="">
+                                        Bon de réception
+                                    </span>
+                                </td>
+                                <td>
+                                    <span t-field="o.name"/>
+                                </td>
+                            </tr>
+                        </table>
+
+
+                        <table class="table table-sm">
+                            <tr>
+                                <th>Emplacement source</th>
+                                <td>
+                                    <span t-field="o.location_id"/>
+                                </td>
+                                <th>Emplacement destination</th>
+                                <td>
+                                    <span t-field="o.location_dest_id"/>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <br/>
+                        <br/>
+
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>
+                                        <strong>Désignation</strong>
+                                    </th>
+                                    <th>
+                                        <strong>Qte</strong>
+                                    </th>
+                                    <th>
+                                        <strong>Lot</strong>
+                                    </th>
+                                    <th>
+                                        <strong>Date Perm</strong>
+                                    </th>
+                                    <th>
+                                        <strong>PPA</strong>
+                                    </th>
+                                    <th>
+                                        <strong>Colisage</strong>
+                                    </th>
+                                    <th>
+                                        <strong>Nombre Cartons</strong>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.move_lines" t-as="move">
+                                    <t t-if="move.product_id.tracking == 'lot'">
+                                        <tr t-foreach="move.move_line_ids" t-as="move_line">
+                                            <td>
+                                                <span t-field="move.product_id"/>
+                                            </td>
+                                            <td>
+                                                <span t-field="move_line.qty_done"/>
+                                                <span t-field="move.product_uom"/>
+                                            </td>
+                                            <td>
+                                                <t t-if="move_line.lot_id">
+                                                    <span t-field="move_line.lot_id"/>
+                                                </t>
+                                                <t t-else="">
+                                                    <span t-esc="move_line.lot_name or '/'"/>
+                                                </t>
+                                            </td>
+                                            <td>
+                                                <t t-if="move_line.lot_id.life_date">
+                                                    <span t-esc="move_line.lot_id.life_date.strftime('%d/%m/%Y')"/>
+                                                </t>
+                                                <t t-else="">
+                                                    <span>/</span>
+                                                </t>
+                                            </td>
+                                            <td>
+                                                <span t-field="move.product_id.ppa"/>
+                                            </td>
+                                            <td>
+                                                <span t-field="move.product_id.packing"/>
+                                            </td>
+                                            <td>
+                                                <t t-set="packing"
+                                                   t-value="move.product_id.packing if move.product_id.packing != 0 else 1"/>
+                                                <span t-esc="'%s C %s U' % (move_line.qty_done // packing, move_line.qty_done % packing)"/>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                    <t t-else="">
+                                        <tr>
+                                            <td>
+                                                <span t-field="move.product_id"/>
+                                            </td>
+                                            <td>
+                                                <span t-field="move.product_uom_qty"/>
+                                                <span t-field="move.product_uom"/>
+                                            </td>
+                                            <td>
+                                                /
+                                            </td>
+                                            <td>
+                                                /
+                                            </td>
+                                            <td>
+                                                <span t-field="move.product_id.ppa"/>
+                                            </td>
+                                            <td>
+                                                <span t-field="move.product_id.packing"/>
+                                            </td>
+                                            <!--<td>-->
+                                            <!--<span/>-->
+                                            <!--</td>-->
+                                        </tr>
+                                    </t>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <br/>
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th style="width:33%; text-align:center;">Commercial</th>
+                                    <th style="width:34%; text-align:center;">Stock</th>
+                                    <th style="width:33%; text-align:center;">Costumer</th>
+                                </tr>
+                            </thead>
+                        </table>
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+
+</odoo>

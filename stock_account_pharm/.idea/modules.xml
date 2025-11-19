@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/../product_lot_pharm/.idea/product_lot_pharm.iml" filepath="$PROJECT_DIR$/../product_lot_pharm/.idea/product_lot_pharm.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../rebut_trs/.idea/rebut_trs.iml" filepath="$PROJECT_DIR$/../rebut_trs/.idea/rebut_trs.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../scrape_type/.idea/scrape_type.iml" filepath="$PROJECT_DIR$/../scrape_type/.idea/scrape_type.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/stock_account_pharm.iml" filepath="$PROJECT_DIR$/.idea/stock_account_pharm.iml" />
+    </modules>
+  </component>
+</project>

@@ -1,0 +1,23 @@
+<odoo>
+  <data>
+
+   <record id="account_invoice_inherited_form_view" model="ir.ui.view">
+        <field name="name">account_invoice_inherited_form_view</field>
+        <field name="model">account.invoice</field>
+        <field name="inherit_id" ref="account.invoice_form"/>
+        <field name="arch" type="xml">
+          <field name="state" position="before">
+              <button name="cancel_no_drop"  string="Brouillon" type="object"
+                      groups="account.group_account_manager"
+                      confirm="Vous voulez vraiment Annuler la facture !!!"
+                      attrs="{'invisible':[('state','!=','open')]}"
+              />
+          </field>
+
+
+        </field>
+    </record>
+
+
+  </data>
+</odoo>

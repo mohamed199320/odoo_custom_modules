@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_non_conf_alert_non_conf_alert,non_conf_alert.non_conf_alert,model_non_conf_alert_non_conf_alert,,1,0,0,0

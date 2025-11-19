@@ -1,0 +1,39 @@
+<odoo>
+  <data>
+
+    <record id="balance_view_2" model="ir.ui.view">
+      <field name="name">Balance V2</field>
+      <field name="model">report.stock.bl.v2</field>
+      <field name="arch" type="xml">
+        <form>
+
+          <group>
+            <group><field name="date_debut" required="True" />
+           </group>
+            <group>
+              <field name="date_fin" required="True" />
+              <!--
+            <field name="product_objs" required="True" />
+            -->
+           </group>
+          </group>
+
+
+          <footer>
+
+            <button type="action" name="706"
+            string="download XLSX" class="oe_highlight"/>
+
+            <button special="cancel" string="Cancel"/>
+
+          </footer>
+
+        </form>
+
+      </field>
+    </record>
+
+
+
+  </data>
+</odoo>

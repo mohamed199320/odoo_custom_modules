@@ -1,0 +1,307 @@
+<odoo>
+  <data>
+
+    <record id="paperformat_euro_landscpae"
+            model="report.paperformat">
+      <field name="name">Europe A4 Landscape</field>
+      <field name="default" eval="True"/>
+      <field name="format">A4</field>
+      <field name="page_height">0</field>
+      <field name="page_width">0</field>
+      <field name="orientation">Landscape</field>
+      <field name="margin_top">40</field>
+      <field name="margin_bottom">20</field>
+      <field name="margin_left">7</field>
+      <field name="margin_right">7</field>
+      <field name="header_line" eval="False"/>
+      <field name="header_spacing">35</field>
+      <field name="dpi">90</field>
+    </record>
+    
+    
+        <report id="action_bon_reception_diag"
+            string="Bon de Reception"
+            model="stock.picking"
+            report_type="qweb-pdf"
+            name="picking_reception.reception_mp"
+            paperformat="paperformat_euro_landscpae"
+    />
+
+    
+    
+
+<!--
+    <report id="action_picking_reception_report"
+            string="Reception MP"
+            model="stock.picking"
+            report_type="qweb-pdf"
+            name="picking_reception.reception_mp"
+            paperformat="paperformat_euro_landscpae"
+    />
+-->
+    <template id="reception_mp">
+      <t t-call="web.html_container">
+          <t t-call="picking_reception.demande_product_layout">
+
+          <div class="page">
+
+
+            <!-- Report page content -->
+            <style>
+              table, th, td {
+              border: 1px solid black;
+              border-collapse: collapse;
+              }
+
+              h2,h1,th,td{
+              text-align: center;
+              }
+
+              table {
+                page-break-inside: avoid;
+                }
+
+                .c{
+                text-align: right;
+
+                }
+
+                .line{
+                    display: inline;
+                    height: 15px;
+                    width: 15px;
+                }
+
+                .line_table{
+                    display: inline;
+                }
+
+                .inline_table{
+                    display: inline-block;
+                }
+
+            </style>
+            <t t-foreach="docs" t-as="o">
+                <h2>
+                    <span> Bon de Réception N°  <span t-field="o.name"/></span>
+                </h2>
+
+			<h2> Categorie: </h2>
+		
+		<div class="center">	
+                <stonrg>
+                                <img style=" margin-left: 1%" class="line"  t-att-src="'/stock_picking_report_reception/static/img/icone.png'" />
+                                <span>MP</span>
+                                <img style=" margin-left: 2%" class="line"  t-att-src="'/stock_picking_report_reception/static/img/icone.png'" />
+                                <span>AC</span>
+                                <img style=" margin-left: 2%" class="line"  t-att-src="'/stock_picking_report_reception/static/img/icone.png'" />
+                                <span>AX</span>
+
+                               <img style=" margin-left: 2%" class="line"  t-att-src="'/stock_picking_report_reception/static/img/icone.png'" />
+                                <span>RE</span>
+                                <img style=" margin-left: 2%" class="line"  t-att-src="'/stock_picking_report_reception/static/img/icone.png'" />
+                                <span>Formulation</span>
+                                <img style=" margin-left: 2%" class="line"  t-att-src="'/stock_picking_report_reception/static/img/icone.png'" />
+                                <span>PF</span>
+                                <img style=" margin-left: 2%" class="line"  t-att-src="'/stock_picking_report_reception/static/img/icone.png'" />
+                                <span>PDR</span>
+                                <img style=" margin-left: 2%" class="line"  t-att-src="'/stock_picking_report_reception/static/img/icone.png'" />
+                                <span>MG</span>                                
+                </stong>
+                </div>
+
+                  <div class="row">
+
+                    <div class="col-xs-4">
+                        <span>Origine N°: <span t-field="o.origin"/></span>
+                    </div>
+
+                    <div class="col-xs-4">
+                        <span>N° Facture Fournisseur : <span t-field="o.purchase_id.partner_ref"/> </span>
+
+                    </div>
+                    <div class="col-xs-4 c center">
+                        <span>Reçu le: <span t-field="o.date_done" t-options ='{"format": "dd/MM/yyyy"}'></span></span>
+                    </div>
+                  </div>
+
+                  <div class="row">
+                    <div class="col-xs-4">
+                        <span>Fournisseur: <span t-field="o.partner_id.name"/></span>
+                    </div>
+                    <div class="col-xs-4">
+
+                    </div>
+                    <div class="col-xs-4 c">
+                        <span>Expédié le: <span t-field="o.purchase_id.date_order"
+                                         t-options ='{"format": "dd/MM/yyyy"}'></span></span>
+                    </div>
+                  </div>
+
+
+<!--
+                <p class="c">
+                    <span class="a">Origine N°: <span t-field="o.origin"/></span>
+                    <span class="c">Reçu le: <span t-field="o.date_done"
+                                         t-options ='{"format": "dd/MM/yyyy"}'></span></span>
+                </p>
+
+                <p class="c">
+                    <span class="a">Fournisseur: <span t-field="o.partner_id.name"/></span>
+                    <span class="b">Expédié le: <span t-field="o.purchase_id.date_order"
+                                         t-options ='{"format": "dd/MM/yyyy"}'></span></span>
+                </p>
+-->
+
+		<br/>
+                 <table style="width:100%" class="table table-striped">
+                     <tr>
+                         <th>Code Article</th>
+                         <th>Désignsation</th>
+                         <th>Quantité</th>
+                         <th>Colisage</th>
+                         <th>Vrac</th>
+                         <th>N° Lot <br/>
+                             Fournisseur</th>
+                         <th>N° Lot Interne</th>
+                         <th>DDP</th>
+                         <th>C.O.A</th>
+                     </tr>
+
+                        <t t-foreach="o.move_ids_without_package" t-as="p">
+                            <tr>
+                                <td><span t-field="p.product_id.default_code"/></td>
+                                <td><span t-field="p.product_id.name"/></td>
+                                <td><span t-field="p.quantity_done"></span></td>
+                                <td>
+
+                               <t t-foreach="p.move_line_ids" t-as="l">
+                               	<!--
+                                    <span t-esc="get_colis(l.qty_done, p.product_id.packing)"/>
+                                    -->
+                                      <br/>
+                                  </t>
+
+                                </td>
+
+                                <td>
+
+                                  <t t-foreach="p.move_line_ids" t-as="l">
+                                  <!--
+                                    <span t-esc="get_vrac(l.qty_done, p.product_id.packing)"/>
+                                    -->
+                                      <br/>
+                                  </t>
+
+
+                                </td>
+                                <td>
+                                  <t t-foreach="p.move_line_ids" t-as="l">
+                                    <span t-field="l.lot_id.ref"></span><br/>
+                                  </t>
+                                </td>
+                                <td>
+                                  <t t-foreach="p.move_line_ids" t-as="l">
+                                    <span t-field="l.lot_id.name"></span>
+                                      [<span t-esc="'%.2f'%(l.qty_done)"></span>]
+                                      <br/>
+                                  </t>
+                                </td>
+                                <td>
+                                  <t t-foreach="p.move_line_ids" t-as="l">
+                                      <span t-field="l.lot_id.life_date"
+                                            t-options ='{"format": "dd/MM/yyyy"}'></span><br/>
+                                  </t>
+                                </td>
+                                <td><span></span></td>
+                            </tr>
+                        </t>
+                    </table>
+                    
+                <br/>    
+                <div class="line_table">
+                <table style="width:50%" class="line_table" align="left">
+                        <tr class="text-center">
+                            <th class="col-xs-2" height="44" style="  text-align: center">Etat Marchandises</th>
+                            <th class="col-xs-4" >
+                                <img style=" margin-left: 1%" class="line"  t-att-src="'/stock_picking_report_reception/static/img/icone.png'" />
+                                <span>CF</span>
+                                <img style=" margin-left: 11%" class="line"  t-att-src="'/stock_picking_report_reception/static/img/icone.png'" />
+                                <span>NCF</span>
+                                <img style=" margin-left: 15%" class="line"  t-att-src="'/stock_picking_report_reception/static/img/icone.png'" />
+                                <span>Prise de Photos</span>
+                            </th>
+                         </tr>
+
+                        <tr class="text-center">
+                            <th class="col-xs-2" height="44" style="  text-align: center">Etat des scellés</th>
+                            <th class="col-xs-4" >
+                                <img style=" margin-left: 1%" class="line"  t-att-src="'/stock_picking_report_reception/static/img/icone.png'" />
+                                <span>CF</span>
+                                <img style=" margin-left: 11%" class="line"  t-att-src="'/stock_picking_report_reception/static/img/icone.png'" />
+                                <span>NCF</span>
+                                <img style=" margin-left: 15%" class="line"  t-att-src="'/stock_picking_report_reception/static/img/icone.png'" />
+                                <span>Prise de Photos</span>
+                            </th>
+                        </tr>
+
+                        <tr class="text-center">
+                            <th class="col-xs-2" height="44" style="  text-align: center">Présence de capteur</th>
+                            <th class="col-xs-4" >
+                                <img style=" margin-left: 1%" class="line"  t-att-src="'/stock_picking_report_reception/static/img/icone.png'" />
+                                <span>CF</span>
+                                <img style=" margin-left: 11%" class="line"  t-att-src="'/stock_picking_report_reception/static/img/icone.png'" />
+                                <span>NCF</span>
+                                <img style=" margin-left: 15%" class="line"  t-att-src="'/stock_picking_report_reception/static/img/icone.png'" />
+                                <span>Prise de Photos</span>
+                            </th>
+                        </tr>
+                </table>
+                </div>
+
+
+		<br/>
+                <div class="line_table">
+                <table style="width:50%" class="line_table" align="right">
+                        <tr class="text-center">
+                            <th class="col-xs-4" style="  text-align: center">Observation</th>
+                            <th class="col-xs-2">Nom Magasinier </th>
+                         </tr>
+
+                        <tr class="text-center">
+                            <th class="col-xs-4" rowspan="3"></th>
+                            <th class="col-xs-2" height="45"></th>
+                        </tr>
+
+                        <tr class="text-center">
+                            <th class="col-xs-2"> Signature</th>
+                        </tr>
+
+                        <tr class="text-center">
+                            <th class="col-xs-2" height="45"></th>
+                        </tr>
+                </table>
+                </div>
+                
+                    <br/>
+                    
+                <div class="inline_table">
+                <table style="width:100%">
+                        <tr class="text-center">
+                            <th style="width:50%; text-align: center">Gestionnaire de stock</th>
+                            <th style="width:50%; text-align: center">Structure Concerné</th>
+                         </tr>
+                        <tr class="text-center">
+                            <td height="90"></td>
+                            <td height="90"></td>
+                        </tr>
+                </table>
+                </div>
+            </t>
+          </div>
+      </t>
+      </t>
+    </template>
+      
+  </data>
+</odoo>

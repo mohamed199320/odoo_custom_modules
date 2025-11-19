@@ -1,0 +1,15 @@
+<odoo>
+  <data>
+
+<report
+    id="Stock_balance_V2"
+    model="stock.move"
+    string="Stock Balance V2"
+    report_type="xlsx"
+    name="stock.bl.v2"
+    file="Stock_MVT"
+    attachment_use="False"
+/>
+
+  </data>
+</odoo>

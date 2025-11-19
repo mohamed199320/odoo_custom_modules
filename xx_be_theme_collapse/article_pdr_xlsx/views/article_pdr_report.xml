@@ -1,0 +1,21 @@
+
+
+
+<odoo>
+  <data>
+
+
+  <report
+    id="article_PDR"
+    model="stock.quant"
+    string="Stock PDR"
+    report_type="xlsx"
+    name="article.prd"
+    file="article_PDR"
+    attachment_use="False"
+    />
+
+
+
+  </data>
+</odoo>

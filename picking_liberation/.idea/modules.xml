@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/../account_report_pharm/.idea/account_report_pharm.iml" filepath="$PROJECT_DIR$/../account_report_pharm/.idea/account_report_pharm.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../change_nomenclature/.idea/change_nomenclature.iml" filepath="$PROJECT_DIR$/../change_nomenclature/.idea/change_nomenclature.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../cq_prelevement/.idea/cq_prelevement.iml" filepath="$PROJECT_DIR$/../cq_prelevement/.idea/cq_prelevement.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../internal_proc_order/.idea/internal_proc_order.iml" filepath="$PROJECT_DIR$/../internal_proc_order/.idea/internal_proc_order.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../link_facture_lot/.idea/link_facture_lot.iml" filepath="$PROJECT_DIR$/../link_facture_lot/.idea/link_facture_lot.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../maint_dis/.idea/maint_dis.iml" filepath="$PROJECT_DIR$/../maint_dis/.idea/maint_dis.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../mgmtsystem_audit/.idea/mgmtsystem_audit.iml" filepath="$PROJECT_DIR$/../mgmtsystem_audit/.idea/mgmtsystem_audit.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../mrp_trs_v2/.idea/mrp_trs_v2.iml" filepath="$PROJECT_DIR$/../mrp_trs_v2/.idea/mrp_trs_v2.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/picking_liberation.iml" filepath="$PROJECT_DIR$/.idea/picking_liberation.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../proc_order_one/.idea/proc_order_one.iml" filepath="$PROJECT_DIR$/../proc_order_one/.idea/proc_order_one.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../product_pharm/.idea/product_pharm.iml" filepath="$PROJECT_DIR$/../product_pharm/.idea/product_pharm.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../sale_pharm/.idea/sale_pharm.iml" filepath="$PROJECT_DIR$/../sale_pharm/.idea/sale_pharm.iml" />
+    </modules>
+  </component>
+</project>

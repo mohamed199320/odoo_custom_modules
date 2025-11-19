@@ -1,0 +1,110 @@
+<odoo>
+    <data>
+
+
+        <record id="view_from_maint_machine" model="ir.ui.view">
+            <field name="name">LS Maint </field>
+        <field name="model">maint.dis</field>
+         <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="annuler" type="object" string="Annuler" states="progress"
+                     groups="maint_dis.group_maintenance_super_user"
+                    />
+                    <button name="valider" type="object" string="Valider" states="progress"
+                             groups="maint_dis.group_maintenance_super_user"
+                    />
+                    <field name="state" widget="statusbar" readonly="1"/>
+                </header>
+
+
+             <sheet>
+                <group name="group_top">
+                  <group name="group_left">
+                      <field name="name" readonly="True"/>
+                      <field name="date_int" attrs="{'readonly': [('state', 'in', ('done', 'cancel'))]}" required="True"/>
+                      <field name="date_debut" attrs="{'readonly': [('state', 'in', ('done', 'cancel'))]}" required="True"/>
+                      <field name="date_fin" attrs="{'readonly': [('state', 'in', ('done', 'cancel'))]}" required="True"/>
+                      <field name="type_rapport" attrs="{'readonly': [('state', 'in', ('done', 'cancel'))]}" required="True"/>
+                      <field name="demand_id" attrs="{'readonly': [('state', 'in', ('done', 'cancel'))]}" />
+                      <field name="ligne_prod" attrs="{'readonly': [('state', 'in', ('done', 'cancel'))]}" required="True"/>
+                      <field name="maint_idsc" widget="many2many_tags" attrs="{'readonly': [('state', 'in', ('done', 'cancel'))]}" required="True"/> 
+                      <field name="effect" attrs="{'readonly': [('state', 'in', ('done', 'cancel'))]}" required="True"/>
+                      <field name="presence_machine" attrs="{'readonly': [('state', 'in', ('done', 'cancel'))]}" />
+                  </group>
+                  <group name="group_right">
+                      <field name="temps_fonct"/>
+                      <field name="temps_reparation"/>
+                      <field name="nbr_reparation"/>
+                      <!--
+                      <field name="active"/>
+                      <field name="mtbf"/>
+                      <field name="mttr"/>
+                      -->
+                      <field name="disponibilite"/>
+                  </group>
+                </group>
+
+                    <notebook>
+                        <page string="Les Arrets">
+                          <field name="error_idsc" attrs="{'readonly': [('state', 'in', ('done', 'cancel'))]}">
+                            <tree>
+                                <field name="cat_id"/>
+                                <field name="error_id"/>
+                                <field name="time"/>
+                                <field name="maint_user"/>
+                                <field name="note"/>
+                            </tree>
+                          </field>
+                        </page>
+                    </notebook>
+	       <br/>
+	      <field name="note" attrs="{'readonly': [('state', 'in', ('done', 'cancel'))]}"/>
+
+             </sheet>
+
+                <sheet position="after">
+                     <div classe="oe_chatter">
+                        <field name="message_follower_ids"
+                               widget="mail_followers"/>
+                      <field name="message_ids" widget="mail_thread"/>
+                     </div>
+                </sheet>
+
+            </form>
+         </field>
+        </record>
+
+
+        <record id="view_tree_manit_dis" model="ir.ui.view">
+            <field name="name">LSS DIS </field>
+        <field name="model">maint.dis</field>
+         <field name="arch" type="xml">
+            <tree>
+                      <field name="name"/>
+                      <field name="date_int"/>
+                      <field name="ligne_prod"/>
+                      <!--
+                      <field name="mtbf"/>
+                      <field name="mttr"/>
+                      -->
+                      <field name="disponibilite"/>
+                      <field name="state"/>
+            </tree>
+         </field>
+        </record>
+
+        <record id="view_graph_maint_dis" model="ir.ui.view">
+            <field name="name">LSS DIS</field>
+            <field name="model">maint.dis</field>
+            <field name="arch" type="xml">
+             <graph type="bar" stacked="False">
+                 <field name="ligne_prod"/>
+                 <field name="disponibilite" type="measure"/>
+
+            </graph>
+            </field>
+        </record>
+
+    </data>
+</odoo>

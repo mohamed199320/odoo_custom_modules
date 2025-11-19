@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<templates id="audit_secure_edit_button" xml:space="preserve">
+    <t t-extend="FormView.buttons">
+        <t t-jquery="button.o_form_button_edit" t-operation="replace">
+            <t t-if="widget.modelName == 'res.partner'">
+                <button t-if="widget.is_action_enabled('edit')" type="button"
+                        class="btn btn-primary partner_secure_edit_button"
+                        accesskey="a">
+                    Edit
+                </button>
+            </t>
+            <t t-elif="widget.modelName == 'product.product'">
+                <button t-if="widget.is_action_enabled('edit')" type="button"
+                        class="btn btn-primary partner_secure_edit_button"
+                        groups="product_pharm.product_manager" accesskey="a">
+                    Edit
+                </button>
+            </t>
+            <t t-elif="widget.modelName == 'product.template'">
+                <button t-if="widget.is_action_enabled('edit')" type="button"
+                        class="btn btn-primary partner_secure_edit_button"
+                        groups="product_pharm.product_manager" accesskey="a">
+                    Edit
+                </button>
+            </t>
+            <t t-elif="widget.modelName == 'stock.production.lot'">
+                <button t-if="widget.is_action_enabled('edit')" type="button"
+                        class="btn btn-primary partner_secure_edit_button"
+                        groups="product_lot_pharm.quality_assurance_user" accesskey="a">
+                    Edit
+                </button>
+            </t>
+            <t t-else="">
+                <button t-if="widget.is_action_enabled('edit')" type="button"
+                        class="btn btn-primary o_form_button_edit" accesskey="a">
+                    Edit
+                </button>
+            </t>
+        </t>
+    </t>
+</templates>

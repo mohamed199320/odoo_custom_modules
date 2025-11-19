@@ -1,0 +1,16 @@
+<odoo>
+  <data>
+    <record id="stock_picking_inherited_view" model="ir.ui.view">
+        <field name="name">stock_picking_inherited_view</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+          <field name="picking_type_id" position="after">
+            <field name="facture_number" attrs="{'invisible':[('picking_type_id','!=',3)]}"/>
+            <field name="date_facture" attrs="{'invisible':[('picking_type_id','!=',3)]}"/>
+          </field>
+        </field>
+    </record>
+
+  </data>
+</odoo>

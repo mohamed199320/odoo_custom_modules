@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_scrape_type_scrape_type,scrape_type.scrape_type,model_scrape_type_scrape_type,,1,0,0,0

@@ -1,0 +1,69 @@
+<odoo>
+  <data>
+    <record id="mrp_production_form_view_produced_qty" model="ir.ui.view">
+        <field name="name">mrp_production_form_view_produced_qty</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_form_view"/>
+        <field name="arch" type="xml">
+            <header>
+                <button name="maj_of" type="object" string="Add Qty"
+                        attrs="{'invisible': [('state', 'not in', ('done'))]}"
+                        confirm="Vous voulez vraiment modifier la Qte !!!"/>
+
+		<!--
+                <button name="cancel" type="object" string="Cancel Done OF"
+                        attrs="{'invisible': [('state', 'not in', ('done'))]}"
+                        confirm="Vous voulez vraiment Annuler L'OF !!!"/>
+		-->
+
+                <button name="produced_qty" type="object" string="Actualiser"
+                        attrs="{'invisible': [('state', 'not in', ('done'))]}"
+                        confirm="Vous voulez vraiment Actualiser l'OF !!!"/>
+
+                <button name="actualiser_qtys" type="object" string="Actualiser tous"
+                        attrs="{'invisible': [('state', 'not in', ('done'))]}"
+                        groups="base.group_erp_manager"
+                        confirm="Vous voulez vraiment Actualiser tous les OFs !!!"/>
+            </header>
+        </field>
+    </record>
+
+	<!--
+    <record id="view_production_pivot_produced_qty" model="ir.ui.view">
+         <field name="name">view_production_pivot_produced_qty</field>
+         <field name="model">mrp.production</field>
+         <field name="inherit_id" ref="mrp.view_production_pivot"/>
+         <field name="arch" type="xml">
+           <pivot>
+               <field name="product_qty" type="measure"/>
+               <field name="net_quantity" type="measure"/>
+               <field name="rejete" type="measure"/>
+               <field name="cq_rebuts" type="measure"/>
+               <field name="val_prod" type="measure"/>
+               <field name="rebuts" type="measure"/>
+
+           </pivot>
+         </field>
+    </record>
+	-->
+
+    <record id="stock_production_lot_tree_inherited2" model="ir.ui.view">
+        <field name="name">stock_production_lot_tree_inherited2</field>
+        <field name="model">stock.move.line</field>
+        <field name="inherit_id" ref="stock.view_move_line_tree"/>
+        <field name="arch" type="xml">
+          <field name="date" position="after">
+            <field name="product_pfpso_id"/>
+            <field name="lot_pfpso_id"/>
+            <field name="compagne_id"/>
+            <field name="qte_pf_pso"/>
+            <field name="cq_prm"/>
+            <field name="rebut_pf_pso"/>
+          </field>
+        </field>
+    </record>
+
+
+  </data>
+</odoo>
+

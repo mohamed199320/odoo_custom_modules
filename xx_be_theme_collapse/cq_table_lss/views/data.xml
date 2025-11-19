@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record model="ir.module.category" id="table_cq_security">
+        <field name="name">Groupe CQ analyse  </field>
+        <field name="description">Groupe CQ analyse.</field>
+        <field name="sequence">100</field>
+    </record>
+
+
+    <record id="table_cq_user" model="res.groups">
+        <field name="name">CQ analyse utilisateur</field>
+        <field name="comment">CQ analyse utilisateur.</field>
+        <field name="category_id" ref="table_cq_security"/>
+    </record>
+
+
+    <record id="table_cq_manager" model="res.groups">
+        <field name="name">CQ analyse Admin</field>
+        <field name="comment">CQ analyse Admin.</field>
+        <field name="category_id" ref="table_cq_security"/>
+    </record>
+
+
+
+</odoo>

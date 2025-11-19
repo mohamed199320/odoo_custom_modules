@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+		<record model="ir.ui.view" id="view_internal_procurement_order_form">
+			<field name="name">internal_procurement_order.form</field>
+			<field name="model">internal.procurement.order</field>
+			<field name="arch" type="xml">
+				<form string="Demande d'approvisionnement">
+					<header>
+						<button string="Confirm" name="make_confirm" states="open" type="object" class="oe_highlight"/>
+						<button string="Done" name="make_treated" states="all_done" type="object" class="oe_highlight"/>
+						<button groups="purchase.group_purchase_manager" string="Validation"
+								attrs="{'invisible': ['|', ('current_user_can_approve', '=', False), ('state', '!=', 'confirmed')]}"
+								name="make_done" type="object" class="oe_highlight"/>
+						<button groups="internal_proc_order.group_internal_order_manager"
+								string="Final validation" name="make_all_done" type="object"
+								attrs="{'invisible': ['|', ('is_dg', '=', False), ('state', '!=', 'done')]}"
+								class="oe_highlight"/>
+						<field name="state" widget="statusbar" statusbar_visible="open,confirmed,all_done,treated"/>
+					</header>
+					<sheet>
+						<h1>
+							<field name="name"/>
+						</h1>
+						<group col="4">
+							<field name="type_id"/>
+							<field name="date"/>
+							<field name="user_demandeur_id"/>
+							<field name="user_id"/>
+							<field name="current_user_can_approve" invisible="1"/>
+							<field name="is_dg" invisible="1"/>
+							<field name="section"/>
+							<field name="utilisation"/>
+							<field name="user_id" groups="purchase.group_purchase_manager"/>
+						</group>
+						<notebook>
+							<page string="Articles">
+								<field name="order_line" nolabel="1">
+									<tree editable="bottom" string="Articles">
+										<field name="product_id" context="{'procurement': True}"
+domain="[('purchase_ok','=',True)]" options="{'create': false, 'create_edit': false}" />
+										<field name="description"/>
+										<field name="qty_uom"/>
+										<field name="initial_price"/>
+										<field name="date_dispo"/>
+									</tree>
+								</field>
+							</page>
+							<page string="Commentaires">
+								<field name="note" nolabel="1"/>
+							</page>
+						</notebook>
+					</sheet>
+
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+				</form>
+			</field>
+		</record>
+
+		<record model='ir.ui.view' id="view_internal_procurement_order_tree">
+			<field name='name'>internal_procurement_order.tree</field>
+			<field name="model">internal.procurement.order</field>
+			<field name='arch' type='xml'>
+				<tree string='description'>
+					<field name="name"/>
+					<field name="date"/>
+					<field name="state" invisible="1"/>
+					<field name="user_demandeur_id"/>
+					<field name="section"/>
+					<field name="user_id"/>
+				</tree>
+			</field>
+		</record>
+
+		<record id="action_internal_procurement_order_view" model="ir.actions.act_window">
+			<field name="name">Procurement orders</field>
+			<field name="res_model">internal.procurement.order</field>
+			<field name="view_type">form</field>
+			<field name="view_mode">tree,form</field>
+		</record>
+
+		<menuitem
+			id="menuitem_internal_order_proc"
+			name="Procurement orders"
+			sequence="-1"
+			parent="purchase.menu_procurement_management"
+			action="action_internal_procurement_order_view"
+			/>
+
+		<menuitem
+			id="menuitem_internal_order_proc_root"
+			name="Procurement orders"
+			groups="internal_proc_order.group_internal_order_user"
+			action="action_internal_procurement_order_view"
+			/>
+</odoo>

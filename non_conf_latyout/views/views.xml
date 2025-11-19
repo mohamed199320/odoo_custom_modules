@@ -1,0 +1,81 @@
+<odoo>
+  <data>
+
+    <template id="non_conf_latyout">
+    <!-- Multicompany -->
+    <t t-if="not o and doc">
+        <t t-set="o" t-value="doc"/>
+    </t>
+    <t t-if="o and 'company_id' in o">
+        <t t-set="company" t-value="o.company_id"></t>
+    </t>
+    <t t-if="not o or not 'company_id' in o">
+        <t t-set="company" t-value="res_company"></t>
+    </t>
+
+    <t t-call="non_conf_latyout.non_conf_layout_header" />
+    <t t-raw="0" />
+    <t t-call="non_conf_latyout.non_conf_layout_footer" />
+</template>
+
+<template id="non_conf_layout_header">
+    <div class="header">
+        <style>
+              table, th, td {
+              border: 1px solid black;
+              border-collapse: collapse;
+              }
+
+              th, td {
+              padding: 5px;
+              }
+
+              h2,h1,th,td{
+              text-align: center;
+              }
+
+              table {
+                page-break-inside: avoid;
+                }
+        </style>
+                    <t t-foreach="docs" t-as="o">
+                    <table style="width:100%">
+                                <tr class="text-center">
+                                    <th class="col-xs-3" rowspan="3" style="  text-align: center">
+                                    
+                                    <img t-if="o.company_id.logo" t-att-src="image_data_uri(o.company_id.logo)" class="center" alt="Logo"
+                                    width="170" height="80"
+                                    />
+                                    
+                                    </th>
+                                    <th class="col-xs-9" colspan="3" style="text-align: center">
+                                      <h2>
+                                        FICHE DE NON-CONFORMITE
+                                      </h2>
+                                    </th>
+                                </tr>
+
+                                <tr>
+                                    <td class="col-xs-3">
+                                            <span>DIAG-FO01P05-MQ</span>
+                                    </td>
+                                    <td class="col-xs-3">
+                                        <span>Version: 03</span>
+                                    </td>
+                                    <td class="col-xs-3">Page: <span class="page"/>/<span class="topage"/></td>
+                                </tr>
+                    </table>
+                    </t>
+    </div>
+</template>
+
+<template id="non_conf_layout_footer">
+    <div class="footer">
+        <p class="text-center">
+             Document à usage interne- Droit réservé- Reproduction ou communication interdite à des tries sous quelque forme que ce soit
+        </p>
+    </div>
+</template>
+
+  </data>
+</odoo>

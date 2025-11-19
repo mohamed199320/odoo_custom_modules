@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+      <report id="action_product_transfer_report_mt"
+            string="Bon de Transfert Matiere"
+            model="stock.picking"
+            report_type="qweb-pdf"
+            name="picking_reception.product_transfer_report_mt"
+            paperformat="base.paperformat_euro"
+      />
+
+    <template id="product_transfer_report_mt">
+        <t t-call="web.html_container">
+          <t t-call="picking_reception.demande_product_layout_mt">
+              <t t-foreach="docs" t-as="o">
+                <div class="page">
+                
+		     <style>
+		      table, th, td {
+		      border: 1px solid black;
+		      border-collapse: collapse;
+		      }
+
+		      h2,h1,th,td{
+		      text-align: center;
+		      }
+
+		      table {
+		      	width: 100%;
+		        page-break-inside: avoid;
+		        }
+
+		        .c{
+		        text-align: right;
+
+		        }
+
+		        .line{
+		            display: inline;
+		            height: 15px;
+		            width: 15px;
+		        }
+
+		        .line_table{
+		            display: inline;
+		        }
+
+		        .inline_table{
+		            display: inline-block;
+		        }
+		    </style>
+
+                    <h2>
+                        <span t-if="o.picking_type_id.id == 70">Bon de Retour N°</span>
+                        <span t-if="o.picking_type_id.id == 69">Bon de Transfert Matiers N°</span>                        
+                        <span t-else=""></span>
+                        <span t-field="o.name"/>
+                    </h2>
+
+                    <table class="table table-condensed table-bordered" style="width:100%;">
+                        <thead>
+                            <tr>
+                                <th class="col-xs-3 text-center">De</th>
+                                <th class="col-xs-3 text-center">à</th>
+                                <th class="col-xs-3 text-center">Date</th>
+                                <th class="col-xs-3 text-center">Heure</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                              <td class="col-xs-3 text-center">
+                                <span t-field="o.location_id.name"/>
+                                </td>
+                              <td class="col-xs-3 text-center">
+                                <span t-field="o.location_dest_id.name"/>
+                              </td>
+                              <td class="col-xs-3 text-center">
+                                  <span t-field="o.date" t-options ='{"format": "MM/dd/yyyy"}'></span>
+                              </td>
+                              <td class="col-xs-3 text-center">
+                                  <span t-field="o.date" t-options ='{"format": "HH:MM:SS"}'></span>
+                              </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <br/><br/>
+
+                 <table style="width:100%" class="table table-striped">
+                     <tr>
+                         <th>Code Article</th>
+                         <th>Désignsation</th>
+                         <th>Quantité</th>
+                         <th>Colisage</th>
+                         <th>Vrac</th>
+                         <th>N° Lot Interne</th>
+                         <th>DDP</th>
+                     </tr>
+
+                        <t t-foreach="o.move_ids_without_package" t-as="p">
+                            <tr>
+                                <td><span t-field="p.product_id.default_code"/></td>
+                                <td><span t-field="p.product_id.name"/></td>
+                                <td><span t-field="p.quantity_done"></span></td>
+                                <td>
+
+                               <t t-foreach="p.move_line_ids" t-as="l">
+                               	<!--
+                                    <span t-esc="get_colis(l.qty_done, p.product_id.packing)"/>
+                                    -->
+                                      <br/>
+                                  </t>
+
+                                </td>
+
+                                <td>
+
+                                  <t t-foreach="p.move_line_ids" t-as="l">
+                                  <!--
+                                    <span t-esc="get_vrac(l.qty_done, p.product_id.packing)"/>
+                                    -->
+                                      <br/>
+                                  </t>
+
+
+                                </td>
+   
+                                <td>
+                                  <t t-foreach="p.move_line_ids" t-as="l">
+                                    <span t-field="l.lot_id.name"></span>
+                                      [<span t-esc="'%.2f'%(l.qty_done)"></span>]
+                                      <br/>
+                                  </t>
+                                </td>
+                                <td>
+                                  <t t-foreach="p.move_line_ids" t-as="l">
+                                      <span t-field="l.lot_id.life_date"
+                                            t-options ='{"format": "dd/MM/yyyy"}'></span><br/>
+                                  </t>
+                                </td>
+                            </tr>
+                        </t>
+                    </table>
+
+
+
+
+		<br/><br/>
+
+                   <table class="table table-condensed table-bordered" style="width:100%;">
+                        <thead>
+                            <tr >
+                                <th class="col-xs-6 text-center" style="width:50%;">
+                       		    <span t-if="o.picking_type_id.id == 70">Production </span>
+                        	    <span t-if="o.picking_type_id.id == 69">Gestionnaire du Stock</span>
+                                </th>
+                                <th class="col-xs-6 text-center" style="width:50%;">
+                        	    <span t-if="o.picking_type_id.id == 69">Production</span>
+                        	    <span t-if="o.picking_type_id.id == 70">Gestionnaire du Stock</span>
+                                </th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td height="80"></td>
+                                <td height="80"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+            </t>
+         </t>
+        </t>
+     </template>
+</odoo>

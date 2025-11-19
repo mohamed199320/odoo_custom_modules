@@ -1,0 +1,139 @@
+<odoo>
+  <data>
+
+
+
+    <report id="action_product_conrole"
+            string="Demande de Controle"
+            model="stock.picking"
+            report_type="qweb-pdf"
+            name="picking_reception.controle_product"
+            paperformat="base.paperformat_euro"
+    />
+
+    <template id="controle_product">
+      <t t-call="web.html_container">
+          <t t-call="picking_reception.demande_product_layout">
+          <div class="page">
+            <!-- Report page content -->
+            <style>
+              table, th, td {
+              border: 1px solid black;
+              border-collapse: collapse;
+              }
+
+              h2,h1,th,td{
+              text-align: center;
+              }
+
+              table {
+              	width: 100%;
+                page-break-inside: avoid;
+                }
+
+                .c{
+                text-align: right;
+
+                }
+
+                .line{
+                    display: inline;
+                    height: 15px;
+                    width: 15px;
+                }
+
+                .line_table{
+                    display: inline;
+                }
+
+                .inline_table{
+                    display: inline-block;
+                }
+            </style>
+
+            <t t-foreach="docs" t-as="o">
+
+
+                <h2>
+                    <span>Demande de contrôle N° : <span t-field="o.name"/></span>
+                </h2>
+
+                <h2 class="text-center">
+                                            Structure concerné :
+                </h2>
+
+                <h3 class="text-center">
+
+                                <img style=" margin-left: 1%" class="line"  t-att-src="'/stock_picking_report_reception/static/img/icone.png'" />
+                                <span>CQ</span>
+                                <img style=" margin-left: 2%" class="line"  t-att-src="'/stock_picking_report_reception/static/img/icone.png'" />
+                                <span>Prod</span>
+                                <img style=" margin-left: 2%" class="line"  t-att-src="'/stock_picking_report_reception/static/img/icone.png'" />
+                                <span>MAI</span>
+
+                               <img style=" margin-left: 2%" class="line"  t-att-src="'/stock_picking_report_reception/static/img/icone.png'" />
+                                <span>MQHSE</span>
+                                <img style=" margin-left: 2%" class="line"  t-att-src="'/stock_picking_report_reception/static/img/icone.png'" />
+                                <span>ACH</span>
+                                <img style=" margin-left: 2%" class="line"  t-att-src="'/stock_picking_report_reception/static/img/icone.png'" />
+                                <span>GDS</span>
+                                
+                                <img style=" margin-left: 2%" class="line"  t-att-src="'/stock_picking_report_reception/static/img/icone.png'" />
+                                <span>COM</span>
+                                <img style=" margin-left: 2%" class="line"  t-att-src="'/stock_picking_report_reception/static/img/icone.png'" />
+                                <span>GRH</span>
+                                <img style=" margin-left: 2%" class="line"  t-att-src="'/stock_picking_report_reception/static/img/icone.png'" />
+                                <span>CF</span>
+
+                                <img style=" margin-left: 2%" class="line"  t-att-src="'/stock_picking_report_reception/static/img/icone.png'" />
+                                <span>SI</span>
+                </h3>
+
+
+
+                <table class="table table-condensed table-bordered">
+                        <thead>
+                            <tr>
+                                <th class="col-xs-4" t-if="o.origin"><strong>Bon de réception N°</strong></th>
+                                <th class="col-xs-4" name="td_sched_date_h">
+                                    <strong>Date</strong>
+                                </th>
+                                <th class="col-xs-4">
+                                    <strong>Heure</strong>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td t-if="o.origin">
+                                    <span t-field="o.name"/>
+                                </td>
+
+                                <td name="td_sched_date">
+                                   <t t-if="o.state == 'done'">
+                                      <span t-field="o.date_done" t-options ='{"format": "dd/MM/yyyy"}'></span>
+                                   </t>
+
+                                </td>
+
+                                <td>
+                                <t t-if="o.state == 'done'">
+                                  <span t-field="o.date_done" t-options ='{"format": "HH:MM:SS"}'></span>
+                                </t>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+
+                <p>
+                    Par la présente, nous vous demandons le contrôle de la nouvelle réception afin de vérifier sa conformité par rapport au bon de commande et aux spécifications.
+                </p>
+
+            </t>
+          </div>
+      </t>
+      </t>
+    </template>
+  </data>
+</odoo>

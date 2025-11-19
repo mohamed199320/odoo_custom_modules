@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_inherited_maintenance_equipement_inherited_maintenance_equipement,inherited_maintenance_equipement.inherited_maintenance_equipement,model_inherited_maintenance_equipement_inherited_maintenance_equipement,,1,0,0,0

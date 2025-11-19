@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<odoo>
+  <data>
+        <act_window id="action_maint_dis"
+                    name="Disponibilite"
+                    res_model="maint.dis"
+                    view_mode="tree,graph,form,pivot"
+                    target="current"
+                    context="{}" domain="[]" />
+
+
+<menuitem name="Repport de  Maintenance" id="menu_event_city_catalog"
+          parent="maintenance.menu_maintenance_title"
+          action="action_maint_dis"/>
+<!--
+    <menuitem
+        id="menu_ligne_mantenance_manu"
+        name="Ligne"
+        parent="maintenance.menu_maintenance_configuration"
+        action="action_maint_dis"
+        groups="base.group_user"
+        sequence="10"
+    />
+-->
+  </data>
+</odoo>

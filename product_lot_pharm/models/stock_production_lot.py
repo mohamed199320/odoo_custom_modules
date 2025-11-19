@@ -4,7 +4,7 @@ from datetime import timedelta
 
 from odoo import models, api, fields, _
 from odoo.exceptions import ValidationError
-
+import pdb
 
 class StockProductionLot(models.Model):
     _inherit = 'stock.production.lot'
@@ -22,8 +22,10 @@ class StockProductionLot(models.Model):
     @api.model
     def create(self, vals):
         name = vals.get('name')
+        article = vals.get('product_id')
         if name:
-            lot_id = self.env['stock.production.lot'].search([('name', '=', name)], limit=1)
+            lot_id = self.env['stock.production.lot'].search([('name', '=', name),
+                                                              ('product_id.id','=',article)], limit=1)
             if lot_id:
                 raise ValidationError(
                     _('Lot code %s is already used by product %s') % (

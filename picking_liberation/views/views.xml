@@ -1,0 +1,17 @@
+<odoo>
+  <data>
+
+    <record id="inherit_sotock_location" model="ir.ui.view">
+        <field name="name">inherit_sotock_location</field>
+        <field name="model">stock.location</field>
+        <field name="inherit_id" ref="stock.view_location_form"/>
+        <field name="arch" type="xml">
+          <field name="partner_id" position="after">
+              <field name="only_in"/>
+          </field>
+        </field>
+    </record>
+
+
+  </data>
+</odoo>

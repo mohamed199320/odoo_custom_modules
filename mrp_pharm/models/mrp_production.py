@@ -37,6 +37,12 @@ class Production(models.Model):
     lot_life_date = fields.Datetime(
         'Life date',
     )
+
+    @api.one
+    @api.constrains('lot_life_date')
+    def _update_date(self):
+        self.lot_id.life_date=self.lot_life_date
+
     real_produced_qty = fields.Float(
         'Produced quantity',
         digits=dp.get_precision('Product Unit of Measure'),

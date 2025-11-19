@@ -1,0 +1,93 @@
+<odoo>
+  <data>
+
+    <template id="demande_product_layout">
+    <!-- Multicompany -->
+    <t t-if="not o and doc">
+        <t t-set="o" t-value="doc"/>
+    </t>
+    <t t-if="o and 'company_id' in o">
+        <t t-set="company" t-value="o.company_id"></t>
+    </t>
+    <t t-if="not o or not 'company_id' in o">
+        <t t-set="company" t-value="res_company"></t>
+    </t>
+
+    <t t-call="maint_dis.demande_product_layout_header" />
+    <t t-raw="0" />
+    <t t-call="maint_dis.demande_product_layout_footer" />
+</template>
+
+<template id="demande_product_layout_header">
+    <div class="header">
+        <style>
+              table, th, td {
+              border: 1px solid black;
+              border-collapse: collapse;
+              }
+
+              th, td {
+              padding: 5px;
+              }
+
+              h2,h1,th,td{
+              text-align: center;
+              }
+
+              table {
+                page-break-inside: avoid;
+                }
+        </style>
+                    <t t-foreach="docs" t-as="o">
+                    <table style="width:100%">
+                                <tr class="text-center">
+                                    <th class="col-xs-3" rowspan="3" style="  text-align: center">
+                                    <img t-attf-src="data:image/*;base64,{{o.company_id.logo}}" 
+		                        style="max-height: 80px;max-width: 145px;padding:2px;" align="center"/>	
+                                    <!--
+		                        <div width="100" height="80" class="left">
+		                            <span width="100" height="80" t-field="res_company.logo" t-options="{'widget': 'image'}" 
+		                            t-att-alt="'Logo of %s' % res_company.name" t-att-title="res_company.name"/>
+		                        </div>  
+		                        
+		                        <img t-attf-src="data:image/*;base64,{{res_company.logo}}" 
+		                        style="max-height: 80px;max-width: 145px;padding:2px;" align="center"/>
+
+
+		                        <img t-attf-src="data:image/*;base64,{{o.company_id.logo}}" 
+		                        style="max-height: 80px;max-width: 145px;padding:2px;" align="center"/>		                        
+		                        
+                                    	<img class="center" t-att-src="'data:image/png;base64,%s' % res_company.logo"/>-->
+                                    </th>
+                                    <th class="col-xs-9" colspan="3" style="text-align: center">
+                                      <h2>
+                                          <span>Rapport D'intervention</span>
+
+                                      </h2>
+                                    </th>
+                                </tr>
+
+                                <tr>
+                                    <td class="col-xs-3">
+                                            <span>DIAG-FO06P01-MAI</span>
+                                    </td>
+                                    <td class="col-xs-3">
+                                        <span>Version: 04</span>
+                                    </td>
+                                    <td class="col-xs-3">Page: <span class="page"/>/<span class="topage"/></td>
+                                </tr>
+                    </table>
+                    </t>
+    </div>
+</template>
+
+<template id="demande_product_layout_footer">
+    <div class="footer">
+        <p class="text-center">
+             Document à usage interne- Droit réservé- Reproduction ou communication interdite à des tries sous quelque forme que ce soit
+        </p>
+    </div>
+</template>
+
+  </data>
+</odoo>

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+      <report id="action_product_transfer_report"
+            string="Trs"
+            model="mrp.trs"
+            report_type="qweb-pdf"
+            name="mrp_trs.trs_report"
+            paperformat="label.paperformat_euro_lable"
+      />
+
+    <template id="trs_report">
+        <t t-call="web.html_container">
+              <t t-call="web.internal_layout">
+              <t t-foreach="docs" t-as="o">
+                <div class="page">
+                    <style>
+                      .c {
+                        font-size: 120%;
+                        }
+                        .d {
+                        font-size: 120%;
+                        font-weight: bold;
+                        }
+                    </style>
+                    <hr/>
+                    <center>
+                    <h2>
+                        <span>TRS: <span t-field="o.center_id"/>: <span t-field="o.date_prod"/></span>
+                    </h2>
+
+                    <h2>
+                        <span>Statistique</span>
+                    </h2>
+                    </center>
+                    <hr/>
+
+
+     <!--_____________________________________________________________________________________-->
+
+                  <div class="row">
+
+                    <div class="col-6 c">
+                        <span>Nombre d'equipe: <span t-field="o.nrb_equipe"/></span><br/>
+                        <span>Temps Requis  (minutes): <span t-field="o.temps_requis"/></span><br/>
+                        <span>Temps d'arrét total (minutes): <span t-field="o.temps_arret"/></span><br/>
+                        <span>Temps de fonctionnement (minutes): <span t-field="o.temps_fct"/></span><br/>
+                        <span>Quantité produite: <span t-field="o.nbr_piece_produite"/></span><br/>
+                        <span>Déchets: <span t-field="o.nbr_piece_test"/></span><br/>
+                        <span>Prelevement CQ: <span t-field="o.nbr_piece_cq"/></span><br/>
+                    </div>
+
+                    <div class="col-6 text-center d">
+                        <br/><br/><br/>
+                        <span>Disponibilité %: <span t-esc="'%.2f'%(o.disponibility)"/></span><br/>
+                        <span>Synthétique %: <span t-esc="'%.2f'%(o.syntetique)"/></span><br/>
+                    </div>
+
+                  </div>
+
+   <!--____________________________________________________________________________________-->
+                    <hr/>
+                    <center>
+                    <h2>
+                        <span>Les arrêts</span>
+                    </h2>
+                    </center>
+                   <table class="table table-condensed table-bordered">
+                        <thead>
+                            <tr >
+                                <th class="col-xs-2 text-center"><strong>Code</strong></th>
+                                <th class="col-xs-3 text-center"><strong>Arrêt</strong></th>
+                                <th class="col-xs-2 text-center"><strong>Catégorie</strong></th>
+                                <th class="col-xs-2 text-center"><strong>Temps</strong></th>
+                                <th class="col-xs-3 text-center"><strong>Déscription</strong></th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <t t-foreach="o.error_ids" t-as="l">
+                                <tr>
+                                    <td class="col-xs-2 text-center"><span t-field="l.error_id"/></td>
+                                    <td class="col-xs-3 text-center"><span t-field="l.description"/></td>
+                                    <td class="col-xs-2 text-center"><span t-field="l.cat_id"/></td>
+                                    <td class="col-xs-2 text-center"><span t-field="l.time"/></td>
+                                    <td class="col-xs-3 text-center"><span t-field="l.note"/></td>
+                                 </tr>
+                                </t>
+                        </tbody>
+                    </table>
+                    <hr/>
+                </div>
+            </t>
+
+        </t>
+        </t>
+     </template>
+</odoo>

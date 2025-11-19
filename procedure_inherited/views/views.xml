@@ -1,0 +1,53 @@
+<odoo>
+  <data>
+   
+  <record id="procedure_inherited_form" model="ir.ui.view">
+        <field name="name">procedure_inherited_form</field>
+        <field name="model">document.page</field>
+        <field name="inherit_id" ref="document_page.view_wiki_form"/>
+        <field name="arch" type="xml">
+
+           <field name="parent_id" position="after">
+            <field name="category"/>
+            <field name="code"/>
+            <field name="structure_id"/>
+
+              <field name="version" placeholder="Rev 01" />
+              <field name="motif" placeholder="eg: Changed ... for ..." />
+
+            </field>
+
+            <field name="content_uid" position="after">
+                    <field name="date_cr"/>
+                    <field name="date_mt"/>
+            </field>
+
+            <field name="content_date" position="after">
+                    <field name="type_doc" required="True"/>
+            </field>
+
+
+
+
+        </field>
+    </record>
+<!--
+    <record id="procedure_inherited_search" model="ir.ui.view">
+      <field name="name">procedure_inherited_search</field>
+        <field name="model">document.page</field>
+        <field name="inherit_id" ref="document_page.view_wiki_filter"/>
+        <field name="arch" type="xml">
+        <search>
+
+            <group expand="0" string="Group By">
+                    <filter string="Catégorie du document" context="{'group_by':'category'}"/>
+                    <filter string="Structure" context="{'group_by':'structure_id'}"/>
+                    <filter string="Typde du document" context="{'group_by':'type_doc'}"/>
+            </group>
+
+        </search>
+      </field>
+    </record>
+-->
+  </data>
+</odoo>

@@ -1,0 +1,17 @@
+<odoo>
+    <data>
+        <record model="ir.actions.act_window" id="cpe_plaque_calcule_action">
+            <field name="name">Feuille de Calcul CPE</field>
+            <field name="res_model">cq_plaque.cq_plaque</field>
+            <field name="view_mode">tree,form,pivot</field>
+        </record>
+
+
+
+        <menuitem name="Feuille de Calcul CPE" id="cpe_plaque_calcule_manu"
+                  parent="cq_table_lss.menu_root"
+                  sequence="1"
+                  action="cpe_plaque_calcule_action"/>
+
+    </data>
+</odoo>

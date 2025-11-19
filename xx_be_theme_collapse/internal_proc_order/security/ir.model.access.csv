@@ -1,0 +1,19 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+
+access_internal_procurement_order_user,internal.procurement.order,internal_proc_order.model_internal_procurement_order,internal_proc_order.group_internal_order_user,1,1,1,1
+access_internal_procurement_order_line_user,internal.procurement.order.line,internal_proc_order.model_internal_procurement_order_line,internal_proc_order.group_internal_order_user,1,1,1,1
+
+access_internal_procurement_order_manager,internal.procurement.order,internal_proc_order.model_internal_procurement_order,internal_proc_order.group_internal_order_manager,1,1,1,1
+access_internal_procurement_order_line_manager,internal.procurement.order.line,internal_proc_order.model_internal_procurement_order_line,internal_proc_order.group_internal_order_manager,1,1,1,1
+
+access_internal_order purchase_user,internal order responsable achat,internal_proc_order.model_internal_procurement_order,purchase.group_purchase_user,1,1,1,1
+access_internal_order_line purchase_user,internal.procurement.order.line,internal_proc_order.model_internal_procurement_order_line,purchase.group_purchase_user,1,1,1,1
+
+access_internal_order purchase_manager,internal order responsable achat,internal_proc_order.model_internal_procurement_order,purchase.group_purchase_manager,1,1,1,1
+access_internal_order_line purchase_manager,internal.procurement.order.line,internal_proc_order.model_internal_procurement_order_line,purchase.group_purchase_manager,1,1,1,1
+
+access_order_evaluation,purchase.order.evaluation,model_purchase_order_evaluation,base.group_user,1,1,1,1
+access_hr_section purchase user,Hr section,model_hr_section,base.group_user,1,1,1,1
+
+access_hr_section purchase_manager, hr.section,model_hr_section,purchase.group_purchase_manager,1,1,1,1
+

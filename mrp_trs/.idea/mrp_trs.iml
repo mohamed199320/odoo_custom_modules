@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module type="PYTHON_MODULE" version="4">
+  <component name="NewModuleRootManager">
+    <content url="file://$MODULE_DIR$" />
+    <orderEntry type="inheritedJdk" />
+    <orderEntry type="sourceFolder" forTests="false" />
+    <orderEntry type="module" module-name="maint_dis" />
+    <orderEntry type="module" module-name="maint_preventive" />
+    <orderEntry type="module" module-name="stock_lock_lot" />
+    <orderEntry type="module" module-name="mrp_slect_error" />
+    <orderEntry type="module" module-name="mrp_error" />
+    <orderEntry type="module" module-name="pdr_product" />
+    <orderEntry type="module" module-name="cancel_tansfert" />
+  </component>
+</module>

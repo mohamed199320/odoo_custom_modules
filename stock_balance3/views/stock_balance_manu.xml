@@ -1,0 +1,18 @@
+<odoo>
+    <data>
+
+    <act_window id="stock_balance_action"
+                name="Mvt du Stock"
+                res_model="report.module_name.report_name"
+                view_mode="form" target="new"/>
+
+    <!-- Menu item to open To-do Task list -->
+
+    <menuitem id="stock_balance_manu"
+              name="Balance du Stock"
+              action="stock_balance_action"
+              parent="stock.menu_stock_inventory_control"
+              sequence="1"/>
+
+    </data>
+</odoo>

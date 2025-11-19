@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/.idea/line_production.iml" filepath="$PROJECT_DIR$/.idea/line_production.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../mrp_pharm/.idea/mrp_pharm.iml" filepath="$PROJECT_DIR$/../mrp_pharm/.idea/mrp_pharm.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../mrp_production_route/.idea/mrp_production_route.iml" filepath="$PROJECT_DIR$/../mrp_production_route/.idea/mrp_production_route.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../stock_value/.idea/stock_value.iml" filepath="$PROJECT_DIR$/../stock_value/.idea/stock_value.iml" />
+    </modules>
+  </component>
+</project>

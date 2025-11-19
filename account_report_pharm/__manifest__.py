@@ -10,6 +10,7 @@
         'product_lot_pharm',
         'product_pharm',
         'res_partner',
+        'link_facture_lot',
     ],
 
     'description': """

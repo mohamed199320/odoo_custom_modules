@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<record id="proc_order_user_inherit" model="ir.ui.view">
+		<field name="name">proc.order.user.inherit</field>
+		<field name="model">res.users</field>
+		<field name="inherit_id" ref="base.view_users_form"/>
+		<field name="arch" type="xml">
+			<field name="tz" postion="after">
+				<field name="section"/>
+			</field>
+		</field>
+	</record>
+</odoo>

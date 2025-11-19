@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 
 import logging
-from datetime import datetime
+from datetime import datetime, timedelta
+import pdb
 
 from odoo import models, fields, api
 from odoo.addons import decimal_precision as dp
@@ -9,6 +10,10 @@ from odoo.tools.float_utils import float_round
 
 _logger = logging.getLogger(__name__)
 
+
+class stock_location_place(models.Model):
+    _inherit = 'stock.location'
+    wizard_place=fields.Boolean('Emplacement de Prevision ')
 
 class MaterialPlanWizardLine(models.TransientModel):
     _name = 'mrp.plan.wizard.line'
@@ -85,6 +90,19 @@ class MaterialNeedWizardLine(models.TransientModel):
         compute='_get_product_info',
         readonly=True
     )
+
+    qty_available_alert = fields.Float(
+        string='Alert',
+        digits=dp.get_precision('Product Unit of Measure'),
+        compute='_get_product_info',
+        readonly=True
+    )
+    qty_available_end_life = fields.Float(
+        string='Perimé',
+        digits=dp.get_precision('Product Unit of Measure'),
+        compute='_get_product_info',
+        readonly=True
+    )
     qty_forecasted = fields.Float(
         string='Forecasted',
         digits=dp.get_precision('Product Unit of Measure'),
@@ -115,7 +133,36 @@ class MaterialNeedWizardLine(models.TransientModel):
     @api.multi
     def _get_product_info(self):
         for line in self:
-            line.qty_available = line.product_id.qty_available
+
+            now = datetime.now()
+            now.strftime("%Y-%m-%d %H:%M:%S")
+
+            before30days = datetime.now() + timedelta(days=30)
+            before30days.strftime("%Y-%m-%d %H:%M:%S")
+            #pdb.set_trace()
+
+
+            quants=self.env['stock.quant'].search([('product_id.id','=',line.product_id.id),
+                                                   ('location_id.wizard_place','=',True)
+                                                      ,('life_date','>',before30days)])
+            line.qty_available = sum(quants.mapped('quantity'))
+
+            quants=self.env['stock.quant'].search([('product_id.id','=',line.product_id.id),
+                                                   ('location_id.wizard_place','=',True),
+                                                       ('life_date','>',now),
+                                                       ('life_date', '<', before30days)
+                                                   ])
+
+            line.qty_available_alert = sum(quants.mapped('quantity'))
+
+            quants=self.env['stock.quant'].search([('product_id.id','=',line.product_id.id),
+                                                   ('location_id.wizard_place','=',True)
+                                                      ,('life_date','<',now)])
+
+            line.qty_available_end_life = sum(quants.mapped('quantity'))
+
+
+
             line.qty_forecasted = line.product_id.virtual_available
 
             line.bom_avail = False

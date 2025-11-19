@@ -1,0 +1,15 @@
+<odoo>
+  <data>
+
+<report
+    id="partner_xlsx"
+    model="res.partner"
+    string="Print to XLSX"
+    report_type="xlsx"
+    name="module_name.report_name"
+    file="Stock_MVT"
+    attachment_use="False"
+/>
+
+  </data>
+</odoo>

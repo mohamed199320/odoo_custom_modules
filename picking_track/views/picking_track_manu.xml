@@ -1,0 +1,15 @@
+<odoo>
+    <data>
+
+        <act_window id="action_picking_track" name="Suivi Receptions" res_model="picking.track"
+                    view_mode="tree,pivot" target="current"
+                    context="{u'pivot_column_groupby':[u'date_c']}"
+                    domain="[]"
+                    />
+
+        <menuitem id="manu_picking_track" name="Suivi Receptions"
+                  parent="purchase.menu_purchase_control"
+                  sequence="10" action="action_picking_track"/>
+
+    </data>
+</odoo>

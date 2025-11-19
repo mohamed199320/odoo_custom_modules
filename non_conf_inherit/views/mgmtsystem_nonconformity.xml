@@ -1,0 +1,57 @@
+<odoo>
+  <data>
+
+
+
+
+      <record id="non_conf_inherited_form" model="ir.ui.view">
+        <field name="name">non_conf_inherited_form</field>
+        <field name="model">mgmtsystem.nonconformity</field>
+        <field name="inherit_id" ref="mgmtsystem_nonconformity.view_mgmtsystem_nonconformity_form"/>
+        <field name="arch" type="xml">
+
+            <field name="responsible_user_id" position="after">
+
+                <field name="responsible_secondaire_ids" widget="many2many_tags"  options="{'no_create': True}"
+                                  attrs="{'readonly':[('state','in',['done','cancel'])]}"/>
+
+            </field>
+
+           <field name="origin_ids" position="after">
+            <field name="nature" attrs="{'readonly':[('state','in',['done','cancel'])]}"/>
+            <field name="product_id" widget="many2many_tags" options="{'no_create': True}" attrs="{'readonly':[('state','in',['done','cancel'])]}"/>
+
+
+
+            <field name="lot_ids"     widget="many2many_tags"  options="{'no_create': True}" attrs="{'readonly':[('state','in',['done','cancel'])]}"/>
+          </field>
+
+          <field name="system_id" position="after">
+            <field name="departement_id" attrs="{'readonly':[('state','in',['done','cancel'])]}"/>
+            <field name="is_capa" attrs="{'readonly':[('state','in',['done','cancel'])]}"/>
+          </field>
+
+          <field name="evaluation_comments" position="before">
+            <field name="revue_id" attrs="{'readonly':[('state','in',['done','cancel'])]}"/>
+          </field>
+
+            <notebook>
+              <page string="CAPAs" attrs="{'invisible':[('is_capa','=',False)]}">
+                  <group>
+                    <field name="capa_ids" attrs="{'readonly':[('state','in',['done','cancel'])]}"/>
+                  </group>
+              </page>
+            </notebook>
+
+
+
+
+        </field>
+    </record>
+
+
+
+
+
+  </data>
+</odoo>

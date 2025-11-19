@@ -1,0 +1,15 @@
+<odoo>
+  <data>
+
+<report
+    id="dangerous_product_xlsx"
+    model="stock.move"
+    string="Produit dangereux"
+    report_type="xlsx"
+    name="balance.dangerous"
+    file="Stock_MVT"
+    attachment_use="False"
+/>
+
+  </data>
+</odoo>

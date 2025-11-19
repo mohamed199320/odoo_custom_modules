@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_suivi_stock_suivi_stock,suivi_stock.suivi_stock,model_suivi_stock_suivi_stock,,1,0,0,0

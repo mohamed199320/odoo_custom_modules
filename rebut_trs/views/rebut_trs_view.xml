@@ -1,0 +1,54 @@
+<odoo>
+  <data>
+
+    <record id="view_from_rebt_trs" model="ir.ui.view">
+        <field name="name">LS Rebut Trs</field>
+        <field name="model">rebut.trs</field>
+         <field name="arch" type="xml">
+            <form>
+             <sheet>
+
+
+               <group name="group_top">
+                  <group name="group_left">
+                      <field name="name"/>
+                                            <field name="date_cr" required="1"/>
+
+                  </group>
+                  <group name="group_right">
+
+                                <field name="product_id" options="{'no_create' : True}" required="1"/>
+                                <field name="lot_id" options="{'no_create' : True}" required="1"/>
+
+                                <field name="product_id2" options="{'no_create' : True}" required="1"/>
+                                <field name="lot_id2" options="{'no_create' : True}" required="1"/>
+                  </group>
+                </group>
+
+
+                    <notebook>
+                        <page string="Les Rebuts">
+                          <field name="rebut_ids"  >
+                            <tree editable="bottom" >
+                                <field name="type_id" options="{'no_create' : True}"/>
+                                <field name="qty"/>
+                            </tree>
+                          </field>
+                        </page>
+                    </notebook>
+             </sheet>
+
+                <sheet position="after">
+                     <div classe="oe_chatter">
+                        <field name="message_follower_ids"
+                               widget="mail_followers"/>
+                      <field name="message_ids" widget="mail_thread"/>
+                     </div>
+                </sheet>
+
+            </form>
+         </field>
+        </record>
+
+  </data>
+</odoo>

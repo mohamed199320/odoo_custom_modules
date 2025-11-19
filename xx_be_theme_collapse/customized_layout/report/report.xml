@@ -1,0 +1,101 @@
+<odoo>
+  <data>
+
+    <template id="customized_layout">
+    <!-- Multicompany -->
+    <t t-if="not o and doc">
+        <t t-set="o" t-value="doc"/>
+    </t>
+    <t t-if="o and 'company_id' in o">
+        <t t-set="company" t-value="o.company_id"></t>
+    </t>
+    <t t-if="not o or not 'company_id' in o">
+        <t t-set="company" t-value="res_company"></t>
+    </t>
+
+    <t t-call="customized_layout.customized_layout_header" />
+    <t t-raw="0" />
+    <t t-call="customized_layout.customized_layout_footer" />
+</template>
+
+<template id="customized_layout_header">
+    <div class="header">
+        <style>
+              table, th, td {
+              border: 1px solid black;
+              border-collapse: collapse;
+              }
+
+              th, td {
+              padding: 5px;
+              }
+
+              h2,h1,th,td{
+              text-align: center;
+              }
+
+              p{
+              text-align: center;
+              }
+
+              table {
+                page-break-inside: avoid;
+                }
+        </style>
+                    <t t-foreach="docs" t-as="o">
+                    <table style="width:100%">
+                                <tr class="text-center">
+                                    <th class="col-xs-3" rowspan="3" style="  text-align: center">
+                                    <img t-attf-src="data:image/*;base64,{{o.company_id.logo}}" 
+		                        style="max-height: 80px;max-width: 145px;padding:2px;" align="center"/>	
+                                    </th>
+                                    <th class="col-xs-9" colspan="3" style="text-align: center">
+                                      <h2>
+                                          <span t-if="o.picking_type_id.id in (4,88,96,98,106)">Bon de Livraison</span>
+                                          <span t-if="o.picking_type_id.id in (3,97,105)">Bon de Réception</span>
+                                          <span t-if="o.picking_type_id.id in (64,94)">Bon de Retour Client </span>
+                                          <span t-if="o.picking_type_id.id == 63">Bon de Retour Fournisseur </span>                                          
+                                          <span t-if="o.picking_type_id.id in (7,58,61)">Ordre de Fabrication</span>                                          
+                                          <span t-else="">Bon de Transfert des Matières</span>
+                                      </h2>
+                                    </th>
+                                </tr>
+
+                                <tr>
+                                    <td class="col-xs-3">
+                                          <span t-if="o.picking_type_id.id in (4,88,96,98,106)">DIAG-FO06P01-GDS </span>
+                                          <span t-if="o.picking_type_id.id in (3,97,105)">DIAG-FO02P01-GDS</span>
+                                          <span t-if="o.picking_type_id.id in (64,94)">DIAG-FO07P01-GDS</span>
+                                          <span t-if="o.picking_type_id.id == 63">DIAG-FO07P01-GDS</span>                                          
+                                          <span t-if="o.picking_type_id.id in (7,58,61)">Ordre de Fabrication</span>                                          
+                                          <span t-else="">DIAG-FO05P01-GDS</span>
+                                    </td>
+                                    <td class="col-xs-3">
+                                        <span>Version: 02</span>
+                                    </td>
+                                    <td class="col-xs-3">Page: <span class="page"/>/<span class="topage"/></td>
+                                </tr>
+                    </table>
+                    </t>
+    </div>
+</template>
+
+<template id="customized_layout_footer">
+    <div class="footer">
+        <style>
+              p{
+              text-align: center;
+              font-size: large;
+
+              }
+        </style>
+
+
+        <p>
+             Document à usage interne- Droit réservé- Reproduction ou communication interdite à des tries sous quelque forme que ce soit
+        </p>
+    </div>
+</template>
+
+  </data>
+</odoo>

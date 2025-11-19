@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_alet_life_lot_alet_life_lot,alet_life_lot.alet_life_lot,model_alet_life_lot_alet_life_lot,,1,0,0,0

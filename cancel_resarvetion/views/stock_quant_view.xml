@@ -1,0 +1,72 @@
+<odoo>
+  <data>
+
+    <record id="stock_quant_inherited_form_view" model="ir.ui.view">
+        <field name="name">stock_quant_inherited_form_view</field>
+        <field name="model">stock.quant</field>
+        <field name="inherit_id" ref="stock.view_stock_quant_form"/>
+        <field name="arch" type="xml">
+                    <sheet position="before">
+          <hearder>
+              <button name="annuler_prod_qty"  string="Annuler tous Qtes dans Prod" type="object"
+                      groups="stock.group_stock_manager"
+                      confirm="Vous voulez vraiment Annuler la résarvation !!!"/>
+
+              <button name="cancel_no_drop"  string="Cancel reserved Qty" type="object"
+                      groups="stock.group_stock_manager"
+                      confirm="Vous voulez vraiment Annuler la résarvation !!!"/>
+
+              <button name="cancel_all_no_drop"  string="Cancel reserved Product" type="object"
+                      groups="base.group_erp_manager"
+                      confirm="Vous voulez vraiment Annuler la résarvation !!!"/>
+
+              <button name="cancel_last_one"  string="Drop the last reserved Qty" type="object"
+                      groups="stock.group_stock_manager"
+                      confirm="Vous voulez vraiment Annuler la Quantité revervée !!!"/>
+
+
+              <button name="cancel_all_one"  string="Drop all qty(s) reserved" type="object"
+                      groups="base.group_erp_manager"
+                  confirm="Vous voulez vraiment Annuler les Quantités revervées !!!"/>
+
+              <button name="cancel_all" string="Drop All Reserved Product" type="object"
+                      groups="base.group_erp_manager"
+                  confirm="Vous voulez vraiment Annuler les Quantités revervées !!!"/>
+          </hearder>
+                    </sheet>
+
+          <field name="product_id" position="after" >
+            <field name="maker_id"/>
+          </field>
+
+
+        </field>
+    </record>
+
+
+
+
+
+    <record id="mrp_view_inherited_form" model="ir.ui.view">
+        <field name="name">mrp_view_inherited_form</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_form_view"/>
+        <field name="arch" type="xml">
+
+          <field name="consumed_less_than_planned" position="after">
+              <button name="cancel_reservation_of"  string="Annuler les reservation pour ce OF" type="object"
+                      attrs="{'invisible': [('state', '=', 'done')]}"
+                      groups="mrp.group_mrp_manager"
+                  confirm="Vous voulez vraiment Annuler les Quantités revervées !!!"/>
+<!--
+              <button name="cancel_reservation_of2"  string="Annuler 2" type="object"
+                  confirm="Vous voulez vraiment Annuler la Quantité revervée !!!"/>
+-->
+          </field>
+        </field>
+    </record>
+
+
+
+  </data>
+</odoo>

@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_inherit_hr_epmoye_inherit_hr_epmoye,inherit_hr_epmoye.inherit_hr_epmoye,model_inherit_hr_epmoye_inherit_hr_epmoye,,1,0,0,0

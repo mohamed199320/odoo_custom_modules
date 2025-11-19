@@ -1,0 +1,20 @@
+<!-- my_module/views/inherit_production_lot_view.xml -->
+<odoo>
+    <data>
+        <!-- Inheriting stock.production.lot form view -->
+        <record id="view_stock_production_lot_inherited_gpt" model="ir.ui.view">
+            <field name="name">stock.production.lot.inherited</field>
+            <field name="model">stock.production.lot</field>
+            <field name="inherit_id" ref="stock.view_production_lot_form"/>
+            <field name="arch" type="xml">
+                <form>
+                    <!-- Add/Override fields or widgets as needed -->
+                    <field name="ref" position="after">
+                        <field name="barcode"/>
+                    </field>
+                    <!-- Add custom fields, widgets or other elements here -->
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

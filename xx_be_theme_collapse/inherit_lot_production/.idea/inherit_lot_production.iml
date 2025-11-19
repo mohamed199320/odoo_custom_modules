@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module type="PYTHON_MODULE" version="4">
+  <component name="NewModuleRootManager">
+    <content url="file://$MODULE_DIR$" />
+    <orderEntry type="inheritedJdk" />
+    <orderEntry type="sourceFolder" forTests="false" />
+    <orderEntry type="module" module-name="product_quality" />
+    <orderEntry type="module" module-name="product_expiry_ext" />
+    <orderEntry type="module" module-name="account_invoice_lot_ax" />
+    <orderEntry type="module" module-name="cancel_resarvetion" />
+    <orderEntry type="module" module-name="stock_balance3" />
+    <orderEntry type="module" module-name="balance_dangerous" />
+    <orderEntry type="module" module-name="stock_bl_v2" />
+    <orderEntry type="module" module-name="change_nomenclature" />
+    <orderEntry type="module" module-name="list_lot" />
+    <orderEntry type="module" module-name="mrp_route_paper" />
+    <orderEntry type="module" module-name="reservations_manis" />
+    <orderEntry type="module" module-name="cancel_resarvetion" />
+    <orderEntry type="module" module-name="livraison_client" />
+  </component>
+  <component name="TestRunnerService">
+    <option name="PROJECT_TEST_RUNNER" value="Unittests" />
+  </component>
+</module>

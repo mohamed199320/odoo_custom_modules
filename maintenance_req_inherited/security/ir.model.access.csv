@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_maintenance_req_inherited_maintenance_req_inherited,maintenance_req_inherited.maintenance_req_inherited,model_maintenance_req_inherited_maintenance_req_inherited,,1,0,0,0

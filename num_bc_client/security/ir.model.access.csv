@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_num_bc_client_num_bc_client,num_bc_client.num_bc_client,model_num_bc_client_num_bc_client,,1,0,0,0

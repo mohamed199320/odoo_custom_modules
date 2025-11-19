@@ -1,0 +1,20 @@
+<odoo>
+  <data>
+       <record id="view_from_mrp_pdp" model="ir.ui.view">
+        <field name="name">Les arrêts</field>
+        <field name="model">mrp.error</field>
+         <field name="arch" type="xml">
+            <form>
+             <sheet>
+                    <span>Code</span> <br/>
+                      <field name="name"/> <br/>
+                 <span>Arrét</span><br/>
+                      <field name="description"/> <br/>
+                    <span>Catégorie</span><br/>
+                      <field name="cat_id"/>
+             </sheet>
+            </form>
+         </field>
+        </record>
+  </data>
+</odoo>

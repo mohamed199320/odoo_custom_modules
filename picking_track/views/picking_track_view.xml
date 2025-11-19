@@ -1,0 +1,94 @@
+<odoo>
+  <data>
+
+    <record id="stock_picking_inherited_form_view" model="ir.ui.view">
+        <field name="name">stock_picking_inherited_form_view</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <sheet position="before">
+          <hearder>
+              <button name="insert_all"  string="Delete Tracks" type="object"
+                      confirm=" vous voulez vraiment supprimer tous les tracks !!!"
+                      groups="base.group_erp_manager"
+              />
+          </hearder>
+            </sheet>
+
+
+        </field>
+    </record>
+
+    <record id="purchase_order_inherited_form_view" model="ir.ui.view">
+        <field name="name">purchase_order_inherited_form_view</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <field name="date_order" position="after">
+                <field name="note"/>
+            </field>
+        </field>
+    </record>
+
+        <record id="track_picking_tree" model="ir.ui.view">
+            <field name="name">track_picking_tree</field>
+        <field name="model">picking.track</field>
+         <field name="arch" type="xml">
+            <tree>
+                      <field name="partner_id"/>
+                      <field name="origin"/>
+                      <field name="incoterm_id"/>
+                      <field name="procurement_id"/>
+                      <field name="picking_id"/>
+                      <field name="picking_id"/>
+                      <field name="location"/>
+                      <field name="destination"/>
+                      <field name="cat_name"/>
+                      <field name="currency_id"/>
+                      <field name="prix"/>
+                      <field name="qte_c"/>
+                      <field name="qte_r"/>
+                      <field name="uom_id"/>
+                      <field name="date_c"/>
+                      <field name="date_p"/>
+                      <field name="date_r"/>
+                      <field name="duration"/>
+                      <field name="state"/>
+                      <field name="note"/>
+            </tree>
+         </field>
+        </record>
+
+
+      <record id="track_picking_search" model="ir.ui.view">
+          <field name="name">track_picking_search</field>
+          <field name="model">picking.track</field>
+      <field name="arch" type="xml">
+        <search>
+                     <field name="partner_id"/>
+                      <field name="origin"/>
+                      <field name="procurement_id"/>
+                      <field name="picking_id"/>
+                      <field name="product_id"/>
+                      <field name="cat_name"/>
+        </search>
+      </field>
+    </record>
+
+            <record id="track_picking_pivot" model="ir.ui.view">
+          <field name="name">track_picking_pivot</field>
+            <field name="model">picking.track</field>
+              <field name="arch" type="xml">
+                <pivot>
+                  <field name="partner_id" type="row"/>
+                  <field name="origin" type="row"/>
+                    <field name="qte_c" type="measure"/>
+                  <field name="qte_r" type="measure"/>
+                  <field name="duration" type="measure"/>
+                </pivot>
+              </field>
+            </record>
+
+
+  </data>
+</odoo>

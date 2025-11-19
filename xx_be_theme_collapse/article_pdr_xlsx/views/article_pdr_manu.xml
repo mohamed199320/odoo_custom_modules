@@ -1,0 +1,18 @@
+
+<odoo>
+    <data>
+
+    <act_window id="article_pdr_action"
+                name="Stock PDR"
+                res_model="report.article.prd"
+                view_mode="form" target="new"/>
+
+    <!-- Menu item to open To-do Task list -->
+
+    <menuitem id="manu_article_pdr"
+              name="Stock PDR"
+              action="article_pdr_action"
+              parent="maintenance.maintenance_reporting" sequence="103"/>
+
+    </data>
+</odoo>

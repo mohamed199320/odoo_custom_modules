@@ -1,0 +1,51 @@
+<odoo>
+  <data>
+
+      <record id="maintenance_equipment_inherited_form_view" model="ir.ui.view">
+        <field name="name">maintenance_equipment_inherited_form_view</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_view_form"/>
+        <field name="arch" type="xml">
+          <field name="category_id" position="after">
+            <field name="marque_m"/>
+            <field name="default_code"/>
+            <field name="sequence" invivible="1"/>
+            <field name="machine_type" invivible="1"/>
+            <field name="type_eq" invivible="1"/>
+            <field name="line_prod"/>
+            <field name="date_acquisition"/>
+            <field name="service_dare"/>
+            <field name="contrat"/>
+            <field name="rebut_date"/>
+            <field name="date_debut"/>
+            <field name="date_fin"/>
+          </field>
+        </field>
+    </record>
+
+
+      <record id="maintenance_ligne_form_view" model="ir.ui.view">
+        <field name="name">maintenance_ligne_form_view</field>
+        <field name="model">maintenance.ligne</field>
+        <field name="arch" type="xml">
+          <form>
+            <field name="name"/>
+            <field name="sequence"/>
+          </form>
+        </field>
+    </record>
+
+          <record id="maintenance_ligne_tree_view" model="ir.ui.view">
+        <field name="name">maintenance_ligne_tree_view</field>
+        <field name="model">maintenance.ligne</field>
+        <field name="arch" type="xml">
+          <tree>
+            <field name="name"/>
+            <field name="sequence"/>
+          </tree>
+        </field>
+    </record>
+
+
+  </data>
+</odoo>

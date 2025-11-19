@@ -1,0 +1,24 @@
+<odoo>
+    <data>
+
+
+        <act_window id="maint_inter_type_acion"
+                    name="type interventios"
+                    res_model="maint.inter.type"
+                    view_mode="tree,form" target="current"
+                    context="{}" domain="[]"
+        />
+
+
+    <menuitem
+        id="maint_inter_type_manu"
+        name="Interventions"
+        parent="maintenance.menu_maintenance_configuration"
+        action="maint_inter_type_acion"
+        groups="base.group_user"
+        sequence="11"
+
+    />
+
+    </data>
+</odoo>

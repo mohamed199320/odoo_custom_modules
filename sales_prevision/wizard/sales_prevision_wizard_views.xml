@@ -26,7 +26,8 @@
                                     </div>
                                 </div>
                             </group>
-                            <group string="Locations">
+
+                            <group string="Locations"  invisible="1">
                                 <div>
                                     <group>
                                         <field name="location_ids" string="Select Locations" widget="many2many_tags"/>
@@ -37,12 +38,13 @@
                                     </div>
                                 </div>
                             </group>
+
                         </group>
                     </sheet>
                     <footer>
                         <button name="print_report" string="Print" type="object" class="oe_highlight"/>
                         or
-                        <button name="print_report_xls" string="Excel" type="object" class="oe_highlight"/>
+                        <button name="print_report_xls" invisible="1" string="Excel" type="object" class="oe_highlight"/>
                         or
                         <button string="Cancel" class="oe_link" special="cancel"/>
                     </footer>

@@ -1,0 +1,124 @@
+<odoo>
+    <data>
+
+        <record id="view_cq_plaque" model="ir.ui.view">
+            <field name="name">CQ PLACQUE VIEX</field>
+        <field name="model">cq_plaque.cq_plaque</field>
+         <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="valider" type="object" string="Valider" states="progress" groups="cq_table_lss.table_cq_user" />
+                    <button name="approuver" type="object" string="Approuver" attrs="{'invisible': [('controller_id', '!=', False)]}" groups="cq_table_lss.table_cq_user" />
+                    <button name="progress" type="object" string="Encours" states="done" groups="cq_table_lss.table_cq_manager" />
+                    <field name="state" widget="statusbar" readonly="1"/>
+                </header>
+             <sheet>
+
+                <group name="group_top">
+                  <group name="group_left">
+                      <field name="name" />
+                      <field name="date" />
+                      <field name="controle_id" attrs="{'readonly': [('state', '=', 'done')]}"/>
+                      <field name="product_id" />
+                      <field name="lot_id" />
+                      <field name="lot_id_pso" />
+                      <field name="lot_id_mp" />
+                      <field name="lot_id_mylar"/>
+                      <field name="lot_id_enz" />
+                  </group>
+
+                  <group name="group_right">
+                     <field name="num_cpe" attrs="{'readonly': [('state', '=', 'done')]}"/>
+                      <field name="code_meter" attrs="{'readonly': [('state', '=', 'done')]}"/>
+                      <field name="val_z"/>
+                      <field name="val_k"/>
+                      <field name="val_v" required="True" attrs="{'readonly': [('state', '=', 'done')]}" />
+                      <field name="val_p" required="True" attrs="{'readonly': [('state', '=', 'done')]}" />
+                      <field name="state_test" attrs="{'readonly': [('state', '=', 'done')]}"/>
+                      <field name="analyste_id"  attrs="{'readonly': [('state', '=', 'done')]}"/>
+                      <field name="controller_id"  attrs="{'readonly': [('state', '=', 'done')]}"/>
+                      <field name="state_test"  attrs="{'readonly': [('state', '=', 'done')]}"/>
+                  </group>
+                </group>
+
+                    <notebook>
+                        <page string="Valeurs">
+                          <field name="valeurs_ids" attrs="{'readonly': [('state', '=', 'done')]}">
+                            <tree>
+                                <field name="level"/>
+                                <field name="ref"/>
+                                <field name="num"/>
+                                <field name="nbr"/>
+                                <field name="failed_test"/>
+                                <field name="passed_rate"/>
+                                <field name="mean_sd" style="color:Green;" attrs="{'invisible': [('level', '!=', 'Level1')]}"/>
+                                <field name="mean_cv" style="color:#0096FF;" attrs="{'invisible': [('level', '=', 'Level1')]}"/>
+                                <field name="vial_bias" style="color:Green;" attrs="{'invisible': [('level', '!=', 'Level1')]}"/>
+                                <field name="vial_bias_p" style="color:#0096FF;" attrs="{'invisible': [('level', '=', 'Level1')]}"/>
+                            </tree>
+                          </field>
+                        </page>
+                    </notebook>
+                                <field name="note" attrs="{'readonly': [('state', '=', 'done')]}"/>
+             </sheet>
+
+                <sheet position="after">
+
+          <div class="oe_chatter">
+            <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+            <field name="activity_ids" widget="mail_activity"/>
+            <field name="message_ids" widget="mail_thread"/>
+          </div>
+                </sheet>
+
+            </form>
+         </field>
+        </record>
+
+
+        <record id="view_tree_cq_plaque" model="ir.ui.view">
+            <field name="name">cq_plaque Tree </field>
+        <field name="model">cq_plaque.cq_plaque</field>
+         <field name="arch" type="xml">
+            <tree>
+                      <field name="name"/>
+                      <field name="product_id"/>
+                      <field name="date"/>
+                      <field name="controle_id"/>
+                      <field name="lot_id"/>
+                      <field name="lot_id_pso"/>
+                      <field name="lot_id_mp"/>
+                      <field name="lot_id_mylar"/>
+                      <field name="lot_id_enz"/>
+                      <field name="val_k"/>
+                      <field name="val_z"/>
+                      <field name="num_cpe"/>
+                      <field name="state_test" />
+            </tree>
+         </field>
+        </record>
+
+
+    <record id="cq_poalque_calcule_form_inherited" model="ir.ui.view">
+        <field name="name">cq_poalque_calcule_form_inherited</field>
+        <field name="model">cq_plaque_calcule.cq_plaque_calcule</field>
+        <field name="inherit_id" ref="cq_plaque_calcule.list"/>
+        <field name="arch" type="xml">
+          <field name="level" position="before">
+                      <field name="date"/>
+                      <field name="controle_id"/>
+                      <field name="lot_id_pso"/>
+                      <field name="lot_id_mp"/>
+                      <field name="lot_id_mylar"/>
+                      <field name="lot_id_enz"/>
+                      <field name="val_z"/>
+                      <field name="val_k"/>
+                      <field name="num_cpe"/>
+          </field>
+        </field>
+    </record>
+
+
+
+    </data>
+</odoo>

@@ -1,0 +1,9 @@
+<odoo>
+  <data>
+        <act_window id="action_Rebut_trs" name="Rebut" res_model="rebut.trs"
+                    view_mode="tree,form,pivot,graph" target="current"/>
+
+        <menuitem id="menu_Rebut_trs" name="Gestion des Rebuts" parent="mrp.menu_mrp_reporting"
+                  sequence="103" action="action_Rebut_trs"/>
+  </data>
+</odoo>

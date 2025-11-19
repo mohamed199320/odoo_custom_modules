@@ -1,0 +1,32 @@
+<odoo>
+  <data>
+
+    <record id="balance_strock_manu" model="ir.ui.view">
+      <field name="name">Stock Balance</field>
+      <field name="model">report.module_name.report_name</field>
+      <field name="arch" type="xml">
+        <form>
+
+          <group>
+            <group><field name="date_debut" /> </group>
+            <group><field name="date_fin"/> </group>
+          </group>
+
+          <footer>
+
+            <button type="action" name="671"
+            string="download XLSX" class="oe_highlight"/>
+
+            <button special="cancel" string="Cancel"/>
+
+          </footer>
+
+        </form>
+
+      </field>
+    </record>
+
+
+
+  </data>
+</odoo>

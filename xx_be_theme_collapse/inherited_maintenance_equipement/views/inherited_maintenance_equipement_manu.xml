@@ -1,0 +1,22 @@
+<odoo>
+    <data>
+
+
+        <act_window id="menu_ligne_mantenance_action" name="ligne_mantenance" res_model="maintenance.ligne"
+                    view_mode="tree,form" target="current"
+                    context="{}" domain="[]"
+        />
+
+
+    <menuitem
+        id="menu_ligne_mantenance_manu"
+        name="Ligne"
+        parent="maintenance.menu_maintenance_configuration"
+        action="menu_ligne_mantenance_action"
+        groups="base.group_user"
+        sequence="10"
+
+    />
+
+    </data>
+</odoo>

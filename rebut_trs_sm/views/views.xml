@@ -1,0 +1,59 @@
+<odoo>
+  <data>
+    <!-- explicit list view definition -->
+    <!--
+    <record model="ir.ui.view" id="rebut_trs_sm.list">
+      <field name="name">rebut_trs_sm list</field>
+      <field name="model">rebut_trs_sm.rebut_trs_sm</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="name"/>
+          <field name="value"/>
+          <field name="value2"/>
+        </tree>
+      </field>
+    </record>
+    -->
+
+    <!-- actions opening views on models -->
+    <!--
+    <record model="ir.actions.act_window" id="rebut_trs_sm.action_window">
+      <field name="name">rebut_trs_sm window</field>
+      <field name="res_model">rebut_trs_sm.rebut_trs_sm</field>
+      <field name="view_mode">tree,form</field>
+    </record>
+    -->
+
+    <!-- server action to the one above -->
+    <!--
+    <record model="ir.actions.server" id="rebut_trs_sm.action_server">
+      <field name="name">rebut_trs_sm server</field>
+      <field name="model_id" ref="model_rebut_trs_sm_rebut_trs_sm"/>
+      <field name="code">
+        action = {
+          "type": "ir.actions.act_window",
+          "view_mode": "tree,form",
+          "res_model": self._name,
+        }
+      </field>
+    </record>
+    -->
+
+    <!-- Top menu item -->
+    <!--
+    <menuitem name="rebut_trs_sm" id="rebut_trs_sm.menu_root"/>
+    -->
+    <!-- menu categories -->
+    <!--
+    <menuitem name="Menu 1" id="rebut_trs_sm.menu_1" parent="rebut_trs_sm.menu_root"/>
+    <menuitem name="Menu 2" id="rebut_trs_sm.menu_2" parent="rebut_trs_sm.menu_root"/>
+    -->
+    <!-- actions -->
+    <!--
+    <menuitem name="List" id="rebut_trs_sm.menu_1_list" parent="rebut_trs_sm.menu_1"
+              action="rebut_trs_sm.action_window"/>
+    <menuitem name="Server to list" id="rebut_trs_sm" parent="rebut_trs_sm.menu_2"
+              action="rebut_trs_sm.action_server"/>
+    -->
+  </data>
+</odoo>

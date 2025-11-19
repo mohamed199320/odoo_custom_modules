@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+      <report id="action_mrp_route"
+            string="Feuille de route"
+            model="mrp.production"
+            report_type="qweb-pdf"
+            name="mrp_route_paper.mrp_route_report"
+      />
+
+  <template id="mrp_route_report">
+    <t t-call="web.html_container">
+        <t t-foreach="docs" t-as="o">
+            <t t-call="web.internal_layout">
+                <div class="page">
+                                        <div class="oe_structure"/>
+                    <div class="row">
+                        <div class="col-7">
+                            <h2><span t-field="o.name"/></h2>
+                        </div>
+                        <div class="col-5">
+                            <span class="text-right">
+                                <img t-att-src="'/report/barcode/?type=%s&amp;value=%s&amp;width=%s&amp;height=%s' % ('Code128', o.name, 600, 100)" style="width:350px;height:60px"/>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="row mt32 mb32">
+
+                        <div class="col-3" t-if="o.origin">
+                            <strong>Source Document:</strong><br/>
+                            <span t-field="o.origin"/>
+                        </div>
+
+                        <div class="col-3">
+                            <strong>Responsable:</strong><br/>
+                            <span t-field="o.user_id"/>
+                        </div>
+
+                        <div class="col-3">
+                            <strong>Date planifiée:</strong><br/>
+                            <span t-field="o.date_planned_start"/>
+                            <span t-if="o.date_planned_finished"> - <span t-field="o.date_planned_finished"/></span>
+                        </div>
+
+                        <div class="col-3">
+                            <strong>Date d'impression:</strong><br/>
+                            <span t-esc="time.strftime('%Y-%m-%d')" t-options="{&quot;widget&quot;: &quot;date&quot;}"/>
+                        </div>
+                    </div>
+
+                    <div class="row mt32 mb32">
+
+                        <div class="col-4">
+                            <strong>Produit Fini:</strong><br/>
+                            <span t-field="o.product_id"/>
+                        </div>
+
+                        <div class="col-3">
+                            <strong>Lot:</strong><br/>
+                            <span t-field="o.lot_id"/>
+                        </div>
+
+                        <div class="col-5">
+                            <strong>Campagne:</strong><br/>
+                            <span t-field="o.campaign_id"/>
+                        </div>
+                    </div>
+
+                    <div class="row mt32 mb32">
+
+                        <div class="col-4">
+                            <strong>Taille du Lot:</strong><br/>
+                            <span t-field="o.amm"/>
+                        </div>
+
+
+                        <div class="col-4">
+                            <strong>Quantité à Produire:</strong><br/>
+                            <span t-field="o.product_qty"/>
+                            <span t-field="o.product_uom_id.name" groups="uom.group_uom"/>
+                        </div>
+
+                        <div class="col-4">
+                            <strong>Quantité Produite:</strong><br/>
+                            <strong>.............................</strong>
+                        </div>
+                    </div>
+
+                      <br/><br/>
+
+                      <table class="table table-condensed table-bordered  " style="width:100%">
+                        <thead>
+                            <tr>
+                                <th class="col-xs-4 text-center" width="34%"><strong>Article</strong></th>
+                                <th class="col-xs-1 text-center" width="10%"><strong>Unité</strong></th>
+                                <th class="col-xs-1 text-center" width="14%"><strong>Lot</strong></th>
+                                <th class="col-xs-1 text-center" width="14%"><strong>Qte à consommée</strong></th>
+                                <th class="col-xs-1 text-center" width="14%"><strong>Qte Transférée</strong></th>
+                                <th class="col-xs-1 text-center" width="14%"><strong>Qte consommée</strong></th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <t t-foreach="o.move_raw_ids" t-as="l">
+                                <tr>
+                                    <td class="col-xs-4 text-center"><span t-field="l.product_id"/></td>
+                                    <td class="col-xs-1 text-center"><span t-field="l.product_uom"/></td>
+                                    <td class="col-xs-1 text-center"><span/></td>
+                                    <td class="col-xs-1 text-center"><span t-field="l.product_uom_qty"/></td>
+                                    <td class="col-xs-1 text-center"><span/></td>
+                                    <td class="col-xs-1 text-center"><span/></td>
+                                 </tr>
+                                </t>
+                        </tbody>
+                    </table>
+
+                      <br/><br/>
+                      <table class="table table-condensed table-bordered  " style="width:100%">
+                        <thead>
+                            <tr >
+                                <th class="col-xs-4 text-center" width="40%"><strong>Nom Responsable de Matiére Premiére</strong></th>
+                                <th class="col-xs-1 text-center" width="20%"><strong></strong></th>
+                                <th class="col-xs-1 text-center" width="15%"><strong>Signature</strong></th>
+                                <th class="col-xs-1 text-center" width="35%"><strong></strong></th>
+                            </tr>
+                            <tr >
+                                <th class="col-xs-4 text-center" width="40%"><strong>Responsable Magasins</strong></th>
+                                <th class="col-xs-1 text-center" width="20%"><strong></strong></th>
+                                <th class="col-xs-1 text-center" width="15%"><strong>Signature</strong></th>
+                                <th class="col-xs-1 text-center" width="35%"><strong></strong></th>
+                            </tr>
+                            <tr >
+                                <th class="col-xs-4 text-center" width="40%"><strong>Nom Préparateur Pensé</strong></th>
+                                <th class="col-xs-1 text-center" width="20%"><strong></strong></th>
+                                <th class="col-xs-1 text-center" width="15%"><strong>Signature</strong></th>
+                                <th class="col-xs-1 text-center" width="35%"><strong></strong></th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                        </tbody>
+                    </table>
+
+                          <br/><br/>
+
+                        <table class="table table-condensed table-bordered  " style="width:100%">
+                        <thead>
+                            <tr >
+                                <th class="col-xs-4 text-center" colspan="6" width="100%"><strong>Assurance Qualité</strong></th>
+                            </tr>
+                            <tr >
+                                <th class="col-xs-4 text-center" width="15%"><strong>Nom</strong></th>
+                                <th class="col-xs-1 text-center" width="15%"><strong></strong></th>
+                                <th class="col-xs-1 text-center" width="15%"><strong>Date</strong></th>
+                                <th class="col-xs-1 text-center" width="15%"><strong></strong></th>
+                                <th class="col-xs-1 text-center" width="15%"><strong>Signature</strong></th>
+                                <th class="col-xs-1 text-center" width="25%"><strong></strong></th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </t>
+  </template>
+</odoo>

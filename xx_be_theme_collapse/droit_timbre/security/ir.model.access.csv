@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_droit_timbre_droit_timbre,droit_timbre.droit_timbre,model_droit_timbre_droit_timbre,,1,0,0,0
